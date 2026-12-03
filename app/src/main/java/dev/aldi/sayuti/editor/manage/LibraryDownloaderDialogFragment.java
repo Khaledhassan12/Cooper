@@ -49,6 +49,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
     private LibraryDownloaderDialogBinding binding;
     private DependencyDownloadAdapter dependencyAdapter;
     private final List<DependencyDownloadItem> downloadItems = new ArrayList<>();
+    private final List<Artifact> downloadedArtifacts = new ArrayList<>();
     private ExecutorService downloadExecutor;
 
     private final Gson gson = new Gson();
@@ -57,6 +58,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
     private boolean notAssociatedWithProject;
     private String dependencyName;
     private String localLibFile;
+    private String replaceLibName;
     private OnLibraryDownloadedTask onLibraryDownloadedTask;
     private ConnectivityManager connectivityManager;
     private ConnectivityManager.NetworkCallback networkCallback;
@@ -93,6 +95,8 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
         notAssociatedWithProject = getArguments().getBoolean("notAssociatedWithProject", false);
         buildSettings = (BuildSettings) getArguments().getSerializable("buildSettings");
         localLibFile = getArguments().getString("localLibFile");
+        replaceLibName = getArguments().getString("replaceLibName");
+        String autoCoordinate = getArguments().getString("autoCoordinate");
 
         binding.btnDownload.setOnClickListener(v -> initDownloadFlow());
 
@@ -109,6 +113,15 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
 
         connectivityManager = (ConnectivityManager) requireContext().getSystemService(Context.CONNECTIVITY_SERVICE);
         registerNetworkCallback();
+
+        if (autoCoordinate != null) {
+            String[] parts = parseDependencyCoordinate(autoCoordinate);
+            if (parts != null) {
+                binding.dependencyInput.setText(autoCoordinate);
+                dependencyName = parts[0] + ":" + parts[1] + ":" + parts[2];
+                binding.getRoot().post(() -> startDownloadProcess(parts[0], parts[1], parts[2]));
+            }
+        }
     }
 
     private void registerNetworkCallback() {
@@ -241,6 +254,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
         binding.dependenciesRecyclerView.setVisibility(View.VISIBLE);
 
         setDownloadState(true);
+        downloadedArtifacts.clear();
 
         int minApi = 21;
         try {
@@ -340,6 +354,7 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                 @Override
                 public void onDownloadEnd(@NonNull Artifact dep) {
                     handler.post(() -> {
+                        downloadedArtifacts.add(dep);
                         updateDependencyState(dep, DependencyDownloadItem.DownloadState.COMPLETED);
                         updateOverallProgress();
                     });
@@ -387,9 +402,18 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
                             var fileContent = FileUtil.readFile(localLibFile);
                             var enabledLibs = gson.fromJson(fileContent, Helper.TYPE_MAP_LIST);
                             enabledLibs.addAll(dependencies.stream()
-                                    .map(name -> createLibraryMap(name, dependencyName))
+                                    .map(name -> createLibraryMap(name, coordinateFor(name)))
                                     .toList());
                             FileUtil.writeFile(localLibFile, gson.toJson(enabledLibs));
+                        }
+                        for (String name : dependencies) {
+                            String coord = coordinateFor(name);
+                            if (coord != null) {
+                                LocalLibrariesUtil.saveCoordinate(name, coord);
+                            }
+                        }
+                        if (replaceLibName != null) {
+                            removeOldLibrary(replaceLibName);
                         }
                         if (getActivity() == null) return;
                         dismissAllowingStateLoss();
@@ -460,6 +484,28 @@ public class LibraryDownloaderDialogFragment extends BottomSheetDialogFragment {
     private boolean isNetworkAvailable() {
         NetworkCapabilities capabilities = connectivityManager.getNetworkCapabilities(connectivityManager.getActiveNetwork());
         return capabilities != null && (capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) || capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || capabilities.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET));
+    }
+
+    /**
+     * Mengembalikan coordinate "group:artifact:version" untuk nama folder library hasil download,
+     * atau null kalau nama itu tidak cocok dengan artifact yang didownload.
+     */
+    private String coordinateFor(String name) {
+        for (Artifact a : downloadedArtifacts) {
+            if (name.equals(a.getArtifactId() + "-v" + a.getVersion())) {
+                return a.getGroupId() + ":" + a.getArtifactId() + ":" + a.getVersion();
+            }
+        }
+        return null;
+    }
+
+    private void removeOldLibrary(String oldName) {
+        if (!notAssociatedWithProject) {
+            var libs = gson.fromJson(FileUtil.readFile(localLibFile), Helper.TYPE_MAP_LIST);
+            libs.removeIf(lib -> oldName.equals(String.valueOf(lib.get("name"))));
+            FileUtil.writeFile(localLibFile, gson.toJson(libs));
+        }
+        LocalLibrariesUtil.deleteLocalLibrary(oldName);
     }
 
     public interface OnLibraryDownloadedTask {
