@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       resend:
-        description: 'Build ulang dan kirim ke Telegram saja (tag dan release tidak dibuat ulang)'
+        description: 'Build ulang APK saja (tag dan release tidak dibuat ulang, tidak ada pengiriman otomatis)'
         required: false
         type: boolean
         default: false
@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: telegram-userbot
+  group: android-release
   cancel-in-progress: false
 
 jobs:
@@ -138,31 +138,3 @@ jobs:
           files: |
             app/build/outputs/apk/android26/release/*.apk
             app/build/outputs/apk/android33/release/*.apk
-
-      - name: Set up Python
-        if: steps.check_tag.outputs.exists == 'false' || inputs.resend
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-
-      - name: Install Pyrogram & Dependencies
-        if: steps.check_tag.outputs.exists == 'false' || inputs.resend
-        run: pip install pyrofork tgcrypto
-
-      - name: Send APKs to Telegram (Userbot)
-        if: steps.check_tag.outputs.exists == 'false' || inputs.resend
-        timeout-minutes: 15
-        env:
-          API_ID: ${{ secrets.API_ID }}
-          API_HASH: ${{ secrets.API_HASH }}
-          SESSION_STRING: ${{ secrets.SESSION_STRING }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
-          VERSION: ${{ steps.version.outputs.version }}
-          TAG: ${{ steps.version.outputs.version }}
-          APP_NAME: Sketchware DayGreen
-          APP_PACKAGE: ${{ steps.version.outputs.package }}
-          REPO: ${{ github.repository }}
-          NOTES_FILE: notes.md
-          FORCE_RESEND: ${{ inputs.resend }}
-        run: python send_telegram.py
