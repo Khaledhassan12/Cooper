@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: telegram-userbot
+  group: debug-build
   cancel-in-progress: false
 
 jobs:
@@ -31,35 +31,5 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      # Python & Pyrogram dipindah ke atas, karena dibutuhkan live_log.py saat build
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.10'
-
-      - name: Install Pyrogram & Dependencies
-        run: pip install pyrofork tgcrypto
-
-      - name: Build debug APKs (live log ke Telegram)
-        env:
-          API_ID: ${{ secrets.API_ID }}
-          API_HASH: ${{ secrets.API_HASH }}
-          SESSION_STRING: ${{ secrets.SESSION_STRING }}
-          TELEGRAM_CHAT_ID: -5564750441
-          LOG_THREAD_ID: ""
-          LOG_TITLE: "Debug #${{ github.run_number }}"
-        run: python live_log.py ./gradlew assembleDebug --build-cache --stacktrace
-
-      - name: Send APK to Telegram (Userbot)
-        timeout-minutes: 15
-        env:
-          API_ID: ${{ secrets.API_ID }}
-          API_HASH: ${{ secrets.API_HASH }}
-          SESSION_STRING: ${{ secrets.SESSION_STRING }}
-          TELEGRAM_CHAT_ID: -5564750441
-          TELEGRAM_THREAD_ID2: ""
-          VERSION: ${{ github.run_number }}
-          COMMIT_AUTHOR: ${{ github.actor }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          COMMIT_SHA: ${{ github.sha }}
-        run: python send_telegram_debug.py
+      - name: Build debug APKs
+        run: ./gradlew assembleDebug --build-cache --stacktrace
