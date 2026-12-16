@@ -1,6 +1,8 @@
 # OrviTube
 
-OrviTube is an independently maintained Android video and music client by Guru Mandal, based on [MeeTube](https://github.com/yashoncode/meetube). This repository is the public source and signed release destination for OrviTube.
+**OrviTube • By Guru Mandal** is a free, independently maintained, open-source Android video and music client featuring OrviTune, Shorts, Hype discovery, background playback, a floating player, customizable playback controls and in-app updates. This repository contains the public source and signed Android releases.
+
+OrviTube is derived from an upstream open-source project; the original project and copyright information are documented in the [required attributions](THIRD_PARTY_NOTICES.md).
 
 ## Features
 
