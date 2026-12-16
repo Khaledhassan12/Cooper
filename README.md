@@ -1,18 +1,17 @@
-# OrviTube Pro
+# OrviTube
 
-OrviTube Pro is a separately installable, open-source Android video and music client maintained by Guru Mandal. It is a modified build of OrviTube, with independent app storage, updates and installation identity.
+OrviTube is an independently maintained Android video and music client by Guru Mandal, based on [MeeTube](https://github.com/yashoncode/meetube). This repository is the public source and signed release destination for OrviTube.
 
 ## Features
 
 - Video playback, Shorts, OrviTune music and background playback
 - Downloads, captions, equalizer and playback controls
 - Customizable interface, account support and casting
-- Added as a separate installation for side-by-side testing
 
 ## Android app
 
-- App name: **OrviTube Pro**
-- Package: `com.orvitube.pro`
+- App name: **OrviTube**
+- Package: `com.orvitube.guru`
 - Android 7.0 and later
 
 [APK test builds](https://github.com/guru-mandal/OrviTube-Pro/actions) · [Releases](https://github.com/guru-mandal/OrviTube-Pro/releases) · [Report an issue](https://github.com/guru-mandal/OrviTube-Pro/issues)
@@ -24,11 +23,11 @@ Clone with submodules and build the debug APK:
 ```sh
 git clone --recurse-submodules https://github.com/guru-mandal/OrviTube-Pro.git
 cd OrviTube-Pro
-./gradlew :mobile:assembleStmobileDebug -PciExactPackage
+./gradlew :mobile:assembleStmobileDebug 
 ```
 
-Release signing and update distribution require a dedicated Pro signing key. See [build instructions](docs/BUILDING.md).
+Release signing uses the original OrviTube permanent signing key. See [build instructions](docs/BUILDING.md).
 
 ## Open source
 
-Licensed under GPL-3.0. [License](LICENSE) · [Required copyright and third-party notices](THIRD_PARTY_NOTICES.md). This modified version changes the app identity, update destination and repository branding for independent testing.
+Licensed under GPL-3.0. [License](LICENSE) · [Required copyright and third-party notices](THIRD_PARTY_NOTICES.md). Original copyright and third-party notices are preserved. Existing OrviTube users must manually install the first migration APK from this repository; subsequent updates use the new public release feed.

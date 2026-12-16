@@ -3,7 +3,7 @@
 **Last updated:** July 12, 2026
 
 This Privacy Policy applies to **OrviTube**, an open-source YouTube client for
-Android phones (package ID `com.orvitube.pro`). OrviTube is an
+Android phones (package ID `com.orvitube.guru`). OrviTube is an
 independent, unofficial fork of MeeTube (itself derived from NewTube and SmartTube). It is not affiliated with Google,
 YouTube, or SmartTube's developer.
 

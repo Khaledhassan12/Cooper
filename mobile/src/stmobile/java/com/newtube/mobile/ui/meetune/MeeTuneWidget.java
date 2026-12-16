@@ -40,10 +40,10 @@ public class MeeTuneWidget extends AppWidgetProvider {
     public static class Pill extends MeeTuneWidget {
     }
 
-    private static final String ACTION_PREVIOUS = "com.orvitube.pro.meetune.widget.PREVIOUS";
-    private static final String ACTION_PLAY_PAUSE = "com.orvitube.pro.meetune.widget.PLAY_PAUSE";
-    private static final String ACTION_NEXT = "com.orvitube.pro.meetune.widget.NEXT";
-    private static final String ACTION_SHUFFLE = "com.orvitube.pro.meetune.widget.SHUFFLE";
+    private static final String ACTION_PREVIOUS = "com.orvitube.guru.meetune.widget.PREVIOUS";
+    private static final String ACTION_PLAY_PAUSE = "com.orvitube.guru.meetune.widget.PLAY_PAUSE";
+    private static final String ACTION_NEXT = "com.orvitube.guru.meetune.widget.NEXT";
+    private static final String ACTION_SHUFFLE = "com.orvitube.guru.meetune.widget.SHUFFLE";
     /** The look the widgets came with, as MeeTube's own. */
     static final int DEFAULT_GLASS = 63;
 

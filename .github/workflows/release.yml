@@ -1,0 +1,99 @@
+name: Release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile/build.gradle'
+      - 'CHANGELOG.md'
+      - '.github/workflows/release.yml'
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: orvitube-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Check for new version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          name=$(grep -oP 'versionName\b.*"\K[0-9]+\.[0-9]+\.[0-9]+[^"]*' mobile/build.gradle | tail -1)
+          test -n "$name"
+          tag="v${name%% *}"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then test "$GITHUB_REF_NAME" = "$tag"; fi
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "Release already exists: $tag"
+          else
+            grep -Fx "## $name" CHANGELOG.md
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+            echo "name=$name" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Setup JDK 21
+        if: steps.version.outputs.publish == 'true'
+        uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: 'gradle'
+      - name: Permanent signing key
+        if: steps.version.outputs.publish == 'true'
+        env:
+          ORVITUBE_SIGNING_BUNDLE: ${{ secrets.ORVITUBE_SIGNING_BUNDLE }}
+        run: bash .github/scripts/signing.sh
+      - name: Test auto-check policy and verify release APKs
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          chmod +x gradlew
+          python3 tools/test_auto_update_policy.py
+          bash tools/test_home_keyword_rules.sh
+          ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileRelease
+          dir=mobile/build/outputs/renamed_apks/stmobileRelease
+          bash .github/scripts/verify_apks.sh "$dir" com.orvitube.guru "$(cat .github/scripts/orvitube-cert-sha256.txt)"
+          mkdir dist
+          cp "$dir"/OrviTube_*.apk dist/
+      - name: Publish public release
+        if: steps.version.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          NAME: ${{ steps.version.outputs.name }}
+        run: |
+          set -euo pipefail
+          python3 tools/update_manifest.py --tag "$TAG" --dist dist --out dist/orvitube.json --no-translate
+          awk -v h="## $NAME" '$0 == h {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
+          test -s notes.md
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "OrviTube $NAME" --notes-file notes.md --target "$GITHUB_SHA" --latest
+      - name: Verify public update feed without login
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          url="https://github.com/$GITHUB_REPOSITORY/releases/latest/download/orvitube.json"
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "$url" -o /tmp/orvitube-public.json && cmp -s dist/orvitube.json /tmp/orvitube-public.json; then
+              echo "Public latest update manifest verified without authentication"
+              exit 0
+            fi
+            echo "Waiting for latest release manifest (attempt $attempt)"
+            sleep 5
+          done
+          echo "::error::Published manifest is not yet available from the public latest URL"
+          exit 1
+      - name: Remove signing material
+        if: always()
+        run: rm -f keystore.properties "$RUNNER_TEMP/orvitube-release.p12"

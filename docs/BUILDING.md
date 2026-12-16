@@ -1,4 +1,4 @@
-# Building OrviTube Pro
+# Building OrviTube
 
 Requirements: JDK 17 and Android SDK 37 (the app runs on Android 7 / API 24 and later).
 Point `local.properties` at your SDK (`sdk.dir=...`), and clone with submodules:
@@ -45,6 +45,16 @@ around a signature mismatch: you would lose its data.
 The TV flavors were removed in the phone-only port. The pre-port source is kept at the
 `tv-legacy` tag and in the `upstream` remote (yuliskov/SmartTube).
 
-## OrviTube Pro signing and public updates
+## OrviTube CI, permanent signing and public updates
 
-Test APKs use the Pro application ID. Test builds use a temporary debug certificate; this can require uninstalling a test build before installing a future signed release. For stable signed releases, configure a dedicated permanent Pro key using the repository secret `ORVITUBE_PRO_SIGNING_BUNDLE` and its SHA-256 certificate fingerprint in the repository variable `ORVITUBE_PRO_CERT_SHA256`, then run the Release workflow manually. Do not commit private keys or passwords. Updates use the OrviTube-Pro public release manifest; no original release is modified.
+The [Android APK workflow](https://github.com/guru-mandal/OrviTube-Pro/actions/workflows/android.yml) builds and verifies permanent-signed release APKs on main. Pull requests and non-main manual runs use a separate debug application ID; they never obtain the release key. Every release APK must match the public certificate SHA-256 recorded in `.github/scripts/orvitube-cert-sha256.txt`.
+
+The repository Actions secret `ORVITUBE_SIGNING_BUNDLE` contains the original OrviTube PKCS#12 keystore as base64, its password and alias. Do not commit the bundle, keystore, passwords or GitHub tokens, and keep a secure offline backup of the signing material. The key is required to sign all future updates. Replacing or losing this signing key prevents seamless installation over the old app. Older CI debug builds used temporary certificates; moving to this permanent certificate may require a one-time uninstall/reinstall after backing up app data.
+
+The release workflow publishes a new public GitHub Release when `mobile/build.gradle` and the top numbered `CHANGELOG.md` entry specify a new matching version on main, or on a matching version tag/manual dispatch. An existing release is not overwritten. It verifies the package and the pinned certificate before publishing the APKs and `orvitube.json`. Changelog content is not sent to translation services.
+
+### In-app updates
+
+The original animated update sheet, version notifications, release notes, download progress and Android installer are retained. OrviTube checks its public GitHub release manifest without an account or access token. Automatic checks run on app use and periodically in the background when notifications and checks are enabled (roughly every 15 minutes, subject to Android scheduling). Check manually via Settings → About → Check for updates. Existing users must manually install the first migration release from OrviTube-Pro GitHub Releases once to switch the update source. After that, the stored private-update credential is removed; revoke the old token in GitHub if it is no longer needed.
+
+The app selects the compatible APK from the public release manifest. The release workflow verifies the package and pinned signing certificate; Android enforces signing compatibility and still requires the user to approve installation.

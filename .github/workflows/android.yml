@@ -23,18 +23,32 @@ jobs:
           java-version: '21'
           distribution: temurin
           cache: gradle
-      - name: Build and verify Pro test APKs
+      - name: Permanent signing key (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          ORVITUBE_SIGNING_BUNDLE: ${{ secrets.ORVITUBE_SIGNING_BUNDLE }}
+        run: bash .github/scripts/signing.sh
+      - name: Build and verify APKs
         id: apk
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileDebug -PciExactPackage
-          dir=mobile/build/outputs/renamed_apks/stmobileDebug
-          bash .github/scripts/verify_apks.sh "$dir" com.orvitube.pro
+          if [[ -f keystore.properties ]]; then
+            ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileRelease
+            dir=mobile/build/outputs/renamed_apks/stmobileRelease
+            bash .github/scripts/verify_apks.sh "$dir" com.orvitube.guru "$(cat .github/scripts/orvitube-cert-sha256.txt)"
+          else
+            ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileDebug
+            dir=mobile/build/outputs/renamed_apks/stmobileDebug
+            bash .github/scripts/verify_apks.sh "$dir" com.orvitube.guru.debug
+          fi
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
-      - name: Upload OrviTube Pro APKs
+      - name: Upload OrviTube APKs
         uses: actions/upload-artifact@v4
         with:
-          name: OrviTube-Pro-APKs
+          name: OrviTube-APKs
           path: ${{ steps.apk.outputs.dir }}/OrviTube_*.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Remove signing material
+        if: always()
+        run: rm -f keystore.properties "$RUNNER_TEMP/orvitube-release.p12"

@@ -12,7 +12,7 @@ test "${#apks[@]}" -gt 0
 for apk in "${apks[@]}"; do
   "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/orvitube-badging.txt"
   grep -F "package: name='$package'" "$RUNNER_TEMP/orvitube-badging.txt"
-  grep -F "application-label:'OrviTube Pro'" "$RUNNER_TEMP/orvitube-badging.txt"
+  grep -F "application-label:'OrviTube'" "$RUNNER_TEMP/orvitube-badging.txt"
   "$tools/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/orvitube-sig.txt"
   cat "$RUNNER_TEMP/orvitube-sig.txt"
   if [[ -n "$expected" ]]; then

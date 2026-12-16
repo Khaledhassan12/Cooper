@@ -7,6 +7,13 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.3
+
+- Migrated public OrviTube releases to the OrviTube-Pro repository.
+- Restored the OrviTube app name and original com.orvitube.guru application ID.
+- Restored the original permanent signing certificate verification and public in-app update feed.
+- Existing OrviTube users need to install this migration release once; future updates use the new release feed.
+
 ## 4.0.2
 
 - Renamed OrviXTune to OrviTune, including settings, library exports and Android Auto.
