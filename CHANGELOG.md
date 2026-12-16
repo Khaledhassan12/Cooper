@@ -7,6 +7,15 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.5
+
+- New matching Neon Orbit launcher/OrviTune shortcut artwork.
+- Home channel shortcuts now use the most recently watched distinct channels and refresh on return, manual refresh and account changes. Topic filters stay first.
+- Updated Hype layout with coral category pills, clearer ranked cards, actual Hype counts when available, and no introductory paragraph.
+- Removed the Hype shortcut from You; Home remains the entry point.
+- Static OrviTube • By Guru Mandal credit without embedded social links.
+- Same application ID, signing certificate and update feed.
+
 ## 4.0.4
 
 - Removed automatically inserted watch-history channel shortcuts from the Home topic strip; regular categories and subscriptions remain available.

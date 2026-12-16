@@ -36,13 +36,13 @@ import java.util.concurrent.TimeUnit;
 
 /** Native Hype screen. Class name retained for compatibility with existing activity shortcuts. */
 public final class CountryChartsActivity extends MobileActivity implements MiniPlayerBridge.MiniHost {
-    private static final int BG = 0xFF0F0F0F, SURFACE = 0xFF272727, WHITE = 0xFFFFFFFF, GRAY = 0xFFAAAAAA;
-    private static final String[] HYPE_CATEGORIES = {"All", "Gaming", "Sport", "Music", "Food", "DIY", "Style", "Books", "Podcast"};
+    private static final int BG = 0xFF0F0F0F, SURFACE = 0xFF272727, WHITE = 0xFFFFFFFF, GRAY = 0xFFAAAAAA, ACCENT = 0xFFF04436, HYPE_INK = 0xFFFF713E;
+    private static final String[] HYPE_CATEGORIES = {"All", "Gaming", "Sports", "Music", "Live", "Food", "DIY", "Style", "Books", "Podcast"};
     private android.widget.LinearLayout chips;
     private List<Entry> fullEntries = Collections.emptyList();
     private String filter = "All", query = "";
     private TextView status, retry;
-    private View progress;
+    private View progress, statusPanel;
     private Rows rows;
     private Disposable nativeRequest;
     private RecyclerView chartList;
@@ -54,9 +54,10 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
         final int rank;
         final String videoId, title, artists, section;
         final long durationMs;
-        Entry(int rank, String videoId, String title, String artists, String section, long durationMs) {
+        final boolean live;
+        Entry(int rank, String videoId, String title, String artists, String section, long durationMs, boolean live) {
             this.rank=rank; this.videoId=videoId; this.title=title; this.artists=artists;
-            this.section=section; this.durationMs=durationMs;
+            this.section=section; this.durationMs=durationMs; this.live=live;
         }
     }
 
@@ -73,6 +74,8 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
         registerBackHandler(this::finish);
         if (state != null) {
             filter = state.getString("hype_filter", "All");
+            if ("Sport".equals(filter)) filter = "Sports";
+            if (!java.util.Arrays.asList(HYPE_CATEGORIES).contains(filter)) filter = "All";
             query = state.getString("hype_query", "");
             pendingListState = state.getParcelable("hype_list");
         }
@@ -111,8 +114,8 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
         return b;
     }
     private TextView pill(String text, boolean active) {
-        TextView v = label(text, 14, active ? BG : WHITE, true);
-        v.setBackground(round(active ? WHITE : SURFACE, 8));
+        TextView v = label(text, 14, WHITE, true);
+        v.setBackground(round(active ? ACCENT : SURFACE, 24));
         v.setPadding(dp(13), dp(9), dp(13), dp(9));
         v.setMinHeight(dp(44)); v.setGravity(android.view.Gravity.CENTER);
         return v;
@@ -135,6 +138,7 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
         android.widget.LinearLayout listHeader = column();
         listHeader.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
         android.widget.LinearLayout info = column();
+        statusPanel = info;
         info.setPadding(dp(16), dp(8), dp(16), dp(4));
         status = label("", 13, GRAY, false);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -184,6 +188,7 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
         fullEntries = Collections.emptyList(); rows.show(fullEntries);
         retry.setVisibility(View.GONE);
         status.setText(R.string.orvi_chart_loading);
+        statusPanel.setVisibility(View.VISIBLE);
         progress.setVisibility(View.VISIBLE);
         loadNative(token);
     }
@@ -204,32 +209,43 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
         return query.isEmpty() || value.toLowerCase(Locale.ROOT).contains(query.toLowerCase(Locale.ROOT));
     }
     private void buildChips() {
-        chips.removeAllViews(); java.util.LinkedHashSet<String> categories = new java.util.LinkedHashSet<>();
-        Collections.addAll(categories,HYPE_CATEGORIES);
-        for (Entry entry:fullEntries) if (entry.section != null && !entry.section.isEmpty()
-                && !entry.section.equals(fullEntries.get(0).section)) categories.add(entry.section);
-        for (String name:categories) {
-            TextView chip = pill(name,name.equals(filter));
-            android.widget.LinearLayout.LayoutParams p = new android.widget.LinearLayout.LayoutParams(-2,-2); p.rightMargin=dp(8);
-            chips.addView(chip,p); chip.setOnClickListener(v -> {filter=name;buildChips();applyFilter();});
+        chips.removeAllViews();
+        for (String name : HYPE_CATEGORIES) {
+            TextView chip = pill(name, name.equals(filter));
+            android.widget.LinearLayout.LayoutParams p = new android.widget.LinearLayout.LayoutParams(-2, -2);
+            p.rightMargin = dp(8);
+            chips.addView(chip, p);
+            chip.setOnClickListener(v -> {
+                filter = name;
+                for (int i = 0; i < chips.getChildCount(); i++) {
+                    View child = chips.getChildAt(i);
+                    child.setBackground(round(HYPE_CATEGORIES[i].equals(filter) ? ACCENT : SURFACE, 24));
+                }
+                applyFilter();
+            });
         }
     }
     private boolean categoryMatches(String title, String category) {
-        if(title==null) return false;
-        String a=title.toLowerCase(Locale.ROOT), b=category.toLowerCase(Locale.ROOT);
-        return a.equals(b) || a.contains(b) || ("sport".equals(b) && a.contains("sports"));
+        if (title == null) return false;
+        String a = title.toLowerCase(Locale.ROOT), b = category.toLowerCase(Locale.ROOT);
+        return a.equals(b) || a.contains(b) || ("sports".equals(b) && a.contains("sport"))
+                || ("podcast".equals(b) && a.contains("podcasts"));
     }
     private void applyFilter() {
         List<Entry> filtered = new ArrayList<>();
-        String first=fullEntries.isEmpty()?null:fullEntries.get(0).section;
-        for(Entry entry:fullEntries) {
-            if ("All".equals(filter) ? !java.util.Objects.equals(first,entry.section) : !categoryMatches(entry.section,filter)) continue;
-            if(matches(entry.title+" "+entry.artists)) filtered.add(entry);
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        String first = fullEntries.isEmpty() ? null : fullEntries.get(0).section;
+        for (Entry entry : fullEntries) {
+            boolean overall = java.util.Objects.equals(first, entry.section);
+            boolean selected = "All".equals(filter) ? overall : categoryMatches(entry.section, filter)
+                    || ("Live".equals(filter) && overall && entry.live);
+            if (selected && matches(entry.title + " " + entry.artists) && seen.add(entry.videoId)) filtered.add(entry);
         }
         rows.show(filtered);
-        if(progress.getVisibility()!=View.VISIBLE)
-            status.setText(filtered.isEmpty() ? "No published Hype entries for this filter. Uses your app Location." :
-                "Take a look at the videos that fans hyped the most this week. · App Location");
+        if (progress.getVisibility() != View.VISIBLE) {
+            statusPanel.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
+            status.setText(filtered.isEmpty() ? "No Hype videos available for this filter." : "");
+        }
     }
     private String thumb(Entry item) { return "https://i.ytimg.com/vi/"+item.videoId+"/hqdefault.jpg"; }
     private void play(Entry item) {
@@ -261,8 +277,9 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
                 String id = item.getVideoId(), title = item.getTitle();
                 if (id == null || !id.matches("[A-Za-z0-9_-]{11}") || title == null || title.trim().isEmpty()) continue;
                 Video video = Video.from(item);
-                String author = video.getAuthor();
-                result.add(new Entry(rank, id, title, author == null ? "" : author, category, video.getDurationMs()));
+                String author = item.getAuthor();
+                if (author == null || author.trim().isEmpty()) author = video.getAuthor();
+                result.add(new Entry(rank, id, title, author == null ? "" : author, category, video.getDurationMs(), video.isLive));
             }
         }
         return result;
@@ -275,6 +292,7 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
         fullEntries = entries;
         buildChips(); applyFilter();
         if (entries.isEmpty()) {
+            statusPanel.setVisibility(View.VISIBLE);
             status.setText(R.string.orvi_chart_native_unavailable);
             retry.setVisibility(View.VISIBLE);
         } else if (pendingListState != null) {
@@ -339,9 +357,12 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
         @Override public int getItemCount() { return entries.size(); }
         @Override public void onBindViewHolder(@NonNull Row holder,int position) {
             Entry item=entries.get(position);
-            holder.rank.setText(String.valueOf(item.rank)); holder.title.setText(item.title);
+            holder.rank.setText("#" + item.rank); holder.title.setText(item.title);
+            holder.bindPoints(item.videoId);
             holder.artist.setText(item.artists); holder.artist.setVisibility(item.artists.isEmpty()?View.GONE:View.VISIBLE);
-            if(item.durationMs>0) {
+            if (item.live) {
+                holder.duration.setText("LIVE"); holder.duration.setVisibility(View.VISIBLE);
+            } else if(item.durationMs>0) {
                 long sec=item.durationMs/1000;
                 holder.duration.setText(sec>=3600 ? String.format(Locale.ROOT,"%d:%02d:%02d",sec/3600,(sec/60)%60,sec%60) :
                         String.format(Locale.ROOT,"%d:%02d",sec/60,sec%60)); holder.duration.setVisibility(View.VISIBLE);
@@ -358,28 +379,55 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
                 menu.show();
             });
         }
+        @Override public void onViewAttachedToWindow(@NonNull Row holder) { super.onViewAttachedToWindow(holder); holder.schedulePoints(); }
+        @Override public void onViewDetachedFromWindow(@NonNull Row holder) { holder.cancelPoints(); super.onViewDetachedFromWindow(holder); }
         @Override public void onViewRecycled(@NonNull Row holder) {
+            holder.cancelPoints(); holder.boundId = null;
             Glide.with(holder.itemView).clear(holder.image); super.onViewRecycled(holder);
         }
     }
     private final class Row extends RecyclerView.ViewHolder {
-        TextView rank,title,artist,duration;
+        TextView rank,title,artist,duration,hype;
+        String boundId;
+        Runnable pointsRequest;
         ImageView image;
         android.widget.ImageButton more;
+        void bindPoints(String id) {
+            cancelPoints(); boundId = id; hype.setText(""); hype.setVisibility(View.GONE);
+            if (itemView.isAttachedToWindow()) schedulePoints();
+        }
+        void cancelPoints() {
+            if (pointsRequest != null) itemView.removeCallbacks(pointsRequest);
+            pointsRequest = null;
+        }
+        void schedulePoints() {
+            cancelPoints();
+            final String id = boundId;
+            if (id == null || hype.getVisibility() == View.VISIBLE) return;
+            pointsRequest = () -> {
+                if (!id.equals(boundId) || !itemView.isAttachedToWindow()) return;
+                com.newtube.mobile.ui.playback.HypePoints.fetch(id, result -> runOnUiThread(() -> {
+                    if (!id.equals(boundId) || !itemView.isAttachedToWindow() || isDestroyed()) return;
+                    hype.setText(result == null || result.isEmpty() ? "" : "🔥 " + result + " Hype");
+                    hype.setVisibility(result == null || result.isEmpty() ? View.GONE : View.VISIBLE);
+                }));
+            };
+            itemView.postDelayed(pointsRequest, 350);
+        }
         Row() { this(CountryChartsActivity.this.horizontal()); }
         Row(android.widget.LinearLayout root) {
             super(root); root.setGravity(android.view.Gravity.TOP);
             root.setLayoutParams(new RecyclerView.LayoutParams(-1,-2));
-            root.setPadding(dp(12),dp(8),dp(12),dp(14));
-            rank=label("",27,WHITE,true); rank.setGravity(android.view.Gravity.TOP|android.view.Gravity.CENTER_HORIZONTAL);
-            root.addView(rank,dp(44),-2);
+            root.setPadding(dp(12),dp(10),dp(14),dp(17));
+            rank=label("",24,WHITE,true); rank.setGravity(android.view.Gravity.TOP|android.view.Gravity.CENTER_HORIZONTAL);
+            rank.setPadding(0, dp(28), 0, 0); root.addView(rank,dp(48),-2);
             android.widget.LinearLayout body=column(); root.addView(body,new android.widget.LinearLayout.LayoutParams(0,-2,1));
             FrameLayout art=new FrameLayout(CountryChartsActivity.this) {
                 @Override protected void onMeasure(int w,int h) {
                     super.onMeasure(w,View.MeasureSpec.makeMeasureSpec(Math.round(View.MeasureSpec.getSize(w)*9f/16f),View.MeasureSpec.EXACTLY));
                 }
             };
-            art.setBackground(round(SURFACE,10)); art.setClipToOutline(true); body.addView(art,-1,-2);
+            art.setBackground(round(SURFACE,12)); art.setClipToOutline(true); body.addView(art,-1,-2);
             image=new ImageView(CountryChartsActivity.this);image.setScaleType(ImageView.ScaleType.CENTER_CROP);
             art.addView(image,new FrameLayout.LayoutParams(-1,-1));
             duration=label("",12,WHITE,true);duration.setBackground(round(0xCC000000,4));
@@ -387,11 +435,15 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
             FrameLayout.LayoutParams d=new FrameLayout.LayoutParams(-2,-2,android.view.Gravity.BOTTOM|android.view.Gravity.END);
             d.setMargins(0,0,dp(6),dp(6));art.addView(duration,d);
             android.widget.LinearLayout details=horizontal();details.setGravity(android.view.Gravity.TOP);
-            title=label("",15,WHITE,true);title.setMaxLines(2);title.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            title=label("",16,WHITE,true);title.setMaxLines(2);title.setEllipsize(android.text.TextUtils.TruncateAt.END);
             title.setPadding(0,dp(8),0,0);details.addView(title,new android.widget.LinearLayout.LayoutParams(0,-2,1));
             more=icon(R.drawable.ic_mobile_more_vert,"Video options"); details.addView(more,dp(44),dp(44));
             body.addView(details,-1,-2);
-            artist=label("",13,GRAY,false);body.addView(artist,-1,-2);
+            android.widget.LinearLayout meta=horizontal();
+            artist=label("",13,GRAY,false); artist.setMaxLines(1); artist.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            meta.addView(artist,new android.widget.LinearLayout.LayoutParams(0,-2,1));
+            hype=label("",13,HYPE_INK,true); hype.setVisibility(View.GONE); hype.setPadding(dp(8),0,0,0);
+            meta.addView(hype,-2,-2); body.addView(meta,-1,-2);
         }
     }
 }

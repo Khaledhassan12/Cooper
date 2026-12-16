@@ -227,11 +227,22 @@ public class MobileBrowseActivity extends MobileActivity
      * also Home narrowed to one of its personal chips ({@link #mHomeChip}).
      */
     @Nullable private Video mSubsChannel;
+    /**
+     * MEETUBE(issue #79): Home's personal chips, the channels the account watches most (its watch
+     * history). YouTube's own Home chips are WEB-only, and WEB refuses the TV sign-in (400, as does
+     * every non-TV client), so they are built here. Empty = none yet, null = ask.
+     */
+    @Nullable private List<Video> mHomeChips;
     /** The personal chip whose channel feed is on Home now (the channel filter's feed). */
     @Nullable private Video mHomeChip;
+    @Nullable private io.reactivex.rxjava3.disposables.Disposable mHomeChipsAction;
     /** Personal chips' strip ids, clear of the section ids the topic chips use. */
     private static final long HOME_CHIP_ID = 1_000_000;
     private static final long COUNTRY_CHARTS_CHIP_ID = 3_000_000;
+    private static final int HOME_CHIPS_MAX = 10;
+    private static final int HOME_HISTORY_WINDOW = 50;
+    private long mHomeChipsAt = -60_000L;
+    private int mHomeChipsGeneration;
     /**
      * MEETUBE(issue #336): another account's chips and history row stayed until the tab was left.
      * Fires on the main thread after FeedCache.clear(), from the You sheet and Settings alike.
@@ -240,8 +251,14 @@ public class MobileBrowseActivity extends MobileActivity
 
     private void onAccountSwitched() {
         updateAccountRow();
+        mHomeChips = null;
+        if (mHomeChip != null) {
+            clearSubsChannel();
+            if (!mYouShowing && mPresenter != null) mPresenter.onSectionFocused(mCurrentSectionId);
+        }
+        loadHomeChips(true);
         if (mHomeChip == null && isHomeChip(mCurrentSectionId) && !mYouShowing) {
-            updateStrip();
+            updateStrip(); // drop the old chips now, not when the new ones land
         }
         showYouHistory(null);
         if (mYouShowing) {
@@ -648,6 +665,10 @@ public class MobileBrowseActivity extends MobileActivity
             mShortTiles.clear();
             mShortRows.clear();
             loadSubsChannels();
+        }
+        if (isHomeChip(mCurrentSectionId) && mHomeChip == null) {
+            // A manual refresh also refreshes the recent-channel suggestions.
+            loadHomeChips(true);
         }
         if (mHomeChip != null) {
             loadHomeChip(mHomeChip);
@@ -2815,15 +2836,6 @@ public class MobileBrowseActivity extends MobileActivity
             addYouUpdateRow();
         }
 
-        View chartsShortcut = addYouRow(R.layout.item_mobile_you_pill, R.drawable.ic_nav_hyped,
-                getString(R.string.orvi_country_charts), () -> CountryChartsActivity.open(this));
-        float chartDensity = getResources().getDisplayMetrics().density;
-        LinearLayout.LayoutParams chartParams = new LinearLayout.LayoutParams(0, Math.round(64 * chartDensity), 1f);
-        chartParams.setMargins(Math.round(5 * chartDensity), Math.round(5 * chartDensity),
-                Math.round(5 * chartDensity), Math.round(5 * chartDensity));
-        chartsShortcut.setLayoutParams(chartParams);
-        addYouLines(java.util.Collections.singletonList(chartsShortcut), 1);
-
         Map<String, BrowseSection> personal = new HashMap<>();
         List<BrowseSection> pinned = new ArrayList<>();
         List<BrowseSection> savedPlaylists = new ArrayList<>();
@@ -2903,12 +2915,11 @@ public class MobileBrowseActivity extends MobileActivity
                 android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, new int[] {from, to});
         fill.setCornerRadius(100 * dp);
         TextView support = new TextView(this);
-        support.setText("Orvix by Guru Mandal");
+        support.setText(R.string.mobile_you_support);
         support.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11);
         support.setTextColor(ink);
         support.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        support.setBackground(new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(0x33FFFFFF), fill, null));
+        support.setBackground(fill);
         android.graphics.drawable.Drawable heart = getDrawable(R.drawable.ic_meetune_heart_filled).mutate();
         heart.setTint(ink);
         heart.setBounds(0, 0, Math.round(12 * dp), Math.round(12 * dp));
@@ -2917,12 +2928,8 @@ public class MobileBrowseActivity extends MobileActivity
         support.setGravity(android.view.Gravity.CENTER);
         support.setPadding(Math.round(11 * dp), Math.round(5 * dp), Math.round(13 * dp), Math.round(5 * dp));
         support.setElevation(2 * dp);
-        support.setStateListAnimator(android.animation.AnimatorInflater.loadStateListAnimator(this, R.animator.press_3d));
-        support.setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Orvix by Guru Mandal")
-                .setItems(new String[] {"Instagram — @riuz_321", "Telegram — @luffy_looters"}, (dialog, which) ->
-                        Utils.openLinkExt(this, which == 0 ? "https://www.instagram.com/riuz_321/" : "https://t.me/luffy_looters"))
-                .setNegativeButton(android.R.string.cancel, null).show());
+        support.setClickable(false);
+        support.setFocusable(false);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         params.gravity = android.view.Gravity.CENTER_HORIZONTAL;
@@ -3820,6 +3827,9 @@ public class MobileBrowseActivity extends MobileActivity
         updateSegment();
         if (isHomeChip(mCurrentSectionId)) {
             List<FeedStrip.Item> chips = new ArrayList<>();
+            if (mHomeChips == null) {
+                loadHomeChips();
+            }
             long selected = mCurrentSectionId;
             for (int chip : HOME_CHIPS) {
                 if (chip == MediaGroup.TYPE_MUSIC && com.newtube.mobile.PhoneOnlyPrefs.hidesMusic(this)) {
@@ -3834,7 +3844,12 @@ public class MobileBrowseActivity extends MobileActivity
                     chips.add(new FeedStrip.Item(COUNTRY_CHARTS_CHIP_ID,
                             getString(R.string.orvi_country_charts), null, null));
                 }
-                // Only topic filters belong in the Home strip. Channel browsing stays in Subscriptions.
+            }
+            // Keep topic filters first; add the most recently watched distinct channels afterwards.
+            for (int i = 0; mHomeChips != null && i < mHomeChips.size(); i++) {
+                Video channel = mHomeChips.get(i);
+                chips.add(new FeedStrip.Item(HOME_CHIP_ID + i, channel.getAuthor(), null, channel));
+                if (mHomeChip != null && java.util.Objects.equals(channel.channelId, mHomeChip.channelId)) selected = HOME_CHIP_ID + i;
             }
             mStrip.show(chips.size() > 1 && com.newtube.mobile.ui.common.HomeBar.chipsShown(this) ? FeedStrip.MODE_CHIPS : FeedStrip.MODE_NONE, chips, selected);
             updateChipRow();
@@ -4074,6 +4089,53 @@ public class MobileBrowseActivity extends MobileActivity
                     }
                 }),
                 error -> android.util.Log.w("MobileBrowse", "Subscribed channels: " + error));
+    }
+
+    private void loadHomeChips() {
+        loadHomeChips(false);
+    }
+
+    private void loadHomeChips(boolean force) {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (!force && now - mHomeChipsAt < 15_000L) return;
+        mHomeChipsAt = now;
+        if (mHomeChips == null) mHomeChips = new ArrayList<>();
+        final int request = ++mHomeChipsGeneration;
+        com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mHomeChipsAction);
+        mHomeChipsAction = com.liskovsoft.sharedutils.rx.RxHelper.execute(
+                com.liskovsoft.youtubeapi.service.YouTubeServiceManager.instance().getContentService().getHistoryObserve().take(1),
+                group -> runOnUiThread(() -> {
+                    if (request != mHomeChipsGeneration || isFinishing() || isDestroyed()) return;
+                    List<Video> recent = topChannels(VideoGroup.from(group).getVideos(), HOME_CHIPS_MAX);
+                    if (sameChannels(recent, mHomeChips)) return;
+                    mHomeChips = recent;
+                    // Never interrupt a selected channel's feed; the new strip appears when returning to All.
+                    if (mHomeChip == null && isHomeChip(mCurrentSectionId) && !mYouShowing) updateStrip();
+                }),
+                error -> android.util.Log.w("MobileBrowse", "Recent Home channels: " + error));
+    }
+
+    private static boolean sameChannels(List<Video> a, @Nullable List<Video> b) {
+        if (b == null || a.size() != b.size()) return false;
+        for (int i = 0; i < a.size(); i++) {
+            if (!java.util.Objects.equals(a.get(i).channelId, b.get(i).channelId)
+                    || !java.util.Objects.equals(a.get(i).getAuthor(), b.get(i).getAuthor())) return false;
+        }
+        return true;
+    }
+
+    /** Latest distinct watched channels, newest first; older repeated views never pin a channel. */
+    static List<Video> topChannels(@Nullable List<Video> history, int max) {
+        java.util.Map<String, Video> recent = new java.util.LinkedHashMap<>();
+        if (history == null || max <= 0) return new ArrayList<>();
+        int scanned = 0;
+        for (Video video : history) {
+            if (++scanned > HOME_HISTORY_WINDOW) break;
+            if (video == null || video.channelId == null || video.getAuthor() == null || video.getAuthor().trim().isEmpty()) continue;
+            recent.putIfAbsent(video.channelId, video);
+            if (recent.size() >= max) break;
+        }
+        return new ArrayList<>(recent.values());
     }
 
     /** MEETUBE(issue #79): Home narrowed to a personal chip: that channel's uploads replace Home's feed. */
@@ -4728,6 +4790,7 @@ public class MobileBrowseActivity extends MobileActivity
     @Override
     protected void onResume() {
         super.onResume();
+        if (isHomeChip(mCurrentSectionId) && !mYouShowing) loadHomeChips(true);
         finishNavLens();
         if (mVeiled > 0f && (mVeil == null || !mVeil.isRunning() || mVeiled == 1f)) {
             veil(false); // MEETUBE(shorts veil): back from a short by any other way
@@ -5163,13 +5226,14 @@ public class MobileBrowseActivity extends MobileActivity
 
     @Override
     protected void onDestroy() {
+        ++mHomeChipsGeneration;
         MediaServiceManager.instance().removeAccountListener(mAccountListener);
         unwatchMiniScreenOn(); // the shared player outlives this Activity
         mPreview.release();
         mNavHandler.removeCallbacks(mNavRebuild);
         mNavHandler.removeCallbacks(mRunwayCheck);
         com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mSubsAction, mSubsChannelsAction, mRssShortsAction, mYouHistoryAction,
-                mSubsMenuAction);
+                mHomeChipsAction, mSubsMenuAction);
         cancelFeedSwap(); // NEWTUBE(feed-swap)
         mContentGrid.removeCallbacks(mRestoreItemAnimator);
         MiniPlayerBridge.unregisterMiniHost(this);

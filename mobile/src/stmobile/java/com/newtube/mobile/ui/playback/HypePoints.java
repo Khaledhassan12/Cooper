@@ -18,7 +18,7 @@ import okhttp3.RequestBody;
  * and TV have none), about 20 KB gzipped. Only videos in their first week can be hyped; the rest
  * have no entity and get no card.
  */
-final class HypePoints {
+public final class HypePoints {
     private static final String TAG = "HypePoints";
     private static final String MWEB = "{\"client\":{\"clientName\":\"MWEB\",\"clientVersion\":\"2.20251101.01.00\",\"hl\":\"en\"}}";
     /** "" = none, remembered too. */
@@ -28,7 +28,7 @@ final class HypePoints {
     }
 
     /** The points as YouTube writes them ("646,030"), on a background thread; null when there are none. */
-    static void fetch(String videoId, Consumer<String> done) {
+    public static void fetch(String videoId, Consumer<String> done) {
         String cached = CACHE.get(videoId);
         if (cached != null) {
             done.accept(cached.isEmpty() ? null : cached);

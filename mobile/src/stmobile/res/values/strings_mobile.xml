@@ -171,7 +171,7 @@
     <!-- Comments panel (under the video: CommentsPanel) -->
     <string name="mobile_comments_entry">Comments</string>
     <string name="mobile_settings_card_style">Card style</string>
-    <string name="mobile_you_support">OrvixTube by Guru Mandal</string>
+    <string name="mobile_you_support">OrviTube • By Guru Mandal</string>
     <string name="mobile_card_style_plain">Minimal</string>
     <string name="mobile_card_style_plain_desc">Faint glass on black with a glass edge, no accent</string>
     <string name="mobile_card_style_minimal">OrviTube minimal</string>
