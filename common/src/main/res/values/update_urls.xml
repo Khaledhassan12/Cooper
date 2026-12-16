@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="update_urls">
+        <!-- NEWTUBE(phone-only): updates come from our own repo, not upstream SmartTube TV. -->
+        <!-- The latest published release's manifest (release.yml attaches it to every tag build). -->
+        <item>https://github.com/guru-mandal/OrviTube-Pro/releases/latest/download/orvitube.json</item>
+    </string-array>
+</resources>

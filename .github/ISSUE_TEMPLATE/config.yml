@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and answers
+    url: https://github.com/guru-mandal/OrviTube-Pro#readme
+    about: Sign-in, updates, safety and how OrviTube compares with other apps.
+  - name: Using SmartTube (not MeeTube TV)?
+    url: https://github.com/yuliskov/SmartTube/issues
+    about: OrviTube and MeeTube TV are separate apps. Please report SmartTube bugs in SmartTube's tracker.
