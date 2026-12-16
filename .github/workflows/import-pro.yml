@@ -1,0 +1,145 @@
+name: One-time OrviTube Pro import
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-pro.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: one-time-pro-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'guru-mandal/OrviTube-Pro' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+      - name: Import pinned source without original Git history
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = guru-mandal/OrviTube-Pro
+          test "$(git remote get-url origin)" = "https://github.com/guru-mandal/OrviTube-Pro"
+          if test -f mobile/build.gradle; then
+            echo "Source already imported; no changes."
+            exit 0
+          fi
+          test "$(git ls-files | wc -l)" -eq 1
+          git fetch --no-tags --depth 1 https://github.com/guru-mandal/OrviTube.git 51889caf76b3e428613bf5fc58b418d79c7e1417
+          test "$(git rev-parse FETCH_HEAD)" = 51889caf76b3e428613bf5fc58b418d79c7e1417
+          git read-tree --reset -u FETCH_HEAD
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+          
+          def write(path, text):
+              Path(path).write_text(text, encoding="utf-8")
+          
+          def change(path, old, new):
+              p = Path(path)
+              text = p.read_text(encoding="utf-8")
+              if old not in text:
+                  raise RuntimeError(f"Expected text missing in {path}")
+              write(p, text.replace(old, new))
+          
+          for old, new in (("com.orvitube.guru", "com.orvitube.pro"), ("guru-mandal/OrviTube", "guru-mandal/OrviTube-Pro")):
+              files = subprocess.check_output(["git", "grep", "-l", "-z", "-F", old]).split(b"\x00")
+              for f in files:
+                  if not f:
+                      continue
+                  p = Path(f.decode())
+                  if p == Path("README.md"):
+                      continue
+                  try:
+                      change(p, old, new)
+                  except UnicodeDecodeError:
+                      raise RuntimeError(f"Unexpected nontext identity reference in {p}")
+          
+          for path in (
+              "mobile/src/main/res/values/strings.xml",
+              "mobile/src/stmobile/res/values/strings_mobile.xml",
+              "mobile/src/stmobile/res/values-zh-rTW/strings_mobile.xml",
+          ):
+              p = Path(path)
+              new, n = re.subn(r'(<string[^>]*\bname="app_name"[^>]*>)(<!\[CDATA\[)?OrviTube(\]\]>)?(</string>)',r'\1\g<2>OrviTube Pro\g<3>\4',p.read_text(encoding="utf-8"))
+              if n != 1:
+                  raise RuntimeError(f"Unexpected app name in {p}")
+              write(p, new)
+          
+          change(".github/scripts/verify_apks.sh", "application-label:'OrviTube'", "application-label:'OrviTube Pro'")
+          # The live About page already has no original creator, TV promotion, or donation rows.
+          # Keep legal notices accessible in Settings > Legal.
+          p = Path("mobile/src/stmobile/res/values/strings_settings.xml")
+          s = p.read_text(encoding="utf-8")
+          obsolete_payment_id = re.search(r'<string name="mobile_settings_coffee_upi_id"[^>]*>(.*?)</string>', s).group(1)
+          s = re.sub(r'(<string name="mobile_settings_coffee_(?:url|upi_id)"[^>]*>).*?(</string>)', r'\1\2', s)
+          write(p, s)
+          
+          # Remove obsolete payment identifier from historical changelog while leaving release notes.
+          for p in Path(".").glob("CHANGELOG*.md"):
+              s = p.read_text(encoding="utf-8")
+              s = s.replace(obsolete_payment_id, "[obsolete payment ID removed]") if obsolete_payment_id else s
+              write(p, s)
+          
+          write("README.md", """# OrviTube Pro
+          
+          OrviTube Pro is a separately installable, open-source Android video and music client maintained by Guru Mandal. It is a modified build of OrviTube, with independent app storage, updates and installation identity.
+          
+          ## Features
+          
+          - Video playback, Shorts, music and background playback
+          - Downloads, captions, equalizer and playback controls
+          - Customizable interface, account support and casting
+          - Added as a separate installation for side-by-side testing
+          
+          ## Android app
+          
+          - App name: **OrviTube Pro**
+          - Package: `com.orvitube.pro`
+          - Android 7.0 and later
+          
+          [APK test builds](https://github.com/guru-mandal/OrviTube-Pro/actions) · [Releases](https://github.com/guru-mandal/OrviTube-Pro/releases) · [Report an issue](https://github.com/guru-mandal/OrviTube-Pro/issues)
+          
+          ## Build
+          
+          Clone with submodules and build the debug APK:
+          
+          ```sh
+          git clone --recurse-submodules https://github.com/guru-mandal/OrviTube-Pro.git
+          cd OrviTube-Pro
+          ./gradlew :mobile:assembleStmobileDebug -PciExactPackage
+          ```
+          
+          Release signing and update distribution require a dedicated Pro signing key. See [build instructions](docs/BUILDING.md).
+          
+          ## Open source
+          
+          Licensed under GPL-3.0. [License](LICENSE) · [Required copyright and third-party notices](THIRD_PARTY_NOTICES.md). This modified version changes the app identity, update destination and repository branding for independent testing.
+          """)
+          # Do not advertise the source repository's signing certificate as valid for Pro.
+          p=Path("docs/BUILDING.md")
+          s=p.read_text(encoding="utf-8")
+          s=s.replace("# Building OrviTube\n", "# Building OrviTube Pro\n")
+          i=s.index("## OrviTube CI, permanent signing and public updates")
+          s=s[:i]+"""## OrviTube Pro signing and public updates
+          
+          Test APKs use the Pro application ID. Test builds use a temporary debug certificate; this can require uninstalling a test build before installing a future signed release. For stable signed releases, configure a dedicated permanent Pro key using the repository secret `ORVITUBE_PRO_SIGNING_BUNDLE` and its SHA-256 certificate fingerprint in the repository variable `ORVITUBE_PRO_CERT_SHA256`, then run the Release workflow manually. Do not commit private keys or passwords. Updates use the OrviTube-Pro public release manifest; no original release is modified.
+          """
+          write(p,s)
+          PY
+          git rm -f .github/workflows/*.yml
+          git rm -f .github/scripts/orvitube-cert-sha256.txt
+          git restore --source=HEAD --staged --worktree -- .github/workflows/import-pro.yml
+          git add -A
+          git diff --cached --check FETCH_HEAD -- . ':!.github/workflows'
+          test -f LICENSE
+          test -f THIRD_PARTY_NOTICES.md
+          grep -F 'applicationId "com.orvitube.pro"' mobile/build.gradle
+          git diff --cached --exit-code FETCH_HEAD -- LICENSE THIRD_PARTY_NOTICES.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import standalone OrviTube Pro source with separate app identity'
+          git push origin HEAD:main
