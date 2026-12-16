@@ -227,19 +227,11 @@ public class MobileBrowseActivity extends MobileActivity
      * also Home narrowed to one of its personal chips ({@link #mHomeChip}).
      */
     @Nullable private Video mSubsChannel;
-    /**
-     * MEETUBE(issue #79): Home's personal chips, the channels the account watches most (its watch
-     * history). YouTube's own Home chips are WEB-only, and WEB refuses the TV sign-in (400, as does
-     * every non-TV client), so they are built here. Empty = none yet, null = ask.
-     */
-    @Nullable private List<Video> mHomeChips;
     /** The personal chip whose channel feed is on Home now (the channel filter's feed). */
     @Nullable private Video mHomeChip;
-    @Nullable private io.reactivex.rxjava3.disposables.Disposable mHomeChipsAction;
     /** Personal chips' strip ids, clear of the section ids the topic chips use. */
     private static final long HOME_CHIP_ID = 1_000_000;
     private static final long COUNTRY_CHARTS_CHIP_ID = 3_000_000;
-    private static final int HOME_CHIPS_MAX = 10;
     /**
      * MEETUBE(issue #336): another account's chips and history row stayed until the tab was left.
      * Fires on the main thread after FeedCache.clear(), from the You sheet and Settings alike.
@@ -248,10 +240,8 @@ public class MobileBrowseActivity extends MobileActivity
 
     private void onAccountSwitched() {
         updateAccountRow();
-        mHomeChips = null;
-        loadHomeChips();
         if (mHomeChip == null && isHomeChip(mCurrentSectionId) && !mYouShowing) {
-            updateStrip(); // drop the old chips now, not when the new ones land
+            updateStrip();
         }
         showYouHistory(null);
         if (mYouShowing) {
@@ -658,11 +648,6 @@ public class MobileBrowseActivity extends MobileActivity
             mShortTiles.clear();
             mShortRows.clear();
             loadSubsChannels();
-        }
-        if (isHomeChip(mCurrentSectionId) && mHomeChip == null) {
-            // MEETUBE(issue #79): the chips follow the watch history - asked again, the ones shown
-            // staying until it answers (dropped and rebuilt, the strip jumped twice per refresh)
-            loadHomeChips();
         }
         if (mHomeChip != null) {
             loadHomeChip(mHomeChip);
@@ -3835,9 +3820,6 @@ public class MobileBrowseActivity extends MobileActivity
         updateSegment();
         if (isHomeChip(mCurrentSectionId)) {
             List<FeedStrip.Item> chips = new ArrayList<>();
-            if (mHomeChips == null) {
-                loadHomeChips();
-            }
             long selected = mCurrentSectionId;
             for (int chip : HOME_CHIPS) {
                 if (chip == MediaGroup.TYPE_MUSIC && com.newtube.mobile.PhoneOnlyPrefs.hidesMusic(this)) {
@@ -3852,14 +3834,7 @@ public class MobileBrowseActivity extends MobileActivity
                     chips.add(new FeedStrip.Item(COUNTRY_CHARTS_CHIP_ID,
                             getString(R.string.orvi_country_charts), null, null));
                 }
-                // MEETUBE(issue #79): right after All, the account's own channels, then the topics
-                for (int i = 0; chip == MediaGroup.TYPE_HOME && mHomeChips != null && i < mHomeChips.size(); i++) {
-                    Video channel = mHomeChips.get(i);
-                    chips.add(new FeedStrip.Item(HOME_CHIP_ID + i, channel.getAuthor(), null, channel));
-                    if (channel == mHomeChip) {
-                        selected = HOME_CHIP_ID + i;
-                    }
-                }
+                // Only topic filters belong in the Home strip. Channel browsing stays in Subscriptions.
             }
             mStrip.show(chips.size() > 1 && com.newtube.mobile.ui.common.HomeBar.chipsShown(this) ? FeedStrip.MODE_CHIPS : FeedStrip.MODE_NONE, chips, selected);
             updateChipRow();
@@ -4099,53 +4074,6 @@ public class MobileBrowseActivity extends MobileActivity
                     }
                 }),
                 error -> android.util.Log.w("MobileBrowse", "Subscribed channels: " + error));
-    }
-
-    private void loadHomeChips() {
-        if (mHomeChips == null) {
-            mHomeChips = new ArrayList<>(); // asked once per visit (refresh asks again); none until it answers
-        }
-        com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mHomeChipsAction);
-        mHomeChipsAction = com.liskovsoft.sharedutils.rx.RxHelper.execute(
-                com.liskovsoft.youtubeapi.service.YouTubeServiceManager.instance().getContentService().getHistoryObserve(),
-                group -> runOnUiThread(() -> {
-                    List<Video> chips = topChannels(VideoGroup.from(group).getVideos(), HOME_CHIPS_MAX);
-                    if (sameChannels(chips, mHomeChips)) {
-                        return; // the strip stays as it is
-                    }
-                    mHomeChips = chips;
-                    if (mHomeChip == null && isHomeChip(mCurrentSectionId) && !mYouShowing) {
-                        updateStrip();
-                    }
-                }),
-                error -> android.util.Log.w("MobileBrowse", "Home chips: " + error));
-    }
-
-    private static boolean sameChannels(List<Video> a, @Nullable List<Video> b) {
-        if (b == null || a.size() != b.size()) {
-            return false;
-        }
-        for (int i = 0; i < a.size(); i++) {
-            if (!java.util.Objects.equals(a.get(i).channelId, b.get(i).channelId)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /** The {@code max} channels with the most videos in {@code history}; a tie goes to the newer one. */
-    static List<Video> topChannels(@Nullable List<Video> history, int max) {
-        java.util.Map<String, Video> newest = new java.util.LinkedHashMap<>(); // history comes newest first
-        java.util.Map<String, Integer> count = new java.util.HashMap<>();
-        for (Video video : history != null ? history : new ArrayList<Video>()) {
-            if (video.channelId != null && video.getAuthor() != null) {
-                newest.putIfAbsent(video.channelId, video);
-                count.merge(video.channelId, 1, Integer::sum);
-            }
-        }
-        List<Video> channels = new ArrayList<>(newest.values());
-        java.util.Collections.sort(channels, (a, b) -> count.get(b.channelId) - count.get(a.channelId)); // stable
-        return new ArrayList<>(channels.subList(0, Math.min(max, channels.size())));
     }
 
     /** MEETUBE(issue #79): Home narrowed to a personal chip: that channel's uploads replace Home's feed. */
@@ -5241,7 +5169,7 @@ public class MobileBrowseActivity extends MobileActivity
         mNavHandler.removeCallbacks(mNavRebuild);
         mNavHandler.removeCallbacks(mRunwayCheck);
         com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mSubsAction, mSubsChannelsAction, mRssShortsAction, mYouHistoryAction,
-                mHomeChipsAction, mSubsMenuAction);
+                mSubsMenuAction);
         cancelFeedSwap(); // NEWTUBE(feed-swap)
         mContentGrid.removeCallbacks(mRestoreItemAnimator);
         MiniPlayerBridge.unregisterMiniHost(this);

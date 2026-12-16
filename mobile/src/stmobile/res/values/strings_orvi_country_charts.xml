@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="orvi_country_charts">Hype</string>
+    <string name="orvi_country_charts">🔥 Hype</string>
     <string name="orvi_chart_native">Hype</string>
     <string name="orvi_chart_native_unavailable">Hype is unavailable. Tap Retry to try again.</string>
     <string name="orvi_chart_loading">Fetching the latest Hype videos…</string>

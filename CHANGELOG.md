@@ -7,6 +7,12 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.4
+
+- Removed automatically inserted watch-history channel shortcuts from the Home topic strip; regular categories and subscriptions remain available.
+- Added a fire emoji to the Hype shortcut and screen title.
+- No changes to playback, ranking data, signing identity or update destination.
+
 ## 4.0.3
 
 - Migrated public OrviTube releases to the OrviTube-Pro repository.

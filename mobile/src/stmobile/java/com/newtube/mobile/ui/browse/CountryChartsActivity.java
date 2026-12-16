@@ -124,7 +124,7 @@ public final class CountryChartsActivity extends MobileActivity implements MiniP
         android.widget.LinearLayout bar = horizontal();
         android.widget.ImageButton back = icon(R.drawable.ic_mobile_back_arrow, "Back");
         back.setOnClickListener(v -> finish()); bar.addView(back, dp(48), dp(56));
-        TextView page = label("Hype", 22, WHITE, true);
+        TextView page = label(getString(R.string.orvi_country_charts), 22, WHITE, true);
         bar.addView(page, new android.widget.LinearLayout.LayoutParams(0, -2, 1));
         android.widget.ImageButton search = icon(R.drawable.ic_mobile_search, "Search Hype");
         search.setOnClickListener(v -> search()); bar.addView(search, dp(48), dp(48));
