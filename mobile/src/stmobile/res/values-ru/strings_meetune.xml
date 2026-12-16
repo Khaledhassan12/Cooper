@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- MeeTune interface: Russian translation. Brand names remain unchanged. -->
-    <string name="meetune_try">Попробовать OrvixTune</string>
+    <string name="meetune_try">Попробовать OrviTune</string>
     <string name="meetune_home">Главная</string>
     <string name="meetune_explore">Обзор</string>
     <string name="meetune_library">Библиотека</string>
     <string name="meetune_search">Поиск</string>
     <string name="meetune_search_hint">Песни, альбомы, исполнители</string>
     <string name="meetune_back">Назад</string>
-    <string name="meetune_settings">Настройки OrvixTune</string>
+    <string name="meetune_settings">Настройки OrviTune</string>
     <string name="meetune_account">Аккаунт и настройки</string>
     <string name="meetune_add_account">Добавить аккаунт</string>
     <string name="meetune_to_meetube">Вернуться в OrviTube</string>
@@ -39,7 +39,7 @@
     <string name="meetune_filter_artists">Исполнители</string>
     <string name="meetune_filter_playlists">Плейлисты</string>
     <string name="meetune_set_customize">Персонализация</string>
-    <string name="meetune_set_brand_name">Название OrvixTune рядом с логотипом</string>
+    <string name="meetune_set_brand_name">Название OrviTune рядом с логотипом</string>
     <string name="meetune_set_brand_name_summary">Без подписи в углу главной останется только сердце.</string>
     <string name="meetune_queue">Далее</string>
     <string name="meetune_lyrics">Текст песни</string>
@@ -59,10 +59,10 @@
     <string name="meetune_save_sign_in">Войдите, чтобы сохранять музыку в библиотеку</string>
     <string name="meetune_save_failed">Не удалось изменить библиотеку</string>
     <!-- MeeTune's Equalizer -->
-    <string name="meetune_eq">Эквалайзер OrvixTune</string>
+    <string name="meetune_eq">Эквалайзер OrviTune</string>
     <string name="meetune_eq_sound">Звук</string>
     <string name="meetune_eq_off">Выкл.</string>
-    <string name="meetune_eq_note">Для музыки OrvixTune; на видео OrviTube не влияет.</string>
+    <string name="meetune_eq_note">Для музыки OrviTune; на видео OrviTube не влияет.</string>
     <string name="meetune_eq_dynamic">Динамический</string>
     <string name="meetune_eq_manual">Вручную</string>
     <string name="meetune_eq_tone">Тембр</string>
@@ -99,16 +99,16 @@
     <string name="meetune_eq_system">Системный эквалайзер</string>
     <string name="meetune_eq_system_summary">Системная панель эквалайзера телефона</string>
     <string name="meetune_eq_system_none">На этом телефоне нет панели эквалайзера</string>
-    <string name="meetune_eq_system_note">Обрабатывает звук после эквалайзера OrvixTune, на уровне телефона. При включении обоих применяются обе настройки.</string>
+    <string name="meetune_eq_system_note">Обрабатывает звук после эквалайзера OrviTune, на уровне телефона. При включении обоих применяются обе настройки.</string>
     <string name="meetune_link_meetube">OrviTube →</string>
-    <string name="meetune_link_meetune">OrvixTune →</string>
-    <string name="meetune_home_hint">Нажмите на значок, чтобы перейти в OrvixTune</string>
+    <string name="meetune_link_meetune">OrviTune →</string>
+    <string name="meetune_home_hint">Нажмите на значок, чтобы перейти в OrviTune</string>
     <string name="meetune_meetube_hint">Нажмите на значок, чтобы перейти в OrviTube</string>
     <string name="meetune_cached">Песни в кеше</string>
     <string name="meetune_cached_summary">Воспроизведение без сети</string>
     <string name="meetune_local">Музыка на телефоне</string>
     <string name="meetune_local_summary">Ваши музыкальные файлы</string>
-    <string name="meetune_storage_songs">Песни OrvixTune (в кеше)</string>
+    <string name="meetune_storage_songs">Песни OrviTune (в кеше)</string>
     <plurals name="meetune_storage_songs_value">
         <item quantity="one">%1$s · %2$d песня</item>
         <item quantity="few">%1$s · %2$d песни</item>
@@ -188,7 +188,7 @@
     <string name="meetune_downloads_resumed">Возобновлено загрузок: %1$d</string>
     <string name="meetune_downloads_cancelled">Отменено загрузок: %1$d</string>
     <string name="meetune_downloads_none_coming">Ничего не скачивается</string>
-    <string name="meetune_discover">OrvixTune Reels</string>
+    <string name="meetune_discover">OrviTune Reels</string>
     <string name="meetune_discover_summary">Листайте песни, подобранные для вас</string>
     <string name="meetune_discover_empty">Пока нечего открыть. Проверьте подключение и попробуйте снова.</string>
     <string name="meetune_discover_next">Следующая песня</string>

@@ -578,11 +578,11 @@
     <string name="mobile_settings_transfer_share_text">OrviTube ayarlarım. OrviTube’da Ayarlar &gt; Yedekleme ve geri yükleme &gt; Ayarları dosyadan içe aktar yolunu izleyin.</string>
     <string name="mobile_settings_transfer_import">Ayarları dosyadan içe aktar</string>
     <string name="mobile_settings_transfer_import_summary">Kaydettiğiniz veya bir arkadaşınızın gönderdiği ayar dosyasını yükleyin</string>
-    <string name="mobile_settings_transfer_import_confirm">Mevcut ayarlarınızın yerini dosyadaki ayarlar alacak ve OrviTube yeniden başlayacak. Hesaplarınız, izleme geçmişiniz, indirmeleriniz ve şifreleriniz korunacak. Dosyadaki OrvixTune çalma listeleri sizinkilere eklenir.</string>
+    <string name="mobile_settings_transfer_import_confirm">Mevcut ayarlarınızın yerini dosyadaki ayarlar alacak ve OrviTube yeniden başlayacak. Hesaplarınız, izleme geçmişiniz, indirmeleriniz ve şifreleriniz korunacak. Dosyadaki OrviTune çalma listeleri sizinkilere eklenir.</string>
     <string name="mobile_settings_transfer_import_button">İçe aktar</string>
     <string name="mobile_settings_transfer_include">Neler dahil edilsin</string>
     <string name="mobile_settings_transfer_meetube">OrviTube ayarları</string>
-    <string name="mobile_settings_transfer_meetune">OrvixTune ayarları ve çalma listeleri</string>
+    <string name="mobile_settings_transfer_meetune">OrviTune ayarları ve çalma listeleri</string>
     <string name="mobile_settings_transfer_both">İkisi de</string>
     <string name="mobile_settings_transfer_saved">Ayarlar kaydedildi</string>
     <string name="mobile_settings_transfer_imported">Ayarlar içe aktarıldı. OrviTube yeniden başlatılıyor.</string>
@@ -740,7 +740,7 @@
     <string name="mobile_settings_seek_preview_quality_default">Varsayılan</string>
     <string name="mobile_settings_seek_preview_quality_same">Videoyla aynı</string>
     <string name="mobile_settings_background_play">Arka planda oynatma</string>
-    <string name="mobile_settings_background_play_summary">OrviTube\'dan çıkınca, ekranı kilitleyince veya son uygulamalardan kaldırınca ses çalmaya devam eder. Kapalıysa video duraklar (OrvixTune şarkıları çalmaya devam eder)</string>
+    <string name="mobile_settings_background_play_summary">OrviTube\'dan çıkınca, ekranı kilitleyince veya son uygulamalardan kaldırınca ses çalmaya devam eder. Kapalıysa video duraklar (OrviTune şarkıları çalmaya devam eder)</string>
     <string name="mobile_settings_smart_offline">Smart Offline</string>
     <string name="mobile_settings_on">Açık</string>
     <string name="mobile_settings_smart_offline_summary">Ana sayfa, Shorts, abonelikler veya oynatma listelerinden bir grubu bağlantısız izlemek için Wi-Fi ile kaydeder. Sonraki grup, ancak bu gruptaki her videoyu izlediğinizde veya sildiğinizde gelir.</string>
@@ -781,9 +781,9 @@
     <string name="mobile_settings_home_effect_sakura_desc">Kiraz çiçeği yaprakları kartların arkasından savrulur</string>
     <string name="mobile_settings_home_effect_stars">Yıldızlar</string>
     <string name="mobile_settings_home_effect_stars_desc">Parıldayan sakin bir yıldızlı gökyüzü</string>
-    <string name="mobile_settings_home_effect_note">OrviTube ve OrvixTune\'da akışlarınızın, Siz sayfasının ve arama sonuçlarının arkasında ya da yalnızca Ana Sayfada görünür. Biraz daha fazla pil kullanır ve eski telefonlarda kaydırma biraz daha az akıcı olabilir. Pil tasarrufunda veya telefonun animasyonları kapalıyken durur, bu sırada OrvixTune kapak parıltısı dinlenir.</string>
+    <string name="mobile_settings_home_effect_note">OrviTube ve OrviTune\'da akışlarınızın, Siz sayfasının ve arama sonuçlarının arkasında ya da yalnızca Ana Sayfada görünür. Biraz daha fazla pil kullanır ve eski telefonlarda kaydırma biraz daha az akıcı olabilir. Pil tasarrufunda veya telefonun animasyonları kapalıyken durur, bu sırada OrviTune kapak parıltısı dinlenir.</string>
     <string name="mobile_settings_home_effect_glow_rest">Bir arka plan efekti açıkken kaydırma akıcı kalsın diye duraklatılır</string>
     <string name="mobile_settings_home_effect_home_only">Yalnızca Ana Sayfada</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Yalnızca OrviTube ve OrvixTune Ana Sayfasında göster, diğer sayfalarda değil</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Yalnızca OrviTube ve OrviTune Ana Sayfasında göster, diğer sayfalarda değil</string>
     <string name="mobile_effects_hint">Arka plan efektlerini deneyin</string>
 </resources>

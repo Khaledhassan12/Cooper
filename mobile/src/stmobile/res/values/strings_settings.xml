@@ -367,7 +367,7 @@
     <string name="mobile_settings_font_file">Your font file</string>
     <string name="mobile_settings_font_file_hint">Pick a TTF or OTF file</string>
     <string name="mobile_settings_bar_stretch">Bar stretch</string>
-    <string name="mobile_settings_bar_stretch_summary">Pull the tab bar past its ends, or up and down, and it stretches like rubber. OrviTube and OrvixTune</string>
+    <string name="mobile_settings_bar_stretch_summary">Pull the tab bar past its ends, or up and down, and it stretches like rubber. OrviTube and OrviTune</string>
     <string name="mobile_settings_emoji">Emoji</string>
     <string name="mobile_settings_emoji_file">Your emoji font</string>
     <string name="mobile_settings_emoji_file_hint">Pick a TTF emoji font, like an iPhone one</string>
@@ -411,7 +411,7 @@
     <!-- MEETUBE(nav lens, issue #46) -->
     <string name="mobile_settings_tab_motion">Tab switch animation</string>
     <string name="mobile_settings_nav_style">Navigation bar style</string>
-    <string name="mobile_settings_nav_style_summary">Also applies to OrvixTune\'s navigation bar. Tap a tab in the preview to see it switch.</string>
+    <string name="mobile_settings_nav_style_summary">Also applies to OrviTune\'s navigation bar. Tap a tab in the preview to see it switch.</string>
     <string name="mobile_settings_nav_style_meetube">OrviTube</string>
     <string name="mobile_settings_nav_style_glassy">Glassy glass</string>
     <string name="mobile_settings_nav_style_jelly">Minimal jelly</string>
@@ -535,10 +535,10 @@
     <string name="mobile_settings_home_effect_sakura_desc">Cherry blossom petals tumble behind the cards</string>
     <string name="mobile_settings_home_effect_stars">Stars</string>
     <string name="mobile_settings_home_effect_stars_desc">A quiet starry sky that twinkles</string>
-    <string name="mobile_settings_home_effect_note">Shows behind your feeds, the You page and search results in OrviTube and OrvixTune, or only on Home. It uses a little more battery and can make scrolling slightly less smooth on older phones. It stops while Battery Saver or the phone\'s animations are off, and OrvixTune\'s cover glow rests meanwhile.</string>
+    <string name="mobile_settings_home_effect_note">Shows behind your feeds, the You page and search results in OrviTube and OrviTune, or only on Home. It uses a little more battery and can make scrolling slightly less smooth on older phones. It stops while Battery Saver or the phone\'s animations are off, and OrviTune\'s cover glow rests meanwhile.</string>
     <string name="mobile_settings_home_effect_glow_rest">Resting while a background effect is on, to keep scrolling smooth</string>
     <string name="mobile_settings_home_effect_home_only">Only on Home</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Show it on OrviTube\'s and OrvixTune\'s Home only, not on other pages</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Show it on OrviTube\'s and OrviTune\'s Home only, not on other pages</string>
     <string name="mobile_effects_hint">Try background effects</string>
     <string name="mobile_settings_shorts_sharp_ends">Sharp top and bottom on Shorts</string>
     <string name="mobile_settings_shorts_sharp_ends_summary">The top and bottom of a short get sharp rounded edges like its sides, instead of fading into the glow</string>
@@ -672,7 +672,7 @@
     <string name="mobile_settings_customize_bars">Top bar</string>
     <string name="mobile_settings_customize_bars_summary">Chips, app name, keep it shown</string>
     <string name="mobile_settings_customize_nav">Navigation bar</string>
-    <string name="mobile_settings_customize_nav_summary">Style, size, glass, tabs, glow, labels, also for OrvixTune</string>
+    <string name="mobile_settings_customize_nav_summary">Style, size, glass, tabs, glow, labels, also for OrviTune</string>
     <string name="mobile_settings_nav_og_note">OG Mode doesn\'t support navigation bar customization: its bar is docked and flat. The greyed out settings come back when OG Mode is off.</string>
     <string name="mobile_settings_video_layout_all">Video layout on all pages</string>
     <string name="mobile_settings_video_layout_follow">Same as all pages</string>
@@ -748,11 +748,11 @@
     <string name="mobile_settings_transfer_share_text">My OrviTube settings. In OrviTube: Settings &gt; Backup &gt; Import settings from a file</string>
     <string name="mobile_settings_transfer_import">Import settings from a file</string>
     <string name="mobile_settings_transfer_import_summary">Load a settings file you saved or a friend sent</string>
-    <string name="mobile_settings_transfer_import_confirm">Your settings are replaced by the file\'s and OrviTube restarts. Your accounts, watch history, downloads and passwords stay as they are. OrvixTune playlists in the file are added to yours.</string>
+    <string name="mobile_settings_transfer_import_confirm">Your settings are replaced by the file\'s and OrviTube restarts. Your accounts, watch history, downloads and passwords stay as they are. OrviTune playlists in the file are added to yours.</string>
     <string name="mobile_settings_transfer_import_button">Import</string>
     <string name="mobile_settings_transfer_include">What to include</string>
     <string name="mobile_settings_transfer_meetube">OrviTube settings</string>
-    <string name="mobile_settings_transfer_meetune">OrvixTune settings and playlists</string>
+    <string name="mobile_settings_transfer_meetune">OrviTune settings and playlists</string>
     <string name="mobile_settings_transfer_both">Both</string>
     <string name="mobile_settings_transfer_saved">Settings saved</string>
     <string name="mobile_settings_transfer_imported">Settings imported. OrviTube is restarting</string>
@@ -940,7 +940,7 @@
     <string name="discord_show_videos">Show videos</string>
     <string name="discord_show_videos_summary">Watching OrviTube</string>
     <string name="discord_show_music">Show music</string>
-    <string name="discord_show_music_summary">Listening to OrvixTune</string>
+    <string name="discord_show_music_summary">Listening to OrviTune</string>
     <string name="discord_note">While something plays, your Discord status shows its title, the channel or artist and the time. It goes away when you pause.</string>
     <string name="discord_button_watch">Watch on YouTube</string>
     <string name="discord_button_listen">Listen on YouTube Music</string>
@@ -953,7 +953,7 @@
     <string name="mobile_settings_shake_report">Shake to report a bug</string>
     <string name="mobile_settings_shake_report_summary">Shake the phone on any screen to send the diagnostic log</string>
     <string name="mobile_settings_parts">Parts of the app</string>
-    <string name="mobile_settings_meetune_on_summary">Off, OrviTube shows no way into OrvixTune: not the top bar switch, not Open in OrvixTune in the player, not its shortcut, and music.youtube.com links play here</string>
+    <string name="mobile_settings_meetune_on_summary">Off, OrviTube shows no way into OrviTune: not the top bar switch, not Open in OrviTune in the player, not its shortcut, and music.youtube.com links play here</string>
     <string name="mobile_settings_music_videos">Music videos</string>
     <string name="mobile_settings_music_videos_on_summary">Off, no music videos on Home or in search, and no Music chip</string>
     <string name="mobile_settings_shorts_on_summary">Off, no Shorts anywhere: no Shorts tab, Home shelf, Shorts chips or channel Shorts tab, and no Shorts in any list</string>
@@ -965,7 +965,7 @@
     <string name="mobile_settings_seek_preview_quality_default">Default</string>
     <string name="mobile_settings_seek_preview_quality_same">Same as video</string>
     <string name="mobile_settings_background_play">Background play</string>
-    <string name="mobile_settings_background_play_summary">The sound keeps playing when you leave OrviTube, lock the screen or swipe it away. Off, the video pauses instead (OrvixTune songs still play)</string>
+    <string name="mobile_settings_background_play_summary">The sound keeps playing when you leave OrviTube, lock the screen or swipe it away. Off, the video pauses instead (OrviTune songs still play)</string>
     <string name="mobile_offline_mode">Offline</string>
     <string name="mobile_history_search_hint">Search history</string>
     <string name="mobile_history_search_empty">Nothing in your history matches “%1$s”</string>

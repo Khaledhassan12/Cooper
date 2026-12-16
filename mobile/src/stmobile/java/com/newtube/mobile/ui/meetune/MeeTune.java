@@ -1087,7 +1087,7 @@ public final class MeeTune {
         VIDEO_SONG_OF.remove(video.videoId);
         if (video.videoId.equals(sVideoId)) sVideoId = null;
         PlaybackPresenter.instance(context).openVideo(video);
-        MeeTuneActivity.closeUnderPlayer(); // Back from the video goes to OrviTube, not OrvixTune
+        MeeTuneActivity.closeUnderPlayer(); // Back from the video goes to OrviTube, not OrviTune
     }
 
     /** Remove from cache: the song's streams the player kept on disk; how many it found (0: none cached). */

@@ -435,7 +435,7 @@
     <!-- Cast-device row: the default mode's promise, nothing else. -->
     <string name="mobile_cast_subtitle_no_ads">Chỉnh chất lượng ngay trên điện thoại</string>
     <!-- Lounge-only row (saved screen / DIAL TV): plain statement of what will play. -->
-    <string name="mobile_cast_subtitle_youtube_app">YouTube hoặc MeeTube TV / SmartTube TV trên TV</string>
+    <string name="mobile_cast_subtitle_youtube_app">YouTube hoặc OrviTube TV trên TV</string>
     <!-- Chooser header for a Cast device offering both modes; tapping it goes back to the list. -->
     <string name="mobile_cast_chooser_title">Truyền lên %1$s</string>
     <!-- Chooser option 1 (default, listed first): Route A. Subtitle carries the one real cost. -->
@@ -447,26 +447,26 @@
     <!-- mdx shim in flight: launching the TV's YouTube app and reading its Lounge screenId. -->
     <string name="mobile_cast_connecting_youtube_app">Đang kết nối tới ứng dụng YouTube trên TV…</string>
     <!-- Route A load refusals: the session stays up, only this video can't be direct-cast. -->
-    <string name="mobile_cast_direct_live_unsupported">Luồng phát trực tiếp cần có YouTube hoặc MeeTube TV / SmartTube TV trên TV</string>
+    <string name="mobile_cast_direct_live_unsupported">Luồng phát trực tiếp cần có YouTube hoặc OrviTube TV trên TV</string>
     <string name="mobile_cast_direct_incompatible">Không thể truyền trực tiếp video này (không có định dạng nào TV phát được)</string>
     <string name="mobile_cast_direct_load_failed">Không thể chuẩn bị video này để truyền trực tiếp</string>
     <string name="mobile_cast_direct_no_wifi">Truyền trực tiếp yêu cầu điện thoại và TV dùng chung một mạng Wi-Fi</string>
     <string name="mobile_cast_link_code">Liên kết bằng mã TV</string>
     <string name="mobile_cast_car">Ô tô</string>
-    <string name="mobile_cast_car_subtitle">OrvixTune tiếp tục phát trên ô tô</string>
+    <string name="mobile_cast_car_subtitle">OrviTune tiếp tục phát trên ô tô</string>
     <string name="mobile_cast_car_playing">Đang phát trên ô tô</string>
-    <string name="mobile_cast_link_code_subtitle">Hoạt động với YouTube và MeeTube TV / SmartTube TV</string>
+    <string name="mobile_cast_link_code_subtitle">Hoạt động với YouTube và OrviTube TV</string>
     <string name="mobile_cast_code_hint">Mã gồm 12 chữ số</string>
     <string name="mobile_cast_code_title">Liên kết TV</string>
     <string name="mobile_cast_code_app_label">Ứng dụng TV</string>
     <string name="mobile_cast_code_choose_app">Chọn ứng dụng đang mở trên TV của bạn.</string>
-    <string name="mobile_cast_code_open_smarttube">Trong MeeTube TV / SmartTube TV trên TV, hãy mở:</string>
+    <string name="mobile_cast_code_open_smarttube">Trong OrviTube TV trên TV, hãy mở:</string>
     <string name="mobile_cast_code_open_youtube">Trong YouTube trên TV, hãy mở:</string>
     <string name="mobile_cast_code_find">Tìm mã trong một trong hai ứng dụng TV:</string>
     <string name="mobile_cast_code_youtube_path">Cài đặt → Liên kết bằng mã TV</string>
     <string name="mobile_cast_code_smarttube_path">Cài đặt → Điều khiển từ xa</string>
     <string name="mobile_cast_code_helper">Có dấu gạch ngang hay dấu cách đều được</string>
-    <string name="mobile_cast_code_smarttube_benefit">Mẹo: với MeeTube TV / SmartTube TV, bạn có thể chỉnh chất lượng và phụ đề ngay trên TV.</string>
+    <string name="mobile_cast_code_smarttube_benefit">Mẹo: với OrviTube TV, bạn có thể chỉnh chất lượng và phụ đề ngay trên TV.</string>
     <string name="mobile_cast_code_positive">Liên kết</string>
     <string name="mobile_cast_code_invalid">Mã phải có đủ 12 chữ số</string>
     <string name="mobile_cast_pairing">Đang liên kết với TV…</string>
@@ -482,20 +482,20 @@
     <string name="mobile_cast_channel_desc">Điều khiển phiên truyền phát lên TV</string>
     <!-- Volume-key routing while a session is connected: lightweight toast indicator. -->
     <string name="mobile_cast_fallback_switching">Đang thử mở YouTube trên TV…</string>
-    <string name="mobile_cast_trying_smarttube">Đang thử MeeTube TV / SmartTube TV trên TV…</string>
+    <string name="mobile_cast_trying_smarttube">Đang thử OrviTube TV trên TV…</string>
     <string name="mobile_cast_trying_direct">Đang thử truyền trực tiếp…</string>
     <string name="mobile_cast_trying_saved">Đang thử ứng dụng TV đã lưu…</string>
     <string name="mobile_cast_checking_ad_free">Đang kiểm tra TV…</string>
-    <string name="mobile_cast_smarttube_title">MeeTube TV / SmartTube TV</string>
-    <string name="mobile_cast_smarttube_subtitle">MeeTube TV / SmartTube TV · có thể tắt điện thoại</string>
+    <string name="mobile_cast_smarttube_title">OrviTube TV</string>
+    <string name="mobile_cast_smarttube_subtitle">OrviTube TV · có thể tắt điện thoại</string>
     <string name="mobile_cast_youtube_title">YouTube</string>
     <string name="mobile_cast_youtube_subtitle">YouTube · dự phòng</string>
     <string name="mobile_cast_unknown_title">Ứng dụng TV đã lưu</string>
     <string name="mobile_cast_unknown_subtitle">Chưa rõ ứng dụng TV · chọn ⋮ để thiết lập</string>
     <string name="mobile_cast_identify_app">Mã này lấy từ ứng dụng TV nào?</string>
-    <string name="mobile_cast_onboarding_title">TV bạn có MeeTube TV / SmartTube TV không?</string>
-    <string name="mobile_cast_onboarding_body">Ghép nối một lần và các video bạn truyền sẽ tự mở trong MeeTube TV / SmartTube TV.</string>
-    <string name="mobile_cast_pair_smarttube">Ghép nối MeeTube TV / SmartTube TV</string>
+    <string name="mobile_cast_onboarding_title">TV bạn có OrviTube TV không?</string>
+    <string name="mobile_cast_onboarding_body">Ghép nối một lần và các video bạn truyền sẽ tự mở trong OrviTube TV.</string>
+    <string name="mobile_cast_pair_smarttube">Ghép nối OrviTube TV</string>
     <string name="mobile_cast_receiver_no_playback">Ứng dụng TV chưa bắt đầu phát</string>
     <string name="mobile_cast_switching_tv_app">Đang mở điều khiển YouTube trên TV…</string>
     <string name="mobile_cast_choose_method">Chọn phương thức truyền phát</string>
@@ -511,7 +511,7 @@
     <string name="mobile_cast_subtitles_sent">Đã gửi lựa chọn phụ đề lên TV</string>
     <string name="mobile_cast_subtitles_failed">Không thể đổi phụ đề trên thiết bị nhận này</string>
     <string name="mobile_cast_switch_subtitles_title">Dùng ứng dụng TV để hiện phụ đề?</string>
-    <string name="mobile_cast_switch_subtitles_message">Ứng dụng TV hỗ trợ phụ đề và cho phép chỉnh chất lượng bằng remote TV. Chúng tôi sẽ thử MeeTube TV / SmartTube TV đã ghép nối trước, rồi mới tới YouTube.</string>
+    <string name="mobile_cast_switch_subtitles_message">Ứng dụng TV hỗ trợ phụ đề và cho phép chỉnh chất lượng bằng remote TV. Chúng tôi sẽ thử OrviTube TV đã ghép nối trước, rồi mới tới YouTube.</string>
     <string name="mobile_cast_switch_subtitles_positive">Chuyển</string>
     <string name="mobile_cast_tv_volume_label">Âm lượng TV</string>
 

@@ -294,7 +294,7 @@ public final class MeeTuneLibrary {
             for (int n; (n = in.read(buffer)) > 0 && bytes.size() < 20 * 1024 * 1024; ) bytes.write(buffer, 0, n);
         }
         JSONObject theirs = new JSONObject(bytes.toString("UTF-8"));
-        if (theirs.optInt("meetune_library") != 1) throw new JSONException("not an OrvixTune library");
+        if (theirs.optInt("meetune_library") != 1) throw new JSONException("not an OrviTune library");
         return merge(c, theirs);
     }
 

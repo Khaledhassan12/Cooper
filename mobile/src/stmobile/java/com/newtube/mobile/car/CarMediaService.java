@@ -88,7 +88,7 @@ public final class CarMediaService extends MediaLibraryService {
     private static final String CLOSE = "meetune.car.CLOSE";
     /** Words a spoken request wraps around what to play ("play my liked songs on MeeTune"). */
     private static final Set<String> FILLER = new HashSet<>(Arrays.asList(
-            "play", "shuffle", "my", "some", "the", "on", "in", "from", "meetune", "mee", "orvixtune", "orvix", "tune", "please",
+            "play", "shuffle", "my", "some", "the", "on", "in", "from", "meetune", "mee", "orvitune", "orvixtune", "orvix", "orvi", "tune", "please",
             "songs", "song", "music", "tracks", "playlist"));
 
     private final ListeningExecutorService mWork = MoreExecutors.listeningDecorator(Executors.newSingleThreadExecutor());
@@ -470,7 +470,7 @@ public final class CarMediaService extends MediaLibraryService {
         } else {
             List<String> query = new ArrayList<>();
             for (String word : words) {
-                if (!word.isEmpty() && !word.equals("shuffle") && !word.equals("play") && !word.equals("meetune") && !word.equals("orvixtune")) {
+                if (!word.isEmpty() && !word.equals("shuffle") && !word.equals("play") && !word.equals("meetune") && !word.equals("orvitune") && !word.equals("orvixtune")) {
                     query.add(word);
                 }
             }

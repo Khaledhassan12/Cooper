@@ -597,11 +597,11 @@
     <string name="mobile_settings_transfer_share_text">Cài đặt OrviTube của tôi. Trong OrviTube: Cài đặt &gt; Sao lưu &gt; Nhập cài đặt từ tệp</string>
     <string name="mobile_settings_transfer_import">Nhập cài đặt từ tệp</string>
     <string name="mobile_settings_transfer_import_summary">Nạp tệp cài đặt bạn đã lưu hoặc được bạn bè gửi</string>
-    <string name="mobile_settings_transfer_import_confirm">Cài đặt hiện tại của bạn sẽ bị thay thế bằng nội dung trong tệp và OrviTube sẽ khởi động lại. Tài khoản, lịch sử xem, tệp tải xuống và mật khẩu vẫn giữ nguyên. Danh sách phát OrvixTune trong tệp được thêm vào danh sách của bạn.</string>
+    <string name="mobile_settings_transfer_import_confirm">Cài đặt hiện tại của bạn sẽ bị thay thế bằng nội dung trong tệp và OrviTube sẽ khởi động lại. Tài khoản, lịch sử xem, tệp tải xuống và mật khẩu vẫn giữ nguyên. Danh sách phát OrviTune trong tệp được thêm vào danh sách của bạn.</string>
     <string name="mobile_settings_transfer_import_button">Nhập</string>
     <string name="mobile_settings_transfer_include">Nội dung đưa vào</string>
     <string name="mobile_settings_transfer_meetube">Thiết lập OrviTube</string>
-    <string name="mobile_settings_transfer_meetune">Thiết lập và danh sách phát OrvixTune</string>
+    <string name="mobile_settings_transfer_meetune">Thiết lập và danh sách phát OrviTune</string>
     <string name="mobile_settings_transfer_both">Cả hai</string>
     <string name="mobile_settings_transfer_saved">Đã lưu cài đặt</string>
     <string name="mobile_settings_transfer_imported">Đã nhập cài đặt. OrviTube đang khởi động lại</string>
@@ -762,7 +762,7 @@
     <string name="mobile_settings_seek_preview_quality_default">Mặc định</string>
     <string name="mobile_settings_seek_preview_quality_same">Giống video</string>
     <string name="mobile_settings_background_play">Phát trong nền</string>
-    <string name="mobile_settings_background_play_summary">Âm thanh tiếp tục phát khi bạn rời OrviTube, khóa màn hình hoặc vuốt bỏ ứng dụng. Khi tắt, video sẽ tạm dừng (bài hát OrvixTune vẫn phát)</string>
+    <string name="mobile_settings_background_play_summary">Âm thanh tiếp tục phát khi bạn rời OrviTube, khóa màn hình hoặc vuốt bỏ ứng dụng. Khi tắt, video sẽ tạm dừng (bài hát OrviTune vẫn phát)</string>
     <string name="mobile_settings_smart_offline">Smart Offline</string>
     <string name="mobile_settings_on">Bật</string>
     <string name="mobile_settings_smart_offline_summary">Lưu một đợt video từ Trang chủ, Shorts, kênh đăng ký hoặc danh sách phát qua Wi-Fi để xem khi không có mạng. Đợt tiếp theo chỉ đến khi bạn đã xem hoặc xóa mọi video của đợt này.</string>
@@ -802,9 +802,9 @@
     <string name="mobile_settings_home_effect_sakura_desc">Cánh hoa anh đào rơi phía sau các thẻ</string>
     <string name="mobile_settings_home_effect_stars">Sao</string>
     <string name="mobile_settings_home_effect_stars_desc">Bầu trời sao lặng lẽ lấp lánh</string>
-    <string name="mobile_settings_home_effect_note">Hiện phía sau các nguồn cấp, trang Bạn và kết quả tìm kiếm trong OrviTube và OrvixTune, hoặc chỉ trên Trang chủ. Hiệu ứng tốn thêm một chút pin và trên điện thoại cũ, cuộn có thể kém mượt hơn một chút. Dừng khi bật Tiết kiệm pin hoặc tắt hiệu ứng chuyển động của điện thoại, và vầng sáng ảnh bìa của OrvixTune tạm nghỉ trong lúc đó.</string>
+    <string name="mobile_settings_home_effect_note">Hiện phía sau các nguồn cấp, trang Bạn và kết quả tìm kiếm trong OrviTube và OrviTune, hoặc chỉ trên Trang chủ. Hiệu ứng tốn thêm một chút pin và trên điện thoại cũ, cuộn có thể kém mượt hơn một chút. Dừng khi bật Tiết kiệm pin hoặc tắt hiệu ứng chuyển động của điện thoại, và vầng sáng ảnh bìa của OrviTune tạm nghỉ trong lúc đó.</string>
     <string name="mobile_settings_home_effect_glow_rest">Tạm nghỉ khi bật hiệu ứng nền, để cuộn luôn mượt</string>
     <string name="mobile_settings_home_effect_home_only">Chỉ trên Trang chủ</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Chỉ hiện trên Trang chủ của OrviTube và OrvixTune, không hiện ở các trang khác</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Chỉ hiện trên Trang chủ của OrviTube và OrviTune, không hiện ở các trang khác</string>
     <string name="mobile_effects_hint">Thử hiệu ứng nền</string>
 </resources>

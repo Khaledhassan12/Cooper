@@ -33,7 +33,7 @@ ABIS = ["arm64-v8a", "armeabi-v7a", "x86"]
 SKIP_SECTIONS = re.compile(r"still limited|behind the scenes|todav[ií]a limitad|sigue limitad|entre bastidores",
                            re.IGNORECASE)
 MAX_LINES_PER_VERSION = 6
-BRAND = re.compile(r"\b(?:Mee(?:Tune|Tube)|OrviTube|OrvixTune)\w*")  # Preserve app and companion names.
+BRAND = re.compile(r"\b(?:Mee(?:Tune|Tube)|OrviTube|OrviTune)\w*")  # Preserve app and companion names.
 # The last line of the newest version's notes in the update sheet and "What's new".
 SUPPORT_LINES = {
     "en": "Thanks for using OrviTube! ❤️",
@@ -115,7 +115,7 @@ def lead(bullet):
 
 
 def display_brand(text):
-    text = re.sub(r"\bMeeTune", "OrvixTune", text)
+    text = re.sub(r"\bMeeTune", "OrviTune", text)
     return re.sub(r"\bMeeTube(?!\s+TV\b)", "OrviTube", text)
 
 

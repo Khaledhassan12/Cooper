@@ -7,6 +7,13 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.2
+
+- Renamed OrviXTune to OrviTune, including settings, library exports and Android Auto.
+- Updated Cast display labels; existing third-party receiver discovery and pairing protocols remain unchanged.
+- Removed unused legacy donation/payment details and links from the updated settings resources and release notes. Original credits and license remain.
+- No redesign of the music player controls.
+
 ## 4.0.1
 
 - Hype subtitle and category chips now scroll away with the ranked list; only the top toolbar stays fixed.
@@ -232,7 +239,7 @@ Want the new stuff before it ships? I post beta builds between releases on Teleg
 
 ### Thanks
 
-Thank you first to my Community members for bugs and feature suggestions and all for using MeeTube and for every report and idea, they keep this going. This release thanks github reporters @riosukisan, @ayoubtamelghaghit-cpu, @ra-rear, @dhanunjay333i-cyber, @Miladamir, @hiadrian677-a11y, @maddcutecollapsez-bit, @Walidba00, @yashmakhija230, @SachinDezinr, @sauravdahalbro-ui, @ngvannin2205-sys and @48-dll for reporting. If MeeTube makes your day a bit better, you can [buy me a coffee](https://buymeacoffee.com/yashwynth), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecom](https://t.me/meetubecom).
+Thank you first to my Community members for bugs and feature suggestions and all for using MeeTube and for every report and idea, they keep this going. This release thanks github reporters @riosukisan, @ayoubtamelghaghit-cpu, @ra-rear, @dhanunjay333i-cyber, @Miladamir, @hiadrian677-a11y, @maddcutecollapsez-bit, @Walidba00, @yashmakhija230, @SachinDezinr, @sauravdahalbro-ui, @ngvannin2205-sys and @48-dll for reporting. If MeeTube makes your day a bit better, you can Buy me a coffee (donation link removed), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecom](https://t.me/meetubecom).
 
 ## 3.7.5 Saffron
 
@@ -314,7 +321,7 @@ Want the new stuff before it ships? I post beta builds between releases on Teleg
 
 ### Thanks
 
-Thank you first to my Community members for bugs and feature suggestions and all for using MeeTube and for every report and idea, they keep this going. This release thanks github reporters @MAKAKAIglitch, @Libmc, @TeChosenOne, @SneednFeed88, @ra-rear, @dhanunjay333i-cyber, @harshXigll, @anes-dz-25, @bBusterScruggs, @Walidba00, @Stil74, @abdullahnaim420, @alemyared92-gif, @anzirofx-design, @riosukisan, @Dooraa121, @W4RRIORx07, @chauhanpavan441-pixel, @Venko1970, @ywsf05, @LorianL98, @ayoubtamelghaghit-cpu, @iraynasty, @dissmeudie-eng, @its-ryuzz and @Rayet63 for reporting. If MeeTube makes your day a bit better, you can [buy me a coffee](https://buymeacoffee.com/yashwynth), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecommunity](https://t.me/meetubecommunity).
+Thank you first to my Community members for bugs and feature suggestions and all for using MeeTube and for every report and idea, they keep this going. This release thanks github reporters @MAKAKAIglitch, @Libmc, @TeChosenOne, @SneednFeed88, @ra-rear, @dhanunjay333i-cyber, @harshXigll, @anes-dz-25, @bBusterScruggs, @Walidba00, @Stil74, @abdullahnaim420, @alemyared92-gif, @anzirofx-design, @riosukisan, @Dooraa121, @W4RRIORx07, @chauhanpavan441-pixel, @Venko1970, @ywsf05, @LorianL98, @ayoubtamelghaghit-cpu, @iraynasty, @dissmeudie-eng, @its-ryuzz and @Rayet63 for reporting. If MeeTube makes your day a bit better, you can Buy me a coffee (donation link removed), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecommunity](https://t.me/meetubecommunity).
 
 ## 3.7.2 Snow
 
@@ -393,7 +400,7 @@ Want the new stuff before it ships? I post beta builds between releases on Teleg
 
 ### Thanks
 
-Thank you first to my Community members for bugs and feature suggestions and all for using MeeTube and for every report and idea, they keep this going. This release thanks @itzHamza and @CaLeb-Nguy3n for their fixes, and github reporters @Ishaanj2007, @Evergreenpro, @LorianL98, @aanneion, @trisdo, @sauravdahalbro-ui, @Walidba00, @ra-rear, @Rex000 and @rafipasya for reporting. If MeeTube makes your day a bit better, you can [buy me a coffee](https://buymeacoffee.com/yashwynth), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecommunity](https://t.me/meetubecommunity).
+Thank you first to my Community members for bugs and feature suggestions and all for using MeeTube and for every report and idea, they keep this going. This release thanks @itzHamza and @CaLeb-Nguy3n for their fixes, and github reporters @Ishaanj2007, @Evergreenpro, @LorianL98, @aanneion, @trisdo, @sauravdahalbro-ui, @Walidba00, @ra-rear, @Rex000 and @rafipasya for reporting. If MeeTube makes your day a bit better, you can Buy me a coffee (donation link removed), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecommunity](https://t.me/meetubecommunity).
 
 ## 3.7.0 Fuego
 
@@ -453,7 +460,7 @@ Want the new stuff before it ships? I post beta builds between releases on Teleg
 
 ### Thanks
 
-Thank you first to my Community members for bugs and feature suggestions and all for using MeeTube and for every report and idea, they keep this going. This release thanks for github reporters @Rex000, @AbhishekGanvir, @m0in01, @damhqervwe, @SachinDezinr, @aaalthaff, @MoRDekai1364, @itzHamza, @Hrcosmos and @keyvearay for reporting. If MeeTube makes your day a bit better, you can [buy me a coffee](https://buymeacoffee.com/yashwynth), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecommunity](https://t.me/meetubecommunity).
+Thank you first to my Community members for bugs and feature suggestions and all for using MeeTube and for every report and idea, they keep this going. This release thanks for github reporters @Rex000, @AbhishekGanvir, @m0in01, @damhqervwe, @SachinDezinr, @aaalthaff, @MoRDekai1364, @itzHamza, @Hrcosmos and @keyvearay for reporting. If MeeTube makes your day a bit better, you can Buy me a coffee (donation link removed), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecommunity](https://t.me/meetubecommunity).
 
 ## 3.6.8 Siuu
 
@@ -508,7 +515,7 @@ Want the new stuff before it ships? I post beta builds between releases on Teleg
 
 ### Thanks
 
-Thank you all for using MeeTube and for every report and idea, they keep this going. This release thanks @beldimohamedlamine-ux, @SneednFeed88, @pranay-shah-live, @lynolynx and @xprsaip for reporting. If MeeTube makes your day a bit better, you can [buy me a coffee](https://buymeacoffee.com/yashwynth), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecommunity](https://t.me/meetubecommunity).
+Thank you all for using MeeTube and for every report and idea, they keep this going. This release thanks @beldimohamedlamine-ux, @SneednFeed88, @pranay-shah-live, @lynolynx and @xprsaip for reporting. If MeeTube makes your day a bit better, you can Buy me a coffee (donation link removed), every bit of support helps me keep the updates coming. Come say hi at [t.me/meetubecommunity](https://t.me/meetubecommunity).
 
 ## 3.6.5 Vega
 
@@ -901,7 +908,7 @@ Thanks to everyone who reports issues, and in this release to @y4hya3, @Muntasir
 
 ### 📣 A note from me
 
-- **If MeeTune made your playlist sing, maybe treat me to a coffee? ☕** Totally optional and always appreciated: sudo brew coffee in About, [Buy me a coffee](https://buymeacoffee.com/yashwynth), or UPI `[obsolete payment ID removed]` in India. Every star, issue and kind word keeps the late nights going. Thank you for being here. ❤️
+- **If MeeTune made your playlist sing, maybe treat me to a coffee? ☕** Totally optional and always appreciated: sudo brew coffee in About, Buy me a coffee (donation link removed), or UPI [payment identifier removed] in India. Every star, issue and kind word keeps the late nights going. Thank you for being here. ❤️
 
 ### New
 
@@ -940,7 +947,7 @@ Thanks to everyone who reports issues, and in this release to @y4hya3, @Muntasir
 ### 📣 A note from me
 
 - **MeeTube TV now lives in its own repo, give it a try on your TV whenever you like:** [yashoncode/meetube-tv](https://github.com/yashoncode/meetube-tv) has its downloads, changelog and issues. Settings > About > Install on my TV sends it over from your phone. No rush at all, only if you feel like it.
-- **Love MeeTube? A coffee keeps the late nights going, totally optional:** sudo brew coffee in About, [Buy me a coffee](https://buymeacoffee.com/yashwynth), or UPI `[obsolete payment ID removed]` in India. Thank you for every star, issue and kind word.
+- **Love MeeTube? A coffee keeps the late nights going, totally optional:** sudo brew coffee in About, Buy me a coffee (donation link removed), or UPI [payment identifier removed] in India. Thank you for every star, issue and kind word.
 
 ### New
 
@@ -1005,7 +1012,7 @@ Thanks to everyone who reports issues, tests builds and shares MeeTube with frie
 - A headset's button resumes a video it paused (#235).
 - The mini player keeps showing after Shorts (#233).
 - Restart in Settings works again.
-- Sudo brew coffee in About and the README have a new QR and UPI ID (`[obsolete payment ID removed]`). Sorry if you tried to donate while the old one wasn't working.
+- Sudo brew coffee in About and the README have a new QR and UPI ID ([payment identifier removed]). Sorry if you tried to donate while the old one wasn't working.
 
 ### Thanks
 

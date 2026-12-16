@@ -167,7 +167,7 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
     }
 
     private static String fileName(int scope) {
-        String what = scope == SCOPE_MEETUNE ? "OrvixTune" : scope == SCOPE_BOTH ? "OrviTube_OrvixTune" : "OrviTube";
+        String what = scope == SCOPE_MEETUNE ? "OrviTune" : scope == SCOPE_BOTH ? "OrviTube_OrviTune" : "OrviTube";
         return what + "_settings_" + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".json";
     }
 

@@ -1513,7 +1513,7 @@ public class MeeTuneActivity extends MobileActivity implements MiniPlayerBridge.
     /** Settings' Export library: a JSON file where the listener picks. */
     void exportLibrary() {
         mExport.launch(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                .setType("application/json").putExtra(Intent.EXTRA_TITLE, "OrvixTune library.json"));
+                .setType("application/json").putExtra(Intent.EXTRA_TITLE, "OrviTune library.json"));
     }
 
     /** Settings' Import library: a file exported before, merged in. */

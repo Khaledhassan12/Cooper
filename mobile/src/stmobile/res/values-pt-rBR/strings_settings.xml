@@ -501,11 +501,11 @@
     <string name="mobile_settings_transfer_share_text">Minhas configurações do OrviTube. No OrviTube: Configurações &gt; Backup &gt; Importar configurações de um arquivo</string>
     <string name="mobile_settings_transfer_import">Importar configurações de um arquivo</string>
     <string name="mobile_settings_transfer_import_summary">Carregue um arquivo de configurações que você salvou ou que um amigo enviou</string>
-    <string name="mobile_settings_transfer_import_confirm">Suas configurações serão substituídas pelas do arquivo, e o OrviTube vai reiniciar. Suas contas, histórico de exibição, downloads e senhas continuam como estão. As playlists do OrvixTune do arquivo são adicionadas às suas.</string>
+    <string name="mobile_settings_transfer_import_confirm">Suas configurações serão substituídas pelas do arquivo, e o OrviTube vai reiniciar. Suas contas, histórico de exibição, downloads e senhas continuam como estão. As playlists do OrviTune do arquivo são adicionadas às suas.</string>
     <string name="mobile_settings_transfer_import_button">Importar</string>
     <string name="mobile_settings_transfer_include">O que incluir</string>
     <string name="mobile_settings_transfer_meetube">Configurações do OrviTube</string>
-    <string name="mobile_settings_transfer_meetune">Configurações e playlists do OrvixTune</string>
+    <string name="mobile_settings_transfer_meetune">Configurações e playlists do OrviTune</string>
     <string name="mobile_settings_transfer_both">Ambos</string>
     <string name="mobile_settings_transfer_saved">Configurações salvas</string>
     <string name="mobile_settings_transfer_imported">Configurações importadas. O OrviTube está reiniciando</string>
@@ -649,7 +649,7 @@
     <string name="mobile_settings_seek_preview_quality_default">Padrão</string>
     <string name="mobile_settings_seek_preview_quality_same">Igual ao vídeo</string>
     <string name="mobile_settings_background_play">Reprodução em segundo plano</string>
-    <string name="mobile_settings_background_play_summary">O som continua quando você sai do OrviTube, bloqueia a tela ou o remove dos Recentes. Desligado, o vídeo pausa (as músicas do OrvixTune continuam)</string>
+    <string name="mobile_settings_background_play_summary">O som continua quando você sai do OrviTube, bloqueia a tela ou o remove dos Recentes. Desligado, o vídeo pausa (as músicas do OrviTune continuam)</string>
     <string name="mobile_settings_smart_offline">Smart Offline</string>
     <string name="mobile_settings_on">Ativado</string>
     <string name="mobile_settings_smart_offline_summary">Salva no Wi-Fi um lote do seu Início, Shorts, inscrições ou playlists para assistir sem conexão. O próximo lote só vem depois que você assistir ou apagar todos os vídeos deste.</string>
@@ -690,9 +690,9 @@
     <string name="mobile_settings_home_effect_sakura_desc">Pétalas de cerejeira caem atrás dos cards</string>
     <string name="mobile_settings_home_effect_stars">Estrelas</string>
     <string name="mobile_settings_home_effect_stars_desc">Um céu estrelado e calmo que cintila</string>
-    <string name="mobile_settings_home_effect_note">Aparece atrás dos seus feeds, da página Você e dos resultados de busca no OrviTube e no OrvixTune, ou só no Início. Usa um pouco mais de bateria e, em celulares mais antigos, a rolagem pode ficar um pouco menos suave. Para com a economia de bateria ou com as animações do celular desligadas, e o brilho das capas do OrvixTune descansa enquanto isso.</string>
+    <string name="mobile_settings_home_effect_note">Aparece atrás dos seus feeds, da página Você e dos resultados de busca no OrviTube e no OrviTune, ou só no Início. Usa um pouco mais de bateria e, em celulares mais antigos, a rolagem pode ficar um pouco menos suave. Para com a economia de bateria ou com as animações do celular desligadas, e o brilho das capas do OrviTune descansa enquanto isso.</string>
     <string name="mobile_settings_home_effect_glow_rest">Em pausa enquanto um efeito de fundo está ligado, para a rolagem ficar suave</string>
     <string name="mobile_settings_home_effect_home_only">Só no Início</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Mostrar só no Início do OrviTube e do OrvixTune, não em outras páginas</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Mostrar só no Início do OrviTube e do OrviTune, não em outras páginas</string>
     <string name="mobile_effects_hint">Experimente os efeitos de fundo</string>
 </resources>

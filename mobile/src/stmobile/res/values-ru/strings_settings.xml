@@ -456,11 +456,11 @@
     <string name="mobile_settings_transfer_share_text">Мои настройки OrviTube. В OrviTube: Настройки &gt; Резервное копирование &gt; Импорт настроек из файла</string>
     <string name="mobile_settings_transfer_import">Импортировать настройки из файла</string>
     <string name="mobile_settings_transfer_import_summary">Загрузить файл настроек, который вы сохранили или получили от друга</string>
-    <string name="mobile_settings_transfer_import_confirm">Настройки будут заменены данными из файла, а OrviTube перезапустится. Аккаунты, история просмотров, загрузки и пароли останутся без изменений. Плейлисты OrvixTune из файла добавятся к вашим.</string>
+    <string name="mobile_settings_transfer_import_confirm">Настройки будут заменены данными из файла, а OrviTube перезапустится. Аккаунты, история просмотров, загрузки и пароли останутся без изменений. Плейлисты OrviTune из файла добавятся к вашим.</string>
     <string name="mobile_settings_transfer_import_button">Импортировать</string>
     <string name="mobile_settings_transfer_include">Что включить</string>
     <string name="mobile_settings_transfer_meetube">Настройки OrviTube</string>
-    <string name="mobile_settings_transfer_meetune">Настройки и плейлисты OrvixTune</string>
+    <string name="mobile_settings_transfer_meetune">Настройки и плейлисты OrviTune</string>
     <string name="mobile_settings_transfer_both">Оба</string>
     <string name="mobile_settings_transfer_saved">Настройки сохранены</string>
     <string name="mobile_settings_transfer_imported">Настройки импортированы. OrviTube перезапускается</string>
@@ -753,7 +753,7 @@
     <string name="mobile_settings_seek_preview_quality_default">По умолчанию</string>
     <string name="mobile_settings_seek_preview_quality_same">Как у видео</string>
     <string name="mobile_settings_background_play">Фоновое воспроизведение</string>
-    <string name="mobile_settings_background_play_summary">Звук продолжает играть, когда вы выходите из OrviTube, блокируете экран или убираете приложение из недавних. При выключении видео ставится на паузу (песни OrvixTune играют дальше)</string>
+    <string name="mobile_settings_background_play_summary">Звук продолжает играть, когда вы выходите из OrviTube, блокируете экран или убираете приложение из недавних. При выключении видео ставится на паузу (песни OrviTune играют дальше)</string>
     <string name="mobile_settings_smart_offline">Smart Offline</string>
     <string name="mobile_settings_on">Вкл.</string>
     <string name="mobile_settings_smart_offline_summary">Сохраняет по Wi-Fi пакет видео из Главной, Shorts, подписок или плейлистов, чтобы смотреть без сети. Следующий пакет придёт, только когда вы посмотрите или удалите все видео этого.</string>
@@ -796,9 +796,9 @@
     <string name="mobile_settings_home_effect_sakura_desc">Лепестки сакуры падают за карточками</string>
     <string name="mobile_settings_home_effect_stars">Звёзды</string>
     <string name="mobile_settings_home_effect_stars_desc">Спокойное звёздное небо, которое мерцает</string>
-    <string name="mobile_settings_home_effect_note">Виден за лентами, на странице «Вы» и в результатах поиска в OrviTube и OrvixTune или только на Главной. Расходует чуть больше заряда, а на старых телефонах прокрутка может стать чуть менее плавной. Останавливается в режиме энергосбережения или когда анимации телефона выключены, а свечение обложек в OrvixTune в это время отдыхает.</string>
+    <string name="mobile_settings_home_effect_note">Виден за лентами, на странице «Вы» и в результатах поиска в OrviTube и OrviTune или только на Главной. Расходует чуть больше заряда, а на старых телефонах прокрутка может стать чуть менее плавной. Останавливается в режиме энергосбережения или когда анимации телефона выключены, а свечение обложек в OrviTune в это время отдыхает.</string>
     <string name="mobile_settings_home_effect_glow_rest">Отключено, пока включён эффект фона, чтобы прокрутка оставалась плавной</string>
     <string name="mobile_settings_home_effect_home_only">Только на Главной</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Показывать только на Главной в OrviTube и OrvixTune, не на других страницах</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Показывать только на Главной в OrviTube и OrviTune, не на других страницах</string>
     <string name="mobile_effects_hint">Попробуйте эффекты фона</string>
 </resources>

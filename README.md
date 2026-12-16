@@ -4,7 +4,7 @@ OrviTube Pro is a separately installable, open-source Android video and music cl
 
 ## Features
 
-- Video playback, Shorts, music and background playback
+- Video playback, Shorts, OrviTune music and background playback
 - Downloads, captions, equalizer and playback controls
 - Customizable interface, account support and casting
 - Added as a separate installation for side-by-side testing
