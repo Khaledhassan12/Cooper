@@ -10,6 +10,21 @@ OrviTube is derived from an upstream open-source project; the original project a
 - Downloads, captions, equalizer and playback controls
 - Customizable interface, account support and casting
 
+## Screenshots
+
+<table>
+  <tr>
+    <th>Video Search</th>
+    <th>OrviTune Music Player</th>
+    <th>Settings</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/video-search.webp" alt="OrviTube video search results" width="260"></td>
+    <td><img src="docs/screenshots/music-player.webp" alt="OrviTune music player and playback controls" width="260"></td>
+    <td><img src="docs/screenshots/settings.webp" alt="OrviTube settings and customization options" width="260"></td>
+  </tr>
+</table>
+
 ## Android app
 
 - App name: **OrviTube**
