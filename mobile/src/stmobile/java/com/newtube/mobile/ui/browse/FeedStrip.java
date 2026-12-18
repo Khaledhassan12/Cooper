@@ -263,7 +263,7 @@ final class FeedStrip extends RecyclerView.Adapter<FeedStrip.Holder> {
                 badge.setPadding(dp(context, 5), 0, dp(context, 5), 0);
                 GradientDrawable pill = new GradientDrawable();
                 pill.setCornerRadius(dp(context, 10));
-                pill.setColor(com.google.android.material.color.MaterialColors.getColor(avatar, com.google.android.material.R.attr.colorPrimary));
+                pill.setColor(com.google.android.material.color.MaterialColors.getColor(avatar, androidx.appcompat.R.attr.colorPrimary));
                 pill.setStroke(dp(context, 2), ContextCompat.getColor(context, R.color.mobile_color_background));
                 badge.setBackground(pill);
                 badge.setVisibility(View.GONE);
