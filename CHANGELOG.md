@@ -7,6 +7,18 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.7
+
+### Battery & playback
+- Added a Battery Saver dashboard with today and seven-day watch statistics, estimated battery use per hour, daily charts and one-tap power-saving suggestions. Battery use describes the whole phone while playing, not the app alone.
+- Improved video startup by inflating description, lyrics, transcript, chapters and Ask panels only when first opened.
+
+### Subscriptions
+- Added per-channel recent unwatched upload counters from the already-loaded Subscriptions feed. Opening a channel clears its counter; no additional network requests or media dependency upgrades are required.
+
+Existing Home feed API, player UI, application ID and signed update identity are unchanged.
+Includes selected GPL-3.0 upstream improvements and a subscription-counter regression test.
+
 ## 4.0.6
 
 ### Music and lyrics
