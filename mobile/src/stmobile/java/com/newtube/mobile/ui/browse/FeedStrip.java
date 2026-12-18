@@ -61,6 +61,14 @@ final class FeedStrip extends RecyclerView.Adapter<FeedStrip.Holder> {
     @Nullable private com.newtube.mobile.ui.common.GlassChipTrack mTrack;
     private int mMode = MODE_NONE;
     private long mSelected;
+    private java.util.Map<String, Integer> mNewUploads = java.util.Collections.emptyMap();
+
+    void setNewUploads(java.util.Map<String, Integer> counts) {
+        if (!mNewUploads.equals(counts)) {
+            mNewUploads = new java.util.HashMap<>(counts);
+            if (mMode == MODE_AVATARS) mItems.notifyDataSetChanged();
+        }
+    }
     /** MEETUBE(all subscriptions): long-press on the avatars' "All". */
     @Nullable private Runnable mOnAllLongPressed;
     // MEETUBE(issue #87): a channel avatar opens its own menu.
@@ -243,6 +251,24 @@ final class FeedStrip extends RecyclerView.Adapter<FeedStrip.Holder> {
                 ring.setId(android.R.id.icon2);
                 ring.setVisibility(View.GONE);
                 avatarBox.addView(ring, new android.widget.FrameLayout.LayoutParams(dp(context, 56), dp(context, 56)));
+                // MEETUBE(issue #582): how many new uploads the channel has.
+                TextView badge = new TextView(context);
+                badge.setId(android.R.id.text2);
+                badge.setGravity(Gravity.CENTER);
+                badge.setIncludeFontPadding(false);
+                badge.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 11); // the badge doesn't grow with the font
+                badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                badge.setTextColor(com.google.android.material.color.MaterialColors.getColor(avatar, com.google.android.material.R.attr.colorOnPrimary));
+                badge.setMinWidth(dp(context, 20));
+                badge.setPadding(dp(context, 5), 0, dp(context, 5), 0);
+                GradientDrawable pill = new GradientDrawable();
+                pill.setCornerRadius(dp(context, 10));
+                pill.setColor(com.google.android.material.color.MaterialColors.getColor(avatar, com.google.android.material.R.attr.colorPrimary));
+                pill.setStroke(dp(context, 2), ContextCompat.getColor(context, R.color.mobile_color_background));
+                badge.setBackground(pill);
+                badge.setVisibility(View.GONE);
+                avatarBox.addView(badge, new android.widget.FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, dp(context, 20), Gravity.TOP | Gravity.END));
                 cell.addView(avatarBox, new LinearLayout.LayoutParams(dp(context, 56), dp(context, 56)));
                 TextView name = new TextView(context);
                 name.setId(android.R.id.text1);
@@ -314,10 +340,17 @@ final class FeedStrip extends RecyclerView.Adapter<FeedStrip.Holder> {
                     avatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
                     avatar.clearColorFilter();
                 }
-                com.newtube.mobile.ui.common.LiveRingView.bind(holder.itemView.findViewById(android.R.id.icon2), avatar,
+                com.liskovsoft.smartyoutubetv2.common.app.models.data.Video channel =
                         item.data instanceof com.liskovsoft.smartyoutubetv2.common.app.models.data.Video
-                                && com.newtube.mobile.ui.common.LiveRingView.isLive(
-                                        ((com.liskovsoft.smartyoutubetv2.common.app.models.data.Video) item.data).channelId), 0);
+                        ? (com.liskovsoft.smartyoutubetv2.common.app.models.data.Video) item.data : null;
+                boolean live = channel != null && com.newtube.mobile.ui.common.LiveRingView.isLive(channel.channelId);
+                Integer count = channel != null ? mNewUploads.get(channel.channelId) : null;
+                int fresh = count != null ? count : 0;
+                com.newtube.mobile.ui.common.LiveRingView.bind(holder.itemView.findViewById(android.R.id.icon2), avatar, live, 0);
+                TextView badge = holder.itemView.findViewById(android.R.id.text2);
+                badge.setVisibility(fresh > 0 ? View.VISIBLE : View.GONE);
+                badge.setText(fresh > 99 ? "99+" : String.valueOf(fresh));
+                badge.setContentDescription(context.getString(R.string.mobile_feed_new_uploads, fresh));
             } else {
                 // The picked chip is a solid light pill on the glass row, the rest are glass.
                 if (selected) {

@@ -3984,6 +3984,8 @@ public class MobileBrowseActivity extends MobileActivity
                 onStripPicked(new FeedStrip.Item(-1, getString(R.string.mobile_feed_all), null, null));
                 return;
             }
+            SubscriptionUpdates.markSeen(this, ((Video) item.data).channelId);
+            refreshSubscriptionCounter();
             mStrip.select(item.id);
             loadSubsChannel((Video) item.data);
         } else {
@@ -5518,6 +5520,7 @@ public class MobileBrowseActivity extends MobileActivity
             // crowd-sourced titles/thumbnails actually reach the cards.
             if (group.getAction() == VideoGroup.ACTION_SYNC) {
                 syncVideos(group.getVideos());
+                refreshSubscriptionCounter();
                 mAdapter.refreshItems(group.getVideos());
                 if (mRevealOnSync != null) {
                     mFeedSkeleton.post(mRevealOnSync); // after the new titles are bound
@@ -5772,6 +5775,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     /** MEETUBE(issue #73): the Subscriptions feed says which channels are live; their strip avatars glow. */
     private void markLiveChannels() {
+        refreshSubscriptionCounter();
         boolean added = false;
         for (Video video : mCurrentVideos) {
             if (video.isLive) {
@@ -5781,6 +5785,11 @@ public class MobileBrowseActivity extends MobileActivity
         if (added && mStrip != null && mStrip.mode() == FeedStrip.MODE_AVATARS) {
             mStrip.select(mStrip.selected()); // rebinds the avatars
         }
+    }
+
+    private void refreshSubscriptionCounter() {
+        if (mStrip == null || !isAllSubs()) return;
+        mStrip.setNewUploads(SubscriptionUpdates.fromFeed(this, mCurrentVideos));
     }
 
     private void submitGrid() {
