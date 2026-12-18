@@ -33,6 +33,8 @@ public final class VideoDownloads {
         /** A finished, playable local copy of this video (content:// or file://), or null. */
         @Nullable
         String localUriFor(String videoId);
+
+        default boolean dropIfGone(String localUri) { return false; }
     }
 
     @Nullable
@@ -64,6 +66,12 @@ public final class VideoDownloads {
     public static String localUriFor(@Nullable String videoId) {
         Handler handler = sHandler;
         return handler != null && videoId != null ? handler.localUriFor(videoId) : null;
+    }
+
+    /** True when a downloaded file no longer exists on the device. */
+    public static boolean dropIfGone(@Nullable String localUri) {
+        Handler handler = sHandler;
+        return handler != null && localUri != null && handler.dropIfGone(localUri);
     }
 
     public static void request(Context context, @Nullable Video video) {

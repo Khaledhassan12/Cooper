@@ -7,6 +7,19 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.6
+
+### Music and lyrics
+- Added optional romanized lyrics in OrviTune and the video lyrics sheet on Android 10 and later, with original-script lyrics retained.
+- Improved lyric readability by wrapping long lines within the player and restoring chronological order for out-of-order Lastwave lyrics while preserving word timing.
+
+### Playback, downloads and notifications
+- Improved recovery when a downloaded video file has been deleted externally: remove its stale download entry and play the video online when available.
+- Improved notification ordering and grouping for supported non-English languages.
+- Existing player controls, Hype, navigation, application ID and signed in-app update channel remain unchanged.
+
+Includes GPL-3.0 upstream improvements and regression test coverage.
+
 ## 4.0.5
 
 - New matching Neon Orbit launcher/OrviTune shortcut artwork.
