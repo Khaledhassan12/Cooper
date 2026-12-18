@@ -1,5 +1,9 @@
 # OrviTube
 
+[![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/app/?id=orvitube-pro)
+
+*Orion Store listing is pending review; the link may not be active yet.*
+
 **OrviTube • By Guru Mandal** is a free, independently maintained, open-source Android video and music client featuring OrviTune, Shorts, Hype discovery, background playback, a floating player, customizable playback controls and in-app updates. This repository contains the public source and signed Android releases.
 
 OrviTube is derived from an upstream open-source project; the original project and copyright information are documented in the [required attributions](THIRD_PARTY_NOTICES.md).
