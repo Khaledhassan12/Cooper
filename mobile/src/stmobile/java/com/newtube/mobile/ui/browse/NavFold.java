@@ -157,11 +157,11 @@ public final class NavFold implements NavHider.Morph {
         mOnChange.run();
     }
 
-    /** How far above the bar's slide a card along the bottom rests: over a bubble when it would cover one. */
-    public float lift(@Nullable View card) {
+    /** How far above the bar's slide a card at {@code x} (its translation) rests: over a bubble when it would cover one. */
+    private float lift(@Nullable View card, float x) {
         float lift = 0f;
         if (mOut && card != null) {
-            float left = card.getLeft() + card.getTranslationX();
+            float left = card.getLeft() + x;
             for (View fab : mFabs) {
                 Rect button = restRect(fab);
                 if (left < button.right && left + card.getWidth() > button.left) {
@@ -170,6 +170,11 @@ public final class NavFold implements NavHider.Morph {
             }
         }
         return lift;
+    }
+
+    /** Position over the bubble only when the existing card would overlap it. */
+    public float cardHomeY(@Nullable View card, float navY, float x) {
+        return navY - lift(card, x);
     }
 
     /** The bubbles a scroll down folds the bar into, as Settings > Customization says. */

@@ -24,6 +24,7 @@ import com.liskovsoft.smartyoutubetv2.common.utils.ClickbaitRemover;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.newtube.mobile.CardMenuMigration;
+import com.newtube.mobile.ui.common.AppFont;
 import com.newtube.mobile.ui.browse.HomeLayout;
 import com.newtube.mobile.ui.browse.NavTabs;
 import com.newtube.mobile.ui.common.AppIcon;
@@ -50,7 +51,7 @@ import java.util.function.Supplier;
  * (the 2026-10 audit); rows that only ever did something on a TV are not offered (their stored
  * values are left alone).
  */
-final class AppPages {
+public final class AppPages {
     private AppPages() {
     }
 
@@ -210,12 +211,12 @@ final class AppPages {
 
         // MEETUBE(font): every screen's text, MeeTube's and MeeTune's (AppFont; Android 8+).
         if (com.newtube.mobile.ui.common.AppFont.isSupported()) {
-            rows.add(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_font))
-                    .option(context.getString(R.string.mobile_theme_system), com.newtube.mobile.ui.common.AppFont.SYSTEM)
-                    .option("Google Sans", com.newtube.mobile.ui.common.AppFont.GOOGLE_SANS)
-                    .option("Minecraft", com.newtube.mobile.ui.common.AppFont.MINECRAFT)
-                    .option("Vazirmatn", com.newtube.mobile.ui.common.AppFont.VAZIRMATN)
-                    .option(context.getString(R.string.mobile_settings_font_file),
+            SettingsRow.Choice<String> fonts = SettingsRow.<String>choice(context.getString(R.string.mobile_settings_font))
+                    .option(AppFont.preview(context, AppFont.SYSTEM, context.getString(R.string.mobile_theme_system)), AppFont.SYSTEM);
+            for (int i = 0; i < com.newtube.mobile.ui.common.AppFont.IDS.length; i++) {
+                fonts.option(AppFont.preview(context, AppFont.IDS[i], AppFont.NAMES[i]), AppFont.IDS[i]);
+            }
+            rows.add(fonts.option(AppFont.preview(context, AppFont.CUSTOM, context.getString(R.string.mobile_settings_font_file)),
                             customFontHint(context), com.newtube.mobile.ui.common.AppFont.CUSTOM)
                     .bind(() -> com.newtube.mobile.ui.common.AppFont.current(context),
                             font -> com.newtube.mobile.ui.common.AppFont.set(context, font))
@@ -443,6 +444,9 @@ final class AppPages {
             IntConsumer lensFrostShown = navSlider(lensSection, context.getString(R.string.mobile_settings_nav_lens_frost),
                     0, NavStyle.LENS_FROST_MAX, NavStyle.lensFrost(context), "%d%%",
                     value -> { NavStyle.setLensFrost(context, value); preview.showLens(); });
+            IntConsumer lensClearShown = navSlider(lensSection, context.getString(R.string.mobile_settings_nav_lens_clear),
+                    0, NavStyle.CLEAR_MAX, NavStyle.lensClear(context), "%d%%",
+                    value -> { NavStyle.setLensClear(context, value); preview.showLens(); });
 
             for (int i = 0; i < pills.length; i++) {
                 int value = values[i];
@@ -456,6 +460,7 @@ final class AppPages {
                     lensZoomShown.accept(NavStyle.lensZoom(context));
                     lensRefractionShown.accept(NavStyle.lensRefraction(context));
                     lensFrostShown.accept(NavStyle.lensFrost(context));
+                    lensClearShown.accept(NavStyle.lensClear(context));
                 });
             }
             return root;
@@ -1111,6 +1116,14 @@ final class AppPages {
                 .bind(() -> com.newtube.mobile.ui.common.Glass.playerButtons(context),
                         style -> com.newtube.mobile.ui.common.Glass.setPlayerButtons(context, style))
                 .needsRestart(), 72, Tiles.BUTTONS_SEE_THROUGH, Tiles.FX_FROST));
+        // the speed, quality and audio track buttons by the seek bar: "1x" text pills or round icons
+        rows.add(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_player_pills_look))
+                .option(context.getString(R.string.mobile_settings_player_pills_text),
+                        context.getString(R.string.mobile_settings_player_pills_text_desc), false)
+                .option(context.getString(R.string.mobile_settings_player_pills_icons),
+                        context.getString(R.string.mobile_settings_player_pills_icons_desc), true)
+                .bind(() -> com.newtube.mobile.ui.playback.WatchLook.iconPills(context),
+                        icons -> com.newtube.mobile.ui.playback.WatchLook.setIconPills(context, icons)));
         // the order lists (#393) sit in ButtonsPreview, under the picture of their own tab
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_player_buttons_note)));
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_player_buttons), rows);
@@ -1203,6 +1216,9 @@ final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         MainUIData mainUIData = MainUIData.instance(context);
 
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_home_feed),
+                context.getString(R.string.mobile_settings_home_feed_summary),
+                () -> homeFeed(context), on -> setHomeFeed(context, on)));
         rows.add(SettingsRow.page(context.getString(R.string.mobile_settings_hidden),
                 () -> hiddenSummary(context), SettingsPages.FEEDS_HIDDEN).summary(() -> hiddenSummary(context))); // a count: stays in sight
 
@@ -1231,6 +1247,23 @@ final class AppPages {
                 }));
 
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_feeds), rows);
+    }
+
+    /** MEETUBE(issue #545): off, Home opens empty, with its chips. On by default. */
+    @SuppressWarnings("deprecation")
+    public static boolean homeFeed(Context context) {
+        return android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
+                .getBoolean("home_feed", true);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void setHomeFeed(Context context, boolean on) {
+        android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
+                .edit().putBoolean("home_feed", on).apply();
+        BrowsePresenter.setHomeFeedOff(!on);
+        if (BrowsePresenter.instance(context).isHomeSection()) {
+            BrowsePresenter.instance(context).refresh(false);
+        }
     }
 
     /** Which feeds exist, grouped the way the app shows them: bottom bar, You, Explore. */

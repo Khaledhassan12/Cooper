@@ -52,6 +52,8 @@
     <string name="mobile_settings_auto_quality">Auto download quality</string>
     <string name="mobile_settings_download_gallery">Show downloads in Gallery and Files</string>
     <string name="mobile_settings_download_gallery_summary">Off, new downloads stay inside OrviTube, hidden from your gallery and file managers</string>
+    <string name="mobile_settings_download_cover">Cover art in audio files</string>
+    <string name="mobile_settings_download_cover_summary">Songs and audio you download carry their cover, title and artist, so other music apps show them</string>
     <string name="mobile_settings_download_wifi">Download on Wi-Fi only</string>
     <string name="mobile_settings_download_wifi_summary">On mobile data, downloads wait and start once you are back on Wi-Fi</string>
     <string name="mobile_download_wifi_wait">Queued. It downloads once you are on Wi-Fi</string>
@@ -173,7 +175,7 @@
     <string name="mobile_settings_advanced_summary">Streaming, network and fixes</string>
     <string name="mobile_settings_about">About</string>
     <string name="mobile_settings_legal">Legal notices</string>
-    <string name="mobile_settings_legal_notice">OrviTube is a modified distribution of MeeTube. Original copyright notices and applicable open-source licenses remain in effect.</string>
+    <string name="mobile_settings_legal_notice">OrviTube is a modified distribution of OrviTube. Original copyright notices and applicable open-source licenses remain in effect.</string>
     <string name="mobile_settings_third_party_notices">Third-party notices</string>
     <string name="mobile_settings_coffee">Buy me a coffee</string>
     <string name="mobile_settings_coffee_summary">Support the original developer</string>
@@ -321,6 +323,9 @@
     <string name="mobile_settings_thumbnails_start">A frame from the start of the video</string>
     <string name="mobile_settings_thumbnails_middle">A frame from the middle of the video</string>
     <string name="mobile_settings_thumbnails_end">A frame from the end of the video</string>
+    <string name="mobile_settings_home_feed">Home feed</string>
+    <string name="mobile_settings_home_feed_summary">Off, Home opens with no videos. The chips on top still work</string>
+    <string name="mobile_empty_home_feed_off">The Home feed is off. Pick a chip above, or turn it back on in Settings &gt; Feeds.</string>
     <string name="mobile_settings_original_titles">Original titles</string>
     <string name="mobile_settings_original_titles_summary">Show titles in the language they were written in, not YouTube\'s translation</string>
     <string name="mobile_settings_channels_order">Order of Channels in You</string>
@@ -430,6 +435,11 @@
     <string name="mobile_settings_chip_style_pills">Chips</string>
     <string name="mobile_settings_chip_style_pills_desc">A separate glass pill for each chip</string>
     <string name="mobile_settings_player_buttons_look">Player button style</string>
+    <string name="mobile_settings_player_pills_look">Speed, quality and audio buttons</string>
+    <string name="mobile_settings_player_pills_text">Text</string>
+    <string name="mobile_settings_player_pills_text_desc">Small pills that show the value, like 1x, 1080p and EN</string>
+    <string name="mobile_settings_player_pills_icons">Round icons</string>
+    <string name="mobile_settings_player_pills_icons_desc">A glass circle with an icon for each, like the YouTube app</string>
     <string name="mobile_settings_player_buttons_see_through">See-through</string>
     <string name="mobile_settings_player_buttons_see_through_desc">A tinted glass disc behind each button over a video, a short and the mini player</string>
     <string name="mobile_settings_player_buttons_frosted">Frosted</string>
@@ -459,6 +469,7 @@
     <string name="mobile_settings_nav_lens_zoom">Lens zoom</string>
     <string name="mobile_settings_nav_lens_refraction">Lens refraction</string>
     <string name="mobile_settings_nav_lens_frost">Lens frost</string>
+    <string name="mobile_settings_nav_lens_clear">Lens transparency</string>
     <string name="mobile_settings_tab_motion_summary">A glass lens glides to the tab and the bar wiggles. Off on slower phones until you turn it on</string>
     <!-- MEETUBE(bar reset) -->
     <string name="mobile_settings_nav_reset">Reset navigation bar to default</string>
@@ -839,13 +850,19 @@
     <string name="mobile_settings_previews">Autoplay previews</string>
     <string name="mobile_settings_previews_summary">Video cards that play muted, and their quality</string>
     <string name="mobile_settings_preview_quality">Preview quality</string>
+    <string name="mobile_settings_preview_delay">Play previews after</string>
+    <string name="mobile_settings_preview_delay_now">Right away</string>
+    <plurals name="mobile_settings_preview_delay_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
     <string name="mobile_settings_preview_quality_480_desc">Default, light on data</string>
     <string name="mobile_settings_preview_quality_4k_desc">Sharpest, uses the most data and battery</string>
     <string name="mobile_settings_home_preview_continue">Continue from Home preview</string>
     <string name="mobile_settings_home_preview_continue_summary">A video you tap while its preview plays opens where the preview got to</string>
     <!-- MEETUBE(coffee): a small thank-you, wherever you are sipping. -->
     <string name="mobile_settings_coffee_title">Support Yashwanth ☕</string>
-    <string name="mobile_settings_coffee_subtitle">Donations go to Yashwanth, the original MeeTube developer. Where are you donating from?</string>
+    <string name="mobile_settings_coffee_subtitle">Donations go to Yashwanth, the original OrviTube developer. Where are you donating from?</string>
     <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
     <string name="mobile_settings_coffee_india">India</string>
     <string name="mobile_settings_coffee_india_summary">Pay over UPI · ₹</string>
@@ -862,7 +879,7 @@
 
     <!-- MEETUBE(tv install): the phone walks through an ADB install on the TV. -->
     <string name="mobile_settings_tv_title">Install on TV</string>
-    <string name="mobile_settings_tv_summary">Put MeeTube TV on your Android TV from this phone</string>
+    <string name="mobile_settings_tv_summary">Put OrviTube TV on your Android TV from this phone</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
     <string name="mobile_settings_tv_fire">Fire TV</string>
     <string name="mobile_settings_tv_step_one">1</string>
@@ -885,19 +902,19 @@
     <string name="mobile_settings_tv_ip_hint" translatable="false">192.168.1.20</string>
     <string name="mobile_settings_tv_ip_invalid">Enter the TV’s IPv4 address, like %1$s</string>
     <string name="mobile_settings_tv_install">Install</string>
-    <string name="mobile_settings_tv_install_button">Install MeeTube TV</string>
+    <string name="mobile_settings_tv_install_button">Install OrviTube TV</string>
     <string name="mobile_settings_tv_connecting">Connecting to %1$s…  Look at your TV and choose Allow (tick Always allow).</string>
-    <string name="mobile_settings_tv_finding_release">Finding the latest MeeTube TV…</string>
-    <string name="mobile_settings_tv_downloading">Downloading MeeTube TV %1$s… %2$s%%</string>
-    <string name="mobile_settings_tv_downloading_unknown">Downloading MeeTube TV %1$s…</string>
+    <string name="mobile_settings_tv_finding_release">Finding the latest OrviTube TV…</string>
+    <string name="mobile_settings_tv_downloading">Downloading OrviTube TV %1$s… %2$s%%</string>
+    <string name="mobile_settings_tv_downloading_unknown">Downloading OrviTube TV %1$s…</string>
     <string name="mobile_settings_tv_installing">Installing on your TV…</string>
-    <string name="mobile_settings_tv_done">Done! MeeTube TV is open on your TV 🎉</string>
+    <string name="mobile_settings_tv_done">Done! OrviTube TV is open on your TV 🎉</string>
     <string name="mobile_settings_tv_unreachable">Couldn’t reach the TV. Is debugging on (step 2) and the IP right?</string>
     <string name="mobile_settings_tv_auth_failed">The TV didn’t allow this phone. Try again and choose Allow on the TV.</string>
-    <string name="mobile_settings_tv_download_failed">Couldn’t download MeeTube TV. Check your internet.</string>
+    <string name="mobile_settings_tv_download_failed">Couldn’t download OrviTube TV. Check your internet.</string>
     <string name="mobile_settings_tv_install_failed">The TV refused the install: %1$s</string>
     <string name="mobile_settings_tv_unknown_error">Unknown error</string>
-    <string name="mobile_settings_tv_launch_failed">MeeTube TV is installed. Open it from your TV’s apps.</string>
+    <string name="mobile_settings_tv_launch_failed">OrviTube TV is installed. Open it from your TV’s apps.</string>
     <string name="mobile_settings_tv_busy">An install is already running. Give it a moment.</string>
     <string name="mobile_settings_tv_permission">Allow local network access to find and connect to your TV.</string>
     <string name="mobile_settings_tv_footer">You can turn debugging off on the TV afterwards.</string>
@@ -909,6 +926,9 @@
     <string name="mobile_settings_seek_line_summary">The thin played line on the video edge while the controls are hidden, in portrait</string>
     <string name="mobile_settings_progress_color">Accent colour palette</string>
     <string name="mobile_settings_progress_color_player">Player progress line</string>
+    <string name="mobile_settings_progress_color_mini">Mini player progress line</string>
+    <string name="mobile_settings_progress_color_preview">Preview cards progress line</string>
+    <string name="mobile_settings_progress_color_match_player">Match player</string>
     <string name="mobile_settings_progress_color_shorts">Shorts progress line</string>
     <string name="mobile_settings_progress_color_default">Default</string>
     <string name="mobile_settings_accent">Accent</string>

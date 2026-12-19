@@ -558,14 +558,14 @@
         <item quantity="other">%d dnia zapisanego na tym telefonie</item>
     </plurals>
     <string name="mobile_about_tv_badge">NOWOŚĆ</string>
-    <string name="mobile_about_tv_title">MeeTube TV już jest 📺</string>
+    <string name="mobile_about_tv_title">OrviTube TV już jest 📺</string>
     <string name="mobile_about_tv_text">Wszystko, co tu lubisz, teraz na dużym ekranie. Szklany pasek boczny, Shorts świecące we własnych kartach i logowanie kodem. Kanapa czeka.</string>
     <string name="mobile_about_tv_button">Zainstaluj na moim telewizorze</string>
     <string name="mobile_about_tv_repo">⭐ Daj gwiazdkę na GitHubie albo pobierz APK samodzielnie</string>
-    <string name="mobile_about_tv_shot">Strona główna MeeTube TV na telewizorze</string>
+    <string name="mobile_about_tv_shot">Strona główna OrviTube TV na telewizorze</string>
     <string name="mobile_about_reporters">Zgłaszający problemy</string>
     <string name="mobile_about_reporters_summary">Dziękujemy wszystkim zgłaszającym problemy</string>
-    <string name="mobile_about_reporters_note">Dziękujemy każdemu, kto zgłosił problem. Każde zgłoszenie i pomysł uczyniły MeeTube lepszym.</string>
+    <string name="mobile_about_reporters_note">Dziękujemy każdemu, kto zgłosił problem. Każde zgłoszenie i pomysł uczyniły OrviTube lepszym.</string>
     <string name="mobile_about_reporters_loading">Wczytywanie z GitHuba…</string>
     <string name="mobile_about_reporters_failed">Nie udało się wczytać listy z GitHuba. Sprawdź połączenie i otwórz tę stronę ponownie.</string>
     <plurals name="mobile_about_reporters_count">
@@ -575,7 +575,7 @@
         <item quantity="other">%d zgłoszenia</item>
     </plurals>
     <string name="mobile_about_contributors">Współtwórcy</string>
-    <string name="mobile_about_contributors_summary">Kto pomógł zbudować MeeTube i co zrobił</string>
+    <string name="mobile_about_contributors_summary">Kto pomógł zbudować OrviTube i co zrobił</string>
     <string name="mobile_about_contributors_code">Kod i tłumaczenia</string>
     <string name="mobile_about_contributors_built_on">Oparte na</string>
     <string name="mobile_about_credit_zh_tw">Tłumaczenie na chiński tradycyjny (#14)</string>
@@ -637,6 +637,7 @@
     <string name="mobile_channel_search_hint">Szukaj na tym kanale</string>
     <string name="mobile_channel_search_close">Zamknij wyszukiwanie</string>
     <string name="mobile_frost_off_toast">Matowe przyciski nie mogą rozmyć tego filmu, więc są dla niego przezroczyste</string>
+    <string name="mobile_frost_off_hdr_toast">Matowe przyciski nie mogą rozmywać filmów HDR, więc przy tym są przezroczyste</string>
     <string name="unpin_playlist">Usuń z zapisanych playlist</string>
     <string name="mobile_you_pinned_channels">Przypięte kanały</string>
     <string name="mobile_you_saved_playlists">Zapisane playlisty</string>

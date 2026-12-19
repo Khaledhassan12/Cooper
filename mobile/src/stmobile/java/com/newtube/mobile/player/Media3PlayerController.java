@@ -155,6 +155,8 @@ public class Media3PlayerController implements Player.Listener {
      */
     private float mUserVolume = 1f;
     private float mLoudnessGain = 1f;
+    /** MEETUBE(voice-over): the original sound's level under a Yandex voice translation (1 = untouched). */
+    private float mOriginalGain = 1f;
     /** MEETUNE(crossfade): 0..1 over the user's volume while a song fades in; 1 otherwise. */
     private float mFadeGain = 1f;
     /** The crossfade drives {@link #mFadeGain} (it set it below 1): song-change fades stay out of its way. */
@@ -453,6 +455,12 @@ public class Media3PlayerController implements Player.Listener {
         }));
     }
 
+    /** MEETUBE(shorts peek): the main player's track settings (quality preset, viewport), or null before it is built. */
+    @Nullable
+    public DefaultTrackSelector.Parameters trackParameters() {
+        return mTrackSelector != null ? mTrackSelector.getParameters() : null;
+    }
+
     /**
      * MEETUBE(shorts peek): a fresh DASH source for {@code formatInfo}, built on the prebuild
      * executor like {@link #prebuildNextSource}, handed to {@code onMain} on main (null when SABR
@@ -546,6 +554,11 @@ public class Media3PlayerController implements Player.Listener {
 
     public void openUrlList(List<String> urlList) {
         mReadinessAnswer = null;
+        if (urlList != null && urlList.size() == 1 && com.newtube.mobile.downloads.PartialPlay.is(urlList.get(0))) {
+            // MEETUBE(issue #619): what an unfinished download already has
+            openMediaSource(com.newtube.mobile.downloads.PartialPlay.source(mContext, urlList.get(0)), "progressive");
+            return;
+        }
         // MEETUBE(subtitles): a downloaded video's saved track rides along, shown from the start.
         java.io.File subtitle = urlList != null && urlList.size() == 1 && !urlList.get(0).startsWith("http")
                 ? com.newtube.mobile.downloads.DownloadSubtitles.find(mContext, getVideoId()) : null;
@@ -1491,7 +1504,30 @@ public class Media3PlayerController implements Player.Listener {
     public static void applyHdrSetting(android.content.Context context) {
         com.liskovsoft.youtubeapi.formatbuilders.mpdbuilder.YouTubeMPDBuilder.setHdrEnabled(
                 com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData.instance(context).isHdrEnabled()
-                        && isHdrDisplay(context));    }
+                        && isHdrDisplay(context));
+    }
+
+    /**
+     * MEETUBE(issue #618): a TV box's screen is HDR only while its TV is on and in an HDR mode, so one check at
+     * start left HDR out for the whole run when the app started before the TV. Checked again on every display change.
+     */
+    public static void watchHdrDisplay(android.content.Context context) {
+        applyHdrSetting(context);
+        android.hardware.display.DisplayManager displays = (android.hardware.display.DisplayManager)
+                context.getSystemService(android.content.Context.DISPLAY_SERVICE);
+        if (displays == null) {
+            return;
+        }
+        displays.registerDisplayListener(new android.hardware.display.DisplayManager.DisplayListener() {
+            @Override public void onDisplayAdded(int displayId) {}
+            @Override public void onDisplayRemoved(int displayId) {}
+            @Override public void onDisplayChanged(int displayId) {
+                if (displayId == android.view.Display.DEFAULT_DISPLAY) {
+                    applyHdrSetting(context);
+                }
+            }
+        }, new android.os.Handler(android.os.Looper.getMainLooper()));
+    }
 
     public static boolean isHdrDisplay(android.content.Context context) {
         android.hardware.display.DisplayManager displays = (android.hardware.display.DisplayManager)
@@ -1689,7 +1725,18 @@ public class Media3PlayerController implements Player.Listener {
      * then this - at 200% the first half of a fade only takes the boost down.
      */
     private float playerVolume() {
-        return Math.min(mUserVolume * mFadeGain, 1f) * mLoudnessGain;
+        return Math.min(mUserVolume * mFadeGain, 1f) * mLoudnessGain * mOriginalGain;
+    }
+
+    /** MEETUBE(voice-over): turns the original sound down under the translated voice; 1 restores it. */
+    public void setOriginalGain(float gain) {
+        gain = Math.max(0f, Math.min(1f, gain));
+        if (gain != mOriginalGain) {
+            mOriginalGain = gain;
+            if (mPlayer != null) {
+                mPlayer.setVolume(playerVolume());
+            }
+        }
     }
 
     /** MEETUNE(crossfade): the player itself, for the position and speed a crossfade follows. */

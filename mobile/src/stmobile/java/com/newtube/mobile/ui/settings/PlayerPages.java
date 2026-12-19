@@ -93,6 +93,16 @@ public final class PlayerPages {
                         com.newtube.mobile.ui.browse.HomePreview.ALWAYS)
                 .bind(() -> com.newtube.mobile.ui.browse.HomePreview.feedMode(context),
                         mode -> com.newtube.mobile.ui.browse.HomePreview.setFeedMode(context, mode)));
+        // How long a card waits, once the feed stops, before its preview plays.
+        SettingsRow.Choice<Integer> delay = SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_preview_delay))
+                .option(context.getString(R.string.mobile_settings_preview_delay_now),
+                        com.newtube.mobile.ui.browse.HomePreview.SETTLE_MS);
+        for (int seconds : new int[] {1, 2, 3, 5}) {
+            delay.option(context.getResources().getQuantityString(R.plurals.mobile_settings_preview_delay_seconds, seconds, seconds),
+                    seconds * 1000);
+        }
+        rows.add(delay.bind(() -> com.newtube.mobile.ui.browse.HomePreview.delayMs(context),
+                ms -> com.newtube.mobile.ui.browse.HomePreview.setDelayMs(context, ms)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_home_preview_continue),
                 context.getString(R.string.mobile_settings_home_preview_continue_summary),
                 () -> com.newtube.mobile.ui.browse.HomePreview.continues(context),
@@ -198,7 +208,7 @@ public final class PlayerPages {
                 .option("720p", context.getString(R.string.mobile_settings_seek_preview_quality_default), 720)
                 .option("1080p", 1080)
                 .option(context.getString(R.string.mobile_settings_seek_preview_quality_same), 0)
-                .bind(() -> seekPreviewQuality(context), height -> setSeekPreviewQuality(context, height)));
+                .bind(() -> seekPreviewQuality(context, false), height -> setSeekPreviewQuality(context, false, height)));
 
         // MEETUBE(issue #499): PiP and Background play, for videos and for Shorts each.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_videos)));
@@ -217,6 +227,8 @@ public final class PlayerPages {
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_shorts_background),
                 context.getString(R.string.mobile_settings_shorts_background_summary),
                 () -> shortsBackground(context), on -> setShortsBackground(context, on)));
+
+        rows.add(seekPreviewRow(context, true));
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_resume)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_resume_short),
@@ -461,18 +473,33 @@ public final class PlayerPages {
     }
 
     private static final String KEY_SEEK_PREVIEW_QUALITY = "seek_preview_quality";
+    private static final String KEY_SEEK_PREVIEW_QUALITY_SHORTS = "seek_preview_quality_shorts";
 
-    /** MEETUBE(issue #491): the drag's frames load at this height (0 = the video's own quality). 720p by default. */
+    /**
+     * MEETUBE(issue #491): the drag's frames load at this height (0 = the video's own quality). 720p
+     * by default; Shorts have their own, the Short's quality: most of it is loaded already.
+     */
     @SuppressWarnings("deprecation")
-    public static int seekPreviewQuality(Context context) {
+    public static int seekPreviewQuality(Context context, boolean shorts) {
         return android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
-                .getInt(KEY_SEEK_PREVIEW_QUALITY, 720);
+                .getInt(shorts ? KEY_SEEK_PREVIEW_QUALITY_SHORTS : KEY_SEEK_PREVIEW_QUALITY, shorts ? 0 : 720);
     }
 
     @SuppressWarnings("deprecation")
-    private static void setSeekPreviewQuality(Context context, int height) {
+    private static void setSeekPreviewQuality(Context context, boolean shorts, int height) {
         android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
-                .edit().putInt(KEY_SEEK_PREVIEW_QUALITY, height).apply();
+                .edit().putInt(shorts ? KEY_SEEK_PREVIEW_QUALITY_SHORTS : KEY_SEEK_PREVIEW_QUALITY, height).apply();
+    }
+
+    private static SettingsRow seekPreviewRow(Context context, boolean shorts) {
+        String usual = context.getString(R.string.mobile_settings_seek_preview_quality_default);
+        return SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_seek_preview_quality))
+                .option("360p", 360)
+                .option("480p", 480)
+                .option("720p", shorts ? null : usual, 720)
+                .option("1080p", 1080)
+                .option(context.getString(R.string.mobile_settings_seek_preview_quality_same), shorts ? usual : null, 0)
+                .bind(() -> seekPreviewQuality(context, shorts), height -> setSeekPreviewQuality(context, shorts, height));
     }
 
     private static final String KEY_FORMAT_INFO = "quality_format_info";

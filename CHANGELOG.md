@@ -7,6 +7,18 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.8
+
+### Playback and Shorts
+- Optional voice translation through Yandex (disabled by default), audio-track controls, pitch adjustment, volume improvements and software video decoder fallback.
+- Improved Shorts paging, seek previews, thumbnails, and back navigation; refined mini-player positioning without replacing the existing styles.
+
+### Feeds, downloads and customization
+- Local channel subscriptions, notification counter, configurable Home feed, partial download playback, download persistence, metadata and cover art.
+- Additional fonts, transparency and progress color options, plus tablet and older Android improvements.
+
+Preserves existing OrviTube branding, Hype, OrviTune, application ID and signed update identity. Adapted GPL-3.0 upstream improvements from MeeTube 3.8.2; upstream attribution and notices retained.
+
 ## 4.0.7
 
 ### Battery & playback

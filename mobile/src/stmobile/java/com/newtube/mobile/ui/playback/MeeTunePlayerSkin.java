@@ -353,7 +353,10 @@ public final class MeeTunePlayerSkin {
             mQueueClose.setTranslationY(below);
             padPageTop();
         });
-        mControlsColumn.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> padPage());
+        mControlsColumn.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            padPage();
+            fitLandColumn();
+        });
         mButtonRow = (View) mRoot.findViewById(R.id.meetune_player_queue).getParent().getParent().getParent();
         mRoot.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             applyLand();
@@ -1557,6 +1560,21 @@ public final class MeeTunePlayerSkin {
         padPage();
     }
 
+    /**
+     * Issue #610: on a short landscape screen (or a big display size) the column was taller than the
+     * screen and its bottom row, the tools, sat off it. It shrinks to fit instead, around its middle.
+     */
+    private void fitLandColumn() {
+        int height = mControlsColumn.getHeight();
+        Insets bars = bars();
+        int room = mRoot.getHeight() - bars.top - bars.bottom;
+        float scale = mLand && height > room && room > 0 ? (float) room / height : 1f;
+        mControlsColumn.setPivotX(mControlsColumn.getWidth() / 2f);
+        mControlsColumn.setPivotY(height / 2f);
+        mControlsColumn.setScaleX(scale);
+        mControlsColumn.setScaleY(scale);
+    }
+
     private static void sizeView(View view, int size) {
         ViewGroup.LayoutParams params = view.getLayoutParams();
         params.width = size;
@@ -2005,6 +2023,7 @@ public final class MeeTunePlayerSkin {
         mInBreak = false;
         mWordLyrics = MeeTune.wordLyrics(context);
         mLyricsFont = MeeTune.lyricsFont(context);
+        mLine.setTypeface(MeeTune.lyricsTypeface(context)); // the sung line over the bar too (issue #614)
         mLyricsMotion = MeeTune.lyricsMotion(context);
         mRomanized = MeeTune.romanizedLyrics(context);
         if (mLyrics == null || mLyrics.lines.isEmpty()) {
@@ -2202,6 +2221,7 @@ public final class MeeTunePlayerSkin {
         if (font == mLyricsFont) return;
         mLyricsFont = font;
         android.graphics.Typeface face = MeeTune.lyricsTypeface(context);
+        mLine.setTypeface(face);
         int lines = mLyrics != null ? mLyrics.lines.size() : 0; // not the source line under them
         for (int i = 0; i < Math.min(lines, mLyricLines.getChildCount()); i++) ((TextView) mLyricLines.getChildAt(i)).setTypeface(face);
     }

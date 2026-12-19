@@ -28,6 +28,10 @@ jobs:
         env:
           ORVITUBE_SIGNING_BUNDLE: ${{ secrets.ORVITUBE_SIGNING_BUNDLE }}
         run: bash .github/scripts/signing.sh
+      - name: Test upstream regressions
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'com.newtube.mobile.PhoneSubsTest' --tests 'com.newtube.mobile.downloads.PartialPlayTest' --tests 'com.newtube.mobile.notify.NotifyHistoryTest' --tests 'com.newtube.mobile.ui.playback.CoveringScreensTest' --tests 'com.newtube.mobile.ui.playback.MiniCardSwipeTest' --tests 'com.newtube.mobile.ui.playback.SlowReportTest'
       - name: Build and verify APKs
         id: apk
         run: |

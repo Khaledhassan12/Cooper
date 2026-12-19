@@ -228,7 +228,7 @@ public class MobileMainApplication extends MainApplication {
         // Keep ALL existing TV init: Conscrypt, GlobalPreferences, multidex, the
         // global exception handler and every other View->Activity mapping.
         super.onCreate();
-        com.newtube.mobile.player.Media3PlayerController.applyHdrSetting(this); // MEETUBE(issue #35)
+        com.newtube.mobile.player.Media3PlayerController.watchHdrDisplay(this); // MEETUBE(issues #35, #618)
         // MEETUBE(glass): which screen a sheet in its own activity frosts.
         com.newtube.mobile.ui.common.SheetGlass.track(this, com.newtube.mobile.ui.dialog.MobileAppDialogActivity.class);
         com.newtube.mobile.ui.common.SheetGlass.liveOver(com.newtube.mobile.ui.playback.MobilePlaybackActivity.class);
@@ -244,6 +244,8 @@ public class MobileMainApplication extends MainApplication {
         // Counts our started screens from the first one on, so a PiP the user opened from the
         // player menu is not "restored" by Home gaining focus under it (SystemPipBridge).
         SystemPipBridge.install(this);
+        com.newtube.mobile.ui.playback.CoveringScreens.install(this); // MEETUBE(issue #591)
+        com.newtube.mobile.ui.playback.TaskRootFix.install();
         // A card tap on the video already playing in PiP or the mini player expands that player
         // instead of opening (and re-preparing) the same video again.
         com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.VideoActionPresenter.setPlayingReturn(
@@ -768,6 +770,7 @@ public class MobileMainApplication extends MainApplication {
         // Issue #470: channels open with YouTube's tabs when Settings > Feeds asks for them.
         com.liskovsoft.youtubeapi.browse.v2.BrowseServiceGates.setYouTubeChannelTabs(
                 com.newtube.mobile.ui.settings.PlayerPages.youTubeChannelTabs(this));
+        com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter.setHomeFeedOff(!com.newtube.mobile.ui.settings.AppPages.homeFeed(this)); // issue #545
 
         // SEARCH HISTORY (mobile-only): a typed query the suggest endpoint has nothing for used to
         // list the user's WHOLE search history as its suggestions; now only the past searches that

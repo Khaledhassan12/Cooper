@@ -50,6 +50,7 @@ public final class NavStyle {
     private static final String KEY_LENS_ZOOM = "nav_lens_zoom";
     private static final String KEY_LENS_REFRACTION = "nav_lens_refraction";
     private static final String KEY_LENS_FROST = "nav_lens_frost";
+    private static final String KEY_LENS_CLEAR = "nav_lens_clear";
     public static final int CLEAR_MAX = 100;
     public static final int BLUR_MAX = 24;
     public static final int LENS_SIZE_MIN = 90;
@@ -98,7 +99,7 @@ public final class NavStyle {
                 .remove("tab_switch_motion"); // NavLens's key, same file
         for (int style : new int[] {MEETUBE, GLASSY, JELLY}) { // the lens is kept per style
             edit.remove(KEY_LENS_SIZE + "_" + style).remove(KEY_LENS_REFRACTION + "_" + style)
-                    .remove(KEY_LENS_FROST + "_" + style)
+                    .remove(KEY_LENS_FROST + "_" + style).remove(KEY_LENS_CLEAR + "_" + style)
                     .putInt(KEY_LENS_ZOOM + "_" + style, LENS_ZOOM_MIN); // 100%: no zoom in the lens
         }
         edit.apply();
@@ -200,6 +201,15 @@ public final class NavStyle {
 
     public static void setLensFrost(Context context, int percent) {
         setLensValue(context, KEY_LENS_FROST, percent);
+    }
+
+    /** How see-through the bar's own frost is inside the lens: 0 as the bar, 100 the page alone. */
+    public static int lensClear(Context context) {
+        return lensValue(context, KEY_LENS_CLEAR, 0, CLEAR_MAX, 0);
+    }
+
+    public static void setLensClear(Context context, int percent) {
+        setLensValue(context, KEY_LENS_CLEAR, percent);
     }
 
     /** The bar's frost colour for a style, over the layout's own ({@code base}), with that style's transparency. */

@@ -49,6 +49,7 @@
     <string name="mobile_you_watch_later">Daha sonra izle</string>
     <string name="mobile_you_liked_videos">Beğendiğim videolar</string>
     <string name="mobile_speed_more">Diğer hızlar</string>
+    <string name="mobile_frost_off_hdr_toast">HDR videolarda düğmelerin arkasına bulanıklık uygulanamıyor, bu yüzden şeffaf görünecekler</string>
 
     <string name="mobile_settings_experimental">Deneysel</string>
     <string name="mobile_settings_gestures">Hareketler</string>
@@ -100,15 +101,15 @@
     </plurals>
 
     <string name="mobile_about_tv_badge">YENİ</string>
-    <string name="mobile_about_tv_title">MeeTube TV karşınızda 📺</string>
+    <string name="mobile_about_tv_title">OrviTube TV karşınızda 📺</string>
     <string name="mobile_about_tv_text">OrviTube’da sevdiğiniz her şey artık büyük ekranda. Cam görünümlü yan menü, kendi kartlarında ışıldayan Shorts videoları ve kodla oturum açma. Koltuğunuza kurulun!</string>
     <string name="mobile_about_tv_button">TV’me yükle</string>
     <string name="mobile_about_tv_repo">⭐ GitHub’da yıldız verin veya APK dosyasını kendiniz indirin</string>
-    <string name="mobile_about_tv_shot">Televizyonda MeeTube TV ana sayfası</string>
+    <string name="mobile_about_tv_shot">Televizyonda OrviTube TV ana sayfası</string>
 
     <string name="mobile_about_reporters">Sorun bildirenler</string>
     <string name="mobile_about_reporters_summary">Sorun bildiren herkese teşekkürler</string>
-    <string name="mobile_about_reporters_note">Sorun bildiren herkese teşekkür ederiz. Her bildirim ve fikir MeeTube’u daha iyi hâle getirdi.</string>
+    <string name="mobile_about_reporters_note">Sorun bildiren herkese teşekkür ederiz. Her bildirim ve fikir OrviTube’u daha iyi hâle getirdi.</string>
     <string name="mobile_about_reporters_loading">GitHub’dan yükleniyor…</string>
     <string name="mobile_about_reporters_failed">Liste GitHub’dan yüklenemedi. Bağlantınızı kontrol edip bu sayfayı yeniden açın.</string>
     <plurals name="mobile_about_reporters_count">
@@ -116,7 +117,7 @@
         <item quantity="other">%d bildirim</item>
     </plurals>
     <string name="mobile_about_contributors">Katkıda bulunanlar</string>
-    <string name="mobile_about_contributors_summary">MeeTube’un geliştirilmesine kimler nasıl katkıda bulundu?</string>
+    <string name="mobile_about_contributors_summary">OrviTube’un geliştirilmesine kimler nasıl katkıda bulundu?</string>
     <string name="mobile_about_contributors_code">Kod ve çeviriler</string>
     <string name="mobile_about_contributors_built_on">Kullanılan projeler</string>
     <string name="mobile_about_credit_zh_tw">Geleneksel Çince çevirisi (#14)</string>

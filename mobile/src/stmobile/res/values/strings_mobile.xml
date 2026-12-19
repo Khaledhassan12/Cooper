@@ -18,6 +18,31 @@
     <string name="mobile_player_quality">Quality</string>
     <!-- Gear-sheet row and sheet title for choosing the audio language (dubbed videos only). -->
     <string name="mobile_player_audio_track">Audio track</string>
+    <!-- MEETUBE(voice-over): Yandex voice translation (VoiceOver) -->
+    <string name="mobile_player_voice">Voice translation</string>
+    <string name="mobile_voice_translate">Translate the voice</string>
+    <string name="mobile_voice_stop">Stop the translation</string>
+    <string name="mobile_voice_from">Video language</string>
+    <string name="mobile_voice_to">Translate to</string>
+    <string name="mobile_voice_language_auto">Detect automatically</string>
+    <string name="mobile_voice_language_auto_found">Detect automatically (%1$s)</string>
+    <string name="mobile_voice_volume">Translation volume</string>
+    <string name="mobile_voice_original_volume">Original volume</string>
+    <string name="mobile_voice_note">Voices by Yandex. OrviTube talks to the same service the Yandex Browser uses (through the open source vot.js), so it can stop working if Yandex changes it. The video\'s address and sound go to Yandex.</string>
+    <string name="mobile_voice_status_off">Off</string>
+    <string name="mobile_voice_status_asking">Asking Yandex…</string>
+    <string name="mobile_voice_status_sending">Sending the video\'s sound to Yandex, %1$d%%</string>
+    <string name="mobile_voice_status_translating">Translating. This takes a few minutes for a new video</string>
+    <string name="mobile_voice_status_translating_eta">Translating, about %1$d min left</string>
+    <string name="mobile_voice_status_playing">Playing the translation</string>
+    <string name="mobile_voice_status_part">Playing the first part, translating the rest</string>
+    <string name="mobile_voice_error_generic">The translation stopped</string>
+    <string name="mobile_voice_error_live">Live streams can\'t be translated</string>
+    <string name="mobile_voice_error_same">The video is already in %1$s. Pick another language</string>
+    <string name="mobile_voice_error_account">Yandex wants a signed in account for this video</string>
+    <string name="mobile_voice_error_refused">Yandex couldn\'t translate this video</string>
+    <string name="mobile_voice_error_slow">Yandex is taking too long. Try again later</string>
+    <string name="mobile_voice_error_network">Couldn\'t reach Yandex. Tap Translate to try again</string>
     <string name="mobile_player_subtitles">Subtitles</string>
     <string name="mobile_player_speed">Playback speed</string>
     <!-- MEETUBE(sleep-timer): gear-sheet row + sheet title, and its states. -->
@@ -372,9 +397,11 @@
 
     <!-- Speed sheet (sheet_mobile_speed / showSpeedSheet) -->
     <string name="mobile_speed_normal">Normal</string>
+    <string name="mobile_player_pitch">Pitch</string>
     <string name="mobile_speed_more">More speeds</string>
     <string name="mobile_speed_toast">Playback speed: %1$s</string>
     <string name="mobile_frost_off_toast">Frosted buttons can\'t blur this video, so they\'re see-through for it</string>
+    <string name="mobile_frost_off_hdr_toast">Frosted buttons can\'t blur HDR videos, so they\'re see-through for this one</string>
     <string name="mobile_signin_title">Sign in</string>
     <string name="mobile_signin_lead">Connect your Google account to get your subscriptions, playlists and history.</string>
     <string name="mobile_signin_step1_title">Tap \u201cContinue with Google\u201d</string>
@@ -414,7 +441,7 @@
     <string name="mobile_empty_signin_section">Sign in to see your %1$s</string>
     <string name="mobile_empty_signin_generic">Sign in to see this content</string>
     <!-- Per-section wording (SignInCopy) - "Sign in to see your %1$s" read "your My videos". -->
-    <string name="mobile_empty_signin_subscriptions">Sign in to see your subscriptions</string>
+    <string name="mobile_empty_signin_subscriptions">Subscribe to a channel to see its videos here, or sign in to see your account\'s subscriptions</string>
     <string name="mobile_empty_signin_channels">Sign in to see the channels you follow</string>
     <string name="mobile_empty_signin_playlists">Sign in to see your playlists</string>
     <string name="mobile_empty_signin_my_videos">Sign in to see your videos</string>
@@ -639,6 +666,7 @@
     <string name="mobile_download_cancel">Cancel download</string>
     <string name="mobile_download_delete">Delete download</string>
     <string name="mobile_download_delete_all">Delete all downloads</string>
+    <string name="mobile_download_play_part">Play downloaded part</string>
     <string name="mobile_download_delete_all_title">Delete all downloads (%1$d)?</string>
     <string name="mobile_download_delete_all_body">The video files are deleted from this device. This can\'t be undone.</string>
     <string name="mobile_download_delete_all_button">Delete all</string>
@@ -713,6 +741,7 @@
         <item quantity="other">%d new videos today</item>
     </plurals>
     <!-- MEETUBE(issue #239): the bell beside Subscribed on a channel page -->
+    <string name="mobile_subs_on_phone">On phone</string>
     <string name="mobile_channel_bell">Notifications for this channel</string>
     <string name="mobile_channel_bell_on">Notifications on for this channel</string>
     <string name="mobile_channel_bell_off">Notifications off for this channel</string>
@@ -764,7 +793,7 @@
     <string name="mobile_report_copy">Copy</string>
     <string name="mobile_report_copied">Report copied</string>
     <string name="mobile_report_no_browser">No browser to open GitHub</string>
-    <string name="mobile_about_creator">Original MeeTube creator</string>
+    <string name="mobile_about_creator">Original OrviTube creator</string>
     <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> orvitube --thank-you<br><font color="#E6EDF3">&#160;&#160;ads: 0 | sponsors: skipped</font><br><font color="#8B949E">// built at 3am on pure caffeine<br>// refill? totally optional :)</font>]]></string>
     <string name="mobile_about_coffee_cta" translatable="false">sudo brew coffee</string>
     <string name="mobile_stats_today">Today</string>
@@ -786,15 +815,15 @@
         <item quantity="other">%d days kept on this phone</item>
     </plurals>
     <string name="mobile_about_tv_badge">NEW</string>
-    <string name="mobile_about_tv_title">MeeTube TV is here 📺</string>
+    <string name="mobile_about_tv_title">OrviTube TV is here 📺</string>
     <string name="mobile_about_tv_text">Everything you love here, now on the big screen. A glass sidebar, Shorts that glow in their own cards, and sign in with a code. Your couch is calling.</string>
     <string name="mobile_about_tv_button">Install on my TV</string>
     <string name="mobile_about_tv_repo">⭐ Star it on GitHub, or download the APK yourself</string>
     <string name="mobile_about_tv_repo_url" translatable="false">github.com/yashoncode/meetube-tv</string>
-    <string name="mobile_about_tv_shot">MeeTube TV’s Home on a TV</string>
+    <string name="mobile_about_tv_shot">OrviTube TV’s Home on a TV</string>
     <string name="mobile_about_reporters">Issue reporters</string>
     <string name="mobile_about_reporters_summary">Thanks to all issue reporters</string>
-    <string name="mobile_about_reporters_note">Thank you to everyone who opened an issue. Every report and idea made MeeTube better.</string>
+    <string name="mobile_about_reporters_note">Thank you to everyone who opened an issue. Every report and idea made OrviTube better.</string>
     <string name="mobile_about_reporters_loading">Loading from GitHub…</string>
     <string name="mobile_about_reporters_failed">Couldn\'t load the list from GitHub. Check your connection and open this page again.</string>
     <plurals name="mobile_about_reporters_count">
@@ -802,7 +831,7 @@
         <item quantity="other">%d issues</item>
     </plurals>
     <string name="mobile_about_contributors">Contributors</string>
-    <string name="mobile_about_contributors_summary">Who helped build MeeTube, and what they did</string>
+    <string name="mobile_about_contributors_summary">Who helped build OrviTube, and what they did</string>
     <string name="mobile_about_contributors_code">Code and translations</string>
     <string name="mobile_about_contributors_built_on">Built on</string>
     <string name="mobile_about_credit_zh_tw">Traditional Chinese translation (#14)</string>
@@ -940,4 +969,5 @@
     <string name="mobile_notifications_history_deleted">Removed from history</string>
     <string name="mobile_mini_needs_keep_activities">The mini player needs Don\'t keep activities turned off in Developer options</string>
     <string name="mobile_feed_new_uploads">%1$d new uploads in the loaded feed</string>
+    <string name="mobile_search_no_voice">No voice input app on this phone. Install Google or another voice typing app to search by voice.</string>
 </resources>

@@ -62,7 +62,7 @@ jobs:
           chmod +x gradlew
           python3 tools/test_auto_update_policy.py
           bash tools/test_home_keyword_rules.sh
-          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'com.newtube.mobile.ui.playback.LastwaveTest' --tests 'com.newtube.mobile.ui.playback.LyricsLayoutTest' --tests 'com.newtube.mobile.ui.playback.RomanizerTest'
+          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'com.newtube.mobile.ui.playback.LastwaveTest' --tests 'com.newtube.mobile.ui.playback.LyricsLayoutTest' --tests 'com.newtube.mobile.ui.playback.RomanizerTest' --tests 'com.newtube.mobile.PhoneSubsTest' --tests 'com.newtube.mobile.downloads.PartialPlayTest' --tests 'com.newtube.mobile.notify.NotifyHistoryTest' --tests 'com.newtube.mobile.ui.playback.CoveringScreensTest' --tests 'com.newtube.mobile.ui.playback.MiniCardSwipeTest' --tests 'com.newtube.mobile.ui.playback.SlowReportTest'
           ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileRelease
           dir=mobile/build/outputs/renamed_apks/stmobileRelease
           bash .github/scripts/verify_apks.sh "$dir" com.orvitube.guru "$(cat .github/scripts/orvitube-cert-sha256.txt)"

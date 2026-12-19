@@ -551,7 +551,7 @@
     <string name="mobile_settings_feed_autoplay_wifi_desc">O vídeo no meio da lista toca sem som, não nos dados móveis</string>
     <string name="mobile_settings_feed_autoplay_off_desc">Essas páginas mostram só miniaturas</string>
     <string name="mobile_settings_coffee_title">Apoie Yashwanth ☕</string>
-    <string name="mobile_settings_coffee_subtitle">As doações vão para Yashwanth, criador do MeeTube. De onde você está doando?</string>
+    <string name="mobile_settings_coffee_subtitle">As doações vão para Yashwanth, criador do OrviTube. De onde você está doando?</string>
     <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
     <string name="mobile_settings_coffee_india">Índia</string>
     <string name="mobile_settings_coffee_india_summary">Pague por UPI · ₹</string>
@@ -566,7 +566,7 @@
     <string name="mobile_settings_coffee_footer">Totalmente opcional. Uma ⭐ no GitHub ajuda tanto quanto ❤️</string>
 
     <string name="mobile_settings_tv_title">Instalar na TV</string>
-    <string name="mobile_settings_tv_summary">Instale o MeeTube TV na sua Android TV a partir deste celular</string>
+    <string name="mobile_settings_tv_summary">Instale o OrviTube TV na sua Android TV a partir deste celular</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
     <string name="mobile_settings_tv_fire">Fire TV</string>
     <string name="mobile_settings_tv_step_one">1</string>
@@ -588,19 +588,19 @@
     <string name="mobile_settings_tv_ip">Endereço IP da TV</string>
     <string name="mobile_settings_tv_ip_invalid">Digite o endereço IPv4 da TV, como %1$s</string>
     <string name="mobile_settings_tv_install">Instalar</string>
-    <string name="mobile_settings_tv_install_button">Instalar o MeeTube TV</string>
+    <string name="mobile_settings_tv_install_button">Instalar o OrviTube TV</string>
     <string name="mobile_settings_tv_connecting">Conectando a %1$s…  Olhe para a TV e escolha Permitir (marque Sempre permitir).</string>
-    <string name="mobile_settings_tv_finding_release">Procurando a versão mais recente do MeeTube TV…</string>
-    <string name="mobile_settings_tv_downloading">Baixando o MeeTube TV %1$s… %2$s%%</string>
-    <string name="mobile_settings_tv_downloading_unknown">Baixando o MeeTube TV %1$s…</string>
+    <string name="mobile_settings_tv_finding_release">Procurando a versão mais recente do OrviTube TV…</string>
+    <string name="mobile_settings_tv_downloading">Baixando o OrviTube TV %1$s… %2$s%%</string>
+    <string name="mobile_settings_tv_downloading_unknown">Baixando o OrviTube TV %1$s…</string>
     <string name="mobile_settings_tv_installing">Instalando na sua TV…</string>
-    <string name="mobile_settings_tv_done">Pronto! O MeeTube TV está aberto na sua TV 🎉</string>
+    <string name="mobile_settings_tv_done">Pronto! O OrviTube TV está aberto na sua TV 🎉</string>
     <string name="mobile_settings_tv_unreachable">Não foi possível acessar a TV. A depuração está ativada (passo 2) e o IP está certo?</string>
     <string name="mobile_settings_tv_auth_failed">A TV não permitiu este celular. Tente de novo e escolha Permitir na TV.</string>
-    <string name="mobile_settings_tv_download_failed">Não foi possível baixar o MeeTube TV. Verifique sua internet.</string>
+    <string name="mobile_settings_tv_download_failed">Não foi possível baixar o OrviTube TV. Verifique sua internet.</string>
     <string name="mobile_settings_tv_install_failed">A TV recusou a instalação: %1$s</string>
     <string name="mobile_settings_tv_unknown_error">Erro desconhecido</string>
-    <string name="mobile_settings_tv_launch_failed">O MeeTube TV está instalado. Abra-o pelos apps da sua TV.</string>
+    <string name="mobile_settings_tv_launch_failed">O OrviTube TV está instalado. Abra-o pelos apps da sua TV.</string>
     <string name="mobile_settings_tv_busy">Já existe uma instalação em andamento. Aguarde um instante.</string>
     <string name="mobile_settings_tv_permission">Permita o acesso à rede local para encontrar e conectar à sua TV.</string>
     <string name="mobile_settings_tv_footer">Depois, você pode desligar a depuração na TV.</string>
@@ -610,6 +610,9 @@
     <string name="mobile_settings_seek_line_summary">A linha fina de progresso na borda do vídeo quando os controles estão ocultos, na vertical</string>
     <string name="mobile_settings_progress_color">Paleta da cor de destaque</string>
     <string name="mobile_settings_progress_color_player">Linha de progresso do player</string>
+    <string name="mobile_settings_progress_color_mini">Linha de progresso do miniplayer</string>
+    <string name="mobile_settings_progress_color_preview">Linha de progresso das prévias</string>
+    <string name="mobile_settings_progress_color_match_player">Igual ao player</string>
     <string name="mobile_settings_progress_color_shorts">Linha de progresso dos Shorts</string>
     <string name="mobile_settings_progress_color_default">Padrão</string>
     <string name="mobile_settings_accent">Destaque</string>

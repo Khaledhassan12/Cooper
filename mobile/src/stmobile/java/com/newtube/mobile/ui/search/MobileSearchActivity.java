@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
-import android.speech.SpeechRecognizer;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -171,7 +170,7 @@ public class MobileSearchActivity extends MobileActivity
 
         setContentView(R.layout.activity_mobile_search);
 
-        registerBackHandler(this::handleBack);
+        registerBackHandler(this::handleBack, () -> !coversResults());
 
         bindViews();
         mMiniPlayer = new MobileMiniPlayerController(this);
@@ -268,7 +267,7 @@ public class MobileSearchActivity extends MobileActivity
                 navHider::show, () -> pill.getVisibility() != View.VISIBLE, () -> { });
         navHider.setOnSlide(navY -> { // MEETUBE(issue #125): the mini card rides the nav bar, as on Home
             if (mMiniPlayer != null) { // made after this pill on Search
-                mMiniPlayer.followNav(navY - mNavFold.lift(findViewById(R.id.mobile_mini_player)));
+                mMiniPlayer.followNav(mNavFold, navY);
             }
         });
         mGrid.addOnScrollListener(navHider);
@@ -1087,8 +1086,13 @@ public class MobileSearchActivity extends MobileActivity
     // (Previously it was also called here on back, so onFinish() ran twice per back press.)
     // The only local back handling: when the suggestion overlay covers existing RESULTS,
     // the first back dismisses the overlay instead of leaving the screen (YouTube-style).
+    /** The suggestions are over a search's results: Back puts them away first. */
+    private boolean coversResults() {
+        return mSuggestions.getVisibility() == View.VISIBLE && !mVideos.isEmpty();
+    }
+
     private void handleBack() {
-        if (mSuggestions.getVisibility() == View.VISIBLE && !mVideos.isEmpty()) {
+        if (coversResults()) {
             hideKeyboard();
             mSearchInput.clearFocus();
             mSuggestions.setVisibility(View.GONE);
@@ -1521,12 +1525,8 @@ public class MobileSearchActivity extends MobileActivity
     }
 
     private void launchVoiceRecognition() {
-        if (!isRecognitionAvailable()) {
-            // Voice unavailable (e.g. emulator without a recognizer): fall back to text.
-            showKeyboard();
-            return;
-        }
-
+        // Issue #558: no SpeechRecognizer gate. Phones without Google (HONOR, China) can have
+        // a voice input activity but no RecognitionService, and the gate sent them to the keyboard.
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         intent.putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.mobile_search_hint));
@@ -1534,16 +1534,9 @@ public class MobileSearchActivity extends MobileActivity
         try {
             startActivityForResult(intent, REQUEST_VOICE);
         } catch (ActivityNotFoundException e) {
-            // No voice activity to handle the intent: fall back to text input.
+            // No voice activity to handle the intent: say so, fall back to text input.
+            android.widget.Toast.makeText(this, R.string.mobile_search_no_voice, android.widget.Toast.LENGTH_LONG).show();
             showKeyboard();
-        }
-    }
-
-    private boolean isRecognitionAvailable() {
-        try {
-            return SpeechRecognizer.isRecognitionAvailable(this);
-        } catch (NullPointerException e) {
-            return false;
         }
     }
 

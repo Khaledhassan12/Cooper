@@ -139,7 +139,9 @@ public final class MiniSize {
             return width(context);
         }
         float dp = dp(context);
-        return Math.round(Math.min(context.getResources().getDisplayMetrics().widthPixels - 24 * dp, 520 * dp));
+        // MEETUBE(issue #616): no wider than the nav bar, which it sits over (endMargin centres it)
+        return Math.round(Math.min(context.getResources().getDisplayMetrics().widthPixels - 24 * dp,
+                context.getResources().getDimension(R.dimen.meetube_nav_max_width)));
     }
 
     /** Where the picture starts inside the card: always its left edge. */
@@ -174,8 +176,14 @@ public final class MiniSize {
     }
 
     /** The card's gap from the screen's end edge; the minimize morph lands on it too (issue #273). */
-    static int endMargin(Context context) {
-        return Math.round((isBar(context) ? 12 : 8) * dp(context));
+    public static int endMargin(Context context) {
+        if (!isBar(context)) {
+            return Math.round(8 * dp(context));
+        }
+        // MEETUBE(issue #616): a bar is centred like the nav bar under it; on a tablet or a phone on its
+        // side the bar is capped and centred while the card hugged the right edge, half over it
+        return Math.max(Math.round(12 * dp(context)),
+                (context.getResources().getDisplayMetrics().widthPixels - cardWidth(context)) / 2);
     }
 
     /** Sizes and styles the card and its buttons; call where the card's buttons are styled. */
@@ -254,8 +262,7 @@ public final class MiniSize {
         }
         ProgressBar progress = activity.findViewById(R.id.mobile_mini_progress);
         if (progress != null) {
-            progress.setProgressTintList(ColorStateList.valueOf(bar
-                    ? androidx.core.content.ContextCompat.getColor(activity, R.color.mobile_color_progress) : Color.RED));
+            progress.setProgressTintList(ColorStateList.valueOf(com.newtube.mobile.ui.common.ProgressColor.miniColor(activity)));
         }
         View text = activity.findViewById(R.id.mobile_mini_text);
         if (text != null) {

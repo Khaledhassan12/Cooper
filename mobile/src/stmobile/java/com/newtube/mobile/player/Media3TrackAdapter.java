@@ -84,6 +84,52 @@ public class Media3TrackAdapter {
         sForceQuality = force;
     }
 
+    /**
+     * MEETUBE(#596): Settings > Captions > Caption language. When captions are on they are always
+     * in this language: the video's own track, else its auto-generated one, else YouTube's
+     * translation; none at all rather than another language. "" follows the last pick instead.
+     */
+    private static volatile String sCaptionLanguage = "";
+    private static final String KEY_CAPTION_LANGUAGE = "caption_language";
+    private static final String KEY_SHORTS_CAPTIONS = "shorts_captions";
+
+    public static String captionLanguage(android.content.Context context) {
+        sCaptionLanguage = context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+                .getString(KEY_CAPTION_LANGUAGE, "");
+        return sCaptionLanguage;
+    }
+
+    /** A track picked by hand in the captions sheet: shown as picked until the next video. */
+    private static volatile FormatItem sManualCaption;
+
+    public static void noteManualCaption(FormatItem item) {
+        sManualCaption = item;
+    }
+
+    /** MEETUBE(issue #625): the CC button's track: the setting's language first, else this one, never off. */
+    private static volatile FormatItem sTappedCaption;
+
+    public static void noteTappedCaption(FormatItem item) {
+        sTappedCaption = item;
+    }
+
+    public static void setCaptionLanguage(android.content.Context context, String code) {
+        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit()
+                .putString(KEY_CAPTION_LANGUAGE, code).apply();
+        sCaptionLanguage = code;
+    }
+
+    /** MEETUBE(#596): Settings > Captions > Captions on Shorts. Off, a Short never shows them. */
+    public static boolean isShortsCaptions(android.content.Context context) {
+        return context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+                .getBoolean(KEY_SHORTS_CAPTIONS, true);
+    }
+
+    public static void setShortsCaptions(android.content.Context context, boolean on) {
+        context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit()
+                .putBoolean(KEY_SHORTS_CAPTIONS, on).apply();
+    }
+
     Media3TrackAdapter(DefaultTrackSelector trackSelector) {
         mTrackSelector = trackSelector;
     }
@@ -105,6 +151,8 @@ public class Media3TrackAdapter {
     /** New source opened: stale (group-bound) overrides can't apply to the next video. */
     void onSourceChanged() {
         holdVideoQuality(0); // a drag's cap never carries into the next video
+        sManualCaption = null;
+        sTappedCaption = null;
         mTracks = Tracks.EMPTY;
         mTrackSelector.setParameters(mTrackSelector.buildUponParameters()
                 .clearOverridesOfType(C.TRACK_TYPE_VIDEO)
@@ -423,7 +471,12 @@ public class Media3TrackAdapter {
             builder.clearOverridesOfType(C.TRACK_TYPE_TEXT);
         } else {
             builder.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false);
-            TrackLocation location = findTrack(TrackSelectorManager.RENDERER_INDEX_SUBTITLE, item);
+            String wanted = item == sManualCaption ? "" : sCaptionLanguage;
+            TrackLocation location = wanted.isEmpty()
+                    ? findTrack(TrackSelectorManager.RENDERER_INDEX_SUBTITLE, item) : captionTrackIn(wanted);
+            if (location == null && item == sTappedCaption) {
+                location = findTrack(TrackSelectorManager.RENDERER_INDEX_SUBTITLE, item);
+            }
             if (location != null) {
                 builder.setOverrideForType(
                         new TrackSelectionOverride(location.group.getMediaTrackGroup(), location.trackIndex));
@@ -433,6 +486,55 @@ public class Media3TrackAdapter {
         }
 
         mTrackSelector.setParameters(builder);
+    }
+
+    /**
+     * MEETUBE(#596): the caption track in {@code code}: the video's own, then auto-generated, then a
+     * translation. A track is that language by its code (the SABR route sets it) or by its name,
+     * which starts with the language's name in YouTube's hl ("English (auto-generated)*", "English*").
+     */
+    @Nullable
+    private TrackLocation captionTrackIn(String code) {
+        String want = languageAndRegion(code)[0];
+        String hl = com.liskovsoft.googlecommon.common.locale.LocaleManager.instance().getLanguage();
+        String name = java.util.Locale.forLanguageTag(code)
+                .getDisplayLanguage(java.util.Locale.forLanguageTag(hl != null ? hl : "en"))
+                .toLowerCase(java.util.Locale.ROOT);
+        TrackLocation best = null;
+        int bestRank = Integer.MAX_VALUE;
+        for (Tracks.Group group : mTracks.getGroups()) {
+            if (group.getType() != C.TRACK_TYPE_TEXT) continue;
+            for (int i = 0; i < group.length; i++) {
+                if (!group.isTrackSupported(i)) continue;
+                androidx.media3.common.Format format = group.getTrackFormat(i);
+                String label = Media3FormatConverter.pickLanguage(format);
+                String text = label != null ? label.toLowerCase(java.util.Locale.ROOT) : "";
+                boolean byCode = format.language != null && languageAndRegion(format.language)[0].equals(want);
+                if (!byCode && (name.isEmpty() || !text.startsWith(name))) continue;
+                int rank = captionRank(format.id, format.language, text);
+                if (rank < bestRank) {
+                    best = new TrackLocation(group, i);
+                    bestRank = rank;
+                }
+            }
+        }
+        return best;
+    }
+
+    /**
+     * 0 the video's own track, 1 auto-generated, 2 a translation. A translation keeps its source's
+     * vssId (".en", "a.en"), so a track whose id names another language is one; with no vssId (the
+     * MPD route numbers them) a marked name ("*") is auto-generated or translated: 1.
+     */
+    static int captionRank(@Nullable String id, @Nullable String language, String label) {
+        if (id != null && id.contains(".") && language != null) {
+            String own = id.substring(id.indexOf('.') + 1);
+            int dot = own.indexOf('.');
+            if (dot >= 0) own = own.substring(0, dot);
+            if (!languageAndRegion(own)[0].equals(languageAndRegion(language)[0])) return 2;
+            return id.startsWith("a.") ? 1 : 0;
+        }
+        return label.endsWith("*") ? 1 : 0;
     }
 
     /**

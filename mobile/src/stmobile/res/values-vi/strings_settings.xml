@@ -653,7 +653,7 @@
     <string name="mobile_settings_home_preview_continue_summary">Khi chạm vào video đang phát xem trước, trình phát sẽ mở ngay tại đoạn đang chiếu</string>
     <!-- MEETUBE(coffee): a small thank-you, wherever you are sipping. -->
     <string name="mobile_settings_coffee_title">Ủng hộ Yashwanth ☕</string>
-    <string name="mobile_settings_coffee_subtitle">Khoản ủng hộ được gửi tới Yashwanth, nhà phát triển MeeTube. Bạn đang ở đâu?</string>
+    <string name="mobile_settings_coffee_subtitle">Khoản ủng hộ được gửi tới Yashwanth, nhà phát triển OrviTube. Bạn đang ở đâu?</string>
     <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
     <string name="mobile_settings_coffee_india">Ấn Độ</string>
     <string name="mobile_settings_coffee_india_summary">Thanh toán qua UPI · ₹</string>
@@ -669,7 +669,7 @@
 
     <!-- MEETUBE(tv install): the phone walks through an ADB install on the TV. -->
     <string name="mobile_settings_tv_title">Cài đặt lên TV</string>
-    <string name="mobile_settings_tv_summary">Cài MeeTube TV lên Android TV ngay từ điện thoại này</string>
+    <string name="mobile_settings_tv_summary">Cài OrviTube TV lên Android TV ngay từ điện thoại này</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
     <string name="mobile_settings_tv_fire">Fire TV</string>
     <string name="mobile_settings_tv_step_one">1</string>
@@ -691,19 +691,19 @@
     <string name="mobile_settings_tv_ip">Địa chỉ IP của TV</string>
     <string name="mobile_settings_tv_ip_invalid">Nhập địa chỉ IPv4 của TV, ví dụ %1$s</string>
     <string name="mobile_settings_tv_install">Cài đặt</string>
-    <string name="mobile_settings_tv_install_button">Cài đặt MeeTube TV</string>
+    <string name="mobile_settings_tv_install_button">Cài đặt OrviTube TV</string>
     <string name="mobile_settings_tv_connecting">Đang kết nối tới %1$s… Hãy nhìn lên TV và chọn Cho phép (tích vào Luôn cho phép).</string>
-    <string name="mobile_settings_tv_finding_release">Đang tìm bản MeeTube TV mới nhất…</string>
-    <string name="mobile_settings_tv_downloading">Đang tải MeeTube TV %1$s… %2$s%%</string>
-    <string name="mobile_settings_tv_downloading_unknown">Đang tải MeeTube TV %1$s…</string>
+    <string name="mobile_settings_tv_finding_release">Đang tìm bản OrviTube TV mới nhất…</string>
+    <string name="mobile_settings_tv_downloading">Đang tải OrviTube TV %1$s… %2$s%%</string>
+    <string name="mobile_settings_tv_downloading_unknown">Đang tải OrviTube TV %1$s…</string>
     <string name="mobile_settings_tv_installing">Đang cài đặt lên TV của bạn…</string>
-    <string name="mobile_settings_tv_done">Xong rồi! MeeTube TV đã được mở trên TV của bạn 🎉</string>
+    <string name="mobile_settings_tv_done">Xong rồi! OrviTube TV đã được mở trên TV của bạn 🎉</string>
     <string name="mobile_settings_tv_unreachable">Không thể kết nối tới TV. Bạn đã bật gỡ lỗi (bước 2) và nhập đúng IP chưa?</string>
     <string name="mobile_settings_tv_auth_failed">TV đã không cấp quyền cho điện thoại này. Hãy thử lại và chọn Cho phép trên TV.</string>
-    <string name="mobile_settings_tv_download_failed">Không thể tải MeeTube TV. Hãy kiểm tra kết nối mạng.</string>
+    <string name="mobile_settings_tv_download_failed">Không thể tải OrviTube TV. Hãy kiểm tra kết nối mạng.</string>
     <string name="mobile_settings_tv_install_failed">TV đã từ chối cài đặt: %1$s</string>
     <string name="mobile_settings_tv_unknown_error">Lỗi không xác định</string>
-    <string name="mobile_settings_tv_launch_failed">Đã cài xong MeeTube TV. Hãy mở ứng dụng từ danh sách ứng dụng trên TV.</string>
+    <string name="mobile_settings_tv_launch_failed">Đã cài xong OrviTube TV. Hãy mở ứng dụng từ danh sách ứng dụng trên TV.</string>
     <string name="mobile_settings_tv_busy">Đang có tiến trình cài đặt khác chạy. Vui lòng đợi một lát.</string>
     <string name="mobile_settings_tv_permission">Cho phép truy cập mạng cục bộ để tìm và kết nối tới TV của bạn.</string>
     <string name="mobile_settings_tv_footer">Bạn có thể tắt gỡ lỗi trên TV sau khi cài xong.</string>
@@ -715,6 +715,9 @@
     <string name="mobile_settings_seek_line_summary">Vạch mảnh hiển thị đoạn đã xem ở cạnh dưới video khi ẩn nút điều khiển ở chế độ dọc</string>
     <string name="mobile_settings_progress_color">Bảng màu nhấn</string>
     <string name="mobile_settings_progress_color_player">Thanh tiến trình trình phát</string>
+    <string name="mobile_settings_progress_color_mini">Thanh tiến trình trình phát thu nhỏ</string>
+    <string name="mobile_settings_progress_color_preview">Thanh tiến trình thẻ xem trước</string>
+    <string name="mobile_settings_progress_color_match_player">Theo trình phát</string>
     <string name="mobile_settings_progress_color_shorts">Thanh tiến trình Shorts</string>
     <string name="mobile_settings_progress_color_default">Mặc định</string>
     <string name="mobile_settings_accent">Màu nhấn</string>

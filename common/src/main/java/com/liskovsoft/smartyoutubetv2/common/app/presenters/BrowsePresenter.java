@@ -188,6 +188,18 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private long mBootPrefetchStartMs;
     private final Runnable mDropBootPrefetch = () -> dropBootPrefetch("unclaimed");
 
+    /** MEETUBE(issue #545): Home shows no videos of its own (Settings > Feeds > Home feed); its chips still do. */
+    private static volatile boolean sHomeFeedOff;
+    private static boolean sHomeShortsAsked;
+
+    public static void setHomeFeedOff(boolean off) {
+        sHomeFeedOff = off;
+    }
+
+    public static boolean isHomeFeedOff() {
+        return sHomeFeedOff;
+    }
+
     public static void setBootPrefetchEnabled(boolean enabled) {
         sBootPrefetchEnabled = enabled;
     }
@@ -975,6 +987,17 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
         
+        if (sHomeFeedOff && section.getId() == MediaGroup.TYPE_HOME) {
+            getView().showProgressBar(false);
+            getView().showError(null); // the page that says it's off
+            if (groups != null && !sHomeShortsAsked) {
+                // The Shorts tab's picks for the account come out of Home's first page: once, unseen.
+                sHomeShortsAsked = true;
+                Disposable unused = groups.take(1).subscribe(page -> {}, error -> sHomeShortsAsked = false);
+            }
+            return;
+        }
+
         getView().showProgressBar(true);
 
         VideoGroup firstGroup = VideoGroup.from(section);
@@ -1106,7 +1129,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
      * within its TTL (then it is repainted from FeedCache without a fetch).
      */
     public void prefetchBootSection() {
-        if (!sBootPrefetchEnabled || mBootPrefetch != null || getView() != null
+        if (!sBootPrefetchEnabled || sHomeFeedOff || mBootPrefetch != null || getView() != null
                 || getSidebarService().getBootSectionId() != MediaGroup.TYPE_HOME) {
             return;
         }

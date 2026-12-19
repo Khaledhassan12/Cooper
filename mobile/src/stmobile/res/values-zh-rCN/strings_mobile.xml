@@ -419,4 +419,5 @@
     <string name="mobile_shorts_mute">静音</string>
     <string name="mobile_shorts_unmute">取消静音</string>
     <string name="mobile_mini_needs_keep_activities">迷你播放器需要在开发者选项中关闭“不保留活动”</string>
+    <string name="mobile_frost_off_hdr_toast">毛玻璃按钮无法模糊 HDR 视频，已改为透明</string>
 </resources>

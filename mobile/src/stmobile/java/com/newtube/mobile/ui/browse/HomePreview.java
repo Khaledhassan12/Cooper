@@ -9,8 +9,10 @@ import android.net.ConnectivityManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.TextureView;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -29,7 +31,7 @@ import java.util.function.BooleanSupplier;
 /**
  * MEETUBE(home autoplay): YouTube's Home preview. When the feed settles, the card nearest the
  * middle of the screen plays muted right in its thumbnail, with a mute and a captions button on
- * it and a thin progress line, which a drag scrubs; scroll it away and it stops, the next centred card takes over.
+ * it and a thin progress line, which a drag on the thumbnail's lower half scrubs; scroll it away and it stops, the next centred card takes over.
  * Tapping the card still opens the video (the overlay only swallows its two buttons). Mixes,
  * playlists and music videos preview their first video.
  * Settings > Autoplay previews > Home autoplay picks Off (the default) / Wi-Fi only / Always.
@@ -40,7 +42,8 @@ public final class HomePreview implements HomePreviewPlayer.Callback {
     public static final int ALWAYS = 2;
 
     private static final String PREFS = "meetube_app";
-    private static final long SETTLE_MS = 400;
+    /** The default wait once the feed stops: next to none, the way previews always started. */
+    public static final int SETTLE_MS = 400;
     private static final float MIN_VISIBLE = 0.65f;
 
     public static int mode(Context context) {
@@ -67,6 +70,15 @@ public final class HomePreview implements HomePreviewPlayer.Callback {
 
     public static void setQuality(Context context, int height) {
         prefs(context).edit().putInt("preview_quality", height).apply();
+    }
+
+    /** How long the feed must be still before a card's preview starts, in ms. */
+    public static int delayMs(Context context) {
+        return prefs(context).getInt("preview_delay_ms", SETTLE_MS);
+    }
+
+    public static void setDelayMs(Context context, int ms) {
+        prefs(context).edit().putInt("preview_delay_ms", ms).apply();
     }
 
     /** Issue #320: a tapped card opens where its preview got to, not at 0:00. */
@@ -115,6 +127,7 @@ public final class HomePreview implements HomePreviewPlayer.Callback {
     private final View mThumb;
     private final GradientDrawable mDot;
     private boolean mDragging;
+    private final int[] mAt = new int[2];
     private final ImageView mMute;
     private final ImageView mCc;
     private HomePreviewPlayer mPlayer;
@@ -190,31 +203,45 @@ public final class HomePreview implements HomePreviewPlayer.Callback {
         mScrub = new View(mContext);
         mScrub.setVisibility(View.GONE);
         mScrub.setOnTouchListener((v, e) -> {
-            float f = Math.max(0f, Math.min(1f, e.getX() / Math.max(1, v.getWidth())));
-            switch (e.getActionMasked()) {
-                case android.view.MotionEvent.ACTION_DOWN:
-                    v.getParent().requestDisallowInterceptTouchEvent(true); // not a feed scroll or a card tap
-                    mDragging = true;
-                    mProgress.getLayoutParams().height = dp(5);
-                    mThumb.setVisibility(View.VISIBLE);
-                    showProgress(f);
-                    break;
-                case android.view.MotionEvent.ACTION_MOVE:
-                    showProgress(f);
-                    break;
-                case android.view.MotionEvent.ACTION_UP:
-                    mPlayer.seekTo(f);
-                    // fall through
-                case android.view.MotionEvent.ACTION_CANCEL:
-                    mDragging = false;
-                    mProgress.getLayoutParams().height = dp(3);
-                    mThumb.setVisibility(View.GONE);
-                    showProgress(e.getActionMasked() == android.view.MotionEvent.ACTION_UP ? f : mPlayer.progress());
-                    break;
-                default:
-                    break;
+            if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                v.getParent().requestDisallowInterceptTouchEvent(true); // not a feed scroll or a card tap
             }
+            scrub(e);
             return true;
+        });
+        // A sideways drag that starts above the strip, or just under the thumbnail, scrubs as well: the
+        // card took it for a tap and opened the video. Taps and up-down scrolls are left alone.
+        int slop = ViewConfiguration.get(mContext).getScaledTouchSlop();
+        grid.addOnItemTouchListener(new RecyclerView.SimpleOnItemTouchListener() {
+            private float mDownX;
+            private float mDownY;
+            private boolean mOnPreview;
+
+            @Override
+            public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
+                if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    mDownX = e.getRawX();
+                    mDownY = e.getRawY();
+                    mOnPreview = inScrubZone(mDownX, mDownY);
+                } else if (e.getPointerCount() > 1) {
+                    mOnPreview = false;
+                } else if (mOnPreview && e.getActionMasked() == MotionEvent.ACTION_MOVE && mHolder != null
+                        && rv.getScrollState() == RecyclerView.SCROLL_STATE_IDLE) {
+                    float dx = Math.abs(e.getRawX() - mDownX);
+                    if (dx > slop && dx > Math.abs(e.getRawY() - mDownY)) {
+                        mOnPreview = false;
+                        rv.getParent().requestDisallowInterceptTouchEvent(true); // no pull-to-refresh
+                        scrub(e);
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            @Override
+            public void onTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
+                scrub(e);
+            }
         });
         mOverlay.addView(mScrub, new FrameLayout.LayoutParams(-1, dp(28), Gravity.BOTTOM));
         mMute = button(0);
@@ -299,7 +326,7 @@ public final class HomePreview implements HomePreviewPlayer.Callback {
     /** Looks again for the card to play, once the screen has been still for a moment. */
     public void schedule() {
         mMain.removeCallbacks(mPick);
-        mMain.postDelayed(mPick, SETTLE_MS);
+        mMain.postDelayed(mPick, delayMs(mContext));
     }
 
     /** The feed changed under us: drop a preview whose card now shows another video, else look again. */
@@ -426,7 +453,7 @@ public final class HomePreview implements HomePreviewPlayer.Callback {
     @Override
     public void onFrame() {
         mTexture.animate().alpha(1f).setDuration(200).start();
-        int color = com.newtube.mobile.ui.common.ProgressColor.videoColors(mContext)[0];
+        int color = com.newtube.mobile.ui.common.ProgressColor.previewColor(mContext);
         mProgress.setProgressTintList(android.content.res.ColorStateList.valueOf(color));
         mDot.setColor(color);
         mProgress.setVisibility(View.VISIBLE);
@@ -451,6 +478,48 @@ public final class HomePreview implements HomePreviewPlayer.Callback {
     @Override
     public void onEnded() {
         stop();
+    }
+
+    /** Is this spot on the screen over the playing preview's lower half, or just under it? */
+    private boolean inScrubZone(float rawX, float rawY) {
+        if (mHolder == null || mScrub.getVisibility() != View.VISIBLE) {
+            return false;
+        }
+        mOverlay.getLocationOnScreen(mAt);
+        return rawX >= mAt[0] && rawX <= mAt[0] + mOverlay.getWidth()
+                && rawY >= mAt[1] + mOverlay.getHeight() / 2f && rawY <= mAt[1] + mOverlay.getHeight() + dp(16);
+    }
+
+    /** One step of a drag along the progress line: the line follows the finger, lifting it seeks. */
+    private void scrub(MotionEvent e) {
+        if (mHolder == null) { // the preview ended or left the screen under the finger
+            mDragging = false;
+            return;
+        }
+        mOverlay.getLocationOnScreen(mAt);
+        float f = Math.max(0f, Math.min(1f, (e.getRawX() - mAt[0]) / Math.max(1, mOverlay.getWidth())));
+        switch (e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+            case MotionEvent.ACTION_MOVE:
+                if (!mDragging) {
+                    mDragging = true;
+                    mProgress.getLayoutParams().height = dp(5);
+                    mThumb.setVisibility(View.VISIBLE);
+                }
+                showProgress(f);
+                break;
+            case MotionEvent.ACTION_UP:
+                mPlayer.seekTo(f);
+                // fall through
+            case MotionEvent.ACTION_CANCEL:
+                mDragging = false;
+                mProgress.getLayoutParams().height = dp(3);
+                mThumb.setVisibility(View.GONE);
+                showProgress(e.getActionMasked() == MotionEvent.ACTION_UP ? f : mPlayer.progress());
+                break;
+            default:
+                break;
+        }
     }
 
     private void showProgress(float fraction) {

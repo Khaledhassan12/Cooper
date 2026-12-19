@@ -119,7 +119,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
         // With a parent: without one, addTop() clears the back stack and Back closes the app.
         ViewManager.instance(this).register(MobileNotificationsActivity.class, MobileNotificationsActivity.class,
                 com.newtube.mobile.ui.browse.MobileBrowseActivity.class);
-        registerBackHandler(this::finish);
+        registerBackHandler(this::finish, () -> true);
         findViewById(R.id.mobile_notif_back).setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         mChips = findViewById(R.id.mobile_notif_chips);
         mList = findViewById(R.id.mobile_notif_list);
@@ -290,6 +290,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
             items.add(item);
         }
         items.sort((a, b) -> Long.compare(b.at, a.at));
+        NotifyHistory.markSeen(this); // MEETUBE(issue #541): the bell's badge starts over
         return items;
     }
 
