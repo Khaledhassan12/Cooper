@@ -399,13 +399,25 @@ public final class MeeTunePlayerSkin {
             swipeCover(event);
             return false; // the page still takes the touch itself
         });
-        bounce(mPlay, () -> {
+        mPlay.setOnClickListener(v -> {
+            Haptics.click(v);
+            animatePlayMorph();
             mControls.playPause();
             mPlay.postDelayed(this::update, 100);
         });
-        bounce(mRoot.findViewById(R.id.meetune_player_previous), this::playPrevious);
-        bounce(mRoot.findViewById(R.id.meetune_player_next), this::playNext);
-        glassPress(mPlay);
+        mRoot.findViewById(R.id.meetune_player_previous).setOnClickListener(v -> {
+            Haptics.click(v);
+            playPrevious();
+        });
+        mRoot.findViewById(R.id.meetune_player_next).setOnClickListener(v -> {
+            Haptics.click(v);
+            playNext();
+        });
+        android.graphics.drawable.GradientDrawable transportMask = new android.graphics.drawable.GradientDrawable();
+        transportMask.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        transportMask.setColor(0xFFFFFFFF);
+        mPlay.setForeground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(0x44FFFFFF), null, transportMask));
         for (int id : new int[] {R.id.meetune_player_previous, R.id.meetune_player_next}) {
             mRoot.findViewById(id).setBackground(null); // no splash: their arrows' slide is the feedback
         }
@@ -3511,15 +3523,165 @@ public final class MeeTunePlayerSkin {
         if (mSeekLabel != null) mSeekLabel.animate().alpha(0f).setDuration(200).start();
     };
 
+    // OrviTune transport: collapse, directional solo icon, then a synchronized spring reveal.
+    @Nullable private android.animation.ValueAnimator mTransportAnimator;
+    private boolean mMorphingPlay;
+    private final java.util.LinkedHashMap<ViewGroup, boolean[]> mTransportClips = new java.util.LinkedHashMap<>();
+
+    private View[] transportButtons() {
+        return new View[] {mRoot.findViewById(R.id.meetune_player_previous), mPlay,
+                mRoot.findViewById(R.id.meetune_player_next)};
+    }
+
+    private void transportUnclip(View view) {
+        android.view.ViewParent parent = view.getParent();
+        while (parent instanceof ViewGroup && parent != mRoot) {
+            ViewGroup group = (ViewGroup) parent;
+            if (!mTransportClips.containsKey(group)) {
+                mTransportClips.put(group, new boolean[] {group.getClipChildren(), group.getClipToPadding()});
+                group.setClipChildren(false);
+                group.setClipToPadding(false);
+            }
+            parent = group.getParent();
+        }
+    }
+
+    private static float motionPart(float t, float start, float end) {
+        float x = Math.max(0f, Math.min(1f, (t - start) / (end - start)));
+        return x * x * (3f - 2f * x);
+    }
+
+    private static float motionMix(float a, float b, float t) {
+        return a + (b - a) * t;
+    }
+
+    private static void transportFrame(View v, float x, float y, float scale, float alpha, float rotation) {
+        v.setTranslationX(x);
+        v.setTranslationY(y);
+        v.setScaleX(scale);
+        v.setScaleY(scale);
+        v.setAlpha(alpha);
+        v.setRotation(rotation);
+    }
+
+    private void resetTransportViews() {
+        mMorphingPlay = false;
+        for (View button : transportButtons()) transportFrame(button, 0f, 0f, 1f, 1f, 0f);
+        for (java.util.Map.Entry<ViewGroup, boolean[]> entry : mTransportClips.entrySet()) {
+            entry.getKey().setClipChildren(entry.getValue()[0]);
+            entry.getKey().setClipToPadding(entry.getValue()[1]);
+        }
+        mTransportClips.clear();
+        mPlay.setImageResource(mControls.playing() ? R.drawable.ic_meetune_pause : R.drawable.ic_meetune_play);
+    }
+
+    private void stopTransportMotion() {
+        android.animation.ValueAnimator old = mTransportAnimator;
+        if (old != null) {
+            mTransportAnimator = null;
+            old.cancel();
+            resetTransportViews();
+        }
+    }
+
+    private void runTransportMotion(long duration, android.animation.ValueAnimator.AnimatorUpdateListener frame) {
+        android.animation.ValueAnimator motion = android.animation.ValueAnimator.ofFloat(0f, 1f);
+        mTransportAnimator = motion;
+        motion.setDuration(duration);
+        motion.setInterpolator(new android.view.animation.LinearInterpolator());
+        motion.addUpdateListener(frame);
+        motion.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(android.animation.Animator animation) {
+                if (mTransportAnimator == motion) {
+                    mTransportAnimator = null;
+                    resetTransportViews();
+                }
+            }
+        });
+        motion.start();
+    }
+
+    private boolean transportCanAnimate() {
+        return isShown() && mPlay.isShown() && mPlay.getWidth() > 0
+                && (android.os.Build.VERSION.SDK_INT < 26 || android.animation.ValueAnimator.areAnimatorsEnabled());
+    }
+
+    private void animateTransport(int direction) {
+        stopTransportMotion();
+        if (!transportCanAnimate()) return;
+        View[] buttons = transportButtons();
+        float dp = mRoot.getResources().getDisplayMetrics().density;
+        android.graphics.Rect rect = new android.graphics.Rect();
+        screenRect(mPlay, rect);
+        int middle = rect.centerX();
+        float[] gather = new float[3];
+        for (int i = 0; i < buttons.length; i++) {
+            buttons[i].animate().cancel();
+            screenRect(buttons[i], rect);
+            gather[i] = middle - rect.centerX();
+            transportUnclip(buttons[i]);
+        }
+        final int selected = direction > 0 ? 2 : 0;
+        runTransportMotion(1200, a -> {
+            float t = (float) a.getAnimatedValue();
+            for (int i = 0; i < buttons.length; i++) {
+                View button = buttons[i];
+                if (t >= .69f) {
+                    // All three reveal on the very same frame; no sequential staggering.
+                    float r = motionPart(t, .69f, .89f);
+                    float settle = motionPart(t, .89f, 1f);
+                    transportFrame(button, 0f, motionMix(13f * dp, -3f * dp, r) * (1f - settle),
+                            motionMix(.52f, 1.12f, r) - .12f * settle, r, 0f);
+                } else if (i == selected) {
+                    float enter = motionPart(t, 0f, .25f);
+                    float exit = motionPart(t, .39f, .58f);
+                    float fade = motionPart(t, .58f, .65f);
+                    float x = motionMix(gather[i] * enter, direction * 12f * dp, exit);
+                    float scale = motionMix(1f + .48f * enter, 1.05f, exit);
+                    transportFrame(button, x + direction * 8f * dp * fade, 0f,
+                            motionMix(scale, .55f, fade), 1f - fade, 0f);
+                } else {
+                    float collapse = motionPart(t, 0f, .24f);
+                    transportFrame(button, gather[i] * collapse, 0f,
+                            motionMix(1f, .2f, collapse), 1f - collapse, 0f);
+                }
+            }
+        });
+    }
+
+    private void animatePlayMorph() {
+        stopTransportMotion();
+        if (!transportCanAnimate()) return;
+        mPlay.animate().cancel();
+        mMorphingPlay = true;
+        final boolean[] swapped = {false};
+        runTransportMotion(350, a -> {
+            float t = (float) a.getAnimatedValue();
+            if (t < 120f / 350f) {
+                float out = motionPart(t, 0f, 120f / 350f);
+                transportFrame(mPlay, 0f, 0f, motionMix(1f, .35f, out), 1f - out, -12f * out);
+            } else {
+                if (!swapped[0]) {
+                    swapped[0] = true;
+                    mPlay.setImageResource(mControls.playing() ? R.drawable.ic_meetune_pause : R.drawable.ic_meetune_play);
+                }
+                float in = motionPart(t, 120f / 350f, .79f);
+                float settle = motionPart(t, .79f, 1f);
+                transportFrame(mPlay, 0f, 0f, motionMix(.38f, 1.16f, in) - .16f * settle,
+                        in, motionMix(12f, -3f, in) + 3f * settle);
+            }
+        });
+    }
+
     private void playPrevious() {
-        ((GlowIcon) mRoot.findViewById(R.id.meetune_player_previous)).dash(-1);
+        animateTransport(-1);
         mDir = -1; // the songs move back (Previous only restarting the song: forward again soon)
         mRoot.postDelayed(() -> mDir = 1, 3000);
         mControls.previous();
     }
 
     private void playNext() {
-        ((GlowIcon) mRoot.findViewById(R.id.meetune_player_next)).dash(1);
+        animateTransport(1);
         mControls.next();
     }
 
@@ -3749,6 +3911,7 @@ public final class MeeTunePlayerSkin {
     }
 
     void hide() {
+        stopTransportMotion();
         if (mMode == GAMES) setMode(NORMAL);
         mRoot.removeCallbacks(mTick);
         mPulse.setRunning(false);
@@ -3839,7 +4002,9 @@ public final class MeeTunePlayerSkin {
             showTimes(position, duration);
         }
         boolean playing = mControls.playing();
-        mPlay.setImageResource(playing ? R.drawable.ic_meetune_pause : R.drawable.ic_meetune_play);
+        if (!mMorphingPlay) {
+            mPlay.setImageResource(playing ? R.drawable.ic_meetune_pause : R.drawable.ic_meetune_play);
+        }
         if (mGlacier) ((GlowSeek) mSeek).setMoving(playing);
         if (mWasPlaying != null && mWasPlaying != playing) popTitle(playing);
         mWasPlaying = playing;
