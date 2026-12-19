@@ -709,15 +709,6 @@
     <string name="mobile_comments_edit">Изменить</string>
     <string name="mobile_comments_edited">Комментарий изменён</string>
     <string name="mobile_comments_edit_failed">Не удалось изменить комментарий</string>
-    <string name="mobile_live_chat_filter">Фильтр чата</string>
-    <string name="mobile_live_chat_top">Топ сообщений</string>
-    <string name="mobile_live_chat_top_summary">Показывает большинство сообщений, кроме вероятного спама</string>
-    <string name="mobile_live_chat_all">Все сообщения</string>
-    <string name="mobile_live_chat_all_summary">Показывает все сообщения, включая вероятный спам</string>
-    <string name="mobile_live_chat_gift">Отправил(а) подарок</string>
-    <string name="mobile_live_chat_name_copied">%1$s скопировано</string>
-    <string name="mobile_live_chat_latest">К новым сообщениям</string>
-    <string name="mobile_live_chat_pin_hide">Скрыть закреплённое сообщение</string>
     <string name="mobile_channel_search">Поиск по каналу</string>
     <string name="mobile_channel_search_hint">Поиск по каналу</string>
     <string name="mobile_channel_search_close">Закрыть поиск</string>
@@ -730,10 +721,6 @@
     <string name="mobile_accounts_sign_in_again_why">Для удобства в OrviTube теперь один вход вместо двух. Войдите ещё раз, и комментарии, чат трансляций и OrviTune тоже будут использовать ваш аккаунт.</string>
     <string name="mobile_accounts_sign_in_again_button">Войти</string>
     <string name="mobile_accounts_close_in">Закрыть (%1$d)</string>
-    <string name="mobile_settings_gesture_hold_speed">Удержание для скорости 2x</string>
-    <string name="mobile_settings_gesture_hold_speed_summary">Нажмите и удерживайте видео, чтобы ускорить его</string>
-    <string name="mobile_settings_auto_fullscreen">Открывать видео на весь экран</string>
-    <string name="mobile_settings_auto_fullscreen_summary">Широкое видео переходит в горизонтальный режим сразу после запуска</string>
     <string name="mobile_cast_car">Автомобиль</string>
     <string name="mobile_cast_car_subtitle">OrviTune продолжит играть в машине</string>
     <string name="mobile_cast_car_playing">Играет в машине</string>

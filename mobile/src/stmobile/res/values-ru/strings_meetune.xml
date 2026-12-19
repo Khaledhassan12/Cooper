@@ -366,8 +366,6 @@
     <string name="meetune_start_over">Начинать песни сначала</string>
     <string name="meetune_start_over_summary">Повторно включённая песня начинается сначала, а не с места, где вы остановились</string>
     <string name="meetune_smooth_switch">Плавная смена песен</string>
-    <string name="meetune_lyrics_line">Текст над панелью песни</string>
-    <string name="meetune_lyrics_line_summary">Строка, которая сейчас поётся, над панелью песни. Если выкл., текст открывается кнопкой «Текст»</string>
     <string name="meetune_word_lyrics">Текст по словам</string>
     <string name="meetune_word_lyrics_summary">Подсвечивает каждое слово, когда оно поётся, если у текста есть разметка по словам. Если выкл., строка подсвечивается целиком. Также в текстах OrviTube</string>
     <string name="meetune_smooth_switch_summary">Когда вы пропускаете, возвращаетесь или выбираете другую песню, текущая затихает, а следующая плавно нарастает</string>
