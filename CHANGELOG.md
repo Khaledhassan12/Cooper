@@ -7,6 +7,14 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.9
+
+### OrviTune
+- Advanced next and previous animations: transport controls gather in the center, the selected icon moves in its direction, and all three controls reappear together with a soft bounce.
+- Play and pause morph with a subtle ripple and spring-like return. Playback commands remain immediate and system animation settings are respected.
+
+Includes the 4.0.8 improvements; preserves the existing application ID, permanent signing identity and styling.
+
 ## 4.0.8
 
 ### Playback and Shorts
