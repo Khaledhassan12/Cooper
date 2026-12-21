@@ -2662,9 +2662,39 @@ public class MobileBrowseActivity extends MobileActivity
                     if (!videos.isEmpty()) {
                         FeedCache.put(MediaGroup.TYPE_HISTORY, videos); // the next visit and launch show these first
                     }
-                    showYouHistory(videos);
+                    showYouHistory(mergeBrokenLocalHistory(videos));
                 }),
                 error -> android.util.Log.w("MobileBrowse", "You history: " + error));
+    }
+
+    /**
+     * When remote history sync recently failed, surface up to 10 missing local entries in the You
+     * page's History row without modifying the server-backed {@link FeedCache}.
+     */
+    private List<Video> mergeBrokenLocalHistory(List<Video> remote) {
+        com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService states =
+                com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService.instance(this);
+        if (states == null || !states.isHistoryBroken() || states.isEmpty()) {
+            return remote;
+        }
+        List<Video> merged = new ArrayList<>(remote);
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (Video video : merged) {
+            if (video != null && video.videoId != null) {
+                seen.add(video.videoId);
+            }
+        }
+        List<com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService.State> list = states.getStates();
+        int start = Math.max(0, list.size() - 10);
+        for (int i = start; i < list.size(); i++) {
+            com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService.State state = list.get(i);
+            if (state != null && state.video != null && state.video.videoId != null
+                    && !seen.contains(state.video.videoId)) {
+                merged.add(0, state.forHistory());
+                seen.add(state.video.videoId);
+            }
+        }
+        return merged;
     }
 
     /**
@@ -3128,6 +3158,11 @@ public class MobileBrowseActivity extends MobileActivity
     private final AppUpdates.Listener mUpdatesListener = this::onUpdatesChanged;
     /** Home back in front for a few seconds: the quiet update check, if the last one is old. */
     private final Runnable mUpdateCheckIfDue = () -> AppUpdates.instance(this).checkIfDue("resume");
+    private final Runnable mRemoteNoticeCheckIfDue = () -> {
+        if (!MiniPlayerBridge.isActive()) {
+            com.newtube.mobile.ui.common.RemoteNotice.checkIfDue(this);
+        }
+    };
     /** After the first paint of a return, and not for a screen the user only passes through. */
     private static final long UPDATE_CHECK_DELAY_MS = 700;
     private final Runnable mAnnounceUpdateInstalled = this::announceUpdateInstalled;
@@ -5050,6 +5085,7 @@ public class MobileBrowseActivity extends MobileActivity
         applyHomeLayout(); // MEETUBE(home-rows): back from Settings with another Home layout
         applyVideoLayout(); // MEETUBE(list layout, issues #82, #92)
         getWindow().getDecorView().postDelayed(mUpdateCheckIfDue, UPDATE_CHECK_DELAY_MS);
+        getWindow().getDecorView().postDelayed(mRemoteNoticeCheckIfDue, UPDATE_CHECK_DELAY_MS + 400);
         // MEETUBE(background): not over a live mini player - the dialog would push it into PiP.
         if (!MiniPlayerBridge.isActive()) {
             com.newtube.mobile.ui.playback.BackgroundPlay.askOnce(this);
@@ -5209,6 +5245,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
 
         getWindow().getDecorView().removeCallbacks(mUpdateCheckIfDue);
+        getWindow().getDecorView().removeCallbacks(mRemoteNoticeCheckIfDue);
 
         // Free the mini bar's video surface whenever this screen leaves the foreground - the
         // playback activity may be about to re-claim it (expand / new video), and a paused

@@ -61,6 +61,7 @@ public class MediaServiceManager implements OnAccountChange {
     private Disposable mPlaylistInfosAction;
     private final HistoryUpdateQueue mHistoryUpdates =
             new HistoryUpdateQueue(this::getSelectedAccount, this::sendHistoryUpdate, this::setHistoryBroken);
+    private static final long HISTORY_RETRY_DELAY_MS = 2_000;
     private static final int MIN_GRID_GROUP_SIZE = 13;
     private static final int MIN_ROW_GROUP_SIZE = 5;
     private static final int MIN_SCALED_GRID_GROUP_SIZE = 35;
@@ -540,6 +541,10 @@ public class MediaServiceManager implements OnAccountChange {
     }
 
     private void sendHistoryUpdate(HistoryUpdateQueue.Update update) {
+        sendHistoryUpdate(update, true);
+    }
+
+    private void sendHistoryUpdate(HistoryUpdateQueue.Update update, boolean allowRetry) {
         // Check the account on the worker too: the selection can change after scheduling the work
         // and before the service starts it, even before our account-change listener runs.
         Observable<Void> history = RxHelper.fromRunnable(() -> {
@@ -547,7 +552,19 @@ public class MediaServiceManager implements OnAccountChange {
                 mItemService.updateHistoryPosition(update.videoId, update.positionMs / 1_000f);
             }
         });
-        RxHelper.execute(history, error -> update.finish(true), () -> update.finish(false));
+        RxHelper.execute(history, error -> {
+            if (allowRetry && update.isCurrent()) {
+                Utils.postDelayed(() -> {
+                    if (update.isCurrent()) {
+                        sendHistoryUpdate(update, false);
+                    } else {
+                        update.finish(true);
+                    }
+                }, HISTORY_RETRY_DELAY_MS);
+            } else {
+                update.finish(true);
+            }
+        }, () -> update.finish(false));
     }
 
     public void hideNotification(Video item) {

@@ -1954,9 +1954,30 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
 
-        for (State state : stateService.getStates()) {
-            if (lastHistoryItem == null || state.timestamp > stateService.getSessionStartTimeMs()) {
+        java.util.Set<String> existingIds = new java.util.HashSet<>();
+        if (videoGroup.getVideos() != null) {
+            for (Video existing : videoGroup.getVideos()) {
+                if (existing != null && existing.videoId != null) {
+                    existingIds.add(existing.videoId);
+                }
+            }
+        }
+
+        boolean broken = stateService.isHistoryBroken();
+        java.util.List<State> states = stateService.getStates();
+        int brokenTailStart = Math.max(0, states.size() - 10);
+        for (int i = 0; i < states.size(); i++) {
+            State state = states.get(i);
+            if (state == null || state.video == null || state.video.videoId == null) {
+                continue;
+            }
+            if (existingIds.contains(state.video.videoId)) {
+                continue;
+            }
+            boolean includeBrokenRecent = broken && i >= brokenTailStart;
+            if (lastHistoryItem == null || includeBrokenRecent || state.timestamp > stateService.getSessionStartTimeMs()) {
                 videoGroup.add(0, state.forHistory());
+                existingIds.add(state.video.videoId);
             }
         }
     }

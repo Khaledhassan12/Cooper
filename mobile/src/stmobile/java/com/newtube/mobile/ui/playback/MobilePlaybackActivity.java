@@ -3390,6 +3390,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
         // Fix situations when the engine wasn't properly destroyed (mirrors PlaybackFragment).
         destroyPlayerObjects();
+        VideoStateService.instance(this).persistNow();
 
         // The codec is gone (player released above): the session-long surface can die now.
         releaseSessionTexture();

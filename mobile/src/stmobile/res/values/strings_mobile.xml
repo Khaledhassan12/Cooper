@@ -981,4 +981,11 @@
     <string name="mobile_mini_needs_keep_activities">The mini player needs Don\'t keep activities turned off in Developer options</string>
     <string name="mobile_feed_new_uploads">%1$d new uploads in the loaded feed</string>
     <string name="mobile_search_no_voice">No voice input app on this phone. Install Google or another voice typing app to search by voice.</string>
+    <string name="mobile_notice_title">Notice</string>
+    <string name="mobile_notice_row">Remote notice</string>
+    <string name="mobile_notice_row_summary">Check for announcements from OrviTube</string>
+    <string name="mobile_notice_got_it">Got it</string>
+    <string name="mobile_notice_report">Report</string>
+    <string name="mobile_notice_none">No active notice right now</string>
+    <string name="mobile_notice_failed">Could not check notices right now</string>
 </resources>

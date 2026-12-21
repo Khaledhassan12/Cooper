@@ -30,7 +30,9 @@ public class VideoStateController extends BasePlayerController {
     private static final long SHORT_LIVE_BUFFER_MS = 0; // Note, on buffer lower than the 60sec you'll notice segment skip
     private static final long BEGIN_THRESHOLD_MS = PreviousRestartGate.THRESHOLD_MS;
     private static final long EMBED_THRESHOLD_MS = 30_000;
-    private static final int HISTORY_UPDATE_INTERVAL_MINUTES = 3; // Sync history every x minutes
+    private static final int HISTORY_UPDATE_INTERVAL_MINUTES = 1; // Sync history every x minutes
+    private static final long HISTORY_SYNC_DELAY_MS = 1_500; // Debounce rapid seeks/toggles before syncing history
+    private static final long MIN_SAVED_POSITION_MS = 1_000;
     private boolean mIsPlayEnabled;
     private boolean mIsPlayBlocked;
     private int mTickleLeft;
@@ -174,7 +176,21 @@ public class VideoStateController extends BasePlayerController {
         if (getPlayer().containsMedia()) {
             setPlayEnabled(getPlayer().getPlayWhenReady());
             saveState();
+            persistStateNow();
         }
+    }
+
+    @Override
+    public void onViewPaused() {
+        if (getPlayer() == null || !getPlayer().containsMedia()) {
+            return;
+        }
+
+        // Flush progress when leaving the player screen (Home, app switch, or mini-player minimize),
+        // because onEngineReleased() does not run while the player stays alive in background/mini mode.
+        Utils.removeCallbacks(mUpdateHistory);
+        saveState();
+        persistStateNow();
     }
 
     @Override
@@ -183,7 +199,7 @@ public class VideoStateController extends BasePlayerController {
             return;
         }
 
-        if (++mTickleLeft > HISTORY_UPDATE_INTERVAL_MINUTES && getPlayer().isPlaying()) {
+        if (++mTickleLeft >= HISTORY_UPDATE_INTERVAL_MINUTES && getPlayer().isPlaying()) {
             mTickleLeft = 0;
             saveState();
         }
@@ -200,7 +216,17 @@ public class VideoStateController extends BasePlayerController {
         restoreSpeedAndPositionIfNeeded();
 
         // NOTE: needed for the restore after oom crash?
-        saveState(); // start watching?
+        // Avoid overwriting a saved resume position while playback is still at 0 before onVideoLoaded().
+        if (shouldSaveOnMetadata()) {
+            saveState(); // start watching?
+        }
+    }
+
+    @Override
+    public void onSeekEnd() {
+        // Media3PlayerController emits onSeekEnd() rather than onSeekPositionChanged().
+        Utils.removeCallbacks(mUpdateHistory);
+        Utils.postDelayed(mUpdateHistory, HISTORY_SYNC_DELAY_MS);
     }
 
     @Override
@@ -252,8 +278,13 @@ public class VideoStateController extends BasePlayerController {
         mPrevGate.onStopped(nowMs());
         setPlayEnabled(false);
         showHideScreensaver(true);
-        // throttle seeking calls
-        Utils.postDelayed(mUpdateHistory, 10_000);
+        // Save local progress right away so leaving soon after pause keeps the exact spot.
+        if (!isMutedEmbed()) {
+            savePosition();
+        }
+        // Short debounce before syncing remote history in case the user quickly toggles play/pause.
+        Utils.removeCallbacks(mUpdateHistory);
+        Utils.postDelayed(mUpdateHistory, HISTORY_SYNC_DELAY_MS);
     }
 
     @Override
@@ -282,6 +313,7 @@ public class VideoStateController extends BasePlayerController {
     public void onPlayEnd() {
         mPrevGate.onStopped(nowMs());
         saveState();
+        persistStateNow();
 
         // Don't enable screensaver here or you'll broke 'screen off' logic.
         showHideScreensaver(true);
@@ -560,6 +592,9 @@ public class VideoStateController extends BasePlayerController {
         // 2) Pause on end enabled
         // 3) Watching live stream in real time
         long durationMs = getPlayer().getDurationMs();
+        if (durationMs <= 0) {
+            return;
+        }
         long positionMs = getPlayer().getHistoryPositionMs(); // NEWTUBE(resume-seek): see PlayerEngine
         long remainsMs = durationMs - positionMs;
         boolean isPositionActual = remainsMs > 1_000;
@@ -643,6 +678,28 @@ public class VideoStateController extends BasePlayerController {
         }
 
         MediaServiceManager.instance().updateHistory(video, Math.max(getPlayer().getHistoryPositionMs(), 3_000)); // 0 == fully watched
+    }
+
+    private boolean shouldSaveOnMetadata() {
+        Video video = getVideo();
+        if (video == null || getPlayer() == null) {
+            return false;
+        }
+
+        State state = getStateService() != null ? getStateService().getByVideoId(video.videoId) : null;
+        if (state == null || state.durationMs <= 0) {
+            return true;
+        }
+
+        boolean hasMidVideoProgress = state.positionMs > MIN_SAVED_POSITION_MS
+                && state.positionMs < state.durationMs - 3_000;
+        return !(hasMidVideoProgress && getPlayer().getHistoryPositionMs() <= MIN_SAVED_POSITION_MS);
+    }
+
+    private void persistStateNow() {
+        if (getStateService() != null) {
+            getStateService().persistNow();
+        }
     }
 
     /**

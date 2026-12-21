@@ -283,6 +283,11 @@ public final class SettingsPages {
                     () -> !updates.isPromptOff(), on -> updates.setPromptOff(!on))));
         }
 
+        rows.add(icon(R.drawable.ic_about_notifications, SettingsRow.action(
+                context.getString(R.string.mobile_notice_row),
+                context.getString(R.string.mobile_notice_row_summary),
+                page -> com.newtube.mobile.ui.common.RemoteNotice.checkNow(page.requireContext()))));
+
         return new Page(context.getString(R.string.about_app, context.getString(R.string.app_name)), rows);
     }
 
