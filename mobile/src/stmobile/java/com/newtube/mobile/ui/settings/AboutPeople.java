@@ -30,8 +30,8 @@ import java.util.Scanner;
 
 /** Settings > About's issue reporters, read live from GitHub. */
 final class AboutPeople {
-    private static final String OWNER = "yashoncode";
-    private static final String ISSUES_URL = "https://api.github.com/repos/yashoncode/meetube/issues?state=all&per_page=100&page=";
+    private static final String OWNER = "guru-mandal";
+    private static final String ISSUES_URL = "https://api.github.com/repos/guru-mandal/OrviTube-Pro/issues?state=all&per_page=100&page=";
     private static final int PAGE_SIZE = 100;
     private static final int MAX_PAGES = 10;
 

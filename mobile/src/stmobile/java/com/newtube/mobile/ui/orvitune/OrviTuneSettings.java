@@ -631,11 +631,6 @@ final class OrviTuneSettings {
         card.addView(divider());
         tip(card, R.drawable.ic_player_queue, getString(R.string.orvitune_spotify_import),
                 getString(R.string.orvitune_spotify_import_summary), null, true, v -> OrviTuneLibrary.importSpotify(mActivity));
-        card.addView(divider());
-        // ORVITUNE(discord): the same Settings page as OrviTube's; songs show as "Listening to OrviTune".
-        tip(card, R.drawable.ic_orvitune_addon, getString(R.string.discord_status), getString(R.string.discord_show_music_summary),
-                null, true, v -> mActivity.startActivity(com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(mActivity,
-                        com.newtube.mobile.ui.settings.SettingsPages.DISCORD)));
         note(R.string.orvitune_addons_note);
         sources();
     }
