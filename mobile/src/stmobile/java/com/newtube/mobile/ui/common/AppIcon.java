@@ -55,11 +55,11 @@ public final class AppIcon {
             R.mipmap.app_icon_play_dark, R.mipmap.app_icon_blaze, R.mipmap.app_icon_red_crt,
             R.mipmap.app_icon_chrome, R.mipmap.app_icon_pixel_play, R.mipmap.app_icon_starry_night,
             R.mipmap.app_icon_gta_vi};
-    private static final int[] MARKS = {R.drawable.ic_meetube_mark_default, R.drawable.ic_meetube_mark_classic,
-            R.drawable.ic_meetube_mark_art, R.drawable.ic_meetube_mark_glass_heart, R.drawable.ic_meetube_mark_ruby,
-            R.drawable.ic_meetube_mark_play, R.drawable.ic_meetube_mark_play_dark, R.drawable.ic_meetube_mark_blaze,
-            R.drawable.ic_meetube_mark_red_crt, R.drawable.ic_meetube_mark_chrome, R.drawable.ic_meetube_mark_pixel_play,
-            R.drawable.ic_meetube_mark_starry_night, R.drawable.ic_meetube_mark_gta_vi};
+    private static final int[] MARKS = {R.drawable.ic_orvitube_mark_default, R.drawable.ic_orvitube_mark_classic,
+            R.drawable.ic_orvitube_mark_art, R.drawable.ic_orvitube_mark_glass_heart, R.drawable.ic_orvitube_mark_ruby,
+            R.drawable.ic_orvitube_mark_play, R.drawable.ic_orvitube_mark_play_dark, R.drawable.ic_orvitube_mark_blaze,
+            R.drawable.ic_orvitube_mark_red_crt, R.drawable.ic_orvitube_mark_chrome, R.drawable.ic_orvitube_mark_pixel_play,
+            R.drawable.ic_orvitube_mark_starry_night, R.drawable.ic_orvitube_mark_gta_vi};
     /**
      * Icon backgrounds, as alias suffixes; "" is Black, the default. Only the first {@link #PLAIN} icons
      * float on a background (each has an alias per background, e.g. RubyWhite); the rest are full pictures.

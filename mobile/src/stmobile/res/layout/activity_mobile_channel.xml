@@ -190,7 +190,7 @@
                 android:padding="0dp"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textColorHint="@color/mobile_color_on_surface_secondary"
-                android:textCursorDrawable="@drawable/meetube_search_cursor"
+                android:textCursorDrawable="@drawable/orvitube_search_cursor"
                 android:textSize="14sp"
                 android:visibility="gone" />
 

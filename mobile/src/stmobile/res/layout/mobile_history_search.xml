@@ -34,7 +34,7 @@
         android:maxLines="1"
         android:paddingStart="10dp"
         android:paddingEnd="4dp"
-        android:textCursorDrawable="@drawable/meetube_search_cursor"
+        android:textCursorDrawable="@drawable/orvitube_search_cursor"
         android:textSize="15sp" />
 
     <ImageView

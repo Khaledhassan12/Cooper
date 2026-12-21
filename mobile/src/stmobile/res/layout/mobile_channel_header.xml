@@ -186,7 +186,7 @@
             android:background="@drawable/bg_channel_bell"
             android:contentDescription="@string/subscribe_on_phone"
             android:padding="14dp"
-            android:src="@drawable/ic_meetube_on_phone_add"
+            android:src="@drawable/ic_orvitube_on_phone_add"
             android:visibility="gone"
             tools:visibility="visible" />
 
@@ -199,7 +199,7 @@
             android:background="@drawable/bg_channel_bell"
             android:contentDescription="@string/mobile_channel_bell"
             android:padding="14dp"
-            android:src="@drawable/ic_meetube_bell_on"
+            android:src="@drawable/ic_orvitube_bell_on"
             android:visibility="gone"
             tools:visibility="visible" />
 
