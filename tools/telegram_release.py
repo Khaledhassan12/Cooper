@@ -103,7 +103,7 @@ def send(token, text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("tag", help="published release tag, e.g. v3.7.5")
-    ap.add_argument("--repo", default="yashoncode/meetube")
+    ap.add_argument("--repo", default="guru-mandal/OrviTube-Pro")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--reddit", action="store_true", help="print the r/OrviTube post to paste")
     args = ap.parse_args()
