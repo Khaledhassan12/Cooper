@@ -49,7 +49,7 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 /**
- * MEETUBE(lyrics): a song's lyrics. YouTube Music names the recording - its own title, artists and length for this
+ * ORVITUBE(lyrics): a song's lyrics. YouTube Music names the recording - its own title, artists and length for this
  * video - and lrc.red's search settles which recording that is (its ISRC and true length). Then every
  * source is asked at once and the answers are taken in a fixed priority order, so a miss never
  * costs a round trip of its own and a faster, lower source never pre-empts a better one: the first
@@ -164,7 +164,7 @@ final class Lyrics {
         }
     }
 
-    /** MEETUBE(issue #587): each line in Latin letters, null where it has none to show. Made once, when asked for. */
+    /** ORVITUBE(issue #587): each line in Latin letters, null where it has none to show. Made once, when asked for. */
     @Nullable
     private String[] mRoman;
 
@@ -281,7 +281,7 @@ final class Lyrics {
     }
 
     /**
-     * MEETUBE(lyrics): one provider's lyrics for {@code song}, the listener's pick in the provider
+     * ORVITUBE(lyrics): one provider's lyrics for {@code song}, the listener's pick in the provider
      * chooser. {@code result} gets them on the main thread (timed as {@link Song#lyrics} times them),
      * or null when that provider has none; the answer is kept with the song either way.
      */
@@ -431,7 +431,7 @@ final class Lyrics {
     }
 
     /**
-     * MEETUBE(lyrics): one video's song as the sources were asked about it - what they are asked,
+     * ORVITUBE(lyrics): one video's song as the sources were asked about it - what they are asked,
      * whether timing can be this video's, and each one's answer so far, so the provider chooser
      * shows what each has and switches without asking again. Filled on the lookup's thread before it
      * is handed on; touched only on the main thread after that.

@@ -153,7 +153,7 @@ public final class MiniPlayerBridge {
         sClosingAbort = abort;
     }
 
-    /** MEETUBE(issue #233): a card already dismissed must not be saved by a Shorts takeover. */
+    /** ORVITUBE(issue #233): a card already dismissed must not be saved by a Shorts takeover. */
     static boolean isClosing() {
         return sClosingAbort != null;
     }
@@ -452,7 +452,7 @@ public final class MiniPlayerBridge {
     }
 
     /**
-     * ORVITUNE: a MeeTube screen ({@code music} false) or OrviTune ({@code music} true) comes to the
+     * ORVITUNE: a OrviTube screen ({@code music} false) or OrviTune ({@code music} true) comes to the
      * front. The other side's song or video never plays or shows there: it pauses, and this side's
      * own parked session, if any, comes back paused in its place. True when the docked session is
      * now this side's (show it), false when there is none for this side (hide the card).
@@ -469,7 +469,7 @@ public final class MiniPlayerBridge {
             return false;
         }
         MobilePlaybackActivity activity = sActivity.get();
-        // ORVITUNE(song pill): a song playing when MeeTube comes to the front plays on there in its own pill
+        // ORVITUNE(song pill): a song playing when OrviTube comes to the front plays on there in its own pill
         if (music) {
             com.newtube.mobile.ui.orvitune.OrviTubeSongPill.hide(); // back in OrviTune: its own pill has the song
         } else if (com.newtube.mobile.ui.orvitune.OrviTubeSongPill.show()) {
@@ -483,7 +483,7 @@ public final class MiniPlayerBridge {
     }
 
     /**
-     * Close from the bar's X. ORVITUNE: when the other side (MeeTube or OrviTune) has a parked session,
+     * Close from the bar's X. ORVITUNE: when the other side (OrviTube or OrviTune) has a parked session,
      * it takes the player back, paused and hidden here, and true is returned: the caller puts back the
      * volume it lowered for the close. Otherwise {@link #closeAll()}.
      */

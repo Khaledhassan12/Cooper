@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUNE: MeeTube's music side. One list shows the page (Home, Explore, Library, Search, or an
-     album/playlist/artist/mood opened from one); MeeTube's floating glass bar, with Home / Explore /
-     Library / Search, switches them. Home's label goes back to MeeTube; its corner has Settings. -->
+<!-- ORVITUNE: OrviTube's music side. One list shows the page (Home, Explore, Library, Search, or an
+     album/playlist/artist/mood opened from one); OrviTube's floating glass bar, with Home / Explore /
+     Library / Search, switches them. Home's label goes back to OrviTube; its corner has Settings. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/orvitune_root"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -15,7 +15,7 @@
         android:layout_height="match_parent"
         android:background="@color/mobile_color_background">
 
-        <!-- MEETUBE(issue #471): MeeTube's Home effect, on OrviTune's Home (the glass never frosts it). -->
+        <!-- ORVITUBE(issue #471): OrviTube's Home effect, on OrviTune's Home (the glass never frosts it). -->
         <com.newtube.mobile.ui.common.HomeEffect
             android:id="@+id/orvitune_home_effect"
             android:layout_width="match_parent"
@@ -41,7 +41,7 @@
 
         </com.newtube.mobile.ui.common.GlassSource>
 
-        <!-- Home's pull to refresh: a new Home from YouTube Music (MeeTube's own refresh, its haptics). -->
+        <!-- Home's pull to refresh: a new Home from YouTube Music (OrviTube's own refresh, its haptics). -->
         <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
             android:id="@+id/orvitune_swipe"
             android:layout_width="match_parent"
@@ -59,7 +59,7 @@
 
         <ProgressBar
             android:id="@+id/orvitune_progress"
-            style="@style/Widget.MeeTube.GlassSpinner"
+            style="@style/Widget.OrviTube.GlassSpinner"
             android:layout_gravity="center"
             android:visibility="gone" />
 
@@ -93,7 +93,7 @@
 
         </LinearLayout>
 
-        <!-- Search's suggestions while the field is typed in, over the results: MeeTube Search's rows. -->
+        <!-- Search's suggestions while the field is typed in, over the results: OrviTube Search's rows. -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/orvitune_suggestions"
             android:layout_width="match_parent"
@@ -108,7 +108,7 @@
     </com.newtube.mobile.ui.common.GlassSource>
 
     <!-- The top row's frost: comes in as the page scrolls under it, thinning out to nothing at its
-         bottom edge, as MeeTube's Settings bar. -->
+         bottom edge, as OrviTube's Settings bar. -->
     <com.newtube.mobile.ui.common.GlassView
         app:glassTopBar="true"
         android:id="@+id/orvitune_top_frost"
@@ -118,8 +118,8 @@
         app:glassCornerRadius="0dp"
         app:glassFadeBottom="40dp"
         app:glassLiquid="false"
-        app:glassTint="@color/meetube_glass_tint" />
-    <!-- The top row: Back on a pushed page, the search field on Search, Settings and MeeTube on Home. -->
+        app:glassTint="@color/orvitube_glass_tint" />
+    <!-- The top row: Back on a pushed page, the search field on Search, Settings and OrviTube on Home. -->
     <LinearLayout
         android:id="@+id/orvitune_top"
         android:layout_width="match_parent"
@@ -140,7 +140,7 @@
             android:visibility="gone"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/orvitube_glass_tint">
 
             <ImageView
                 android:layout_width="22dp"
@@ -161,7 +161,7 @@
             android:visibility="gone"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/orvitube_glass_tint">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -199,7 +199,7 @@
                 android:src="@drawable/ic_sheet_close"
                 android:visibility="gone" />
 
-            <!-- Hum a song (#637): MeeTube's HumSearch, OrviTune's results. -->
+            <!-- Hum a song (#637): OrviTube's HumSearch, OrviTune's results. -->
             <ImageButton
                 android:id="@+id/orvitune_search_hum"
                 android:layout_width="40dp"
@@ -214,20 +214,20 @@
 
         </com.newtube.mobile.ui.common.GlassView>
 
-        <!-- Home's brand pill, MeeTube's own (mobile_brand_glass): OrviTune's heart and name on
-             glass; a tap goes back to MeeTube. -->
+        <!-- Home's brand pill, OrviTube's own (mobile_brand_glass): OrviTune's heart and name on
+             glass; a tap goes back to OrviTube. -->
         <com.newtube.mobile.ui.common.GlassView
             app:glassTopBar="true"
             android:id="@+id/orvitune_brand"
             android:layout_width="wrap_content"
             android:layout_height="44dp"
             android:clickable="true"
-            android:contentDescription="@string/orvitune_to_meetube"
+            android:contentDescription="@string/orvitune_to_orvitube"
             android:elevation="6dp"
             android:focusable="true"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/orvitube_glass_tint">
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -254,7 +254,7 @@
                     android:textColor="@color/mobile_color_on_surface"
                     android:textSize="15sp" />
 
-                <!-- MEETUBE(issue #301): the red Offline label the pill grows with no connection. -->
+                <!-- ORVITUBE(issue #301): the red Offline label the pill grows with no connection. -->
                 <TextView
                     android:id="@+id/orvitune_offline_badge"
                     android:layout_width="wrap_content"
@@ -308,7 +308,7 @@
             android:layout_weight="1"
             android:visibility="gone"
             app:glassCornerRadius="22dp"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/orvitube_glass_tint">
 
             <EditText
                 android:id="@+id/orvitune_library_search_field"
@@ -349,7 +349,7 @@
             android:visibility="gone"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/orvitube_glass_tint">
 
             <ImageView
                 android:layout_width="22dp"
@@ -372,7 +372,7 @@
             android:focusable="true"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/orvitube_glass_tint">
 
             <!-- The web (Google) account's avatar; its popup lists the accounts and Settings. -->
             <ImageView
@@ -386,7 +386,7 @@
 
     </LinearLayout>
 
-    <!-- Home's chips (All, Podcasts, Relax...), pinned under the top row as MeeTube Home's tabs:
+    <!-- Home's chips (All, Podcasts, Relax...), pinned under the top row as OrviTube Home's tabs:
          the shelves scroll under them. Placed and shown by OrviTuneActivity.syncTopChips. -->
     <FrameLayout
         android:id="@+id/orvitune_top_chips"
@@ -395,10 +395,10 @@
         android:layout_marginTop="64dp"
         android:visibility="gone" />
 
-    <!-- "Tap the icon to switch to MeeTube" under Home's brand pill, MeeTube Home's twin
+    <!-- "Tap the icon to switch to OrviTube" under Home's brand pill, OrviTube Home's twin
          (mobile_orvitune_hint); placed by OrviTune.showSwitchHint. -->
     <com.newtube.mobile.ui.common.GlassView
-        android:id="@+id/orvitune_meetube_hint"
+        android:id="@+id/orvitune_orvitube_hint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:clickable="true"
@@ -406,7 +406,7 @@
         android:focusable="true"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
-        app:glassTint="@color/meetube_glass_tint">
+        app:glassTint="@color/orvitube_glass_tint">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -428,12 +428,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:maxLines="1"
-                android:text="@string/orvitune_meetube_hint"
+                android:text="@string/orvitune_orvitube_hint"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textSize="15sp" />
 
             <ImageView
-                android:id="@+id/orvitune_meetube_hint_close"
+                android:id="@+id/orvitune_orvitube_hint_close"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_marginStart="4dp"
@@ -451,13 +451,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginHorizontal="?attr/meetubeNavSideMargin"
-        android:layout_marginBottom="?attr/meetubeNavBottomMargin"
+        android:layout_marginHorizontal="?attr/orvitubeNavSideMargin"
+        android:layout_marginBottom="?attr/orvitubeNavBottomMargin"
         android:elevation="6dp"
         android:padding="6dp"
-        app:glassCornerRadius="?attr/meetubeNavCorner"
-        app:glassLiquid="?attr/meetubeNavLiquid"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassCornerRadius="?attr/orvitubeNavCorner"
+        app:glassLiquid="?attr/orvitubeNavLiquid"
+        app:glassTint="?attr/orvitubeNavTint">
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/orvitune_nav"
@@ -465,7 +465,7 @@
             android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             app:elevation="0dp"
-            app:itemBackground="?attr/meetubeNavItemBackground"
+            app:itemBackground="?attr/orvitubeNavItemBackground"
             app:itemIconSize="24dp"
             app:itemIconTint="@color/mobile_bottom_nav_item"
             app:itemRippleColor="@android:color/transparent"
@@ -489,8 +489,8 @@
         android:contentDescription="@string/orvitune_home"
         android:elevation="6dp"
         android:visibility="gone"
-        app:glassCornerRadius="?attr/meetubeNavCorner"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassCornerRadius="?attr/orvitubeNavCorner"
+        app:glassTint="?attr/orvitubeNavTint">
 
         <ImageView
             android:id="@+id/orvitune_mini_tab_icon"
@@ -512,8 +512,8 @@
         android:contentDescription="@string/orvitune_search"
         android:elevation="6dp"
         android:visibility="gone"
-        app:glassCornerRadius="?attr/meetubeNavCorner"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassCornerRadius="?attr/orvitubeNavCorner"
+        app:glassTint="?attr/orvitubeNavTint">
 
         <ImageView
             android:id="@+id/orvitune_mini_search_icon"
@@ -535,7 +535,7 @@
         android:elevation="6dp"
         android:visibility="gone"
         app:glassCornerRadius="28dp"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassTint="?attr/orvitubeNavTint">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -620,7 +620,7 @@
 
     </com.newtube.mobile.ui.common.GlassView>
 
-    <!-- MeeTube's tab-switch lens (NavLens), driven by GlassNavBar as on MeeTube's bar. -->
+    <!-- OrviTube's tab-switch lens (NavLens), driven by GlassNavBar as on OrviTube's bar. -->
     <com.newtube.mobile.ui.common.NavLens
         android:id="@+id/orvitune_nav_lens"
         android:layout_width="1dp"

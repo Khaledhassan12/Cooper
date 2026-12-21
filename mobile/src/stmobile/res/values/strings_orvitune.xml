@@ -16,7 +16,7 @@
     <string name="orvitune_sleep_running">Sleep timer · %1$s</string>
     <string name="orvitune_account">Account and settings</string>
     <string name="orvitune_add_account">Add account</string>
-    <string name="orvitune_to_meetube">Back to OrviTube</string>
+    <string name="orvitune_to_orvitube">Back to OrviTube</string>
     <string name="orvitune_show_all">Show all</string>
     <string name="orvitune_more">More</string>
     <string name="orvitune_play">Play</string>
@@ -56,10 +56,10 @@
     <string name="orvitune_set_customize">Customization</string>
     <string name="orvitune_set_brand_name">OrviTune name beside the logo</string>
     <string name="orvitune_set_brand_name_summary">Off, Home\'s corner shows the heart alone</string>
-    <string name="orvitune_link_meetube">OrviTube →</string>
+    <string name="orvitune_link_orvitube">OrviTube →</string>
     <string name="orvitune_link_orvitune">OrviTune →</string>
     <string name="orvitune_home_hint">Tap the icon to switch to OrviTune</string>
-    <string name="orvitune_meetube_hint">Tap the icon to switch to OrviTube</string>
+    <string name="orvitune_orvitube_hint">Tap the icon to switch to OrviTube</string>
     <string name="orvitune_cached">Cached songs</string>
     <string name="orvitune_cached_summary">Play with no network</string>
     <string name="orvitune_local">Phone music</string>
@@ -181,7 +181,7 @@
     <string name="orvitune_eq_system_summary">Your phone\'s own panel</string>
     <string name="orvitune_eq_system_none">This phone has no equalizer panel</string>
     <string name="orvitune_eq_system_note">Runs after OrviTune\'s, on the phone\'s sound. Using both applies both.</string>
-    <!-- The song menu (a song's three dots): YouTube Music's, on MeeTube's frosted glass. -->
+    <!-- The song menu (a song's three dots): YouTube Music's, on OrviTube's frosted glass. -->
     <string name="orvitune_dislike">Dislike</string>
     <string name="orvitune_liked_done">Added to your liked songs</string>
     <string name="orvitune_unliked">Removed from your liked songs</string>
@@ -523,7 +523,7 @@
     </plurals>
     <string name="orvitune_offline_note">Syncs when you turn it on, change what to keep or tap Sync now, never by itself. Songs use the download quality above and their own storage limit. Nothing is deleted to make room.</string>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="orvitune_karaoke_off_title">Turn off karaoke?</string>
     <string name="orvitune_karaoke_off_message">The song plays with its vocals again.</string>
     <string name="orvitune_karaoke_off_action">Turn off</string>

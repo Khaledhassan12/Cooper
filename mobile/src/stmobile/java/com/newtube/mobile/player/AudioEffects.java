@@ -12,7 +12,7 @@ import androidx.annotation.Nullable;
 
 import com.liskovsoft.sharedutils.mylogger.Log;
 
-/** MEETUBE(issue #177): optional effects on the main player's session; failures never stop audio. */
+/** ORVITUBE(issue #177): optional effects on the main player's session; failures never stop audio. */
 public final class AudioEffects {
     private static final String TAG = AudioEffects.class.getSimpleName();
     @Nullable private static AudioEffects sCurrent;
@@ -20,10 +20,10 @@ public final class AudioEffects {
     private final Context mContext;
     @Nullable private Equalizer mEqualizer;
     @Nullable private LoudnessEnhancer mEnhancer;
-    /** MEETUBE(issue #663): Stable volume, our own compressor (YouTube's stable audio never reaches the phone's clients). */
+    /** ORVITUBE(issue #663): Stable volume, our own compressor (YouTube's stable audio never reaches the phone's clients). */
     @Nullable private DynamicsProcessing mStable;
     private int mSessionId;
-    /** MEETUBE(issue #653): everything plays boosted; 1 is the untouched sound. */
+    /** ORVITUBE(issue #653): everything plays boosted; 1 is the untouched sound. */
     static final float FULL_VOLUME = com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.FULL_VOLUME;
     private float mVolume = FULL_VOLUME;
     /** ORVITUNE(crossfade, issue #444): the fade over {@link #mVolume}; the boost fades with it. */
@@ -32,7 +32,7 @@ public final class AudioEffects {
     @Nullable private static androidx.media3.exoplayer.ExoPlayer sTail;
     @Nullable private static LoudnessEnhancer sTailBoost;
     private static float sTailVolume = 1f;
-    /** MEETUBE(issue #485): the audio session every main player of this process plays on. */
+    /** ORVITUBE(issue #485): the audio session every main player of this process plays on. */
     private static int sSharedSessionId;
 
     AudioEffects(Context context) {
@@ -94,7 +94,7 @@ public final class AudioEffects {
             if (key == mBoostMb) return;
             mBoostMb = key;
             try {
-                // MEETUBE(issue #272): +10 dB per doubling (2 = +10 dB), what the ear hears as twice as loud;
+                // ORVITUBE(issue #272): +10 dB per doubling (2 = +10 dB), what the ear hears as twice as loud;
                 // the amplitude's +6 dB was hardly heard once the effect's limiter met loud music.
                 mEnhancer.setTargetGain(boostMb(mVolume * mFade));
                 mEnhancer.setEnabled(boosts(mVolume));
@@ -178,7 +178,7 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUBE(issue #655): media3 1.10 makes a new player's own session on a background thread. Set
+     * ORVITUBE(issue #655): media3 1.10 makes a new player's own session on a background thread. Set
      * before that lands, ours was kept as the player's id while the renderers got media3's, so the
      * sound played on a session with no equalizer or boost on it. Set once media3's is in.
      */
@@ -197,7 +197,7 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUBE(issue #655): the equalizer switched on before its session had any sound stayed off on
+     * ORVITUBE(issue #655): the equalizer switched on before its session had any sound stayed off on
      * the phone (getEnabled() false, never processed); switched on again once the sound plays.
      */
     void onSoundStarted() {
@@ -214,7 +214,7 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUBE(issue #653): the same boost on a player of its own (Home's previews, the translated
+     * ORVITUBE(issue #653): the same boost on a player of its own (Home's previews, the translated
      * voice, Android Auto), so all sound is equally loud. Call it before the player plays.
      */
     public static void boost(Context context, androidx.media3.exoplayer.ExoPlayer player) {
@@ -265,7 +265,7 @@ public final class AudioEffects {
         }
     }
 
-    /** MEETUBE(issue #663): the Stable volume switch, heard at once. */
+    /** ORVITUBE(issue #663): the Stable volume switch, heard at once. */
     public static void reapplyStable() {
         AudioEffects current = sCurrent;
         if (current != null) {
@@ -274,7 +274,7 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUBE(issue #663): Stable volume as YouTube's does it, loud parts brought down and quiet ones
+     * ORVITUBE(issue #663): Stable volume as YouTube's does it, loud parts brought down and quiet ones
      * up: one slow full-band compressor over the whole sound, made up so speech sits where it was.
      */
     private void applyStable() {
@@ -317,7 +317,7 @@ public final class AudioEffects {
             return;
         }
         try {
-            // MEETUBE(eq switch): the effect stays on and Off is a flat curve. setEnabled() rebuilds
+            // ORVITUBE(eq switch): the effect stays on and Off is a flat curve. setEnabled() rebuilds
             // the phone's effect chain, which dropped the sound for about a second on every switch.
             int preset = AudioPreferences.getPreset(context);
             if (!enabled) {
@@ -438,9 +438,9 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUBE(dolby-session): tells the phone's own effect engines (Dolby Atmos / Dolby Audio on the
+     * ORVITUBE(dolby-session): tells the phone's own effect engines (Dolby Atmos / Dolby Audio on the
      * phones that ship it, Wavelet, OEM sound modes) about the main player's session, so the system's
-     * Dolby switch shapes MeeTube too, like it does Spotify and YT Music. Without it they never attach.
+     * Dolby switch shapes OrviTube too, like it does Spotify and YT Music. Without it they never attach.
      */
     private void announce(String action, int sessionId) {
         if (sessionId <= 0 || sessionId == sSharedSessionId) {
@@ -450,7 +450,7 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUBE(issue #485): one session for every main player, opened to the phone's sound engine once.
+     * ORVITUBE(issue #485): one session for every main player, opened to the phone's sound engine once.
      * The open broadcast is delivered late, so a fresh session per player had Xiaomi's headphone
      * effects (and Dolby) join after the sound started: a loud pop at the start of every video opened
      * by hand, never on autoplay (same player, same session). On this session they are already there.

@@ -19,7 +19,7 @@ import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
-/** MEETUBE(playlist page): one quality choice, then the same format selection and queue as DownloadPicker. */
+/** ORVITUBE(playlist page): one quality choice, then the same format selection and queue as DownloadPicker. */
 public final class PlaylistDownloads {
     public interface QualityCallback {
         void onQuality(int quality);
@@ -92,7 +92,7 @@ public final class PlaylistDownloads {
                     if (emitter.isDisposed()) {
                         return;
                     }
-                    // MEETUBE(playlist page): a single download may have been queued while formats loaded.
+                    // ORVITUBE(playlist page): a single download may have been queued while formats loaded.
                     String title = video.getTitle() != null ? video.getTitle() : info.getTitle();
                     String author = video.getAuthor() != null ? video.getAuthor() : info.getAuthor();
                     String thumb = video.getCardImageUrl();
@@ -121,7 +121,7 @@ public final class PlaylistDownloads {
 
     private static boolean alreadyHere(DownloadRegistry registry, String videoId, boolean song) {
         DownloadItem audio = registry.findKept(videoId, DownloadOption.KIND_AUDIO);
-        if (song && audio != null && !audio.song) { // MeeTube's sound download: on OrviTune's Downloads now (#468)
+        if (song && audio != null && !audio.song) { // OrviTube's sound download: on OrviTune's Downloads now (#468)
             audio.song = true;
             registry.notifyChanged();
         }

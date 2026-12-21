@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- MeeTube branding: override SmartTube's app_name for the mobile flavor only -->
+    <!-- OrviTube branding: override SmartTube's app_name for the mobile flavor only -->
     <string name="mobile_player_back">Quay lại</string>
     <string name="mobile_player_minimize">Thu nhỏ</string>
     <string name="mobile_player_audio_only">Chỉ âm thanh</string>
@@ -16,12 +16,12 @@
     <string name="mobile_player_audio_track">Bản âm thanh</string>
     <string name="mobile_player_subtitles">Phụ đề</string>
     <string name="mobile_player_speed">Tốc độ phát</string>
-    <!-- MEETUBE(sleep-timer): gear-sheet row + sheet title, and its states. -->
+    <!-- ORVITUBE(sleep-timer): gear-sheet row + sheet title, and its states. -->
     <string name="mobile_player_sleep_timer">Hẹn giờ tắt</string>
-    <!-- MEETUBE(feed-strip): the first chip on Home and the first avatar on Subscriptions. -->
+    <!-- ORVITUBE(feed-strip): the first chip on Home and the first avatar on Subscriptions. -->
     <string name="mobile_feed_all">Tất cả</string>
     <string name="mobile_feed_show_filters">Hiện bộ lọc</string>
-    <!-- MEETUBE(autoplay): gear-sheet switch over Settings > When a video ends (on = next, off = pause). -->
+    <!-- ORVITUBE(autoplay): gear-sheet switch over Settings > When a video ends (on = next, off = pause). -->
     <string name="mobile_player_autoplay">Tự động phát</string>
     <string name="mobile_sleep_end_of_video">Hết video</string>
     <string name="mobile_sleep_left">Còn %1$d phút</string>
@@ -79,7 +79,7 @@
     <string name="mobile_lyrics">Lời bài hát</string>
     <string name="mobile_lyrics_none">Không có lời bài hát cho bài này</string>
     <string name="mobile_lyrics_source">Nguồn: %1$s</string>
-    <!-- MEETUBE(lyrics): the lyrics provider chooser (LyricsSheet) -->
+    <!-- ORVITUBE(lyrics): the lyrics provider chooser (LyricsSheet) -->
     <string name="mobile_lyrics_provider_description">Nguồn lời bài hát: %1$s</string>
     <string name="mobile_lyrics_provider_choose">Chọn nguồn lời bài hát</string>
     <string name="mobile_lyrics_provider_current">Nguồn hiện tại</string>
@@ -286,7 +286,7 @@
 
     <!-- Bottom-nav "You" tab (account + extra sections + settings) -->
     <string name="mobile_nav_you">Bạn</string>
-    <!-- MEETUBE(issue #130): a held tab's hint over the bottom bar, and its confirmation. -->
+    <!-- ORVITUBE(issue #130): a held tab's hint over the bottom bar, and its confirmation. -->
     <string name="mobile_nav_hint_tabs">Tùy chỉnh thẻ ›</string>
     <string name="mobile_nav_hint_change">Thay đổi</string>
     <string name="mobile_nav_hint_confirm_title">Tùy chỉnh các thẻ?</string>
@@ -647,7 +647,7 @@
     <string name="mobile_update_channel_desc">Đang tải bản cập nhật OrviTube</string>
     <string name="mobile_new_uploads_channel">Video tải lên mới</string>
     <string name="mobile_new_uploads_channel_desc">Video mới từ các kênh bạn đã đăng ký</string>
-    <!-- MEETUBE(issue #239): the bell beside Subscribed on a channel page -->
+    <!-- ORVITUBE(issue #239): the bell beside Subscribed on a channel page -->
     <string name="mobile_channel_bell">Thông báo cho kênh này</string>
     <string name="mobile_channel_bell_on">Đã bật thông báo cho kênh này</string>
     <string name="mobile_channel_bell_off">Đã tắt thông báo cho kênh này</string>
@@ -673,7 +673,7 @@
     <string name="mobile_about_share">Chia sẻ OrviTube</string>
     <string name="mobile_about_share_desc">Gửi liên kết cho người bạn nghĩ sẽ thích</string>
     <string name="mobile_about_share_text">OrviTube — ứng dụng YouTube cho điện thoại, xây dựng trên nền tảng SmartTube: %1$s</string>
-    <!-- MEETUBE(about): the card at the top of About. -->
+    <!-- ORVITUBE(about): the card at the top of About. -->
     <string name="mobile_about_made_by">Phát triển bởi %1$s</string>
     <string name="mobile_about_star_short">Tặng sao</string>
     <string name="mobile_about_share_short">Chia sẻ</string>
@@ -706,7 +706,7 @@
     <string name="mobile_about_tv_shot">Trang chủ MeeTube TV trên màn hình TV</string>
     <string name="mobile_about_reporters">Người báo lỗi</string>
     <string name="mobile_about_reporters_summary">Tri ân tất cả những người đã báo lỗi</string>
-    <string name="mobile_about_reporters_note">Cảm ơn tất cả mọi người đã mở issue báo lỗi. Mọi góp ý và ý tưởng đều giúp MeeTube tốt hơn từng ngày.</string>
+    <string name="mobile_about_reporters_note">Cảm ơn tất cả mọi người đã mở issue báo lỗi. Mọi góp ý và ý tưởng đều giúp OrviTube tốt hơn từng ngày.</string>
     <string name="mobile_about_reporters_loading">Đang tải từ GitHub…</string>
     <string name="mobile_about_reporters_failed">Không thể tải danh sách từ GitHub. Hãy kiểm tra kết nối và mở lại trang này.</string>
     <plurals name="mobile_about_reporters_count">
@@ -714,7 +714,7 @@
         <item quantity="other">%d báo lỗi</item>
     </plurals>
     <string name="mobile_about_contributors">Người đóng góp</string>
-    <string name="mobile_about_contributors_summary">Những người đã góp sức xây dựng MeeTube và đóng góp của họ</string>
+    <string name="mobile_about_contributors_summary">Những người đã góp sức xây dựng OrviTube và đóng góp của họ</string>
     <string name="mobile_about_contributors_code">Mã nguồn và bản dịch</string>
     <string name="mobile_about_contributors_built_on">Xây dựng trên nền tảng</string>
     <string name="mobile_about_credit_zh_tw">Bản dịch tiếng Trung phồn thể (#14)</string>
@@ -727,18 +727,18 @@
     <!-- Experimental SABR playback (was strings_sabr.xml) -->
     <string name="sabr_vod_option">Ưu tiên SABR ngay cả khi liên kết vẫn chạy (thử nghiệm; video VOD tiếp theo)</string>
     <string name="sabr_vod_stopped">Phát thử nghiệm SABR đã dừng. Chạm Phát để thử lại hoặc tắt SABR trong Cài đặt.</string>
-    <!-- MEETUBE(up-next): the countdown card over an ended video. %1$d = seconds left. -->
+    <!-- ORVITUBE(up-next): the countdown card over an ended video. %1$d = seconds left. -->
     <string name="mobile_next_in">Tiếp theo sau %1$d giây</string>
     <string name="mobile_next_play">Phát ngay</string>
     <string name="mobile_next_cancel">Hủy</string>
     <string name="mobile_shorts_mute">Tắt tiếng</string>
     <string name="mobile_shorts_unmute">Bật tiếng</string>
-    <!-- MEETUBE(greeting): the held brand pill's greeting, by the time of day. -->
+    <!-- ORVITUBE(greeting): the held brand pill's greeting, by the time of day. -->
     <string name="mobile_greet_morning">Chào buổi sáng</string>
     <string name="mobile_greet_afternoon">Chào buổi chiều</string>
     <string name="mobile_greet_evening">Chào buổi tối</string>
     <string name="mobile_greet_night">Chúc ngủ ngon</string>
-    <!-- MEETUBE(greeting): a classic quote under the greeting, a different one on every open. -->
+    <!-- ORVITUBE(greeting): a classic quote under the greeting, a different one on every open. -->
     <string-array name="mobile_greet_quotes">
         <item>“Bí quyết để tiến về phía trước là hãy bắt đầu.”\nMark Twain</item>
         <item>“Làm tốt hơn nói hay.”\nBenjamin Franklin</item>

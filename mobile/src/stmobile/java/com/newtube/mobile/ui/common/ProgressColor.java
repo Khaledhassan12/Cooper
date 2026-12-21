@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 
 /**
- * MEETUBE(progress colour): the played line's palette ({@link Accent}'s), one each for the
+ * ORVITUBE(progress colour): the played line's palette ({@link Accent}'s), one each for the
  * player's seek bar, the mini player, the preview cards and Shorts. {@link #DEFAULT}: the player
  * follows the accent, the mini player and the preview cards follow the player, Shorts stay white.
  */
@@ -108,6 +108,6 @@ public final class ProgressColor {
     }
 
     private static SharedPreferences prefs(Context context) {
-        return context.getApplicationContext().getSharedPreferences("meetube_app", Context.MODE_PRIVATE);
+        return context.getApplicationContext().getSharedPreferences("orvitube_app", Context.MODE_PRIVATE);
     }
 }

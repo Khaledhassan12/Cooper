@@ -21,7 +21,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 /**
- * MEETUBE(nav lens, issue #46): a tab switch as iOS 26's liquid glass tab bar plays it - the lit pill
+ * ORVITUBE(nav lens, issue #46): a tab switch as iOS 26's liquid glass tab bar plays it - the lit pill
  * swells into a clear lens taller than the bar, glides to the picked tab (stretching with its speed,
  * landing with a little overshoot) magnifying and bending the bar under it through
  * {@link GlassView}'s lens shader, unblurred, and settles back down into the pill.
@@ -31,7 +31,7 @@ import androidx.annotation.RequiresApi;
  * ({@link #jiggle}), and with the setting off ({@link #enabled}) it just nudges.
  */
 public final class NavLens extends View {
-    private static final String PREFS = "meetube_app";
+    private static final String PREFS = "orvitube_app";
     private static final String KEY_MOTION = "tab_switch_motion";
     /** The lens swells in place this long before it glides (a switch's page swap lands then, not mid-glide). */
     private static final long GLIDE_DELAY_MS = 16;
@@ -80,7 +80,7 @@ public final class NavLens extends View {
     }
 
     public static boolean supported(Context context) {
-        // MEETUBE(nav style): Minimal jelly has no lens, only its spotlight and wobble.
+        // ORVITUBE(nav style): Minimal jelly has no lens, only its spotlight and wobble.
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && Glass.isLiquid(context)
                 && NavStyle.style(context) != NavStyle.JELLY && !NavStyle.isAurora(context);
     }
@@ -181,7 +181,7 @@ public final class NavLens extends View {
                 float scaleX = (1f + (fromX - 1f) * popped) * (1f + JELLY_STRETCH * wobble);
                 bar.setScaleX(scaleX);
                 bar.setScaleY((1f + (fromY - 1f) * popped) * (1f - JELLY_SQUASH * wobble));
-                // MEETUBE(nav style): Before resetPivot(), offset the scale to hinge at the same edge.
+                // ORVITUBE(nav style): Before resetPivot(), offset the scale to hinge at the same edge.
                 bar.setTranslationX(lean * wobble + (bar.getPivotX() - trailingX) * (scaleX - 1f));
                 return;
             }
@@ -209,7 +209,7 @@ public final class NavLens extends View {
         jiggle.start();
     }
 
-    /** MEETUBE(nav style): Two damped swings, scaled so the first stretch peaks at one. */
+    /** ORVITUBE(nav style): Two damped swings, scaled so the first stretch peaks at one. */
     static float jellyWobble(float t) {
         return t >= 1f ? 0f : (float) (1.57 * Math.exp(-4 * t) * Math.sin(4 * Math.PI * t));
     }
@@ -225,7 +225,7 @@ public final class NavLens extends View {
     }
 
     /**
-     * MEETUBE(#90): the lens under a finger dragging the lit pill along the bar, centred at {@code x}
+     * ORVITUBE(#90): the lens under a finger dragging the lit pill along the bar, centred at {@code x}
      * (bar coordinates); {@link #play} with {@code grown} glides it on from there when it is let go.
      */
     public void drag(GlassView bar, View tab, float x) {
@@ -296,7 +296,7 @@ public final class NavLens extends View {
             peakSpeed = Math.max(peakSpeed, speed(glide, i / 40f));
         }
         float topSpeed = peakSpeed;
-        // MEETUBE(nav drag): stretched by the distance covered too. A drag let go on its tab glides
+        // ORVITUBE(nav drag): stretched by the distance covered too. A drag let go on its tab glides
         // nowhere; stretched in full it poked past the bar's rounded end on Home or You.
         float reach = Math.min(1f, Math.abs(toX - fromX) / Math.max(1, to.getWidth()));
         long settleAt = GLIDE_DELAY_MS + Math.round(glideMs * 0.7f);
@@ -364,7 +364,7 @@ public final class NavLens extends View {
 
     /** Sizes the lens to {@code tab} swollen; returns its width (the height is in its layout params). */
     private int fit(View tab) {
-        // MEETUBE(nav style): Glassy glass's lens swells well past the bar.
+        // ORVITUBE(nav style): Glassy glass's lens swells well past the bar.
         int baseH = Math.round(tab.getHeight() + (mGlassy ? 3 * GROW_H_DP : GROW_H_DP) * mDensity);
         int baseW = Math.round(tab.getWidth() + (mGlassy ? 2 * GROW_W_DP : GROW_W_DP) * mDensity);
         if (mGlassy) {
@@ -434,7 +434,7 @@ public final class NavLens extends View {
         int w = getWidth();
         int h = getHeight();
         if (mNode == null) {
-            mNode = new RenderNode("MeeTube nav lens");
+            mNode = new RenderNode("OrviTube nav lens");
         }
         mNode.setPosition(0, 0, w, h);
         if (w != mEffectW || h != mEffectH || mRefractionDp != mEffectRefractionDp) {

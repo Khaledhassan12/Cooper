@@ -12,7 +12,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * MEETUBE(nav tabs, issue #7): the bottom bar is Home | tab | tab | You with Search before, between
+ * ORVITUBE(nav tabs, issue #7): the bottom bar is Home | tab | tab | You with Search before, between
  * or after the two tabs ({@link #searchPosition}), or up in the top bar ({@link #searchOnTop}).
  * Home and You are fixed; the tabs are picked and the order dragged in Settings > Customization >
  * Tabs (BarEditor), each tab one of {@link #CHOICES} or {@link #NONE}. Picking the tab the other
@@ -25,7 +25,7 @@ public final class NavTabs {
     /** What a slot can hold, in the order Settings lists them. */
     public static final int[] CHOICES = {MediaGroup.TYPE_SHORTS, MediaGroup.TYPE_SUBSCRIPTIONS,
             VideoDownloads.SECTION_ID, MediaGroup.TYPE_HISTORY, MediaGroup.TYPE_TRENDING};
-    private static final String PREFS = "meetube_nav_tabs";
+    private static final String PREFS = "orvitube_nav_tabs";
     private static final String[] KEYS = {"before_search", "after_search"}; // the names from when Search sat between
     private static final String KEY_LABELS = "labels";
     private static final String KEY_HOME = "home";
@@ -37,7 +37,7 @@ public final class NavTabs {
     private static final String KEY_TOP_BAR_PINNED = "top_bar_pinned";
     private static final String KEY_SHORTS_NAV = "shorts_nav";
     private static final String KEY_LIBRARY_ORDER = "library_order";
-    // MEETUBE(you order): section ids and account playlists share one Library order.
+    // ORVITUBE(you order): section ids and account playlists share one Library order.
     private static final List<String> DEFAULT_LIBRARY_ORDER = Arrays.asList(
             String.valueOf(MediaGroup.TYPE_SUBSCRIPTIONS), String.valueOf(VideoDownloads.SECTION_ID), "WL", "LL",
             String.valueOf(MediaGroup.TYPE_USER_PLAYLISTS), String.valueOf(MediaGroup.TYPE_MY_VIDEOS),
@@ -64,7 +64,7 @@ public final class NavTabs {
         editor.apply();
     }
 
-    /** MEETUBE(you order): discard stale keys and append new defaults after the saved order. */
+    /** ORVITUBE(you order): discard stale keys and append new defaults after the saved order. */
     public static List<String> libraryOrder(Context context) {
         return normalizeLibraryOrder(Arrays.asList(prefs(context).getString(KEY_LIBRARY_ORDER, "").split(",")));
     }
@@ -88,7 +88,7 @@ public final class NavTabs {
         return order;
     }
 
-    /** MEETUBE(you page): the You page's Liked videos ("LL") and Watch later ("WL") rows, on by default. */
+    /** ORVITUBE(you page): the You page's Liked videos ("LL") and Watch later ("WL") rows, on by default. */
     public static boolean showLibraryPlaylist(Context context, String playlistId) {
         return prefs(context).getBoolean("you_" + playlistId, true);
     }
@@ -98,7 +98,7 @@ public final class NavTabs {
     }
 
     /**
-     * MEETUBE(issue #213): Settings > Customization > Tabs, a tap on Home - off, the bar has no Home
+     * ORVITUBE(issue #213): Settings > Customization > Tabs, a tap on Home - off, the bar has no Home
      * and the app opens on its first tab that is a feed (else You), for a feed-free app.
      */
     public static boolean showHome(Context context) {
@@ -126,7 +126,7 @@ public final class NavTabs {
         return NONE;
     }
 
-    /** MEETUBE(nav labels): Settings > Customization > Tab names - the names under the bar's icons. */
+    /** ORVITUBE(nav labels): Settings > Customization > Tab names - the names under the bar's icons. */
     public static boolean showLabels(Context context) {
         return prefs(context).getBoolean(KEY_LABELS, true);
     }
@@ -135,7 +135,7 @@ public final class NavTabs {
         prefs(context).edit().putBoolean(KEY_LABELS, show).apply();
     }
 
-    /** MEETUBE(brand name): Settings > Customization > App name in the top bar - off, the brand pill is only the icon. */
+    /** ORVITUBE(brand name): Settings > Customization > App name in the top bar - off, the brand pill is only the icon. */
     public static boolean showBrandName(Context context) {
         return prefs(context).getBoolean(KEY_BRAND_NAME, true);
     }
@@ -144,7 +144,7 @@ public final class NavTabs {
         prefs(context).edit().putBoolean(KEY_BRAND_NAME, show).apply();
     }
 
-    /** MEETUBE(app label): Settings > Customization > App label - the name in the brand pill. */
+    /** ORVITUBE(app label): Settings > Customization > App label - the name in the brand pill. */
     public static String brandLabel(Context context) {
         return com.newtube.mobile.ui.common.BrandLabel.or(prefs(context).getString("brand_label", null),
                 context.getString(com.liskovsoft.smartyoutubetv2.tv.R.string.app_name));
@@ -154,13 +154,13 @@ public final class NavTabs {
         prefs(context).edit().putString("brand_label", label).apply();
     }
 
-    /** MEETUBE(search place): Settings > Customization > Tabs - Search in the top bar instead of the bottom one. */
+    /** ORVITUBE(search place): Settings > Customization > Tabs - Search in the top bar instead of the bottom one. */
     public static boolean searchOnTop(Context context) {
-        // MEETUBE(youtube mode): Search sits in the top bar, as on YouTube.
+        // ORVITUBE(youtube mode): Search sits in the top bar, as on YouTube.
         return com.newtube.mobile.ui.common.YouTubeMode.isOn(context) || prefs(context).getBoolean(KEY_SEARCH_ON_TOP, false);
     }
 
-    /** MEETUBE(search fab): the floating Search, out while the bar is slid away, at the left corner (else the right). */
+    /** ORVITUBE(search fab): the floating Search, out while the bar is slid away, at the left corner (else the right). */
     public static boolean searchFabLeft(Context context) {
         return prefs(context).getBoolean(KEY_SEARCH_FAB_LEFT, false);
     }
@@ -169,7 +169,7 @@ public final class NavTabs {
         prefs(context).edit().putBoolean(KEY_SEARCH_FAB_LEFT, left).apply();
     }
 
-    /** MEETUBE(issue #511): what the bar shrinks into on a scroll down: Search's bubble, the open tab's and Search's, or the tab's. */
+    /** ORVITUBE(issue #511): what the bar shrinks into on a scroll down: Search's bubble, the open tab's and Search's, or the tab's. */
     public static final int CIRCLES_SEARCH = 0;
     public static final int CIRCLES_BOTH = 1;
     public static final int CIRCLES_TAB = 2;
@@ -182,7 +182,7 @@ public final class NavTabs {
         prefs(context).edit().putInt(KEY_SCROLL_CIRCLES, circles).apply();
     }
 
-    /** MEETUBE(issue #181): the top pills stay while a feed scrolls; off (default) they slide away like the bottom bar. */
+    /** ORVITUBE(issue #181): the top pills stay while a feed scrolls; off (default) they slide away like the bottom bar. */
     public static boolean topBarAlwaysShown(Context context) {
         return prefs(context).getBoolean(KEY_TOP_BAR_PINNED, false);
     }
@@ -192,7 +192,7 @@ public final class NavTabs {
     }
 
     /**
-     * MEETUBE(shorts nav): the bar under a short; off, Shorts fill the screen as in older versions.
+     * ORVITUBE(shorts nav): the bar under a short; off, Shorts fill the screen as in older versions.
      * Untouched, it is on except on a low-end phone, where the glass bar over a scrolling short lags.
      */
     public static boolean shortsNav(Context context) {
@@ -216,7 +216,7 @@ public final class NavTabs {
                 .putInt(KEY_SEARCH_POSITION, searchPosition).putBoolean(KEY_SEARCH_ON_TOP, searchOnTop).apply();
     }
 
-    /** MEETUBE(nav reset): tab names shown, the Search bubble on the right. */
+    /** ORVITUBE(nav reset): tab names shown, the Search bubble on the right. */
     public static void resetNavLook(Context context) {
         prefs(context).edit().remove(KEY_LABELS).remove(KEY_SEARCH_FAB_LEFT).remove(KEY_SCROLL_CIRCLES).apply();
     }

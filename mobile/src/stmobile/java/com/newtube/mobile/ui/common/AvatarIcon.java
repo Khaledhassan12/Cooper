@@ -17,7 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * MEETUBE(you avatar): the account's round picture as a nav tab icon. The bar tints every icon, which
+ * ORVITUBE(you avatar): the account's round picture as a nav tab icon. The bar tints every icon, which
  * would paint the photo one flat colour, so tints are ignored; the lit tab gets a ring instead. No
  * constant state on purpose: the bar copies an icon through it, and the copy would be tinted.
  */

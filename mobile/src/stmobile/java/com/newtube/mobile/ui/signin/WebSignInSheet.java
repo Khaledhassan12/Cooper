@@ -49,7 +49,7 @@ public final class WebSignInSheet {
                 .show());
     }
 
-    /** MEETUBE(one sign-in): the web sign-in ends with the last account, no question asked. */
+    /** ORVITUBE(one sign-in): the web sign-in ends with the last account, no question asked. */
     public static void signOutQuietly(Activity activity) {
         Completable.fromAction(() -> {
             WebSignInState.clearCookies();
@@ -68,7 +68,7 @@ public final class WebSignInSheet {
 
     /** The same picker with a line under the title saying what the account is used for (0 = none). */
     public static void pickAccount(Activity activity, Runnable onChanged, Runnable add, int note) {
-        // MEETUBE(one sign-in): the one account list, the You page's, wherever an account is picked.
+        // ORVITUBE(one sign-in): the one account list, the You page's, wherever an account is picked.
         com.newtube.mobile.ui.browse.AccountsSheet.show(activity, onChanged);
     }
 

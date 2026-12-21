@@ -392,7 +392,7 @@ public final class OrviTunePlayerSkin {
         });
 
         handle.setOnClickListener(v -> mControls.minimize());
-        // MEETUBE(issue #380): a double tap on the cover's left or right side seeks back or forward,
+        // ORVITUBE(issue #380): a double tap on the cover's left or right side seeks back or forward,
         // as on a video. The page takes every touch (clickable), so it sees the taps the buttons don't;
         // the swipe down still minimizes (the container intercepts drags).
         android.view.GestureDetector taps = new android.view.GestureDetector(mRoot.getContext(),
@@ -845,7 +845,7 @@ public final class OrviTunePlayerSkin {
         ambient(new android.graphics.drawable.BitmapDrawable(mRoot.getResources(), frame), meltMs); // ambient draws its own copy
     }
 
-    /** Back to the cover, and the picture back to the video player (a song, or a MeeTube video). */
+    /** Back to the cover, and the picture back to the video player (a song, or a OrviTube video). */
     void dropVideo() {
         if (!mVideoSong) return;
         mVideoSong = false;
@@ -3788,7 +3788,7 @@ public final class OrviTunePlayerSkin {
         out.set(x, y, x + view.getWidth(), y + view.getHeight());
     }
 
-    /** MEETUBE(issue #391): what the song's comments slide up over. */
+    /** ORVITUBE(issue #391): what the song's comments slide up over. */
     ViewGroup root() {
         return (ViewGroup) mRoot;
     }
@@ -3994,7 +3994,7 @@ public final class OrviTunePlayerSkin {
     private boolean mCoverDragging;
 
     /**
-     * MEETUBE(issue #413): a swipe across the cover changes the song. Sideways drags reach the page:
+     * ORVITUBE(issue #413): a swipe across the cover changes the song. Sideways drags reach the page:
      * the music look's container only takes down. Judged on the release, not only a fling's: a slow
      * drag let go also counts, and the direction is the whole drag's, not the last few ms, where a
      * thumb's arc turns downward and a fling's speed rule threw the swipe away.
@@ -4192,7 +4192,7 @@ public final class OrviTunePlayerSkin {
         mRoot.setTranslationY(0f);
         showExtras();
         mRoot.setVisibility(View.VISIBLE);
-        com.newtube.mobile.ui.common.Motion.frostIn(mRoot); // out of blur, as MeeTube's pages come in
+        com.newtube.mobile.ui.common.Motion.frostIn(mRoot); // out of blur, as OrviTube's pages come in
         mRoot.removeCallbacks(mTick);
         mRoot.post(mTick);
         if (mCanvasClip != null) startCanvas(mCanvasClip);
@@ -4206,7 +4206,7 @@ public final class OrviTunePlayerSkin {
         mRoot.removeCallbacks(mTick);
         mPulse.setRunning(false);
         sweep(false); // unseen: no animation; the tick starts it again when shown
-        // Unseen: the clip lets its video decoder go (phones have few; MeeTube's player may need one).
+        // Unseen: the clip lets its video decoder go (phones have few; OrviTube's player may need one).
         if (!mVideoSong && mCanvasPlayer != null && mCanvas.getVisibility() == View.VISIBLE) {
             com.newtube.mobile.ui.orvitune.OrviTuneCanvas.Clip clip = mCanvasClip;
             stopCanvas();
@@ -4267,7 +4267,7 @@ public final class OrviTunePlayerSkin {
         mRoot.setAlpha(Math.max(0f, 1f - 1.4f * g));
     }
 
-    /** The heart is YouTube Music's like (MeeTube's video like never takes for a song). */
+    /** The heart is YouTube Music's like (OrviTube's video like never takes for a song). */
     private void like() {
         if (mVideo != null && mRoot.getContext() instanceof android.app.Activity) {
             com.newtube.mobile.ui.orvitune.OrviTune.toggleLike((android.app.Activity) mRoot.getContext(), mVideo, this::update);
@@ -4704,7 +4704,7 @@ public final class OrviTunePlayerSkin {
 
     /**
      * The song's bar, glowing: a soft light along the played part (API 28+, where the blur draws
-     * on the GPU) and MeeTube's progress glow at its head. Settings > Customization > Progress glow
+     * on the GPU) and OrviTube's progress glow at its head. Settings > Customization > Progress glow
      * turns both off, as it does every other bar's.
      */
     public static final class GlowSeek extends SeekBar {

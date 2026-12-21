@@ -33,7 +33,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * MEETUBE(issue #301): Smart Offline, off by default. One batch of Home and Shorts videos is saved
+ * ORVITUBE(issue #301): Smart Offline, off by default. One batch of Home and Shorts videos is saved
  * in feed order, each at most the set quality, within a storage limit. Nothing refreshes on a
  * timer: the next batch comes only when every item of this one was watched or its download was
  * deleted (dismissed, never counted as watched), or when the user asks for a new one. Downloads
@@ -41,8 +41,8 @@ import java.util.Set;
  */
 public final class SmartOffline {
     private static final String TAG = "SmartOffline";
-    private static final String PREFS = "meetube_downloads";
-    private static final String WORK = "meetube_smart_offline";
+    private static final String PREFS = "orvitube_downloads";
+    private static final String WORK = "orvitube_smart_offline";
     private static final String FRESH = "fresh";
     /** Batch entries: "s" or "v" (Short or video) then the download's id, in feed order. */
     private static final String KEY_BATCH = "so_batch";
@@ -153,7 +153,7 @@ public final class SmartOffline {
         prefs(context).edit().putBoolean("so_mobile", on).apply();
     }
 
-    /** MEETUBE(issue #635): a new batch starts only in the night hours. */
+    /** ORVITUBE(issue #635): a new batch starts only in the night hours. */
     public static boolean night(Context context) {
         return prefs(context).getBoolean("so_night", false);
     }
@@ -183,7 +183,7 @@ public final class SmartOffline {
         reschedule(context);
     }
 
-    /** MEETUBE(issue #635): a new batch starts only with the phone plugged in. */
+    /** ORVITUBE(issue #635): a new batch starts only with the phone plugged in. */
     public static boolean charging(Context context) {
         return prefs(context).getBoolean("so_charging", false);
     }

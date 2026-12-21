@@ -727,7 +727,7 @@ public class SuggestionsController extends BasePlayerController {
     /**
      * ORVITUNE: (playing, the usual next) -> the next. After a song OrviTune plays it is the next song
      * of its YouTube Music radio (songs, not YouTube's video suggestions), and whatever is picked
-     * stays a song; a MeeTube video gets the usual next back unchanged.
+     * stays a song; a OrviTube video gets the usual next back unchanged.
      */
     @androidx.annotation.Nullable
     public static java.util.function.BiFunction<Video, Video, Video> sMusicNext;
@@ -758,7 +758,7 @@ public class SuggestionsController extends BasePlayerController {
             return null;
         }
 
-        // MEETUBE(shorts): in the Shorts player next/previous walk the Shorts tab's queue in order,
+        // ORVITUBE(shorts): in the Shorts player next/previous walk the Shorts tab's queue in order,
         // by position (not the playlist's own cursor), and never fall back to a regular video.
         if (getVideo().belongsToShorts()) {
             return getShortNeighbour(getVideo(), 1);
@@ -772,14 +772,14 @@ public class SuggestionsController extends BasePlayerController {
             next.fromQueue = true;
             result = next;
         } else if ((download = nextDownload(getVideo())) != null) {
-            result = download; // MEETUBE(#353): from the downloads, the next download, offline too
+            result = download; // ORVITUBE(#353): from the downloads, the next download, offline too
         } else if (com.liskovsoft.smartyoutubetv2.common.app.models.playback.QueuePlaybackMode.coversQueueOf(getVideo())
                 && getPlayer().shuffledNext() != null) {
-            result = getPlayer().shuffledNext(); // MEETUBE(#345): the card's shuffle, any playlist size
+            result = getPlayer().shuffledNext(); // ORVITUBE(#345): the card's shuffle, any playlist size
         } else if (mNextSectionVideo != null && !getVideo().isShuffled) {
             result = mNextSectionVideo;
         } else if (!getVideo().hasPlaylist() && getPlayer().firstUpNext() != null) {
-            result = getPlayer().firstUpNext(); // MEETUBE: what Up next shows first, not YouTube's hidden pick
+            result = getPlayer().firstUpNext(); // ORVITUBE: what Up next shows first, not YouTube's hidden pick
         } else if (getVideo().nextMediaItem != null) {
             result = Video.from(getVideo().nextMediaItem);
         }
@@ -792,7 +792,7 @@ public class SuggestionsController extends BasePlayerController {
         return result;
     }
 
-    /** MEETUBE(shorts): the short two swipes ahead in the Shorts queue, or null outside Shorts. */
+    /** ORVITUBE(shorts): the short two swipes ahead in the Shorts queue, or null outside Shorts. */
     public Video getShortAfterNext() {
         if (getPlayer() == null || getVideo() == null || !getVideo().belongsToShorts()) {
             return null;
@@ -820,8 +820,8 @@ public class SuggestionsController extends BasePlayerController {
             }
         }
 
-        // ORVITUNE: Previous from a song stays a song - the shared queue's MeeTube video before it
-        // opened MeeTube's player over OrviTune.
+        // ORVITUNE: Previous from a song stays a song - the shared queue's OrviTube video before it
+        // opened OrviTube's player over OrviTune.
         java.util.function.Predicate<Video> music = VideoStateController.sOwnHistory;
         if (result != null && music != null && music.test(getVideo()) && !music.test(result)) {
             return null;
@@ -830,9 +830,9 @@ public class SuggestionsController extends BasePlayerController {
         return result;
     }
 
-    /** MEETUBE(shorts): queue size when the Shorts tab was last asked for its next page. */
+    /** ORVITUBE(shorts): queue size when the Shorts tab was last asked for its next page. */
     private static int sShortsMoreAt = -1;
-    /** MEETUBE(shorts): a page that added nothing (all seen) may be asked again after this. */
+    /** ORVITUBE(shorts): a page that added nothing (all seen) may be asked again after this. */
     private static long sShortsMoreAtMs;
     private static final long SHORTS_MORE_RETRY_MS = 3_000;
     private static final int SHORTS_AHEAD = 6;
@@ -1183,7 +1183,7 @@ public class SuggestionsController extends BasePlayerController {
         long positionMs = getPlayer().getPositionMs();
         ChapterItem currentChapter = null;
         ChapterItem nextChapter = null;
-        // MEETUBE(issue #151): notifications follow actual chapter starts, not the navigation lookahead.
+        // ORVITUBE(issue #151): notifications follow actual chapter starts, not the navigation lookahead.
         for (ChapterItem chapter : mChapters) {
             if (chapter.getStartTimeMs() > positionMs) {
                 nextChapter = chapter;
@@ -1392,12 +1392,12 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     private void showChapterDialog(ChapterItem chapter) {
-        // MEETUBE(issue #151): controls, seeks and stalled timers must not repeat the same chapter.
+        // ORVITUBE(issue #151): controls, seeks and stalled timers must not repeat the same chapter.
         if (chapter != null && chapter.getStartTimeMs() == mLastShownChapterStartMs) {
             return;
         }
 
-        // MEETUBE(issue #223): the phone shows it as a pill that goes by itself, never the dialog.
+        // ORVITUBE(issue #223): the phone shows it as a pill that goes by itself, never the dialog.
         if (chapter != null && getPlayer() != null && !getPlayer().isOverlayShown() && !Utils.isScreenOff(getContext())
                 && getPlayer().showChapterPill(chapter.getTitle(), () -> {
                     ChapterItem nextChapter = getNextChapter();

@@ -37,7 +37,7 @@ import java.io.File;
 import java.util.Collections;
 
 /**
- * MEETUBE(storage): Settings > Storage - how full the phone is, what MeeTube takes (app, cache,
+ * ORVITUBE(storage): Settings > Storage - how full the phone is, what OrviTube takes (app, cache,
  * downloads, everything else) and a button that empties the cache. Downloads are never touched
  * here; they are deleted one by one on the Downloads screen.
  */
@@ -50,14 +50,14 @@ public final class StoragePage {
         String title = context.getString(R.string.mobile_settings_storage);
         java.util.List<SettingsRow> rows = new java.util.ArrayList<>();
         rows.add(SettingsRow.custom(title, (parent, page) -> card(parent.getContext())));
-        // MEETUBE(issue #474): the cache clears itself when MeeTube opens past the size picked here.
+        // ORVITUBE(issue #474): the cache clears itself when OrviTube opens past the size picked here.
         android.content.SharedPreferences prefs = prefs(context);
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_storage_auto_clear))
                 .option(context, R.string.mobile_settings_storage_auto_clear_off, 0)
                 .option("50 MB", 50).option("100 MB", 100).option("250 MB", 250).option("500 MB", 500) // the video cache stops at 512 MB itself
                 .bind(() -> prefs.getInt(AUTO_CLEAR_MB, 0), mb -> prefs.edit().putInt(AUTO_CLEAR_MB, mb).apply()));
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_storage_auto_clear_note)));
-        // MEETUBE(stats): the greeting's time-spent stats, deleted on their own.
+        // ORVITUBE(stats): the greeting's time-spent stats, deleted on their own.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_stats_storage_header)));
         rows.add(SettingsRow.action(R.drawable.ic_settings_storage, context.getString(R.string.mobile_stats_delete),
                 () -> context.getResources().getQuantityString(R.plurals.mobile_stats_delete_summary,
@@ -79,7 +79,7 @@ public final class StoragePage {
         return context.getApplicationContext().getSharedPreferences("storage", Context.MODE_PRIVATE);
     }
 
-    /** MEETUBE(issue #474): at app start, before anything plays: the cache over the picked size is cleared. */
+    /** ORVITUBE(issue #474): at app start, before anything plays: the cache over the picked size is cleared. */
     public static void autoClear(Context context) {
         Context app = context.getApplicationContext();
         int mb = prefs(app).getInt(AUTO_CLEAR_MB, 0);
@@ -201,7 +201,7 @@ public final class StoragePage {
         clear.setCompoundDrawableTintList(android.content.res.ColorStateList.valueOf(onSurface));
         clear.setCompoundDrawablePadding(dp(context, 8));
         clear.setPadding(dp(context, 16), dp(context, 14), dp(context, 16), dp(context, 14));
-        // MEETUBE(glass): a plain frosted pill, the buttons' own tint; no source - the list it sits in is the glass source
+        // ORVITUBE(glass): a plain frosted pill, the buttons' own tint; no source - the list it sits in is the glass source
         GlassDrawable.applyPage(clear, null, 0);
         LinearLayout.LayoutParams clearParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -242,7 +242,7 @@ public final class StoragePage {
             long[] songs = Media3PlayerCache.songs(app);
             boolean empty = clearable(app) < EMPTY_BYTES;
             root.post(() -> {
-                // MEETUBE(storage): nothing left to clear - say so with a joke, and the button rests
+                // ORVITUBE(storage): nothing left to clear - say so with a joke, and the button rests
                 clear.setEnabled(!empty);
                 clear.setAlpha(empty ? 0.5f : 1f);
                 clear.setText(empty ? R.string.mobile_settings_storage_clear_empty : R.string.mobile_settings_storage_clear);
@@ -251,7 +251,7 @@ public final class StoragePage {
                 for (long bytes : sizes) total += bytes;
                 long sum = total;
                 totalLine.setVisibility(View.VISIBLE);
-                // MEETUBE(storage): every number counts up from zero to its size, fast then easing to a stop.
+                // ORVITUBE(storage): every number counts up from zero to its size, fast then easing to a stop.
                 android.animation.ValueAnimator count = android.animation.ValueAnimator.ofFloat(0f, 1f);
                 count.setDuration(1100);
                 count.setInterpolator(new android.view.animation.DecelerateInterpolator(2.2f));
@@ -292,7 +292,7 @@ public final class StoragePage {
     }
 
     /**
-     * MEETUBE(storage): the device bar - a slim glass rail with the accent filling it to the used
+     * ORVITUBE(storage): the device bar - a slim glass rail with the accent filling it to the used
      * share, a soft accent glow under the fill and a light sheen on its top; it fills in from empty
      * when the page opens. No glow on a weak phone.
      */
@@ -311,7 +311,7 @@ public final class StoragePage {
             super(context);
             mDp = context.getResources().getDisplayMetrics().density;
             mAccent = ContextCompat.getColor(context, R.color.orvitube_accent);
-            mRail = ContextCompat.getColor(context, R.color.meetube_switch_off);
+            mRail = ContextCompat.getColor(context, R.color.orvitube_switch_off);
             mGlow = !NavLens.lowEnd(context);
             mTarget = Math.max(0f, Math.min(1f, fraction));
             if (mGlow && Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {

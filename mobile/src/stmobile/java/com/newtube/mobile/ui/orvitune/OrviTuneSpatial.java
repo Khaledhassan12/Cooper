@@ -17,7 +17,7 @@ import java.nio.ByteBuffer;
  * head model (MIT KEMAR, {@link OrviTuneHrtf}) plays it as two speakers in front of you rather than
  * inside your head, and a few early reflections that differ per ear give it a room. Cinema adds a
  * deeper bass. Loudness is kept level with the dry sound and peaks are softly held, and changes glide
- * in over ~50 ms so switching never clicks. Off: an untouched copy. MeeTube videos get the same
+ * in over ~50 ms so switching never clicks. Off: an untouched copy. OrviTube videos get the same
  * sound from their own setting (Settings > Audio preferences), Wide by default too.
  *
  * <p>Wide (the default) is Auris's simpler, brighter trick instead of the head model: the stereo
@@ -41,7 +41,7 @@ public final class OrviTuneSpatial {
     private static volatile float sBass;
     private static volatile boolean sWide;
     private static volatile boolean sHeadTracking;
-    /** The same three for MeeTube videos, from MeeTube's own Spatial sound setting. */
+    /** The same three for OrviTube videos, from OrviTube's own Spatial sound setting. */
     private static volatile float sVideoAmount;
     private static volatile float sVideoBass;
     private static volatile boolean sVideoWide;
@@ -79,7 +79,7 @@ public final class OrviTuneSpatial {
         setAmount(AMOUNTS[level]);
     }
 
-    /** MeeTube videos' level (AudioPreferences keeps it). */
+    /** OrviTube videos' level (AudioPreferences keeps it). */
     public static void setVideoLevel(int level) {
         if (level < OFF || level > WIDE) level = WIDE;
         sVideoBass = BASS[level];

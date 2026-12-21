@@ -41,7 +41,7 @@ final class OrviTuneGlyphCard extends Drawable {
 
     @Override
     protected void onBoundsChange(@NonNull Rect b) {
-        // the glass's light from the top left, as on MeeTube's cards; none on white, it only greys it
+        // the glass's light from the top left, as on OrviTube's cards; none on white, it only greys it
         mSheen = mLight ? null : new LinearGradient(b.left, b.top, b.left + b.width() * 0.7f, b.bottom,
                 0x14FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP);
         int side = Math.round(Math.min(mMaxGlyph, Math.min(b.width(), b.height()) * 0.24f));

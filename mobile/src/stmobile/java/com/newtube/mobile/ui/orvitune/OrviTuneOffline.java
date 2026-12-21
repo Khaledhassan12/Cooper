@@ -34,7 +34,7 @@ import java.util.Set;
 /**
  * ORVITUNE(issue #301, its OrviTune phase): Smart Offline for music. Liked Music and the picked
  * playlists and albums are kept downloaded as songs, at OrviTune's own download quality and within
- * their own storage limit, through MeeTube's download queue. Only YouTube Music's: nothing from
+ * their own storage limit, through OrviTube's download queue. Only YouTube Music's: nothing from
  * any other provider is saved. Demand-driven like the video side: it syncs when turned on, when
  * the picks change and on Sync now, never on a timer. Nothing is deleted to make room.
  */
@@ -84,7 +84,7 @@ public final class OrviTuneOffline {
         if (enabled(context)) sync(context);
     }
 
-    /** In GB, 0 for no limit; MeeTube's video limit is a separate one. */
+    /** In GB, 0 for no limit; OrviTube's video limit is a separate one. */
     static int limitGb(Context context) {
         return prefs(context).getInt("offline_limit_gb", 2);
     }

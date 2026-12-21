@@ -40,7 +40,7 @@ import java.util.Locale;
 import java.util.function.BooleanSupplier;
 
 /**
- * MEETUBE(battery): Settings > Battery Saver. A stats card (battery per hour on a ring, the week's watch
+ * ORVITUBE(battery): Settings > Battery Saver. A stats card (battery per hour on a ring, the week's watch
  * time, today's numbers and seven daily bars), a Save battery card with the heavy settings that are on
  * now, each one tap away, and what the phone's Battery Saver does to the effects (issue #93).
  */

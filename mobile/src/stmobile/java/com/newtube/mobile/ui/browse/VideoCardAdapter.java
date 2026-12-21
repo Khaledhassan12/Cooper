@@ -38,11 +38,11 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
     private static final int VIEW_TYPE_VIDEO = 0;
     /** Channel result row (round avatar + name + subs) — e.g. channels in search results. */
     private static final int VIEW_TYPE_CHANNEL = 1;
-    /** MEETUBE(shorts): a channel Shorts tab's tile (item_mobile_shorts_tile), see {@link #shortsTiles}. */
+    /** ORVITUBE(shorts): a channel Shorts tab's tile (item_mobile_shorts_tile), see {@link #shortsTiles}. */
     private static final int VIEW_TYPE_SHORT_TILE = 2;
-    /** MEETUBE(list layout, issue #82): a video as a compact row (item_video_row), see {@link #setListRows}. */
+    /** ORVITUBE(list layout, issue #82): a video as a compact row (item_video_row), see {@link #setListRows}. */
     private static final int VIEW_TYPE_VIDEO_ROW = 3;
-    /** MEETUBE(issue #43): Home's Shorts row, one card of sideways tiles ({@link Video#shortsShelf}). */
+    /** ORVITUBE(issue #43): Home's Shorts row, one card of sideways tiles ({@link Video#shortsShelf}). */
     private static final int VIEW_TYPE_SHORTS_SHELF = 4;
     /** A shelf tile's width: two and a bit show on a phone, so the row reads as one to swipe. */
     static final int SHELF_TILE_WIDTH_DP = 156;
@@ -65,7 +65,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
     private boolean mShowAvatars;
 
     /**
-     * MEETUBE(card avatars, issue #6): a round channel avatar beside each card's title, and the
+     * ORVITUBE(card avatars, issue #6): a round channel avatar beside each card's title, and the
      * avatar or the channel name in the meta line opens the channel. Off on a channel's own page.
      */
     public boolean showsAvatars() {
@@ -79,7 +79,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
 
     private boolean mShortsTiles;
 
-    /** MEETUBE(shorts): Shorts as YouTube's channel Shorts tab draws them, not as search's cards. */
+    /** ORVITUBE(shorts): Shorts as YouTube's channel Shorts tab draws them, not as search's cards. */
     public VideoCardAdapter shortsTiles() {
         mShortsTiles = true;
         return this;
@@ -87,7 +87,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
 
     private boolean mStrip;
 
-    /** MEETUBE(issue #43): cards in one sideways row - a Short spaced evenly, not as half of a two-up row. */
+    /** ORVITUBE(issue #43): cards in one sideways row - a Short spaced evenly, not as half of a two-up row. */
     public VideoCardAdapter strip() {
         mStrip = true;
         return this;
@@ -95,7 +95,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
 
     private boolean mListRows;
 
-    /** MEETUBE(list layout, issue #82): videos as rows, not cards (Settings > Video layout); Shorts stay tiles. */
+    /** ORVITUBE(list layout, issue #82): videos as rows, not cards (Settings > Video layout); Shorts stay tiles. */
     public VideoCardAdapter setListRows(boolean listRows) {
         if (mListRows != listRows) {
             mListRows = listRows;
@@ -142,7 +142,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         if (mShortsTiles && item.belongsToShorts()) {
             return VIEW_TYPE_SHORT_TILE;
         }
-        // MEETUBE(channels): the Channels section's entries (no video behind them) are channel cards too.
+        // ORVITUBE(channels): the Channels section's entries (no video behind them) are channel cards too.
         if ((item.isChannel() && !item.isPlaylistAsChannel()) || (item.belongsToChannelUploads() && item.videoId == null)) {
             return VIEW_TYPE_CHANNEL;
         }
@@ -159,7 +159,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
     }
 
     /**
-     * MEETUBE(shorts): which of a two-up Shorts row this card is in (0 left, 1 right), counted along
+     * ORVITUBE(shorts): which of a two-up Shorts row this card is in (0 left, 1 right), counted along
      * its run of shorts, or -1 for any other card.
      * ponytail: assumes two shorts per row (portrait phone); a wider grid gets the same margins.
      */
@@ -177,7 +177,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         return run % 2;
     }
 
-    /** MEETUBE(shorts): a tall Shorts card, half a column wide in the search grid. */
+    /** ORVITUBE(shorts): a tall Shorts card, half a column wide in the search grid. */
     public boolean isShort(int position) {
         return position >= 0 && position < getItemCount() && getItem(position).belongsToShorts();
     }
@@ -232,7 +232,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
     @Nullable private RecyclerView.RecycledViewPool mShelfTilePool;
 
     /**
-     * MEETUBE(subs shorts): one pool for every shelf's tiles. A grid of Shorts is a row of three
+     * ORVITUBE(subs shorts): one pool for every shelf's tiles. A grid of Shorts is a row of three
      * per shelf, each its own RecyclerView: with a pool each, every row scrolled in inflated three
      * new tiles on the UI thread (61 ms frames on a cold scroll).
      */
@@ -244,7 +244,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         return mShelfTilePool;
     }
 
-    /** MEETUBE(issue #43): the shelf's title over a sideways strip of Shorts tiles. */
+    /** ORVITUBE(issue #43): the shelf's title over a sideways strip of Shorts tiles. */
     static class ShortsShelfHolder extends RecyclerView.ViewHolder {
         private final TextView mTitle;
         private final VideoCardAdapter mTiles;
@@ -268,7 +268,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             mTitle.setSingleLine();
             int side = Math.round(16 * density);
             mTitle.setPadding(side, 0, side, Math.round(8 * density));
-            // MEETUBE(shorts): the red Shorts mark before the title, as on YouTube.
+            // ORVITUBE(shorts): the red Shorts mark before the title, as on YouTube.
             mTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_shorts_logo, 0, 0, 0);
             mTitle.setCompoundDrawablePadding(Math.round(10 * density));
             root.addView(mTitle);
@@ -327,7 +327,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         void bind(Video shelf) {
             Context context = itemView.getContext();
             float density = context.getResources().getDisplayMetrics().density;
-            // MEETUBE(downloads): three to a row, edge to edge; Home's keep their fixed width.
+            // ORVITUBE(downloads): three to a row, edge to edge; Home's keep their fixed width.
             View parent = itemView.getParent() instanceof View ? (View) itemView.getParent() : null;
             int row = parent != null && parent.getWidth() > 0
                     ? parent.getWidth() - parent.getPaddingLeft() - parent.getPaddingRight()
@@ -345,7 +345,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         }
     }
 
-    /** MEETUBE(shorts): see item_mobile_shorts_tile. Tap plays, the corner menu is the long-press menu. */
+    /** ORVITUBE(shorts): see item_mobile_shorts_tile. Tap plays, the corner menu is the long-press menu. */
     static class ShortTileHolder extends RecyclerView.ViewHolder {
         private final ImageView mThumbnail;
         private final TextView mViews;
@@ -355,7 +355,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
                 @Nullable OnVideoLongClickListener longClickListener) {
             super(itemView);
             itemView.setClipToOutline(true); // the rounded background (the XML attribute is API 31+)
-            // MEETUBE(issue #477): Customization's Shorts corners, when picked.
+            // ORVITUBE(issue #477): Customization's Shorts corners, when picked.
             if (com.newtube.mobile.ui.common.YouTubeMode.corner(itemView.getContext(), true) >= 0
                     && itemView.getBackground() instanceof android.graphics.drawable.GradientDrawable) {
                 android.graphics.drawable.GradientDrawable block =
@@ -452,11 +452,11 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
 
     /** Marker payload for in-place item mutations (watch progress, DeArrow overrides). */
     private static final Object PAYLOAD_SYNC = new Object();
-    /** MEETUBE(hyped): only the rank moved (a list change shifted the cards). */
+    /** ORVITUBE(hyped): only the rank moved (a list change shifted the cards). */
     private static final Object PAYLOAD_RANK = new Object();
     private boolean mRanked;
 
-    /** MEETUBE(hyped): a chart: each card wears its place (1, 2, 3...) on the thumbnail. */
+    /** ORVITUBE(hyped): a chart: each card wears its place (1, 2, 3...) on the thumbnail. */
     public void setRanked(boolean ranked) {
         if (ranked != mRanked) {
             mRanked = ranked;
@@ -523,7 +523,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             mBadge = itemView.findViewById(R.id.video_badge);
             mRank = itemView.findViewById(R.id.video_rank);
             mDownloadProgress = itemView.findViewById(R.id.video_download_progress);
-            // MEETUBE(nav smooth): the plain dark chip (bg_video_badge), no frost. Each frosted pill
+            // ORVITUBE(nav smooth): the plain dark chip (bg_video_badge), no frost. Each frosted pill
             // re-blurred its thumbnail on every frame the window drew; dropping it cut the janky frames
             // of tab switches and Home scrolls by ~30% on a Snapdragon 7 Gen 3.
             mBadgeGlass = mBadge.getBackground();
@@ -540,7 +540,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             if (mAvatar != null) {
                 mAvatar.setOnClickListener(v -> openChannel());
             }
-            // MEETUBE(issue #6): the channel name at the start of the meta line opens the channel;
+            // ORVITUBE(issue #6): the channel name at the start of the meta line opens the channel;
             // the rest of the line (views, age) still opens the video.
             mMeta.setOnTouchListener((v, event) -> {
                 if (event.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
@@ -596,7 +596,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             mAvatar.setVisibility(show ? View.VISIBLE : View.GONE);
             String[] collab = show ? collabNames(video.getAuthor()) : null;
             bindCollab(collab != null);
-            // MEETUBE(issue #73): live now - the glowing red ring around the channel.
+            // ORVITUBE(issue #73): live now - the glowing red ring around the channel.
             if (video.isLive) {
                 com.newtube.mobile.ui.common.LiveRingView.markLive(video.channelId);
             }
@@ -659,7 +659,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         }
 
         /**
-         * MEETUBE(card avatars): look up and decode the avatar(s) of a card about to scroll in, so
+         * ORVITUBE(card avatars): look up and decode the avatar(s) of a card about to scroll in, so
          * it arrives with them (FeedThumbnailPreloader). Same request shape as the bind's.
          */
         public static void prefetchAvatars(Context context, Video video) {
@@ -696,7 +696,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             }
         }
 
-        /** MEETUBE(collab avatars): two overlapping circles, the first shrunk to the top-left. */
+        /** ORVITUBE(collab avatars): two overlapping circles, the first shrunk to the top-left. */
         private void bindCollab(boolean collab) {
             if (mAvatar2 == null) {
                 return;
@@ -713,7 +713,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         }
 
         /**
-         * MEETUBE(collab avatars): a two-channel collab's byline, "A and B" (YouTube's form), split
+         * ORVITUBE(collab avatars): a two-channel collab's byline, "A and B" (YouTube's form), split
          * into the two names, or null for one channel (or for "A and 2 more").
          * ponytail: English "and" only, and a channel whose own name has " and " in it reads as a
          * collab - its second "avatar" then stays a placeholder unless a channel has that exact name.
@@ -733,7 +733,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             return at > 0 && author.endsWith(" more") ? author.substring(0, at) : author;
         }
 
-        /** MEETUBE(hyped): the card's place in a chart; 0 = none. */
+        /** ORVITUBE(hyped): the card's place in a chart; 0 = none. */
         void bindRank(int rank) {
             if (mRank != null) {
                 mRank.setVisibility(rank > 0 ? View.VISIBLE : View.GONE);
@@ -745,7 +745,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             mVideo = video;
             Context context = itemView.getContext();
             if (android.text.TextUtils.isEmpty(video.getTitle())) {
-                // MEETUBE(issue #41): a bare video id from the feed - its title and channel are asked for.
+                // ORVITUBE(issue #41): a bare video id from the feed - its title and channel are asked for.
                 com.newtube.mobile.ui.common.MissingTitles.fill(video, () -> {
                     if (mVideo == video) {
                         bindAvatar(itemView.getContext(), video);
@@ -789,7 +789,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         }
 
         /**
-         * MEETUBE(shorts): a Short in the search grid is compact like YouTube's - title on the
+         * ORVITUBE(shorts): a Short in the search grid is compact like YouTube's - title on the
          * thumbnail, one meta line under it, narrow gutters (column 0/1; -1 = a normal card).
          * The ⋮ menu stays on long-press.
          */
@@ -815,12 +815,12 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             }
         }
 
-        /** MEETUBE(shorts): Shorts-tab cards are tall (9:16), everything else 16:9. */
+        /** ORVITUBE(shorts): Shorts-tab cards are tall (9:16), everything else 16:9. */
         private void bindShape(Video video) {
             androidx.constraintlayout.widget.ConstraintLayout.LayoutParams lp =
                     (androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) mThumbnailFrame.getLayoutParams();
             String ratio = video.belongsToShorts() ? "9:16" : "16:9";
-            // MEETUBE(issue #477): Customization's Video / Shorts corners. Both cards clip: the frame
+            // ORVITUBE(issue #477): Customization's Video / Shorts corners. Both cards clip: the frame
             // and the outer card (the click container) round it alike.
             float radius = com.newtube.mobile.ui.common.YouTubeMode.cornerPx(itemView.getContext(),
                     video.belongsToShorts(), mCardRadius);
@@ -828,7 +828,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             if (itemView instanceof com.google.android.material.card.MaterialCardView) {
                 ((com.google.android.material.card.MaterialCardView) itemView).setRadius(radius);
             }
-            // MEETUBE(mix stack): a Mix or playlist shows two cards behind it; the thumbnail drops below them.
+            // ORVITUBE(mix stack): a Mix or playlist shows two cards behind it; the thumbnail drops below them.
             View back = itemView.findViewById(R.id.video_stack_back);
             boolean stack = back != null && !video.belongsToShorts() && (video.isMix() || video.isPlaylistCard());
             int top = stack ? Math.round(10 * itemView.getResources().getDisplayMetrics().density) : 0;
@@ -868,7 +868,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             }
         }
 
-        /** MEETUBE(badge icons): radio waves before "Mix", a note before a music video's time. */
+        /** ORVITUBE(badge icons): radio waves before "Mix", a note before a music video's time. */
         public static void badgeIcon(android.widget.TextView badge, Video video) {
             int icon = video == null || video.isLive
                     || !com.newtube.mobile.ui.common.BadgeIcons.isShown(badge.getContext()) ? 0 : video.isMix() ? R.drawable.ic_badge_mix
@@ -913,7 +913,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
          * the meta line say what it is doing.
          */
         private void bindReadiness(Video video) {
-            // MEETUBE(downloads): one coming shows how far and how fast on its frosted (blurred)
+            // ORVITUBE(downloads): one coming shows how far and how fast on its frosted (blurred)
             // thumbnail; the meta line's speed was cut off on most cards.
             com.newtube.mobile.downloads.DownloadItem item = video.isPendingDownload() && mDownloadProgress != null
                     ? com.newtube.mobile.downloads.DownloadRegistry.instance(itemView.getContext()).find(video.downloadId) : null;
@@ -1011,7 +1011,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             if (saved != null && saved.startsWith("file:")) {
                 return saved;
             }
-            // MEETUBE(shorts): the feed's own Shorts images are tiny. oardefault is the portrait
+            // ORVITUBE(shorts): the feed's own Shorts images are tiny. oardefault is the portrait
             // thumbnail the creator picked; oar1/2/3 are frames from the video (the fallback).
             if (video.belongsToShorts() && video.videoId != null) {
                 return "https://i.ytimg.com/vi/" + video.videoId + "/oardefault.jpg";
@@ -1035,7 +1035,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         }
 
         /**
-         * MEETUBE(shorts): a short without oardefault gets oar2 (a portrait frame); a square or
+         * ORVITUBE(shorts): a short without oardefault gets oar2 (a portrait frame); a square or
          * landscape short has neither (both 404), so last comes hqdefault - the picked thumbnail,
          * letterboxed - shown whole: cropped into the 9:16 card it was a blurry sliver.
          */
@@ -1052,7 +1052,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
 
         /** The image whole, centered on black at the requested size, so a centerCrop view keeps it. */
         static final class FitOnBlack extends com.bumptech.glide.load.resource.bitmap.BitmapTransformation {
-            private static final byte[] ID = "meetube.FitOnBlack".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            private static final byte[] ID = "orvitube.FitOnBlack".getBytes(java.nio.charset.StandardCharsets.UTF_8);
 
             @Override
             protected android.graphics.Bitmap transform(@androidx.annotation.NonNull com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool pool,
@@ -1196,7 +1196,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             mMeta.setVisibility(meta.length() == 0 ? View.GONE : View.VISIBLE);
 
             com.newtube.mobile.ui.common.ChannelAvatars.put(itemView.getContext(), video.channelId,
-                    video.getTitle(), video.getCardImageUrl()); // MEETUBE(card avatars)
+                    video.getTitle(), video.getCardImageUrl()); // ORVITUBE(card avatars)
             Glide.with(itemView.getContext())
                     .load(video.getCardImageUrl())
                     .circleCrop()
@@ -1204,7 +1204,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
                     .error(R.drawable.ic_watch_channel_placeholder)
                     .into(mAvatar);
             com.newtube.mobile.ui.common.LiveRingView.bind(mLiveRing, mAvatar,
-                    com.newtube.mobile.ui.common.LiveRingView.isLive(video.channelId), 0); // MEETUBE(issue #73)
+                    com.newtube.mobile.ui.common.LiveRingView.isLive(video.channelId), 0); // ORVITUBE(issue #73)
         }
 
         void unbind() {

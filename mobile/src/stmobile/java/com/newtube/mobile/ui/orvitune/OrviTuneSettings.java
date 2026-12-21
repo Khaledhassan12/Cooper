@@ -51,14 +51,14 @@ import java.util.Map;
 
 /**
  * ORVITUNE: OrviTune's settings and its Equalizer ({@link OrviTuneEq}), as pages of OrviTune's own screen,
- * drawn in MeeTube's settings look: the same row, header and note layouts on the same glass cards.
+ * drawn in OrviTube's settings look: the same row, header and note layouts on the same glass cards.
  * A page is one view that builds itself again when a value changes what it shows.
  */
 final class OrviTuneSettings {
     static final int SETTINGS = 1;
     static final int EQUALIZER = 2;
     static final int CUSTOMIZE = 3;
-    // The top page's sections, each its own page like MeeTube's settings.
+    // The top page's sections, each its own page like OrviTube's settings.
     static final int SOUND = 4;
     static final int STREAMING = 6;
     static final int CANVAS = 7;
@@ -68,7 +68,7 @@ final class OrviTuneSettings {
     static final int CAR = 11;
     static final int ADD_ONS = 12;
     static final int WIDGETS = 13;
-    // Customization's own pages, by topic like MeeTube's.
+    // Customization's own pages, by topic like OrviTube's.
     static final int CUSTOMIZE_PLAYER = 14;
     static final int CUSTOMIZE_BRAND = 15;
     static final int CUSTOMIZE_HOME = 16;
@@ -166,7 +166,7 @@ final class OrviTuneSettings {
 
     // ------------------------------------------------------------------------------ pages
 
-    /** The top page, like MeeTube's: a row per section (names only), each opening its own page. */
+    /** The top page, like OrviTube's: a row per section (names only), each opening its own page. */
     private void settings() {
         // Accounts live in Home's corner menu.
         header(R.string.mobile_settings_group_app);
@@ -188,8 +188,8 @@ final class OrviTuneSettings {
         section(card, R.drawable.ic_mobile_car, CAR);
         section(card, R.drawable.ic_orvitune_addon, ADD_ONS);
 
-        // The way back to MeeTube, as MeeTube's settings end with "OrviTune →".
-        mRoot.addView(OrviTune.switchLink(mActivity, getString(R.string.orvitune_link_meetube),
+        // The way back to OrviTube, as OrviTube's settings end with "OrviTune →".
+        mRoot.addView(OrviTune.switchLink(mActivity, getString(R.string.orvitune_link_orvitube),
                 v -> OrviTune.leave(mActivity)));
     }
 
@@ -291,7 +291,7 @@ final class OrviTuneSettings {
                     OrviTuneSpatial.headTracking(mActivity), false,
                     v -> OrviTuneSpatial.setHeadTracking(mActivity, !OrviTuneSpatial.headTracking(mActivity)));
         }
-        // MeeTube's headphone correction (AutoEq): one pick for both, it already runs on songs.
+        // OrviTube's headphone correction (AutoEq): one pick for both, it already runs on songs.
         card.addView(divider());
         String headphone = com.newtube.mobile.player.HeadphoneEq.name(mActivity);
         if (headphone.isEmpty()) {
@@ -303,7 +303,7 @@ final class OrviTuneSettings {
                     v -> com.newtube.mobile.ui.settings.HeadphonePicker.show(mActivity, this::rebuild));
         }
         // No Dolby row (like Prism): YouTube Music songs are stereo only, so the phone's own Dolby engine
-        // does it, on the session AudioEffects announces. MeeTube's Dolby-track switch stays in its video settings.
+        // does it, on the session AudioEffects announces. OrviTube's Dolby-track switch stays in its video settings.
         // Bit-perfect USB DAC output: Android 14+ only, greyed out below.
         card.addView(divider());
         boolean bitPerfect = OrviTuneBitPerfect.supported();
@@ -335,13 +335,13 @@ final class OrviTuneSettings {
         tip(playback, R.drawable.ic_orvitune_lyrics, getString(R.string.orvitune_word_lyrics),
                 getString(R.string.orvitune_word_lyrics_summary), OrviTune.wordLyrics(mActivity), false,
                 v -> OrviTune.setWordLyrics(mActivity, !OrviTune.wordLyrics(mActivity)));
-        if (android.os.Build.VERSION.SDK_INT >= 29) { // MEETUBE(issue #587): Android's own converter, from 10 on
+        if (android.os.Build.VERSION.SDK_INT >= 29) { // ORVITUBE(issue #587): Android's own converter, from 10 on
             playback.addView(divider());
             tip(playback, R.drawable.ic_settings_font, getString(R.string.mobile_settings_romanized_lyrics),
                     getString(R.string.mobile_settings_romanized_lyrics_summary), OrviTune.romanizedLyrics(mActivity), false,
                     v -> OrviTune.setRomanizedLyrics(mActivity, !OrviTune.romanizedLyrics(mActivity)));
         }
-        // MEETUBE(issue #441): the lyrics' font and how the sung line lights.
+        // ORVITUBE(issue #441): the lyrics' font and how the sung line lights.
         String[] fonts = mActivity.getResources().getStringArray(R.array.orvitune_lyrics_fonts);
         int font = Math.min(OrviTune.lyricsFont(mActivity), fonts.length - 1);
         playback.addView(divider());
@@ -406,7 +406,7 @@ final class OrviTuneSettings {
         note(R.string.orvitune_library_note);
     }
 
-    /** MeeTube's download folder for music and its download qualities; a song's own default. */
+    /** OrviTube's download folder for music and its download qualities; a song's own default. */
     private void downloads() {
         LinearLayout card = card();
         if (com.newtube.mobile.downloads.DownloadFolder.isSupported()) {
@@ -543,7 +543,7 @@ final class OrviTuneSettings {
         }
     }
 
-    /** MEETUBE(android auto, issue #253): how OrviTune plays in the car. */
+    /** ORVITUBE(android auto, issue #253): how OrviTune plays in the car. */
     private void car() {
         // Sideloaded apps only show in Android Auto once its developer setting "Unknown sources" is on.
         tip(card(), R.drawable.ic_mobile_car, getString(R.string.orvitune_car_show),
@@ -632,7 +632,7 @@ final class OrviTuneSettings {
         tip(card, R.drawable.ic_player_queue, getString(R.string.orvitune_spotify_import),
                 getString(R.string.orvitune_spotify_import_summary), null, true, v -> OrviTuneLibrary.importSpotify(mActivity));
         card.addView(divider());
-        // ORVITUNE(discord): the same Settings page as MeeTube's; songs show as "Listening to OrviTune".
+        // ORVITUNE(discord): the same Settings page as OrviTube's; songs show as "Listening to OrviTune".
         tip(card, R.drawable.ic_orvitune_addon, getString(R.string.discord_status), getString(R.string.discord_show_music_summary),
                 null, true, v -> mActivity.startActivity(com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(mActivity,
                         com.newtube.mobile.ui.settings.SettingsPages.DISCORD)));
@@ -985,7 +985,7 @@ final class OrviTuneSettings {
         }
     }
 
-    /** MeeTube's choice sheet (its settings' radio list in the frosted bottom sheet); a pick rebuilds the page. */
+    /** OrviTube's choice sheet (its settings' radio list in the frosted bottom sheet); a pick rebuilds the page. */
     private void choose(String title, String[] labels, @Nullable String[] notes, int current,
                         java.util.function.IntConsumer onPick) {
         com.google.android.material.bottomsheet.BottomSheetDialog sheet = Haptics.watch(
@@ -1018,7 +1018,7 @@ final class OrviTuneSettings {
     }
 
     /**
-     * Customization as MeeTube has it: a page per topic (it was one page of 25 rows), each a row
+     * Customization as OrviTube has it: a page per topic (it was one page of 25 rows), each a row
      * with what it holds under its name.
      */
     private void customize() {
@@ -1073,7 +1073,7 @@ final class OrviTuneSettings {
         }
     }
 
-    /** ORVITUNE(seek thumb): the song bar's dot, or a picture picked for OrviTune alone (MeeTube's keeps its own). */
+    /** ORVITUNE(seek thumb): the song bar's dot, or a picture picked for OrviTune alone (OrviTube's keeps its own). */
     private void seekThumb(LinearLayout card) {
         java.util.function.BooleanSupplier on = () -> com.newtube.mobile.ui.playback.SeekThumb.type(mActivity, true)
                 == com.newtube.mobile.ui.playback.SeekThumb.PICTURE;
@@ -1148,7 +1148,7 @@ final class OrviTuneSettings {
         // ORVITUNE(issue #378): OrviTune's own icon on the home screen.
         tip(card, 0, getString(R.string.orvitune_home_shortcut),
                 getString(R.string.orvitune_home_shortcut_summary), null, true, v -> OrviTune.pinShortcut(mActivity));
-        // MEETUBE(issue #471): MeeTube's Home effect, the same row and setting as in its Customization.
+        // ORVITUBE(issue #471): OrviTube's Home effect, the same row and setting as in its Customization.
         card.addView(Tiles.homeEffectPicker(card));
         row(card, 0, getString(R.string.mobile_settings_home_effect_home_only),
                 getString(R.string.mobile_settings_home_effect_home_only_summary),
@@ -1157,10 +1157,10 @@ final class OrviTuneSettings {
                         !com.newtube.mobile.ui.common.HomeEffect.homeOnly(mActivity)));
     }
 
-    /** The glows (MeeTube's same switches for search and typing) and High performance mode. */
+    /** The glows (OrviTube's same switches for search and typing) and High performance mode. */
     private void customizeEffects() {
         LinearLayout card = card();
-        // MEETUBE(issue #471): it rests while a Home effect runs (CoverGlow), and says so.
+        // ORVITUBE(issue #471): it rests while a Home effect runs (CoverGlow), and says so.
         pictured(Tiles.MT_COVER_GLOW, row(card, 0, getString(R.string.orvitune_cover_glow),
                 getString(com.newtube.mobile.ui.common.HomeEffect.running(mActivity)
                         ? R.string.mobile_settings_home_effect_glow_rest : R.string.orvitune_cover_glow_summary),
@@ -1176,7 +1176,7 @@ final class OrviTuneSettings {
                 v -> com.newtube.mobile.ui.search.GlowEditText.setEnabled(mActivity,
                         !com.newtube.mobile.ui.search.GlowEditText.enabled(mActivity))),
                 () -> com.newtube.mobile.ui.search.GlowEditText.enabled(mActivity));
-        // MeeTube's High performance mode (one setting for both): the display's top refresh rate.
+        // OrviTube's High performance mode (one setting for both): the display's top refresh rate.
         pictured(Tiles.MT_HIGH_REFRESH, row(card, 0, getString(R.string.mobile_settings_high_refresh),
                 mActivity.getString(R.string.mobile_settings_high_refresh_summary,
                         com.newtube.mobile.ui.common.HighRefresh.topRate(mActivity)),
@@ -1188,7 +1188,7 @@ final class OrviTuneSettings {
     }
 
     /**
-     * ORVITUNE(player style): a picture of each style, as MeeTube's Customization tiles: a tap picks it
+     * ORVITUNE(player style): a picture of each style, as OrviTube's Customization tiles: a tap picks it
      * with a bounce and the check moves. The open player takes it when it comes back (the activity
      * builds its page again). Under them the Cover styles, the picked player style's own.
      */
@@ -1283,7 +1283,7 @@ final class OrviTuneSettings {
     /** A cover's: all four across. */
     private static final int COVER_TILE = 84;
 
-    /** MEETUBE(font): the app's font, MeeTube's setting too (AppFont); it lands after a restart. */
+    /** ORVITUBE(font): the app's font, OrviTube's setting too (AppFont); it lands after a restart. */
     private void fonts() {
         String customName = com.newtube.mobile.ui.common.AppFont.customName(mActivity);
         java.util.List<String> ids = new java.util.ArrayList<>(Arrays.asList(com.newtube.mobile.ui.common.AppFont.IDS));
@@ -1387,7 +1387,7 @@ final class OrviTuneSettings {
 
     // ------------------------------------------------------------------------------ controls
 
-    /** Dynamic | Manual, MeeTube's glass segmented control; the page changes once the pill has slid. */
+    /** Dynamic | Manual, OrviTube's glass segmented control; the page changes once the pill has slid. */
     private void modes() {
         FrameLayout frame = new FrameLayout(mActivity);
         frame.setPadding(dp(14), dp(8), dp(14), dp(8));
@@ -1622,9 +1622,9 @@ final class OrviTuneSettings {
         });
     }
 
-    // ------------------------------------------------------------------------------ MeeTube's settings look
+    // ------------------------------------------------------------------------------ OrviTube's settings look
 
-    /** A run of rows on MeeTube's settings glass card, inset and rounded as its cards are. */
+    /** A run of rows on OrviTube's settings glass card, inset and rounded as its cards are. */
     private LinearLayout card() {
         LinearLayout card = new LinearLayout(mActivity);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -1645,7 +1645,7 @@ final class OrviTuneSettings {
     }
 
     /**
-     * ORVITUNE(customize): a switch row with a little picture of what it does in front, as MeeTube's
+     * ORVITUNE(customize): a switch row with a little picture of what it does in front, as OrviTube's
      * Customization (Tiles): in colour when on, grey when off, and it flips with the switch.
      */
     private void pictured(int picture, View row, java.util.function.BooleanSupplier on) {
@@ -1751,7 +1751,7 @@ final class OrviTuneSettings {
     }
 
     /**
-     * A round glass knob, drawn as MeeTube's sliders draw theirs: white with a soft shadow at rest;
+     * A round glass knob, drawn as OrviTube's sliders draw theirs: white with a soft shadow at rest;
      * held ({@code lift} 1), a clear lens with a bright rim and a glint, what's under it showing through.
      */
     private static void glassKnob(Canvas canvas, Paint paint, Paint shadow, RectF oval, float cx, float cy,
@@ -2108,7 +2108,7 @@ final class OrviTuneSettings {
             mDp = context.getResources().getDisplayMetrics().density;
             mInk = ContextCompat.getColor(context, R.color.mobile_color_on_surface);
             TypedValue accent = new TypedValue();
-            mAccent = context.getTheme().resolveAttribute(R.attr.meetubeAccent, accent, true) ? accent.data : mInk;
+            mAccent = context.getTheme().resolveAttribute(R.attr.orvitubeAccent, accent, true) ? accent.data : mInk;
             mMotion = com.newtube.mobile.ui.common.BatterySaver.animationsEnabled(context) && !NavLens.lowEnd(context);
             mPaint.setStrokeCap(Paint.Cap.ROUND);
             mSpring = new SpringAnimation(mShare);

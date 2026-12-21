@@ -12,7 +12,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
  * NEWTUBE(you-subscreen): Browse's top bar. On a bottom-nav tab it is the brand; a section opened
  * from a You row (Sports, Playlists, ...) is a sub-screen of You, so it gets a back arrow and the
  * section's name - like YouTube's You sub-pages - instead of a brand that gave no hint where the
- * user was or that back returns to You. MEETUBE(glass): both live in the floating brand pill.
+ * user was or that back returns to You. ORVITUBE(glass): both live in the floating brand pill.
  */
 final class BrowseTopBar {
     private final TextView mTitle;
@@ -36,7 +36,7 @@ final class BrowseTopBar {
                 com.newtube.mobile.ui.orvitune.OrviTune.open(activity);
             }
         });
-        // MEETUBE(greeting): held, on a tab or a sub-screen, it greets with three shortcuts.
+        // ORVITUBE(greeting): held, on a tab or a sub-screen, it greets with three shortcuts.
         GreetingOverlay greeting = new GreetingOverlay((androidx.activity.ComponentActivity) activity,
                 activity.findViewById(R.id.mobile_greet_overlay), activity.findViewById(R.id.mobile_blur_target), false, null);
         activity.findViewById(R.id.mobile_brand_glass).setOnLongClickListener(v -> {
@@ -46,7 +46,7 @@ final class BrowseTopBar {
     }
 
     /**
-     * MEETUBE(app icon): the brand follows the picked icon, and shows or drops the app's name
+     * ORVITUBE(app icon): the brand follows the picked icon, and shows or drops the app's name
      * (on resume: Settings may have changed either).
      */
     void syncMark(Activity activity) {
@@ -65,10 +65,10 @@ final class BrowseTopBar {
         mMark.setVisibility(subScreen ? View.GONE : View.VISIBLE);
         boolean titled = subScreen && title != null && title.length() > 0;
         com.newtube.mobile.ui.common.BrandLabel.fit(mTitle, titled ? "" : NavTabs.brandLabel(mTitle.getContext()),
-                titled ? null : "meetube");
+                titled ? null : "orvitube");
         if (titled) mTitle.setText(title); // a section's own title keeps the full 15sp
 
-        // MEETUBE(brand name): without the name, the icon sits alone in a round pill.
+        // ORVITUBE(brand name): without the name, the icon sits alone in a round pill.
         boolean named = subScreen || NavTabs.showBrandName(mTitle.getContext());
         mTitle.setVisibility(named ? View.VISIBLE : View.GONE);
         float density = mMark.getResources().getDisplayMetrics().density;

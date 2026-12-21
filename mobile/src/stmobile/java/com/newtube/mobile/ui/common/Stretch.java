@@ -11,13 +11,13 @@ import androidx.dynamicanimation.animation.SpringAnimation;
 import androidx.dynamicanimation.animation.SpringForce;
 
 /**
- * MEETUBE(stretch, issue #489): a lone button pulled with the finger leans after it against a rubber
+ * ORVITUBE(stretch, issue #489): a lone button pulled with the finger leans after it against a rubber
  * band and stretches toward it, like the iPhone's passcode keys, then springs back with a wobble.
  * It is the view's animation matrix (Android 10+), so its own scale, translation and press
  * animations stay untouched, and so does where it takes touches: drag far off it and the press
  * cancels as it always did.
  *
- * <p>The nav bars (MeeTube's and OrviTune's) can stretch too, when Customization's Bar stretch is on:
+ * <p>The nav bars (OrviTube's and OrviTune's) can stretch too, when Customization's Bar stretch is on:
  * only a pull past their ends, or up and down, since a drag along them moves the tab lens. The lens
  * takes the bar's matrix so it stays on its tab.
  */
@@ -30,7 +30,7 @@ public final class Stretch {
     private static final float GROW = 0.06f;
     /** ...and never more than this much longer, in dp: 6% of a nav bar is a lot of bar. */
     private static final float GROW_MAX_DP = 10f;
-    private static final String PREFS = "meetube_stretch";
+    private static final String PREFS = "orvitube_stretch";
 
     private final View mView;
     private final View[] mFollowers;

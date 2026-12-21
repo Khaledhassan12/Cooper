@@ -44,7 +44,7 @@ public final class DownloadItem {
     /** A part of the video only (issue #241): start and end in ms; both 0 = the whole video. */
     public volatile long clipStartMs;
     public volatile long clipEndMs;
-    /** ORVITUNE: downloaded from OrviTune: listed on its Library's Downloads, not on MeeTube's. */
+    /** ORVITUNE: downloaded from OrviTune: listed on its Library's Downloads, not on OrviTube's. */
     public volatile boolean song;
 
     public volatile int state = STATE_QUEUED;
@@ -134,7 +134,7 @@ public final class DownloadItem {
         return state == STATE_PAUSED;
     }
 
-    /** MEETUBE(issue #265): bytes a second while downloading, smoothed; 0 until known. Not saved. */
+    /** ORVITUBE(issue #265): bytes a second while downloading, smoothed; 0 until known. Not saved. */
     public transient volatile float bytesPerSec;
     private transient long mSpeedAtMs;
     private transient long mSpeedBytes;

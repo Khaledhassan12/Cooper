@@ -34,16 +34,16 @@ import com.newtube.mobile.ui.playback.MiniPlayerBridge;
 import java.util.Objects;
 
 /**
- * ORVITUNE: a song that is playing when the user switches to MeeTube plays on there, as a small
+ * ORVITUNE: a song that is playing when the user switches to OrviTube plays on there, as a small
  * frosted pill (play/pause inside the song's progress ring, the round cover) floating over every
- * MeeTube screen, dragged anywhere. Dragged toward an edge, a close mark lights up there; let go
+ * OrviTube screen, dragged anywhere. Dragged toward an edge, a close mark lights up there; let go
  * past it, or fling the pill off the screen, and the song pauses and waits in OrviTune as before.
- * A paused song never comes over. A MeeTube video opened takes the player (the pill goes and the song
+ * A paused song never comes over. A OrviTube video opened takes the player (the pill goes and the song
  * stays parked, paused, in OrviTune), and a feed preview turned up pauses it ({@link #quiet}).
- * Shown from {@link MiniPlayerBridge#claim}, which every MeeTube screen calls on resume.
+ * Shown from {@link MiniPlayerBridge#claim}, which every OrviTube screen calls on resume.
  */
 public final class OrviTubeSongPill {
-    /** The pill is up: it stays over the next MeeTube screen even after its pause. */
+    /** The pill is up: it stays over the next OrviTube screen even after its pause. */
     private static boolean sOn;
     /** Where the user left it, kept across screens; NaN until first placed. */
     private static float sX = Float.NaN;
@@ -54,7 +54,7 @@ public final class OrviTubeSongPill {
     private OrviTubeSongPill() {
     }
 
-    /** A MeeTube screen came to the front with a song docked: true when the pill shows it (hide the card). */
+    /** A OrviTube screen came to the front with a song docked: true when the pill shows it (hide the card). */
     public static boolean show() {
         ExoPlayer player = MiniPlayerBridge.getPlayer();
         Video video = MiniPlayerBridge.getVideo();
@@ -82,7 +82,7 @@ public final class OrviTubeSongPill {
         sOverlay = null;
     }
 
-    /** MeeTube starts a sound of its own (a feed preview turned up): the song pauses, the pill stays to resume it. */
+    /** OrviTube starts a sound of its own (a feed preview turned up): the song pauses, the pill stays to resume it. */
     public static void quiet() {
         Video video = MiniPlayerBridge.getVideo();
         ExoPlayer player = MiniPlayerBridge.getPlayer();
@@ -201,7 +201,7 @@ public final class OrviTubeSongPill {
 
         void refresh() {
             Video video = MiniPlayerBridge.getVideo();
-            if (video == null || !OrviTune.isMusic(video)) { // a MeeTube video took the player
+            if (video == null || !OrviTune.isMusic(video)) { // a OrviTube video took the player
                 if (sOverlay == this) hide();
                 return;
             }
@@ -228,7 +228,7 @@ public final class OrviTubeSongPill {
         protected void onLayout(boolean changed, int l, int t, int r, int b) {
             super.onLayout(changed, l, t, r, b);
             if (mPill.getWidth() == 0 || getWidth() == 0 || mPill.isPressed() || mPill.mDragging) return;
-            if (Float.isNaN(sX)) { // first time: bottom right, above MeeTube's bar and its mini card
+            if (Float.isNaN(sX)) { // first time: bottom right, above OrviTube's bar and its mini card
                 sX = getWidth() - mPill.getWidth() - dp(16);
                 sY = getHeight() - mPill.getHeight() - insets().bottom - dp(140);
             }
@@ -307,7 +307,7 @@ public final class OrviTubeSongPill {
                         .setInterpolator(Motion.EMPHASIZED_ACCELERATE).withEndAction(() -> {
                             mPlayer.pause(); // the song waits in OrviTune, paused where it was
                             if (sOverlay == this) hide();
-                            // the MeeTube video it replaced comes back to its card now, paused (claim)
+                            // the OrviTube video it replaced comes back to its card now, paused (claim)
                             MiniPlayerBridge.MiniHost host = MiniPlayerBridge.getMiniHost();
                             if (host == mActivity) host.syncMiniCard();
                         }).start();

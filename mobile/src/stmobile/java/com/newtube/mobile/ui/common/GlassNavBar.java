@@ -18,7 +18,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.NavBloom;
 
 /**
- * MeeTube's floating glass tab bar as one piece, for screens other than the main one (OrviTune):
+ * OrviTube's floating glass tab bar as one piece, for screens other than the main one (OrviTune):
  * the system-inset fix, the glow (NavBloom), the tab-names setting, OG Mode docking, the liquid
  * lens a switch glides (NavLens) or the nudge without it, and a finger dragged along the bar.
  * Same constants and motion as MobileBrowseActivity's bar.
@@ -90,7 +90,7 @@ public final class GlassNavBar {
         syncLabels();
     }
 
-    /** Settings > Tabs' tab names and Customization's nav bar style, as on MeeTube's bar; call from onResume. */
+    /** Settings > Tabs' tab names and Customization's nav bar style, as on OrviTube's bar; call from onResume. */
     public void syncLabels() {
         mPill = null; // re-read after the style puts its own
         NavStyle.apply(mBar, mNav);
@@ -105,9 +105,9 @@ public final class GlassNavBar {
         mSuppress = false;
     }
 
-    /** meetubeNavMaxWidth: the bar's ConstraintLayout cap, for a bar in any other parent. */
+    /** orvitubeNavMaxWidth: the bar's ConstraintLayout cap, for a bar in any other parent. */
     private void capWidth() {
-        TypedArray a = mActivity.obtainStyledAttributes(new int[] {R.attr.meetubeNavMaxWidth});
+        TypedArray a = mActivity.obtainStyledAttributes(new int[] {R.attr.orvitubeNavMaxWidth});
         int max = a.getDimensionPixelSize(0, Integer.MAX_VALUE);
         a.recycle();
         View parent = (View) mBar.getParent();
@@ -123,7 +123,7 @@ public final class GlassNavBar {
     }
 
     /**
-     * The lens glides to the tab and {@code swap} opens its page as the lens lands, as on MeeTube's
+     * The lens glides to the tab and {@code swap} opens its page as the lens lands, as on OrviTube's
      * bar: posted to the next frame, the page was built under the gliding lens and it jumped.
      */
     private boolean playLens(int toItemId, Runnable swap) {
@@ -171,7 +171,7 @@ public final class GlassNavBar {
         if (action == MotionEvent.ACTION_DOWN) {
             mDragging = false;
             mDownX = mNav.isShown() && isOn(mNav, event) && !YouTubeMode.isOn(mActivity) ? event.getRawX() : Float.NaN;
-            // MEETUBE(stretch, #489): Bar stretch on, a pull past the ends or up and down stretches it.
+            // ORVITUBE(stretch, #489): Bar stretch on, a pull past the ends or up and down stretches it.
             mStretching = !Float.isNaN(mDownX) && !NavStyle.isAurora(mActivity) && Stretch.barOn(mActivity)
                     && (mStretch != null || (mStretch = Stretch.create(mBar, mLens)) != null);
             if (mStretching) mStretch.onBarTouch(event);

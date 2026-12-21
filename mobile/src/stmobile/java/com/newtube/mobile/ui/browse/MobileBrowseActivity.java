@@ -128,7 +128,7 @@ public class MobileBrowseActivity extends MobileActivity
      * {@link #ITEM_ID_OFFSET} + any real section id, so it can never collide with one.
      */
     static final int YOU_ITEM_ID = 2_000_000;
-    /** MEETUBE(search): the Search tab - opens the search screen, never stays selected. */
+    /** ORVITUBE(search): the Search tab - opens the search screen, never stays selected. */
     public static final int SEARCH_ITEM_ID = 2_000_001;
     private static final int REQUEST_POST_NOTIFICATIONS = 1;
     /** Intent action (download notifications) that lands on the Downloads tab. */
@@ -139,12 +139,12 @@ public class MobileBrowseActivity extends MobileActivity
     private RecyclerView mContentGrid;
     private SwipeRefreshLayout mContentSwipe;
     private View mFeedSkeleton;
-    /** MEETUBE(issue #91): the skeleton's card ghosts, kept while List layout's rows stand in. */
+    /** ORVITUBE(issue #91): the skeleton's card ghosts, kept while List layout's rows stand in. */
     @Nullable
     private List<View> mSkeletonCards;
     private boolean mSkeletonRows;
 
-    /** MEETUBE(issue #91): a load or refresh's ghosts take the feed's shape - cards, or rows. */
+    /** ORVITUBE(issue #91): a load or refresh's ghosts take the feed's shape - cards, or rows. */
     /** Issue #92: the tab on screen as cards or as list rows, by its own Customize setting. */
     private void applyVideoLayout() {
         String page = HomeLayout.PAGE_LIBRARY;
@@ -193,29 +193,29 @@ public class MobileBrowseActivity extends MobileActivity
     private boolean mGridHiddenForSkeleton;
     private GridLayoutManager mLayoutManager;
     private VideoCardAdapter mAdapter;
-    // MEETUBE(feed-strip, 2.9.8): Home's topic chips / Subscriptions' channel avatars above the feed.
+    // ORVITUBE(feed-strip, 2.9.8): Home's topic chips / Subscriptions' channel avatars above the feed.
     private FeedStrip mStrip;
     private RecyclerView mChipRow;
     private com.newtube.mobile.ui.common.GlassChipTrack mChipTrack;
     private ChipBar mChipBarRow;
     private ChipBar mChipBarTrack;
     private ChipBar mChipBar;
-    // MEETUBE(nav hide, issue #37): the floating nav pill slides away while a feed scrolls down.
+    // ORVITUBE(nav hide, issue #37): the floating nav pill slides away while a feed scrolls down.
     private com.newtube.mobile.ui.common.NavHider mNavHider;
-    // MEETUBE(issue #181): the top pills slide away with it, unless Settings > Customization keeps them.
+    // ORVITUBE(issue #181): the top pills slide away with it, unless Settings > Customization keeps them.
     private com.newtube.mobile.ui.common.NavHider mTopHider;
     private boolean mTopBarPinned;
-    // MEETUBE(search fab): Search floated out of the slid-away bar; out = shown in its corner.
+    // ORVITUBE(search fab): Search floated out of the slid-away bar; out = shown in its corner.
     private View mSearchFab;
     @Nullable
-    private NavFold mNavFold; // MEETUBE(issue #511): the bar folding into Home's and Search's bubbles
+    private NavFold mNavFold; // ORVITUBE(issue #511): the bar folding into Home's and Search's bubbles
     private boolean mNavHeld;
     private float mNavY; // how far NavHider has the bar slid down
 
-    // MEETUBE(home-rows): Home drawn as SmartTube's shelves (HomeLayout), mirroring mAdapter's list.
+    // ORVITUBE(home-rows): Home drawn as SmartTube's shelves (HomeLayout), mirroring mAdapter's list.
     private HomeRowsAdapter mRows;
     private androidx.recyclerview.widget.ConcatAdapter mFeedAdapter;
-    /** MEETUBE(feed segment): All | Videos | Shorts on Subscriptions and pinned channels. */
+    /** ORVITUBE(feed segment): All | Videos | Shorts on Subscriptions and pinned channels. */
     private ShortsSegment mSegment;
     private int mSegmentSectionId = Integer.MIN_VALUE;
     private androidx.recyclerview.widget.ConcatAdapter mRowsFeedAdapter;
@@ -224,12 +224,12 @@ public class MobileBrowseActivity extends MobileActivity
     private static final int[] HOME_CHIPS = {MediaGroup.TYPE_HOME, MediaGroup.TYPE_MUSIC,
             MediaGroup.TYPE_GAMING, MediaGroup.TYPE_NEWS, MediaGroup.TYPE_SPORTS, MediaGroup.TYPE_LIVE};
     /**
-     * Subscriptions narrowed to one channel (issue #2); null = every channel. MEETUBE(issue #79):
+     * Subscriptions narrowed to one channel (issue #2); null = every channel. ORVITUBE(issue #79):
      * also Home narrowed to one of its personal chips ({@link #mHomeChip}).
      */
     @Nullable private Video mSubsChannel;
     /**
-     * MEETUBE(phone subs): signed in, "On this phone" beside the strip's All: the channels kept on
+     * ORVITUBE(phone subs): signed in, "On this phone" beside the strip's All: the channels kept on
      * this phone, apart from the account's. Picked, {@link #mSubsChannel} is this stand-in (or one
      * of those channels) and the strip lists them.
      */
@@ -237,7 +237,7 @@ public class MobileBrowseActivity extends MobileActivity
     private boolean mPhoneSubs;
     private static final long PHONE_FEED_ID = -2;
     /**
-     * MEETUBE(issue #79): Home's personal chips, the channels the account watches most (its watch
+     * ORVITUBE(issue #79): Home's personal chips, the channels the account watches most (its watch
      * history). YouTube's own Home chips are WEB-only, and WEB refuses the TV sign-in (400, as does
      * every non-TV client), so they are built here. Empty = none yet, null = ask.
      */
@@ -253,7 +253,7 @@ public class MobileBrowseActivity extends MobileActivity
     private long mHomeChipsAt = -60_000L;
     private int mHomeChipsGeneration;
     /**
-     * MEETUBE(issue #336): another account's chips and history row stayed until the tab was left.
+     * ORVITUBE(issue #336): another account's chips and history row stayed until the tab was left.
      * Fires on the main thread after FeedCache.clear(), from the You sheet and Settings alike.
      */
     private final MediaServiceManager.AccountChangeListener mAccountListener = account -> onAccountSwitched();
@@ -261,7 +261,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     private void onAccountSwitched() {
         updateAccountRow();
-        // MEETUBE(issue #678): the old account's channels and RSS Shorts, and any still on their way
+        // ORVITUBE(issue #678): the old account's channels and RSS Shorts, and any still on their way
         com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mSubsChannelsAction, mRssShortsAction);
         mRssShorts = null;
         mRssShortsAt = -10 * 60_000;
@@ -286,7 +286,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
     /**
-     * MEETUBE(hyped): Hyped's chart, one list per category (in order, Top 100 first), and the
+     * ORVITUBE(hyped): Hyped's chart, one list per category (in order, Top 100 first), and the
      * category on screen (null: the first). Every category comes in the one fetch; a chip only
      * changes which list the grid shows.
      */
@@ -299,23 +299,23 @@ public class MobileBrowseActivity extends MobileActivity
     /** History searched (YouTube's own History search): its pages load here, not through the presenter. */
     @Nullable private String mHistoryQuery;
     @Nullable private MediaGroup mHistoryPage;
-    /** MEETUBE(you page): the You page's History row, fetched each time the page opens. */
+    /** ORVITUBE(you page): the You page's History row, fetched each time the page opens. */
     @Nullable private io.reactivex.rxjava3.disposables.Disposable mYouHistoryAction;
     private VideoCardAdapter mYouHistoryAdapter;
-    /** MEETUBE(issue #215): the History row is to land at its start once this visit's lists are in. */
+    /** ORVITUBE(issue #215): the History row is to land at its start once this visit's lists are in. */
     private boolean mYouHistoryToStart;
     @Nullable private List<Video> mSubsChannels;
-    /** MEETUBE(subs shorts): the subscribed channels' latest Shorts, from RSS; see loadRssShorts. */
+    /** ORVITUBE(subs shorts): the subscribed channels' latest Shorts, from RSS; see loadRssShorts. */
     @Nullable private List<Video> mRssShorts;
     private long mRssShortsAt = -10 * 60_000;
     /**
-     * MEETUBE(subs shorts): the tiles and rows already shown, by video id. Every page load rebuilds
+     * ORVITUBE(subs shorts): the tiles and rows already shown, by video id. Every page load rebuilds
      * the list, and fresh copies made the adapter rebind (and fade in) every visible tile.
      */
     private final java.util.Map<String, Video> mShortTiles = new java.util.HashMap<>();
     private final java.util.Map<String, Video> mShortRows = new java.util.HashMap<>();
     @Nullable private io.reactivex.rxjava3.disposables.Disposable mRssShortsAction;
-    // MEETUBE(issue #87): Video holds its group weakly; keep the strip's menu context alive.
+    // ORVITUBE(issue #87): Video holds its group weakly; keep the strip's menu context alive.
     @Nullable private VideoGroup mSubsChannelsGroup;
     @Nullable private VideoGroup mSubsMenuGroup;
     private int mSubsMenuRequest;
@@ -331,7 +331,7 @@ public class MobileBrowseActivity extends MobileActivity
     private ImageView mYouAvatar;
     /** True while the You panel covers the content grid (the You tab is selected). */
     private boolean mYouShowing;
-    private HomePreview mPreview; // MEETUBE(home autoplay)
+    private HomePreview mPreview; // ORVITUBE(home autoplay)
     /** True when the current grid section was opened from a You-panel row (back returns to You). */
     private boolean mSectionFromYou;
     private BrowseTopBar mTopBar;
@@ -370,7 +370,7 @@ public class MobileBrowseActivity extends MobileActivity
             if (events.containsAny(Player.EVENT_PLAY_WHEN_READY_CHANGED, Player.EVENT_PLAYBACK_STATE_CHANGED)) {
                 setMiniKeepScreenOn(isMiniActivelyPlaying(player));
                 if (mMiniPip != null) {
-                    mMiniPip.update(); // MEETUBE(issue #233): disarm even while the host tick is stopped
+                    mMiniPip.update(); // ORVITUBE(issue #233): disarm even while the host tick is stopped
                 }
             }
         }
@@ -393,7 +393,7 @@ public class MobileBrowseActivity extends MobileActivity
     private final List<BrowseSection> mSections = new ArrayList<>();
     private final List<Video> mCurrentVideos = new ArrayList<>();
     /**
-     * MEETUBE(refresh): cards already on screen when Home or one of its topics (issue #185: Gaming...)
+     * ORVITUBE(refresh): cards already on screen when Home or one of its topics (issue #185: Gaming...)
      * was pulled to refresh, by section. YouTube answers a refresh with much the same page, so the
      * refreshed list leaves these out and its top fills with the rest, unseen - no extra request.
      * For this run of the app.
@@ -417,7 +417,7 @@ public class MobileBrowseActivity extends MobileActivity
      */
     private boolean mAwaitingFreshContent;
     /**
-     * MEETUBE(issue #418): each tab's scroll spot, saved as it is left. Coming back while its cards
+     * ORVITUBE(issue #418): each tab's scroll spot, saved as it is left. Coming back while its cards
      * are still the cached ones (the 5 min a section is not refetched) puts the list back there.
      */
     private final android.util.SparseArray<android.os.Parcelable> mSectionScroll = new android.util.SparseArray<>();
@@ -438,8 +438,8 @@ public class MobileBrowseActivity extends MobileActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         sUnderShorts = new java.lang.ref.WeakReference<>(this);
-        com.newtube.mobile.ui.common.ShortsSeen.load(this); // MEETUBE(shorts): before the feed is filtered
-        com.newtube.mobile.ui.common.AppShortcuts.publish(this); // MEETUBE(issue #378): the app icon's menu
+        com.newtube.mobile.ui.common.ShortsSeen.load(this); // ORVITUBE(shorts): before the feed is filtered
+        com.newtube.mobile.ui.common.AppShortcuts.publish(this); // ORVITUBE(issue #378): the app icon's menu
 
         // Transitions: same task as the player now (singleTop + reorder, see the manifest note).
         // During interactive minimize this already-rendered Activity remains visible through the
@@ -447,7 +447,7 @@ public class MobileBrowseActivity extends MobileActivity
         // mini card; ordinary navigation still uses BrowseWindowAnimation's quick fade.
 
         setContentView(R.layout.activity_mobile_browse);
-        underBars(findViewById(R.id.mobile_top_glass), PAD, KEEP); // MEETUBE(edge to edge): the pills sit below the status bar
+        underBars(findViewById(R.id.mobile_top_glass), PAD, KEEP); // ORVITUBE(edge to edge): the pills sit below the status bar
         underBars(findViewById(R.id.mobile_you_top_fade), GROW, KEEP);
         com.newtube.mobile.ui.common.LaunchSplash.play(this);
         MediaServiceManager.instance().addAccountListener(mAccountListener);
@@ -521,7 +521,7 @@ public class MobileBrowseActivity extends MobileActivity
             float strength = Math.min(1f, y / youFadeIn);
             youFade.setAlpha(strength);
             youGlow.setBandCover(strength);
-            if (mNavHider != null && v.getVisibility() == View.VISIBLE) { // MEETUBE(issue #511): as the feeds' bar
+            if (mNavHider != null && v.getVisibility() == View.VISIBLE) { // ORVITUBE(issue #511): as the feeds' bar
                 mNavHider.onScroll(y - oy, y <= 0);
             }
         });
@@ -537,7 +537,7 @@ public class MobileBrowseActivity extends MobileActivity
         mSearchButton = findViewById(R.id.mobile_search_button);
         mCastButton = findViewById(R.id.mobile_cast_button);
         mBellButton = findViewById(R.id.mobile_bell_button);
-        // MEETUBE(notifications): the bell opens YouTube's inbox, read with the web sign-in (the TV
+        // ORVITUBE(notifications): the bell opens YouTube's inbox, read with the web sign-in (the TV
         // sign-in is refused it, issue #326); the upload alerts' channels stay in Settings > Notifications.
         mBellButton.setOnClickListener(v -> com.newtube.mobile.ui.notifications.MobileNotificationsActivity.open(this));
         // A long press on any top bar button: the settings that add or remove them.
@@ -551,12 +551,12 @@ public class MobileBrowseActivity extends MobileActivity
         findViewById(R.id.mobile_search_button).setOnLongClickListener(barSettings);
         mTopBar = new BrowseTopBar(this, () -> getOnBackPressedDispatcher().onBackPressed());
 
-        // MEETUBE(glass): the floating nav pill blurs the page scrolling under it (real backdrop
+        // ORVITUBE(glass): the floating nav pill blurs the page scrolling under it (real backdrop
         // blur via RenderNode on API 31+, BlurView's own fallback below that).
         com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_nav_glass),
                 findViewById(R.id.mobile_blur_target));
         mSearchFab = findViewById(R.id.mobile_search_fab);
-        com.newtube.mobile.ui.common.Stretch.attach(findViewById(R.id.mobile_brand_glass)); // MEETUBE(stretch, #489)
+        com.newtube.mobile.ui.common.Stretch.attach(findViewById(R.id.mobile_brand_glass)); // ORVITUBE(stretch, #489)
         mSnowCap = com.newtube.mobile.ui.common.SnowCap.install(findViewById(R.id.mobile_brand_glass));
         com.newtube.mobile.ui.common.Glass.blur(mSearchFab, findViewById(R.id.mobile_blur_target));
         com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_tab_fab), findViewById(R.id.mobile_blur_target));
@@ -564,7 +564,7 @@ public class MobileBrowseActivity extends MobileActivity
         // pad itself by that inset too - Material does, whatever paddingBottomSystemWindowInsets says.
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(mBottomNav, (v, insets) -> insets);
         if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            // MEETUBE(youtube mode): docked to the bottom edge; the pages end above its full height.
+            // ORVITUBE(youtube mode): docked to the bottom edge; the pages end above its full height.
             com.newtube.mobile.ui.common.YouTubeMode.dockBar(findViewById(R.id.mobile_nav_glass), height -> {
                 for (int id : new int[] {R.id.mobile_content_grid, R.id.mobile_error_container, R.id.mobile_you_content}) {
                     com.newtube.mobile.ui.common.YouTubeMode.padBottom(findViewById(id), height);
@@ -607,8 +607,8 @@ public class MobileBrowseActivity extends MobileActivity
         com.newtube.mobile.ui.playback.MiniPlayerListInset.attach(mMiniPlayerBar, mContentGrid);
     }
 
-    /** MEETUBE(glass): everything on the page starts below the frosted top bar but scrolls under it. */
-    /** MEETUBE(feed-strip): the top pills' row, plus Home's floating chip row when it shows. */
+    /** ORVITUBE(glass): everything on the page starts below the frosted top bar but scrolls under it. */
+    /** ORVITUBE(feed-strip): the top pills' row, plus Home's floating chip row when it shows. */
     private void refreshTopPadding() {
         View topGlass = findViewById(R.id.mobile_top_glass);
         int bar = topGlass != null ? topGlass.getHeight() : 0;
@@ -658,7 +658,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     private void padUnderTopBar(int barPx) {
-        // The You rows, not their scroll view: its RGB glow runs up under the pills (MEETUBE(rgb glow)).
+        // The You rows, not their scroll view: its RGB glow runs up under the pills (ORVITUBE(rgb glow)).
         for (View page : new View[] {mContentGrid, findViewById(R.id.mobile_you_content), mFeedSkeleton,
                 mErrorContainer}) {
             if (page != null) {
@@ -714,7 +714,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(refresh): every Home card down to the last one on screen counts as seen. */
+    /** ORVITUBE(refresh): every Home card down to the last one on screen counts as seen. */
     private void rememberSeenHome() {
         java.util.Set<Video> seen = seenOnRefresh();
         if (seen.size() > 300) {
@@ -916,7 +916,7 @@ public class MobileBrowseActivity extends MobileActivity
                 new com.newtube.mobile.ui.playback.MiniCardSwipe.Callback() {
                     @Override
                     public boolean canSwipe() {
-                        // MEETUBE(mini-pip): a floating card fills its window; nothing moves it there
+                        // ORVITUBE(mini-pip): a floating card fills its window; nothing moves it there
                         return !mMiniClosing && MiniPlayerBridge.isActive() && (mMiniPip == null || !mMiniPip.isPinned());
                     }
 
@@ -937,7 +937,7 @@ public class MobileBrowseActivity extends MobileActivity
                 }, mMiniPlayerFrame, mMiniPlayerBar);
     }
 
-    /** MEETUBE(launch): the heart in the brand pill beats once as Home first shows, like the splash's. */
+    /** ORVITUBE(launch): the heart in the brand pill beats once as Home first shows, like the splash's. */
     private void beatBrandMark() {
         View mark = findViewById(R.id.mobile_brand_mark);
         if (mark == null) {
@@ -967,7 +967,7 @@ public class MobileBrowseActivity extends MobileActivity
     private float mMiniVolumeBeforeClose = 1f;
     @androidx.annotation.Nullable
     private com.newtube.mobile.ui.playback.MiniCardSwipe mMiniSwipe;
-    /** MEETUBE(mini-pip): Home with the card playing floats it in a PiP window. */
+    /** ORVITUBE(mini-pip): Home with the card playing floats it in a PiP window. */
     private com.newtube.mobile.ui.playback.MiniPip mMiniPip;
 
     private void closeMiniPlayer() {
@@ -986,7 +986,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
         MiniPlayerBridge.setClosing(this::abortMiniClose);
         if (mMiniPip != null) {
-            mMiniPip.update(); // MEETUBE(issue #233): disarm before detaching and fading the playing card
+            mMiniPip.update(); // ORVITUBE(issue #233): disarm before detaching and fading the playing card
         }
         MiniPlayerBridge.clearPendingCardFold(mMiniCardFold);
         detachMiniTexture();
@@ -1054,7 +1054,7 @@ public class MobileBrowseActivity extends MobileActivity
         mMiniPlayerBar.setScaleX(1f);
         mMiniPlayerBar.setScaleY(1f);
         mMiniPlayerBar.setTranslationX(0f);
-        // MEETUBE(mini-float): back home from the corner it was dragged to (issue #125: lower while the nav is away)
+        // ORVITUBE(mini-float): back home from the corner it was dragged to (issue #125: lower while the nav is away)
         mMiniPlayerBar.setTranslationY(mMiniSwipe != null ? mMiniSwipe.homeY() : 0f);
         if (mMiniPlace != null && mMiniSwipe != null && mMiniPlaceSession == MiniPlayerBridge.session()) {
             mMiniSwipe.restorePlace(mMiniPlace); // same card, back from the app being away
@@ -1081,7 +1081,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     @Override
     public int getMiniCardBottomOffsetPx() {
-        // MEETUBE(glass): the card sits 10dp above the nav pill, which sits its bottom margin up
+        // ORVITUBE(glass): the card sits 10dp above the nav pill, which sits its bottom margin up
         // (12dp floating, 0 docked in YouTube mode, plus the gesture bar that
         // onDrawUnderNavigationBar adds); the morph adds its own 12dp margin, so: pill + margin + 10 - 12.
         // A fixed 12dp margin left the gesture bar out: the swipe-down landed that low and jumped up.
@@ -1091,13 +1091,13 @@ public class MobileBrowseActivity extends MobileActivity
         int pillMargin = pill != null && pill.getLayoutParams() instanceof android.view.ViewGroup.MarginLayoutParams
                 ? ((android.view.ViewGroup.MarginLayoutParams) pill.getLayoutParams()).bottomMargin
                 : Math.round(12 * density);
-        // MEETUBE(issue #125): lower by the card's home offset while a scroll has the nav away.
+        // ORVITUBE(issue #125): lower by the card's home offset while a scroll has the nav away.
         float homeY = mMiniSwipe != null ? mMiniSwipe.homeY() : 0f;
         return Math.max(0, pillPx + pillMargin + Math.round(-2 * density - homeY));
     }
 
     /**
-     * MEETUBE(youtube mode): YouTube's top bar. The brand and the buttons lose their pills and sit
+     * ORVITUBE(youtube mode): YouTube's top bar. The brand and the buttons lose their pills and sit
      * on one flat frost the width of the screen, which reaches down past the tabs and slides up
      * with the row and the tabs as they go (each keeps its own hider).
      */
@@ -1144,7 +1144,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     /**
      * The page runs under the gesture area: YouTube mode's docked bar pads itself, the floating
-     * pill and the Search bubble float that much higher (MEETUBE(gesture bar)).
+     * pill and the Search bubble float that much higher (ORVITUBE(gesture bar)).
      */
     @Override
     protected boolean shouldInsetContentForNavigationBar() {
@@ -1158,7 +1158,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
         liftBottom(findViewById(R.id.mobile_nav_glass), px, true);
         liftBottom(findViewById(R.id.mobile_search_fab), px, true);
-        liftBottom(findViewById(R.id.mobile_tab_fab), px, true); // MEETUBE(issue #511): level with Search's
+        liftBottom(findViewById(R.id.mobile_tab_fab), px, true); // ORVITUBE(issue #511): level with Search's
         for (int id : new int[] {R.id.mobile_content_grid, R.id.mobile_error_container, R.id.mobile_you_content}) {
             liftBottom(findViewById(id), px, false);
         }
@@ -1247,7 +1247,7 @@ public class MobileBrowseActivity extends MobileActivity
                                         + " cb=" + width + "x" + height
                                         + " view=" + textureView.getWidth() + "x" + textureView.getHeight());
                     }
-                    // MEETUBE(crash 2.9.8): the session's texture can be released between the bridge
+                    // ORVITUBE(crash 2.9.8): the session's texture can be released between the bridge
                     // handing it out and this callback (the player closed meanwhile); adopting it then
                     // throws "Cannot setSurfaceTexture to a released SurfaceTexture".
                     if (session != null && texture != session
@@ -1275,7 +1275,7 @@ public class MobileBrowseActivity extends MobileActivity
                 @Override
                 public boolean onSurfaceTextureDestroyed(SurfaceTexture texture) {
                     // Never release the session texture - the playback activity owns it. Only a
-                    // view-created texture that was never swapped out may die here. MEETUBE(issue
+                    // view-created texture that was never swapped out may die here. ORVITUBE(issue
                     // #38): checked against the one adopted, not the bridge's - a card floated in
                     // PiP is removed after the player took the session back, when the bridge
                     // hands out nothing, and released the player's live texture (crash on expand).
@@ -1363,7 +1363,7 @@ public class MobileBrowseActivity extends MobileActivity
         mMiniPlayerBar.setScaleX(1f);
         mMiniPlayerBar.setScaleY(1f);
         mMiniPlayerBar.setTranslationX(0f);
-        mMiniPlayerBar.setTranslationY(0f); // MEETUBE(mini-float): back home from the corner it was dragged to
+        mMiniPlayerBar.setTranslationY(0f); // ORVITUBE(mini-float): back home from the corner it was dragged to
         mMiniButtonsFadePending = false;
         setMiniButtonsAlpha(1f);
         mMiniControls.reset();
@@ -1383,7 +1383,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(issue #273): the landed card's buttons clear out of frosted glass, not a quick blink. */
+    /** ORVITUBE(issue #273): the landed card's buttons clear out of frosted glass, not a quick blink. */
     private void fadeInMiniButtons() {
         java.util.List<View> buttons = new java.util.ArrayList<>();
         for (View view : new View[] {mMiniPlayPause, findViewById(R.id.mobile_mini_close), findViewById(R.id.mobile_mini_audio), mMiniProgress}) {
@@ -1405,7 +1405,7 @@ public class MobileBrowseActivity extends MobileActivity
             boolean pinned = mMiniPip != null && mMiniPip.isPinned();
             hideMiniPlayer();
             if (pinned) {
-                // MEETUBE(issue #38): or it took the video back while this copy of Home floated
+                // ORVITUBE(issue #38): or it took the video back while this copy of Home floated
                 // (the app reopened from the launcher): the window goes, as when it is closed.
                 // Left up, it showed Home's bars in PiP and a second Home opened under it.
                 finishAndRemoveTask();
@@ -1481,14 +1481,14 @@ public class MobileBrowseActivity extends MobileActivity
                 }
             }
         };
-        mAdapter.showAvatars(); // MEETUBE(card avatars, issue #6)
+        mAdapter.showAvatars(); // ORVITUBE(card avatars, issue #6)
         mStrip = new FeedStrip(this::onStripPicked, findViewById(R.id.mobile_blur_target));
         mStrip.setOnAllLongPressed(() -> {
             if (mSubsChannels != null && !mSubsChannels.isEmpty()) {
                 SubsChannelsSheet.show(this, mSubsChannels);
             }
         });
-        mStrip.setOnAvatarLongPressed(this::onStripLongPressed); // MEETUBE(issue #87): the channel's menu.
+        mStrip.setOnAvatarLongPressed(this::onStripLongPressed); // ORVITUBE(issue #87): the channel's menu.
         mChipRow = findViewById(R.id.mobile_chip_row);
         mChipRow.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
         mChipRow.setItemAnimator(null);
@@ -1543,7 +1543,7 @@ public class MobileBrowseActivity extends MobileActivity
         //noinspection InvalidSetHasFixedSize - match_parent in the layout; lint mixes it up with the chip row
         mContentGrid.setHasFixedSize(true);
         mContentGrid.setItemViewCacheSize(8);
-        // MEETUBE(#71): on History a card swiped sideways leaves the watch history, as on a playlist page.
+        // ORVITUBE(#71): on History a card swiped sideways leaves the watch history, as on a playlist page.
         new androidx.recyclerview.widget.ItemTouchHelper(new androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback(
                 0, androidx.recyclerview.widget.ItemTouchHelper.START | androidx.recyclerview.widget.ItemTouchHelper.END) {
             @Override
@@ -1594,7 +1594,7 @@ public class MobileBrowseActivity extends MobileActivity
                 maybeTriggerPagination();
             }
         });
-        // MEETUBE(home autoplay): the centred Home card plays muted, as on YouTube; Subscriptions
+        // ORVITUBE(home autoplay): the centred Home card plays muted, as on YouTube; Subscriptions
         // too, by its own setting (Settings > Playback > Autoplay elsewhere).
         mPreview = new HomePreview(mContentGrid, () -> isHomeChip(mCurrentSectionId) ? HomePreview.mode(this)
                 : mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS ? HomePreview.feedMode(this) : HomePreview.OFF,
@@ -1624,7 +1624,7 @@ public class MobileBrowseActivity extends MobileActivity
         });
         if (!com.newtube.mobile.ui.common.FocusRing.isTv(this)) { // a remote needs the tabs in reach
             mNavHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_nav_glass));
-            mNavHider.setOnSlide(navY -> { // MEETUBE(issue #125): the mini card follows the nav bar down
+            mNavHider.setOnSlide(navY -> { // ORVITUBE(issue #125): the mini card follows the nav bar down
                 mNavY = navY;
                 followNav();
             });
@@ -1635,7 +1635,7 @@ public class MobileBrowseActivity extends MobileActivity
             mTopHider = new com.newtube.mobile.ui.common.NavHider(findViewById(R.id.mobile_top_glass), true);
         }
         if (com.newtube.mobile.ui.common.FocusRing.isTv(this)) {
-            // MEETUBE(tv): the remote's way to the chips is up from the first row, so there the feed
+            // ORVITUBE(tv): the remote's way to the chips is up from the first row, so there the feed
             // goes back to its top and the chips come out (a touch gets them by scrolling up).
             mContentGrid.getViewTreeObserver().addOnGlobalFocusChangeListener((oldFocus, newFocus) -> {
                 View item = newFocus != null ? mContentGrid.findContainingItemView(newFocus) : null;
@@ -1758,7 +1758,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     private void setupBottomNav() {
-        NavBloom.attach(mBottomNav); // MEETUBE(nav bloom, issue #47)
+        NavBloom.attach(mBottomNav); // ORVITUBE(nav bloom, issue #47)
         mBottomNav.setOnItemSelectedListener(item -> {
             if (item.getItemId() == SEARCH_ITEM_ID) {
                 if (!mSuppressNavCallback) {
@@ -1768,9 +1768,9 @@ public class MobileBrowseActivity extends MobileActivity
                 return false; // a button, not a place: the tab you were on stays lit
             }
             if (!mSuppressNavCallback) {
-                com.newtube.mobile.ui.common.Haptics.nav(mBottomNav, Float.isNaN(mNavDragFromX) ? 40 : 30, 255); // MEETUBE(nav haptics): tap, or let go
+                com.newtube.mobile.ui.common.Haptics.nav(mBottomNav, Float.isNaN(mNavDragFromX) ? 40 : 30, 255); // ORVITUBE(nav haptics): tap, or let go
                 int itemId = item.getItemId();
-                // MEETUBE(shorts): Shorts too - the lens lands, then the short opens: begun with the
+                // ORVITUBE(shorts): Shorts too - the lens lands, then the short opens: begun with the
                 // tap, the player's start-up took the glide's frames and the lens jumped.
                 // Shorts with its bar turned off: the bar slides away at once, no lens gliding to a
                 // tab that is leaving with it.
@@ -1781,7 +1781,7 @@ public class MobileBrowseActivity extends MobileActivity
                     View glass = findViewById(R.id.mobile_nav_glass);
                     if (!navLeaving && glass != null && glass.getScaleX() == 1f // not while a drag's pop settles (#90)
                             && !com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) { // a docked bar holds still
-                        Motion.nudge(glass); // MEETUBE(motion): the bar acknowledges the switch
+                        Motion.nudge(glass); // ORVITUBE(motion): the bar acknowledges the switch
                     }
                     onNavItemChosen(itemId);
                 }
@@ -1796,7 +1796,7 @@ public class MobileBrowseActivity extends MobileActivity
                 return;
             }
             com.newtube.mobile.ui.common.Haptics.nav(mBottomNav, 40, 255);
-            // MEETUBE(issue #179): a tab lit over another page (a rebuilt bar lights its first tab,
+            // ORVITUBE(issue #179): a tab lit over another page (a rebuilt bar lights its first tab,
             // Home, over History opened from You) is a switch: as a re-tap it refreshed History.
             boolean onItsPage = item.getItemId() == YOU_ITEM_ID ? mYouShowing
                     : !mYouShowing && item.getItemId() == toMenuItemId(mCurrentSectionId);
@@ -1818,7 +1818,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(shorts): the lens is gliding to a tab. The Shorts player waits for it to settle: its
+     * ORVITUBE(shorts): the lens is gliding to a tab. The Shorts player waits for it to settle: its
      * start took the glide's frames and only the switch to Shorts stuttered.
      */
     private boolean mNavLensGliding;
@@ -1828,7 +1828,7 @@ public class MobileBrowseActivity extends MobileActivity
     private android.graphics.drawable.Drawable mNavPill;
 
     /**
-     * MEETUBE(nav lens, issue #46): the bar wiggles toward the picked tab and the lit pill becomes a
+     * ORVITUBE(nav lens, issue #46): the bar wiggles toward the picked tab and the lit pill becomes a
      * liquid glass lens that glides there and settles back into the pill. False with the setting off
      * (or no switch to show): then the bar only nudges.
      */
@@ -1838,13 +1838,13 @@ public class MobileBrowseActivity extends MobileActivity
         View from = mBottomNav.findViewById(mBottomNav.getSelectedItemId());
         View to = mBottomNav.findViewById(toItemId);
         View bar = findViewById(R.id.mobile_nav_glass);
-        // MEETUBE(youtube mode): no lens and no wiggle on the docked bar.
+        // ORVITUBE(youtube mode): no lens and no wiggle on the docked bar.
         if (!com.newtube.mobile.ui.common.NavLens.enabled(this) || com.newtube.mobile.ui.common.YouTubeMode.isOn(this)
                 || from == null || to == null || from == to
                 || to.getWidth() == 0 || !(bar instanceof com.newtube.mobile.ui.common.GlassView)) {
             return false;
         }
-        boolean dragged = !Float.isNaN(mNavDragFromX); // MEETUBE(#90): from where the finger let go
+        boolean dragged = !Float.isNaN(mNavDragFromX); // ORVITUBE(#90): from where the finger let go
         float fromX = dragged ? mNavDragFromX : com.newtube.mobile.ui.common.NavLens.centreInBar(from, bar);
         com.newtube.mobile.ui.common.NavLens.jiggle(bar,
                 com.newtube.mobile.ui.common.NavLens.centreInBar(to, bar) > fromX ? 1 : -1);
@@ -1894,7 +1894,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
 
-    // MEETUBE(#90): a finger dragged along the bar - the lens follows it from wherever it started (a
+    // ORVITUBE(#90): a finger dragged along the bar - the lens follows it from wherever it started (a
     // tick and a pop per tab it crosses) and the tab it is let go on opens, the lens gliding on from there.
     private float mNavDownX = Float.NaN;
     private boolean mNavDragging;
@@ -1918,10 +1918,10 @@ public class MobileBrowseActivity extends MobileActivity
                 hideNavHint(); // a touch anywhere else lets it go
             }
             mNavDragging = false;
-            // MEETUBE(youtube mode): the docked bar is tapped, never dragged across, as on YouTube.
+            // ORVITUBE(youtube mode): the docked bar is tapped, never dragged across, as on YouTube.
             mNavDownX = mBottomNav != null && mBottomNav.isShown() && isOn(mBottomNav, event)
                     && !com.newtube.mobile.ui.common.YouTubeMode.isOn(this) ? event.getRawX() : Float.NaN;
-            // MEETUBE(stretch, #489): Bar stretch on, a pull past the ends or up and down stretches it.
+            // ORVITUBE(stretch, #489): Bar stretch on, a pull past the ends or up and down stretches it.
             mNavStretching = !Float.isNaN(mNavDownX) && !com.newtube.mobile.ui.common.NavStyle.isAurora(this)
                     && com.newtube.mobile.ui.common.Stretch.barOn(this)
                     && (mNavStretch != null || (mNavStretch = com.newtube.mobile.ui.common.Stretch.create(
@@ -2062,7 +2062,7 @@ public class MobileBrowseActivity extends MobileActivity
         pop.start();
     }
 
-    // MEETUBE(issue #130): a held tab's glass hint over the bar. With the tab names on, the whole bar
+    // ORVITUBE(issue #130): a held tab's glass hint over the bar. With the tab names on, the whole bar
     // offers Tabs customization; with them off a tab shows its name (lit in the glow's colour if it is
     // the open tab), and a tab Settings can swap adds "Change". Either opens Settings > Tabs after a
     // confirmation. It goes after a few seconds, on a touch elsewhere, or as a drag starts.
@@ -2158,7 +2158,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     private void onNavItemChosen(int itemId) {
-        // MEETUBE(shorts): like YouTube, the Shorts tab IS the vertical player - no grid. The tab
+        // ORVITUBE(shorts): like YouTube, the Shorts tab IS the vertical player - no grid. The tab
         // loads the feed (spinner only) and opens its first unseen short; leaving the player comes
         // back to the tab you were on (onResume).
         boolean shorts = itemId == toMenuItemId(MediaGroup.TYPE_SHORTS);
@@ -2169,33 +2169,33 @@ public class MobileBrowseActivity extends MobileActivity
         }
         if (itemId == YOU_ITEM_ID) {
             showYouPanel();
-            // MEETUBE(frost): the page frosts in on the panel's opaque background, which covers the
+            // ORVITUBE(frost): the page frosts in on the panel's opaque background, which covers the
             // last tab at once - frosting the whole panel faded that tab through it for a moment.
             Motion.frostIn(((ViewGroup) mYouPanel).getChildAt(0));
         } else {
             boolean fromYou = mYouShowing;
             mSectionFromYou = false;
             if (fromYou && itemId - ITEM_ID_OFFSET == mCurrentSectionId && mHomeChip == null && mSubsChannel == null) {
-                // MEETUBE(issue #418): back to the tab under You - it stays where it was scrolled to.
+                // ORVITUBE(issue #418): back to the tab under You - it stays where it was scrolled to.
                 mSectionScroll.put(mCurrentSectionId, mLayoutManager.onSaveInstanceState());
                 mRestoreSameSection = true;
             }
             hideYouPanel();
             onSectionChosen(itemId - ITEM_ID_OFFSET);
             if (fromYou && !mSectionSwapPending && mContentGrid.getVisibility() == View.VISIBLE) {
-                Motion.frostIn(mContentGrid); // MEETUBE(frost): back to the tab under You - same page, same arrival
+                Motion.frostIn(mContentGrid); // ORVITUBE(frost): back to the tab under You - same page, same arrival
             }
         }
         maybeLaunchShorts();
     }
 
-    /** MEETUBE(shorts): the Shorts tab is waiting to open the player. */
+    /** ORVITUBE(shorts): the Shorts tab is waiting to open the player. */
     private boolean mShortsLaunchPending;
     /** When the Shorts tab sent the bar away (Shorts bar off); NavHider's slide takes NAV_LEAVE_MS. */
     private long mNavLeftAt;
     private static final long NAV_LEAVE_MS = 240;
     private final Runnable mLaunchShortsLater = this::maybeLaunchShorts;
-    /** MEETUBE(shorts): the tab to come back to when the Shorts player closes. */
+    /** ORVITUBE(shorts): the tab to come back to when the Shorts player closes. */
     private int mLastNonShortsNavItem = MediaGroup.TYPE_HOME + ITEM_ID_OFFSET;
 
     private void maybeLaunchShorts() {
@@ -2231,7 +2231,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #301): offline, the Shorts feed never comes, so the tab plays the downloaded
+     * ORVITUBE(issue #301): offline, the Shorts feed never comes, so the tab plays the downloaded
      * Shorts (the unseen first); with none it says so and goes back to the last tab.
      */
     private void launchSavedShorts() {
@@ -2268,7 +2268,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (loading != null) {
             loading.setVisibility(View.GONE);
         }
-        // MEETUBE(shorts slide): the player slides the short up itself, the nav bar held still.
+        // ORVITUBE(shorts slide): the player slides the short up itself, the nav bar held still.
         com.newtube.mobile.ui.playback.MobilePlaybackActivity.sShortsSlideIn = android.os.SystemClock.uptimeMillis();
         // The player's bar lights what this one does (Shorts, or Home under a card's short),
         // and this one rests in place under it.
@@ -2283,11 +2283,11 @@ public class MobileBrowseActivity extends MobileActivity
 
     private final Runnable mLeaveShortsTab = () -> {
         if (mBottomNav.getMenu().findItem(mLastNonShortsNavItem) == null) {
-            mLastNonShortsNavItem = landingItemId(); // MEETUBE(issue #213): Home may be gone from the bar
+            mLastNonShortsNavItem = landingItemId(); // ORVITUBE(issue #213): Home may be gone from the bar
         }
         if (mCurrentSectionId == MediaGroup.TYPE_SHORTS && !mShortsLaunchPending && !mYouShowing
                 && mBottomNav.getMenu().findItem(mLastNonShortsNavItem) != null) {
-            // MEETUBE(issue #107): one move back - the player has slid down, the tab is just there
+            // ORVITUBE(issue #107): one move back - the player has slid down, the tab is just there
             // (no lens or wiggle) and the bar rises from the bottom (showShortsTab -> holdNav).
             mSuppressNavCallback = true;
             mBottomNav.setSelectedItemId(mLastNonShortsNavItem);
@@ -2297,7 +2297,7 @@ public class MobileBrowseActivity extends MobileActivity
     };
 
     /**
-     * MEETUBE(issue #107): set by the Shorts player as it slides itself away, so the resume that
+     * ORVITUBE(issue #107): set by the Shorts player as it slides itself away, so the resume that
      * follows leaves the Shorts tab at once - a resume without it (one while the player is still
      * opening) waits, and the onPause after it cancels the leave.
      */
@@ -2306,7 +2306,7 @@ public class MobileBrowseActivity extends MobileActivity
     @Nullable
     private static java.lang.ref.WeakReference<MobileBrowseActivity> sUnderShorts;
 
-    /** MEETUBE(shorts veil): a short is opening over this page, which blurs and fades away under it. */
+    /** ORVITUBE(shorts veil): a short is opening over this page, which blurs and fades away under it. */
     public static void shortsOpening() {
         MobileBrowseActivity browse = sUnderShorts != null ? sUnderShorts.get() : null;
         if (browse != null && !browse.isFinishing() && !browse.isDestroyed()) {
@@ -2366,7 +2366,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(shorts nav): the Shorts player starts sliding itself away - the tab it goes back to
+     * ORVITUBE(shorts nav): the Shorts player starts sliding itself away - the tab it goes back to
      * opens beneath now, while it slides (this window keeps drawing under the translucent player).
      * Left to the resume after the slide, the Shorts tab showed through first: black, then a stray
      * short, then black again until the tab came.
@@ -2421,10 +2421,10 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(shorts nav): the tab a tap on the Shorts player's nav bar closed it onto, 0 for none. */
+    /** ORVITUBE(shorts nav): the tab a tap on the Shorts player's nav bar closed it onto, 0 for none. */
     public static int sShortsLeaveTo;
 
-    /** MEETUBE(shorts nav): the Shorts tab's id in the copied bar (copyNavTabs). */
+    /** ORVITUBE(shorts nav): the Shorts tab's id in the copied bar (copyNavTabs). */
     public static int shortsNavItemId() {
         return toMenuItemId(MediaGroup.TYPE_SHORTS);
     }
@@ -2439,7 +2439,7 @@ public class MobileBrowseActivity extends MobileActivity
                 && video.percentWatched < 90;
     }
 
-    /** MEETUBE(shorts): the grid never shows on the Shorts tab - a spinner until the player opens. */
+    /** ORVITUBE(shorts): the grid never shows on the Shorts tab - a spinner until the player opens. */
     private void showShortsTab(boolean shorts) {
         mContentSwipe.setAlpha(shorts ? 0f : 1f);
         // A skeleton already fading out over the new tab's cards keeps its alpha: putting it back
@@ -2451,7 +2451,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (loading != null) {
             loading.setVisibility(shorts ? View.VISIBLE : View.GONE);
         }
-        // MEETUBE(shorts nav): the bar stays - the short opens under its own copy of it, in the same
+        // ORVITUBE(shorts nav): the bar stays - the short opens under its own copy of it, in the same
         // place - so nothing slides away and back (it blinked on every open).
         // Turned off in Customize: the bar slides away under a full-screen short, as it used to.
         boolean keep = NavTabs.shortsNav(this);
@@ -2464,7 +2464,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(shorts, issue #107): the Shorts tab slides the nav bar down; leaving it slides it back. */
+    /** ORVITUBE(shorts, issue #107): the Shorts tab slides the nav bar down; leaving it slides it back. */
     private void holdNav(boolean held) {
         mNavHeld = held;
         if (held && mNavFold != null) {
@@ -2515,13 +2515,13 @@ public class MobileBrowseActivity extends MobileActivity
         // Subscriptions/Playlists "Sign in" button). AccountsSheet routes: no stored accounts
         // -> device-code sign-in; otherwise the native switch/add/sign-out sheet (also when
         // browsing signed-out with stored accounts, so they stay re-selectable).
-        // MEETUBE(you page): only the avatar (and Accounts) opens the accounts sheet; the name and
+        // ORVITUBE(you page): only the avatar (and Accounts) opens the accounts sheet; the name and
         // email just pop when touched.
         View accountRow = findViewById(R.id.mobile_you_account_row);
         accountRow.setClickable(false);
         accountRow.setBackground(null);
         findViewById(R.id.mobile_you_avatar_glass).setOnClickListener(v -> AccountsSheet.show(this, this::updateAccountRow));
-        // MEETUBE(recap): three quick taps on the name bring back a Recap thrown away.
+        // ORVITUBE(recap): three quick taps on the name bring back a Recap thrown away.
         mRecapPill = RecapPill.attach(findViewById(R.id.mobile_you_recap));
         findViewById(R.id.mobile_you_account_text).setOnClickListener(v -> {
             popText(v);
@@ -2530,19 +2530,19 @@ public class MobileBrowseActivity extends MobileActivity
         findViewById(R.id.mobile_you_account_sub).setOnClickListener(this::popText);
         findViewById(R.id.mobile_you_accounts).setOnClickListener(v -> AccountsSheet.show(this, this::updateAccountRow));
         findViewById(R.id.mobile_you_settings).setOnClickListener(v -> openSettings());
-        findViewById(R.id.mobile_you_recap).setOnClickListener(v -> // MEETUBE(recap, #487)
+        findViewById(R.id.mobile_you_recap).setOnClickListener(v -> // ORVITUBE(recap, #487)
                 com.newtube.mobile.ui.signin.MobileRecapActivity.open(this, v));
         findViewById(R.id.mobile_you_actions).setBackground(new com.newtube.mobile.ui.common.AccentCard(this,
                 com.newtube.mobile.ui.common.AccentCard.YOU_GLASS));
         com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_you_avatar_glass), findViewById(R.id.mobile_you_glow_source));
         findViewById(R.id.mobile_you_history_title).setOnClickListener(v -> openFromYou(MediaGroup.TYPE_HISTORY));
-        // MEETUBE(you page): the avatar leans with the phone, as the About photo does.
+        // ORVITUBE(you page): the avatar leans with the phone, as the About photo does.
         com.newtube.mobile.ui.settings.TiltParallax.attach((ViewGroup) findViewById(R.id.mobile_you_avatar_glass), 0.4f,
                 findViewById(R.id.mobile_you_avatar));
 
-        // MEETUBE(you page): History's latest videos, two and a bit across like YouTube's You page.
+        // ORVITUBE(you page): History's latest videos, two and a bit across like YouTube's You page.
         int cardWidth = Math.round(getResources().getDisplayMetrics().widthPixels / 2.4f);
-        // MEETUBE(shorts): the row says its taps are History's. The card's own group is a weak
+        // ORVITUBE(shorts): the row says its taps are History's. The card's own group is a weak
         // reference, so belongsToHistory() turned false whenever the GC took it, and a Short opened
         // as a normal video, now and then.
         mYouHistoryAdapter = new VideoCardAdapter(video -> {
@@ -2573,7 +2573,7 @@ public class MobileBrowseActivity extends MobileActivity
         RecyclerView historyList = findViewById(R.id.mobile_you_history_list);
         historyList.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
         historyList.setAdapter(mYouHistoryAdapter);
-        // MEETUBE(issue #215): a video just watched pops in and the rest slide over; a card that only
+        // ORVITUBE(issue #215): a video just watched pops in and the rest slide over; a card that only
         // got fresh data is rebound in place (the crossfade blanked the first card on every visit).
         historyList.setItemAnimator(new com.newtube.mobile.ui.common.PopInItemAnimator());
         historyList.addOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -2586,7 +2586,7 @@ public class MobileBrowseActivity extends MobileActivity
         });
     }
 
-    /** MEETUBE(you page): a quick springy pop of the touched text, nothing else. */
+    /** ORVITUBE(you page): a quick springy pop of the touched text, nothing else. */
     private void popText(View text) {
         text.setPivotX(0f); // grows from its start, so it stays lined up with the avatar
         text.setPivotY(text.getHeight() / 2f);
@@ -2599,7 +2599,7 @@ public class MobileBrowseActivity extends MobileActivity
         com.newtube.mobile.ui.common.Haptics.tick(text);
     }
 
-    /** MEETUBE(you page): History's videos for its row - the last ones seen at once, then fresh ones. */
+    /** ORVITUBE(you page): History's videos for its row - the last ones seen at once, then fresh ones. */
     private void loadYouHistory() {
         BrowseSection history = null;
         for (BrowseSection section : mSections) {
@@ -2613,10 +2613,10 @@ public class MobileBrowseActivity extends MobileActivity
             return;
         }
         ((TextView) findViewById(R.id.mobile_you_history_title)).setText(history.getTitle());
-        // MEETUBE(issue #168): the row opens at its start; it kept the last visit's scroll for a frame.
+        // ORVITUBE(issue #168): the row opens at its start; it kept the last visit's scroll for a frame.
         ((RecyclerView) findViewById(R.id.mobile_you_history_list)).scrollToPosition(0);
         mYouHistoryToStart = true;
-        // MEETUBE(you refresh): with nothing cached the row keeps its cards until the fresh ones land;
+        // ORVITUBE(you refresh): with nothing cached the row keeps its cards until the fresh ones land;
         // an empty list hid it and the fetch brought it back, a blink on every visit.
         // Issue #340: "Don't save" (not "Don't save, keep showing") hides History, signed in or not.
         boolean hidden = com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData.instance(this).getHistoryState()
@@ -2698,7 +2698,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #355): a video removed from history (its menu on the You page) leaves the row at
+     * ORVITUBE(issue #355): a video removed from history (its menu on the You page) leaves the row at
      * once. It stayed until another tab, and came back from the cache on the next visit.
      */
     private void dropFromYouHistory(@Nullable List<Video> removed) {
@@ -2736,7 +2736,7 @@ public class MobileBrowseActivity extends MobileActivity
         RecyclerView list = findViewById(R.id.mobile_you_history_list);
         list.setVisibility(shown.isEmpty() ? View.GONE : View.VISIBLE);
         findViewById(R.id.mobile_you_history_empty).setVisibility(shown.isEmpty() ? View.VISIBLE : View.GONE);
-        // MEETUBE(issue #215): decide before the swap. A card inserted in front kept the old first card
+        // ORVITUBE(issue #215): decide before the swap. A card inserted in front kept the old first card
         // anchored at the left edge, so the row came back one video in, the same one each time, and
         // the post-swap check saw a row that could scroll left and left it there.
         boolean toStart = mYouHistoryToStart || !list.canScrollHorizontally(-1);
@@ -2804,11 +2804,11 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #471): the background effect runs behind every feed and the You page, or on
+     * ORVITUBE(issue #471): the background effect runs behind every feed and the You page, or on
      * Home (and its chips) only when Settings says so; never in Shorts. Under You it shows through
      * the panel, whose opaque page would hide it, and the feed it covers isn't drawn meanwhile.
      */
-    /** MEETUBE(issue #471): snow on the brand pill while it snows. */
+    /** ORVITUBE(issue #471): snow on the brand pill while it snows. */
     private com.newtube.mobile.ui.common.SnowCap mSnowCap;
 
     private void syncHomeEffect() {
@@ -2827,7 +2827,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #471): once, after the update, a frosted card under the logo: background
+     * ORVITUBE(issue #471): once, after the update, a frosted card under the logo: background
      * effects are in Settings. It waits for the OrviTune card, which sits in the same place.
      */
     private void syncEffectsHint() {
@@ -2871,20 +2871,20 @@ public class MobileBrowseActivity extends MobileActivity
                 () -> com.newtube.mobile.ui.orvitune.OrviTune.closeHomeHint(this));
     }
 
-    /** MEETUBE(you page): Subscriptions and Downloads stay in Library while on the bottom bar too. */
+    /** ORVITUBE(you page): Subscriptions and Downloads stay in Library while on the bottom bar too. */
     private static boolean isAlwaysInLibrary(int sectionId) {
         return sectionId == MediaGroup.TYPE_SUBSCRIPTIONS || sectionId == VideoDownloads.SECTION_ID;
     }
 
     /**
-     * MEETUBE(you order): Library follows NavTabs; Explore follows the presenter's sidebar order.
+     * ORVITUBE(you order): Library follows NavTabs; Explore follows the presenter's sidebar order.
      * Sections on the bottom bar are excluded except Subscriptions and Downloads. Pinned channels
      * and playlists have their own group. Long-press on a section opens its management menu.
      */
     private void rebuildYouRows() {
         List<BrowseSection> navSections = selectNavSections();
         List<String> libraryOrder = NavTabs.libraryOrder(this);
-        // MEETUBE(nav smooth): the tiles are kept while nothing they show changed. Rebuilt on every
+        // ORVITUBE(nav smooth): the tiles are kept while nothing they show changed. Rebuilt on every
         // visit, their ~15 inflates and icon decodes took ~21 ms of the frame the tab's lens lands on.
         String rowsKey = youRowsKey(navSections, libraryOrder);
         if (rowsKey.equals(mYouRowsKey) && mYouRows.getChildCount() > 0) {
@@ -2912,14 +2912,14 @@ public class MobileBrowseActivity extends MobileActivity
                     || section.getId() == MediaGroup.TYPE_SETTINGS
                     || section.getId() == MediaGroup.TYPE_SHORTS
                     || section.getId() == MediaGroup.TYPE_HOME
-                    || section.getId() == MediaGroup.TYPE_HISTORY // MEETUBE(you page): its own row up top
-                    || section.getId() == MediaGroup.TYPE_CHANNEL_UPLOADS) { // MEETUBE: Subscriptions' channels again
+                    || section.getId() == MediaGroup.TYPE_HISTORY // ORVITUBE(you page): its own row up top
+                    || section.getId() == MediaGroup.TYPE_CHANNEL_UPLOADS) { // ORVITUBE: Subscriptions' channels again
                 continue;
             }
             // NEWTUBE(menu): channels/playlists pinned from a card menu ("Pin to You") carry the
             // pinned Video as their data; they get their own group instead of mixing into Explore.
             if (section.getData() instanceof Video) {
-                // MEETUBE(issue #242): playlists saved from a playlist page or a card menu get their own group.
+                // ORVITUBE(issue #242): playlists saved from a playlist page or a card menu get their own group.
                 (((Video) section.getData()).playlistId != null ? savedPlaylists : pinned).add(section);
                 continue;
             }
@@ -2931,7 +2931,7 @@ public class MobileBrowseActivity extends MobileActivity
             }
         }
 
-        // MEETUBE(you order): sections and account playlists follow the same saved Library order.
+        // ORVITUBE(you order): sections and account playlists follow the same saved Library order.
         List<View> library = new ArrayList<>();
         for (String key : libraryOrder) {
             if ("WL".equals(key) || "LL".equals(key)) {
@@ -2942,7 +2942,7 @@ public class MobileBrowseActivity extends MobileActivity
                 library.add(youSectionRow(personal.get(key), true));
             }
         }
-        // MEETUBE(issue #242): saved playlists and pinned channels right under History, on a glass
+        // ORVITUBE(issue #242): saved playlists and pinned channels right under History, on a glass
         // card like Library's; two tiles a line so a playlist's name has room.
         if (!savedPlaylists.isEmpty()) {
             addYouGroupLabel(getString(R.string.mobile_you_saved_playlists));
@@ -2960,7 +2960,7 @@ public class MobileBrowseActivity extends MobileActivity
 
         if (!library.isEmpty()) {
             addYouGroupLabel(getString(R.string.mobile_you_library));
-            addYouLines(library, 4); // MEETUBE(you page): small tiles, like Explore
+            addYouLines(library, 4); // ORVITUBE(you page): small tiles, like Explore
         }
 
         if (!explore.isEmpty()) {
@@ -2968,7 +2968,7 @@ public class MobileBrowseActivity extends MobileActivity
             addYouSectionRows(explore, 4);
         }
 
-        // MEETUBE(you page): a small pill in the accent's gradient at the very bottom, straight to the
+        // ORVITUBE(you page): a small pill in the accent's gradient at the very bottom, straight to the
         // support cards (About stays in Settings).
         float dp = getResources().getDisplayMetrics().density;
         int accent = com.newtube.mobile.ui.common.Accent.index(this);
@@ -3030,7 +3030,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(you page): Pinned is full-width glass pills (icon, name, chevron), one to a line;
+     * ORVITUBE(you page): Pinned is full-width glass pills (icon, name, chevron), one to a line;
      * Library and Explore are glass tiles, the icon over its name, {@code perLine} to a line.
      */
     private void addYouSectionRows(List<BrowseSection> sections, int perLine) {
@@ -3044,7 +3044,7 @@ public class MobileBrowseActivity extends MobileActivity
                 if (channel != null && avatar == null) {
                     avatar = section.getIconUrl();
                 }
-                if (avatar != null) { // MEETUBE(you page): a pinned channel shows its avatar, not the pin
+                if (avatar != null) { // ORVITUBE(you page): a pinned channel shows its avatar, not the pin
                     ImageView icon = row.findViewById(R.id.mobile_you_row_icon);
                     icon.setImageTintList(null);
                     int size = Math.round(32 * getResources().getDisplayMetrics().density);
@@ -3061,7 +3061,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     private void addYouLines(List<View> rows, int perLine) {
         float density = getResources().getDisplayMetrics().density;
-        // MEETUBE(you page): tiles sit together on one glass card lit by the accent
+        // ORVITUBE(you page): tiles sit together on one glass card lit by the accent
         boolean card = perLine > 1;
         LinearLayout target = mYouRows;
         if (card) {
@@ -3123,7 +3123,7 @@ public class MobileBrowseActivity extends MobileActivity
         return row;
     }
 
-    /** MEETUBE(you page): the account's Watch later and Liked videos open like any playlist. */
+    /** ORVITUBE(you page): the account's Watch later and Liked videos open like any playlist. */
     private View youLibraryPlaylistRow(String playlistId) {
         boolean watchLater = "WL".equals(playlistId);
         String title = getString(watchLater ? R.string.mobile_you_watch_later : R.string.mobile_you_liked_videos);
@@ -3172,7 +3172,7 @@ public class MobileBrowseActivity extends MobileActivity
     @Nullable private View mYouUpdateRow;
 
     /**
-     * MEETUBE(update pop-up): a freshly found update opens its sheet - only over Home in front, at
+     * ORVITUBE(update pop-up): a freshly found update opens its sheet - only over Home in front, at
      * most once a day per version, never while the user is watching (Home isn't resumed then).
      */
     private void maybePromptUpdate() {
@@ -3326,7 +3326,7 @@ public class MobileBrowseActivity extends MobileActivity
                     ? mLayoutManager.onSaveInstanceState() : null);
         }
         if (switched || mSubsChannel != null) {
-            clearSubsChannel(); // MEETUBE(feed-strip): a filter belongs to the visit that set it
+            clearSubsChannel(); // ORVITUBE(feed-strip): a filter belongs to the visit that set it
         }
         mCurrentSectionId = sectionId;
         showNav();
@@ -3336,7 +3336,7 @@ public class MobileBrowseActivity extends MobileActivity
         applyVideoLayout();
         paintCachedSnapshot(sectionId, switched);
         syncNavHighlight(sectionId);
-        onYouPanelToggled(); // MEETUBE: the large title names the tab on screen
+        onYouPanelToggled(); // ORVITUBE: the large title names the tab on screen
         updateGridSpanCount(computeSpanCount());
         showShortsTab(sectionId == MediaGroup.TYPE_SHORTS);
 
@@ -3383,7 +3383,7 @@ public class MobileBrowseActivity extends MobileActivity
         mLastNearEndTriggerCount = -1;
         mSegmentPagedAt = -1;
         markLiveChannels();
-        // MEETUBE(issue #401): before the cached list goes in; a section fresh within its TTL never
+        // ORVITUBE(issue #401): before the cached list goes in; a section fresh within its TTL never
         // reaches submitGrid, and Hyped's numbers stayed on Home's cards.
         mAdapter.setRanked(sectionId == MediaGroup.TYPE_TRENDING);
         com.newtube.mobile.ui.common.SkeletonReveal.trace("cached section shown, grid alpha 1 children=" + mContentGrid.getChildCount());
@@ -3468,23 +3468,23 @@ public class MobileBrowseActivity extends MobileActivity
         mPresenter.onVideoItemSelected(video);
 
         if (mPreview != null) {
-            mPreview.continueInto(video); // MEETUBE(issue #320)
+            mPreview.continueInto(video); // ORVITUBE(issue #320)
         }
 
-        // MEETUBE(shorts): a short opens the vertical player with the tab's shorts as its queue,
+        // ORVITUBE(shorts): a short opens the vertical player with the tab's shorts as its queue,
         // so a swipe up plays the next one (and down the previous) - see ShortsOverlay.
         List<Video> shelf = download != null ? null : shelfOf(video);
         if (download != null && video.isLocal()) {
             queueDownloads(video);
         } else if (shelf != null) {
-            ShortsFilter.queueAround(shelf, video); // MEETUBE(issue #43): Home pages add theirs (extendShortsQueue)
-            com.newtube.mobile.ui.common.ShortsFeedTail.arm(); // MEETUBE(issue #227): then the Shorts feed, without end
+            ShortsFilter.queueAround(shelf, video); // ORVITUBE(issue #43): Home pages add theirs (extendShortsQueue)
+            com.newtube.mobile.ui.common.ShortsFeedTail.arm(); // ORVITUBE(issue #227): then the Shorts feed, without end
         } else if (video.belongsToShorts() && video.hasVideo()) {
             queueShorts(video);
         } else if ((video.belongsToHistory() || mYouHistoryTap) && video.hasVideo() && ShortsFilter.isShort(video)) {
             video = queueHistoryShorts(video);
         } else if (isSegmentSection() && video.hasVideo() && ShortsFilter.isShort(video)) {
-            // MEETUBE(feed segment): a Short here plays in the Shorts player, the page's Shorts its queue
+            // ORVITUBE(feed segment): a Short here plays in the Shorts player, the page's Shorts its queue
             Video queued = queueHistoryShorts(video, mCurrentVideos);
             if (queued != null) {
                 video = queued;
@@ -3511,10 +3511,10 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(downloads): a download plays on into the next one on the tab, from its file. Without a
+     * ORVITUBE(downloads): a download plays on into the next one on the tab, from its file. Without a
      * queue the next was YouTube's related video, known only once the online suggestions came in.
      */
-    /** MEETUBE(downloads): the page's cards with the Shorts shelf opened out, one card per download. */
+    /** ORVITUBE(downloads): the page's cards with the Shorts shelf opened out, one card per download. */
     private List<Video> downloadCards() {
         List<Video> cards = new ArrayList<>();
         for (Video card : mCurrentVideos) {
@@ -3547,7 +3547,7 @@ public class MobileBrowseActivity extends MobileActivity
         tapped.fromQueue = true;
     }
 
-    /** MEETUBE(shorts): a new Shorts page joins the end of a Shorts queue that is playing. */
+    /** ORVITUBE(shorts): a new Shorts page joins the end of a Shorts queue that is playing. */
     private void extendShortsQueue(List<Video> page) {
         com.liskovsoft.smartyoutubetv2.common.app.models.data.Playlist playlist =
                 com.liskovsoft.smartyoutubetv2.common.app.models.data.Playlist.instance();
@@ -3577,9 +3577,9 @@ public class MobileBrowseActivity extends MobileActivity
     /** Shorts pages in a row that added nothing to the playing queue. */
     private int mShortsEmptyPages;
 
-    /** MEETUBE(shorts): the Shorts tab's cards around {@code tapped} become the playback queue. */
+    /** ORVITUBE(shorts): the Shorts tab's cards around {@code tapped} become the playback queue. */
     /**
-     * MEETUBE(shorts): History lists Shorts as ordinary cards; a tapped one plays in the Shorts
+     * ORVITUBE(shorts): History lists Shorts as ordinary cards; a tapped one plays in the Shorts
      * player with History's other Shorts as its queue. Marked copies, so the grid's cards stay.
      */
     /** True during a tap on the You page's History row (its cards may have lost their group). */
@@ -3666,7 +3666,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     // ---------------------------------------------------------------------------------
-    // MEETUBE(feed-strip, 2.9.8): Home's topic chips (issue #4) and Subscriptions' channel
+    // ORVITUBE(feed-strip, 2.9.8): Home's topic chips (issue #4) and Subscriptions' channel
     // avatars (issue #2), the grid's first row (FeedStrip).
     // ---------------------------------------------------------------------------------
 
@@ -3675,7 +3675,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(feed segment): Subscriptions, or a channel pinned to You: they keep their Shorts, behind the
+     * ORVITUBE(feed segment): Subscriptions, or a channel pinned to You: they keep their Shorts, behind the
      * pill. And History, as YouTube's: All | Videos | Shorts | Music.
      */
     private boolean isSegmentSection() {
@@ -3695,7 +3695,7 @@ public class MobileBrowseActivity extends MobileActivity
         boolean switched = mSegmentSectionId != mCurrentSectionId;
         mSegmentSectionId = mCurrentSectionId;
         boolean history = mCurrentSectionId == MediaGroup.TYPE_HISTORY;
-        // MEETUBE(shorts off): All | Videos | Shorts is one chip then: no pill (History keeps All | Music)
+        // ORVITUBE(shorts off): All | Videos | Shorts is one chip then: no pill (History keeps All | Music)
         mSegment.show(isSegmentSection() && (history || !ShortsFilter.off(this)), switched, history);
     }
 
@@ -3706,7 +3706,7 @@ public class MobileBrowseActivity extends MobileActivity
         int filter = mSegment != null && isSegmentSection() ? mSegment.filter() : ShortsSegment.ALL;
         boolean allSubs = isAllSubs();
         if (filter == ShortsSegment.SHORTS) {
-            // MEETUBE(subs shorts): Shorts alone are tall tiles, three to a row (a shelf opens out
+            // ORVITUBE(subs shorts): Shorts alone are tall tiles, three to a row (a shelf opens out
             // into them), not wide cards cropping a portrait video.
             List<Video> all = shortTiles(videos, allSubs);
             for (int i = 0; i < all.size(); i += 3) {
@@ -3732,7 +3732,7 @@ public class MobileBrowseActivity extends MobileActivity
         for (Video video : videos) {
             boolean isShort = video != null && video.hasVideo() && ShortsFilter.isShort(video);
             if (allSubs && filter == ShortsSegment.ALL && isShort) {
-                // MEETUBE(subs shorts): on All the Shorts are one row of tall tiles, at the first one's place.
+                // ORVITUBE(subs shorts): on All the Shorts are one row of tall tiles, at the first one's place.
                 if (!shelved) {
                     shelved = true;
                     shown.add(shortsRow("shelf:", video, shortTiles(videos, true)));
@@ -3747,7 +3747,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(history): History's All as YouTube's: Shorts watched one after another are one row of
+     * ORVITUBE(history): History's All as YouTube's: Shorts watched one after another are one row of
      * tall tiles at the first one's place; a Short on its own stays a card.
      */
     private List<Video> historyShelves(List<Video> videos) {
@@ -3777,7 +3777,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(subs shorts): every Short in {@code videos} (a shelf's too) as tile copies - the
+     * ORVITUBE(subs shorts): every Short in {@code videos} (a shelf's too) as tile copies - the
      * feed's own cards stay as they are. With {@code withRss}, the channels' RSS Shorts come
      * first (newest first) and the feed's join after, once per video.
      */
@@ -3828,7 +3828,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(subs shorts): the TV feed brings one shelf of 30 Shorts and no later page has any,
+     * ORVITUBE(subs shorts): the TV feed brings one shelf of 30 Shorts and no later page has any,
      * so the subscribed channels' RSS feeds (each one's last 15 uploads) fill the rest. Asked at
      * most every 5 minutes.
      * ponytail: RssService reads the first 100 channels; more need paging the channel list.
@@ -3903,7 +3903,7 @@ public class MobileBrowseActivity extends MobileActivity
                 loadHomeChips();
             }
             long selected = mCurrentSectionId;
-            // MEETUBE(issue #618): with Subscriptions moved into You, a chip for it first, not a dig through You.
+            // ORVITUBE(issue #618): with Subscriptions moved into You, a chip for it first, not a dig through You.
             if (mBottomNav.getMenu().findItem(toMenuItemId(MediaGroup.TYPE_SUBSCRIPTIONS)) == null) {
                 BrowseSection subs = findKnownSection(MediaGroup.TYPE_SUBSCRIPTIONS);
                 if (subs != null) {
@@ -3912,7 +3912,7 @@ public class MobileBrowseActivity extends MobileActivity
             }
             for (int chip : HOME_CHIPS) {
                 if (chip == MediaGroup.TYPE_MUSIC && com.newtube.mobile.PhoneOnlyPrefs.hidesMusic(this)) {
-                    continue; // MEETUBE(issue #482)
+                    continue; // ORVITUBE(issue #482)
                 }
                 BrowseSection section = findKnownSection(chip);
                 if (chip == MediaGroup.TYPE_HOME || section != null) {
@@ -3933,7 +3933,7 @@ public class MobileBrowseActivity extends MobileActivity
             mStrip.show(chips.size() > 1 && com.newtube.mobile.ui.common.HomeBar.chipsShown(this) ? FeedStrip.MODE_CHIPS : FeedStrip.MODE_NONE, chips, selected);
             updateChipRow();
         } else if (mCurrentSectionId == MediaGroup.TYPE_TRENDING && mHypedGroups.size() > 1) {
-            // MEETUBE(hyped): the chart's categories, as on YouTube's Charts: All (Top 100), Gaming...
+            // ORVITUBE(hyped): the chart's categories, as on YouTube's Charts: All (Top 100), Gaming...
             List<FeedStrip.Item> chips = new ArrayList<>();
             long selected = HYPED_CHIP_ID;
             int i = 0;
@@ -3995,7 +3995,7 @@ public class MobileBrowseActivity extends MobileActivity
                 : mHypedGroups.isEmpty() ? null : mHypedGroups.keySet().iterator().next();
     }
 
-    /** MEETUBE(hyped): files a chart group under its category; true when it is the one on screen. */
+    /** ORVITUBE(hyped): files a chart group under its category; true when it is the one on screen. */
     private boolean keepHyped(VideoGroup group) {
         int action = group.getAction();
         if (action == VideoGroup.ACTION_REPLACE) {
@@ -4081,7 +4081,7 @@ public class MobileBrowseActivity extends MobileActivity
                 : new FeedStrip.Item(-1, getString(R.string.mobile_feed_all), null, null));
     }
 
-    /** MEETUBE(phone subs): a channel was added or removed, here or on any other page. */
+    /** ORVITUBE(phone subs): a channel was added or removed, here or on any other page. */
     private void onPhoneSubsChanged() {
         if (isDestroyed()) {
             return;
@@ -4115,7 +4115,7 @@ public class MobileBrowseActivity extends MobileActivity
             return;
         }
         mPopNextCards = true;
-        if (item.id >= HYPED_CHIP_ID) { // MEETUBE(hyped): a chart category, from what is already here
+        if (item.id >= HYPED_CHIP_ID) { // ORVITUBE(hyped): a chart category, from what is already here
             List<String> titles = new ArrayList<>(mHypedGroups.keySet());
             int index = (int) (item.id - HYPED_CHIP_ID);
             if (index >= titles.size()) {
@@ -4131,7 +4131,7 @@ public class MobileBrowseActivity extends MobileActivity
             submitGrid();
             mContentGrid.scrollToPosition(0);
             popPickedCards();
-        } else if (item.id >= HOME_CHIP_ID) { // MEETUBE(issue #79): a personal chip
+        } else if (item.id >= HOME_CHIP_ID) { // ORVITUBE(issue #79): a personal chip
             mStrip.select(item.id);
             loadHomeChip((Video) item.data);
         } else if (mHomeChip != null && item.id == mCurrentSectionId) {
@@ -4143,13 +4143,13 @@ public class MobileBrowseActivity extends MobileActivity
                 mPresenter.onSectionFocused(mCurrentSectionId);
             }
         } else if (mStrip.mode() == FeedStrip.MODE_CHIPS && item.id == MediaGroup.TYPE_SUBSCRIPTIONS) {
-            openTabOrFromYou(MediaGroup.TYPE_SUBSCRIPTIONS); // MEETUBE(issue #618): the page itself, Back = Home
+            openTabOrFromYou(MediaGroup.TYPE_SUBSCRIPTIONS); // ORVITUBE(issue #618): the page itself, Back = Home
         } else if (mStrip.mode() == FeedStrip.MODE_CHIPS) {
             // A topic opens in Home's place: Home's tab stays lit (no tab of its own), Back = Home.
             mSectionFromYou = false;
             onSectionChosen((int) item.id);
         } else if (item.data instanceof Video) {
-            // MEETUBE(issue #87): tapping the picked channel widens to All, like Back.
+            // ORVITUBE(issue #87): tapping the picked channel widens to All, like Back.
             if (mSubsChannel != null && item.id == mStrip.selected()) {
                 widenSubs();
                 return;
@@ -4171,7 +4171,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
 
-    // MEETUBE(issue #87): TV subscription tabs carry only a reload token; resolve their channel for the menu.
+    // ORVITUBE(issue #87): TV subscription tabs carry only a reload token; resolve their channel for the menu.
     private void onStripLongPressed(FeedStrip.Item item) {
         if (item.id == PHONE_FEED_ID) {
             SubsChannelsSheet.show(this, phoneChannels());
@@ -4186,7 +4186,7 @@ public class MobileBrowseActivity extends MobileActivity
             if (channelId != null && request == mSubsMenuRequest && !isDestroyed()
                     && mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS) {
                 channel.channelId = channelId;
-                // MEETUBE(issue #87): menu context for this channel; All's sheet keeps the other tabs' context.
+                // ORVITUBE(issue #87): menu context for this channel; All's sheet keeps the other tabs' context.
                 mSubsMenuGroup = VideoGroup.from(channel);
                 if (!mPhoneSubs) { // the type says the account is subscribed
                     mSubsMenuGroup.setType(MediaGroup.TYPE_SUBSCRIPTIONS);
@@ -4260,8 +4260,8 @@ public class MobileBrowseActivity extends MobileActivity
 
     private void setSubsChannels(@Nullable List<Video> channels) {
         mSubsChannels = channels != null ? new ArrayList<>(channels) : new ArrayList<>();
-        for (Video channel : mSubsChannels) { // MEETUBE(card avatars): the feed cards' avatars
-            channel.itemType = MediaItem.TYPE_CHANNEL; // MEETUBE(issue #87): these are subscribed channels.
+        for (Video channel : mSubsChannels) { // ORVITUBE(card avatars): the feed cards' avatars
+            channel.itemType = MediaItem.TYPE_CHANNEL; // ORVITUBE(issue #87): these are subscribed channels.
             channel.isSubscribed = true;
             com.newtube.mobile.ui.common.ChannelAvatars.put(this, channel.channelId,
                     Helpers.firstNonNull(channel.getAuthor(), channel.getTitle()), channel.getCardImageUrl());
@@ -4321,7 +4321,7 @@ public class MobileBrowseActivity extends MobileActivity
         return new ArrayList<>(recent.values());
     }
 
-    /** MEETUBE(issue #79): Home narrowed to a personal chip: that channel's uploads replace Home's feed. */
+    /** ORVITUBE(issue #79): Home narrowed to a personal chip: that channel's uploads replace Home's feed. */
     private void loadHomeChip(Video chip) {
         loadSubsChannel(chip);
         mHomeChip = chip; // after: the filter's reset clears it
@@ -4508,7 +4508,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
 
         if (mSubsChannel != null || mHistoryQuery != null) {
-            // MEETUBE(feed-strip): one channel's feed pages itself, not through the presenter.
+            // ORVITUBE(feed-strip): one channel's feed pages itself, not through the presenter.
             if (lastVisible >= itemCount - SCROLL_END_THRESHOLD_ITEMS) {
                 if (mHistoryQuery != null) loadHistoryPage(); else loadSubsChannelPage();
             }
@@ -4567,7 +4567,7 @@ public class MobileBrowseActivity extends MobileActivity
         return computeSpanCount(com.newtube.mobile.ui.common.MobileGrid.computeSpanCount(this));
     }
 
-    /** MEETUBE(shorts): the Shorts tab is a grid of tall 9:16 cards, two to a phone row. */
+    /** ORVITUBE(shorts): the Shorts tab is a grid of tall 9:16 cards, two to a phone row. */
     private int computeSpanCount(int span) {
         return mCurrentSectionId == MediaGroup.TYPE_SHORTS ? span * 2 : span;
     }
@@ -4635,7 +4635,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     private final DownloadRegistry.Listener mDownloadsListener = this::onDownloadsChanged;
 
-    /** MEETUBE(issue #378): an entry of the app icon's menu (AppShortcuts), opened from Home. */
+    /** ORVITUBE(issue #378): an entry of the app icon's menu (AppShortcuts), opened from Home. */
     private void openShortcut(@Nullable String target) {
         if (target == null) return;
         if (target.startsWith(com.newtube.mobile.ui.common.AppShortcuts.ORVITUNE)
@@ -4764,7 +4764,7 @@ public class MobileBrowseActivity extends MobileActivity
     private void rebuildBottomNav() {
         Menu menu = mBottomNav.getMenu();
         List<BrowseSection> navSections = selectNavSections();
-        // MEETUBE(nav tabs): Search goes after Home and as many of the two tabs as Settings put before it.
+        // ORVITUBE(nav tabs): Search goes after Home and as many of the two tabs as Settings put before it.
         int searchPosition = NavTabs.searchPosition(this);
         int first = NavTabs.get(this, NavTabs.FIRST);
         int second = NavTabs.get(this, NavTabs.SECOND);
@@ -4776,7 +4776,7 @@ public class MobileBrowseActivity extends MobileActivity
             }
         }
 
-        boolean searchOnTop = NavTabs.searchOnTop(this); // MEETUBE(search place): then the bar has no Search tab
+        boolean searchOnTop = NavTabs.searchOnTop(this); // ORVITUBE(search place): then the bar has no Search tab
         StringBuilder signature = new StringBuilder().append(searchOnTop ? -1 : searchOrder).append('');
         for (BrowseSection section : navSections) {
             signature.append(toMenuItemId(section.getId())).append('\u0001')
@@ -4802,7 +4802,7 @@ public class MobileBrowseActivity extends MobileActivity
             BrowseSection section = navSections.get(i);
 
             int order = i < searchOrder ? i : i + 1;
-            // MEETUBE(issue #81): "Subscriptions" wraps to two lines in a 5-tab bar; the bar says "Subs".
+            // ORVITUBE(issue #81): "Subscriptions" wraps to two lines in a 5-tab bar; the bar says "Subs".
             CharSequence title = section.getId() == MediaGroup.TYPE_SUBSCRIPTIONS
                     ? getString(R.string.mobile_nav_subs) : section.getTitle();
             android.view.MenuItem item = menu.add(Menu.NONE, toMenuItemId(section.getId()), order, title);
@@ -4829,7 +4829,7 @@ public class MobileBrowseActivity extends MobileActivity
 
         refreshUpdateBadge();
 
-        // MEETUBE(issue #130): holding any tab shows its hint (showNavHint) - the section menu it
+        // ORVITUBE(issue #130): holding any tab shows its hint (showNavHint) - the section menu it
         // opened (Refresh / Move up / Move down) no longer worked on the phone's fixed bar. Item
         // views exist only after the menu inflates into the bar, hence the post.
         mBottomNav.post(() -> {
@@ -4850,7 +4850,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(nav tabs): a label too long for its fifth of the bar ("Subscriptions") gets a smaller
+     * ORVITUBE(nav tabs): a label too long for its fifth of the bar ("Subscriptions") gets a smaller
      * text size instead of ending in "...". Both labels (idle, selected) share one style.
      */
     private static void fitNavLabel(View itemView) {
@@ -4887,7 +4887,7 @@ public class MobileBrowseActivity extends MobileActivity
         } else if (mCurrentSectionId >= 0 && menu.findItem(toMenuItemId(mCurrentSectionId)) != null) {
             itemId = toMenuItemId(mCurrentSectionId);
         } else if (mSectionFromYou) {
-            itemId = YOU_ITEM_ID; // MEETUBE(issue #179): a You sub-screen (History...); clear()/add() lit the first tab
+            itemId = YOU_ITEM_ID; // ORVITUBE(issue #179): a You sub-screen (History...); clear()/add() lit the first tab
         } else {
             return;
         }
@@ -4945,7 +4945,7 @@ public class MobileBrowseActivity extends MobileActivity
 
         List<BrowseSection> chosen = new ArrayList<>();
 
-        int[] ids = {NavTabs.showHome(this) ? MediaGroup.TYPE_HOME : NavTabs.NONE, // MEETUBE(issue #213)
+        int[] ids = {NavTabs.showHome(this) ? MediaGroup.TYPE_HOME : NavTabs.NONE, // ORVITUBE(issue #213)
                 NavTabs.get(this, NavTabs.FIRST), NavTabs.get(this, NavTabs.SECOND)};
         for (int id : ids) {
             BrowseSection match = id == NavTabs.NONE ? null : findPreferredSection(enabledSections, chosen, id,
@@ -4987,15 +4987,15 @@ public class MobileBrowseActivity extends MobileActivity
         if (isHomeChip(mCurrentSectionId) && !mYouShowing) loadHomeChips(true);
         finishNavLens();
         if (mVeiled > 0f && (mVeil == null || !mVeil.isRunning() || mVeiled == 1f)) {
-            veil(false); // MEETUBE(shorts veil): back from a short by any other way
+            veil(false); // ORVITUBE(shorts veil): back from a short by any other way
         }
         mPreview.schedule();
         ((com.newtube.mobile.ui.common.HomeEffect) findViewById(R.id.mobile_home_effect)).setPaused(false);
         mTopBar.syncMark(this);
-        com.newtube.mobile.downloads.SmartOffline.onAppVisible(this); // MEETUBE(issue #301)
+        com.newtube.mobile.downloads.SmartOffline.onAppVisible(this); // ORVITUBE(issue #301)
         if (mOfflineWatch == null) mOfflineWatch = new com.newtube.mobile.ui.common.OfflineWatch(this, this::syncOffline);
         mOfflineWatch.start();
-        com.newtube.mobile.downloads.DownloadRegistry.saveMissingSponsorBlock(this); // MEETUBE(issue #366)
+        com.newtube.mobile.downloads.DownloadRegistry.saveMissingSponsorBlock(this); // ORVITUBE(issue #366)
         syncOrviTuneHint(); // ORVITUNE
         syncHomeEffect();
         if (mAdapter != null && isHomeChip(mCurrentSectionId)
@@ -5003,16 +5003,16 @@ public class MobileBrowseActivity extends MobileActivity
             mSegmentPagedAt = -1;
             submitGrid();
         }
-        openShortcut(com.newtube.mobile.ui.common.AppShortcuts.take()); // MEETUBE(issue #378)
-        // MEETUBE(nav style): Settings > Customization's style, size and spacing.
+        openShortcut(com.newtube.mobile.ui.common.AppShortcuts.take()); // ORVITUBE(issue #378)
+        // ORVITUBE(nav style): Settings > Customization's style, size and spacing.
         mNavPill = null;
         com.newtube.mobile.ui.common.NavStyle.apply(findViewById(R.id.mobile_nav_glass), mBottomNav);
-        mBottomNav.setLabelVisibilityMode(NavTabs.showLabels(this) // MEETUBE(nav labels)
+        mBottomNav.setLabelVisibilityMode(NavTabs.showLabels(this) // ORVITUBE(nav labels)
                 ? BottomNavigationView.LABEL_VISIBILITY_LABELED : BottomNavigationView.LABEL_VISIBILITY_UNLABELED);
-        // MEETUBE(search place): Search in the top bar or the bottom one, as Settings > Tabs says.
+        // ORVITUBE(search place): Search in the top bar or the bottom one, as Settings > Tabs says.
         boolean searchOnTop = NavTabs.searchOnTop(this);
         mSearchButton.setVisibility(searchOnTop ? View.VISIBLE : View.GONE);
-        // MEETUBE(home bar): Settings > Customization hides the Cast button and the chips; with
+        // ORVITUBE(home bar): Settings > Customization hides the Cast button and the chips; with
         // neither Cast nor Search in it, the whole pill goes.
         boolean castShown = com.newtube.mobile.ui.common.HomeBar.castShown(this);
         mCastButton.setVisibility(castShown ? View.VISIBLE : View.GONE);
@@ -5034,14 +5034,14 @@ public class MobileBrowseActivity extends MobileActivity
         if (searchOnTop == (mBottomNav.getMenu().findItem(SEARCH_ITEM_ID) != null)) {
             rebuildNavigation();
         }
-        // MEETUBE(search fab): the bubbles' size and corners, as Settings > Customization says.
+        // ORVITUBE(search fab): the bubbles' size and corners, as Settings > Customization says.
         if (mNavFold != null && mNavFold.applySettings()) {
             showNav(); // Search went up top, or Settings changed the bubbles: they open back into the bar
         }
         if (mMiniPip != null) {
             mMiniPip.onResume();
         }
-        // MEETUBE(update pop-up): an update found while the player was in front asks now, once
+        // ORVITUBE(update pop-up): an update found while the player was in front asks now, once
         // Home has painted.
         mBottomNav.removeCallbacks(mPromptUpdate);
         mBottomNav.postDelayed(mPromptUpdate, UPDATED_NOTICE_DELAY_MS);
@@ -5051,10 +5051,10 @@ public class MobileBrowseActivity extends MobileActivity
         if (mPresenter != null) {
             mPresenter.onViewResumed();
         }
-        // MEETUBE(nav tabs): the tabs may have been changed in Settings (a no-op when they weren't).
+        // ORVITUBE(nav tabs): the tabs may have been changed in Settings (a no-op when they weren't).
         rebuildNavigation();
         if (!NavTabs.showHome(this) && !mYouShowing && mCurrentSectionId == MediaGroup.TYPE_HOME) {
-            mBottomNav.post(() -> { // MEETUBE(issue #213): Home was just removed in Settings; after the rebuild
+            mBottomNav.post(() -> { // ORVITUBE(issue #213): Home was just removed in Settings; after the rebuild
                 int landing = landingItemId();
                 mSuppressNavCallback = true;
                 mBottomNav.setSelectedItemId(landing);
@@ -5062,12 +5062,12 @@ public class MobileBrowseActivity extends MobileActivity
                 onNavItemChosen(landing);
             });
         }
-        mTopBarPinned = NavTabs.topBarAlwaysShown(this); // MEETUBE(issue #181): or the top bar's setting
+        mTopBarPinned = NavTabs.topBarAlwaysShown(this); // ORVITUBE(issue #181): or the top bar's setting
         if (mTopBarPinned && mTopHider != null) {
             mTopHider.show();
         }
 
-        // MEETUBE(shorts): back from the Shorts player - return to the tab before Shorts once the
+        // ORVITUBE(shorts): back from the Shorts player - return to the tab before Shorts once the
         // player's close (player_close_exit, 200 ms) is over. Posted, not run: a resume while the
         // player is still opening is cancelled by the onPause that follows it.
         mBottomNav.removeCallbacks(mLeaveShortsTab);
@@ -5082,11 +5082,11 @@ public class MobileBrowseActivity extends MobileActivity
         }
 
         updateAccountRow();
-        applyHomeLayout(); // MEETUBE(home-rows): back from Settings with another Home layout
-        applyVideoLayout(); // MEETUBE(list layout, issues #82, #92)
+        applyHomeLayout(); // ORVITUBE(home-rows): back from Settings with another Home layout
+        applyVideoLayout(); // ORVITUBE(list layout, issues #82, #92)
         getWindow().getDecorView().postDelayed(mUpdateCheckIfDue, UPDATE_CHECK_DELAY_MS);
         getWindow().getDecorView().postDelayed(mRemoteNoticeCheckIfDue, UPDATE_CHECK_DELAY_MS + 400);
-        // MEETUBE(background): not over a live mini player - the dialog would push it into PiP.
+        // ORVITUBE(background): not over a live mini player - the dialog would push it into PiP.
         if (!MiniPlayerBridge.isActive()) {
             com.newtube.mobile.ui.playback.BackgroundPlay.askOnce(this);
         }
@@ -5140,27 +5140,27 @@ public class MobileBrowseActivity extends MobileActivity
      * You-tab account header: name + email + circular avatar when signed in (official-app
      * style), the "Sign in" entry otherwise.
      */
-    /** MEETUBE(you email): Settings > Tabs > "Hide email": the You header shows the name alone. */
+    /** ORVITUBE(you email): Settings > Tabs > "Hide email": the You header shows the name alone. */
     public static boolean isYouEmailHidden(android.content.Context context) {
-        return context.getSharedPreferences("meetube_app", MODE_PRIVATE).getBoolean("you_hide_email", false);
+        return context.getSharedPreferences("orvitube_app", MODE_PRIVATE).getBoolean("you_hide_email", false);
     }
 
     public static void setYouEmailHidden(android.content.Context context, boolean hidden) {
-        context.getSharedPreferences("meetube_app", MODE_PRIVATE).edit().putBoolean("you_hide_email", hidden).apply();
+        context.getSharedPreferences("orvitube_app", MODE_PRIVATE).edit().putBoolean("you_hide_email", hidden).apply();
     }
 
     public static boolean isYouAvatarShown(android.content.Context context) {
-        return context.getSharedPreferences("meetube_app", MODE_PRIVATE).getBoolean("you_nav_avatar", true);
+        return context.getSharedPreferences("orvitube_app", MODE_PRIVATE).getBoolean("you_nav_avatar", true);
     }
 
     public static void setYouAvatarShown(android.content.Context context, boolean shown) {
-        context.getSharedPreferences("meetube_app", MODE_PRIVATE).edit().putBoolean("you_nav_avatar", shown).apply();
+        context.getSharedPreferences("orvitube_app", MODE_PRIVATE).edit().putBoolean("you_nav_avatar", shown).apply();
     }
 
     @Nullable private String mNavAvatarUrl;
     @Nullable private android.graphics.Bitmap mNavAvatar;
 
-    /** MEETUBE(you avatar): the You tab wears the account's picture, like YouTube's; the person icon otherwise. */
+    /** ORVITUBE(you avatar): the You tab wears the account's picture, like YouTube's; the person icon otherwise. */
     private void updateNavAvatar() {
         if (mBottomNav == null) return;
         android.view.MenuItem you = mBottomNav.getMenu().findItem(YOU_ITEM_ID);
@@ -5210,7 +5210,7 @@ public class MobileBrowseActivity extends MobileActivity
             boolean showEmail = email != null && !email.equals(name) && !isYouEmailHidden(this);
             mYouAccountSub.setText(showEmail ? email : null);
             mYouAccountSub.setVisibility(showEmail ? View.VISIBLE : View.GONE);
-            findViewById(R.id.mobile_you_recap).setVisibility( // MEETUBE(recap, #487): December, signed in
+            findViewById(R.id.mobile_you_recap).setVisibility( // ORVITUBE(recap, #487): December, signed in
                     com.newtube.mobile.ui.signin.MobileRecapActivity.isAvailable(this) && !RecapPill.isHidden(this)
                             ? View.VISIBLE : View.GONE);
 
@@ -5253,12 +5253,12 @@ public class MobileBrowseActivity extends MobileActivity
         // NEWTUBE(motion): a docked card stays up, frozen on that last frame, until the player
         // covers it (see MiniPlayerBridge.setPendingCardFold) - hiding it here was a blink.
         if (mMiniPip != null && mMiniPip.isPinned()) {
-            // MEETUBE(mini-pip): paused into PiP - the card IS the window now, keep it live.
+            // ORVITUBE(mini-pip): paused into PiP - the card IS the window now, keep it live.
         } else {
             finishMiniClose();
             detachMiniTexture();
             if (mMiniPlayerBar.getVisibility() == View.VISIBLE && MiniPlayerBridge.isActive()) {
-                // MEETUBE(issue #99): where the card really is (it may have been dragged to another
+                // ORVITUBE(issue #99): where the card really is (it may have been dragged to another
                 // corner): the expanding player grows from there, not from the home corner.
                 int[] at = new int[2];
                 mMiniPlayerBar.getLocationOnScreen(at);
@@ -5297,7 +5297,7 @@ public class MobileBrowseActivity extends MobileActivity
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
         if (isInPictureInPictureMode && mMiniPlace == null && mMiniSwipe != null
                 && mMiniPlayerBar.getVisibility() == View.VISIBLE) {
-            // MEETUBE(mini-float): the corner it was dragged to, before the card fills the window;
+            // ORVITUBE(mini-float): the corner it was dragged to, before the card fills the window;
             // expanded back, onResume's syncMiniPlayer re-shows the card there, not at home.
             mMiniPlace = mMiniSwipe.place();
             mMiniPlaceSession = MiniPlayerBridge.session();
@@ -5351,12 +5351,12 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(search nav): the open Browse, whose tabs another screen's bar copies. */
+    /** ORVITUBE(search nav): the open Browse, whose tabs another screen's bar copies. */
     private static java.lang.ref.WeakReference<MobileBrowseActivity> sLive = new java.lang.ref.WeakReference<>(null);
-    private static final String EXTRA_NAV_TAB = "meetube_nav_tab";
+    private static final String EXTRA_NAV_TAB = "orvitube_nav_tab";
 
     /**
-     * MEETUBE(search nav): fills {@code bar} with Browse's tabs (Search lit) and wires a tap on one
+     * ORVITUBE(search nav): fills {@code bar} with Browse's tabs (Search lit) and wires a tap on one
      * to go back to Browse on that tab. False when no Browse is open: the screen keeps no bar.
      */
     public static boolean copyNavTabs(android.app.Activity screen, BottomNavigationView bar, Runnable onSearchReselected) {
@@ -5393,7 +5393,7 @@ public class MobileBrowseActivity extends MobileActivity
             com.newtube.mobile.ui.common.NavStyle.apply((com.newtube.mobile.ui.common.GlassView) bar.getParent(), bar);
         }
         NavBloom.attach(bar);
-        // Search in the top bar (MEETUBE(search place)): the tab Browse is on stays lit, and a tap on it goes back too.
+        // Search in the top bar (ORVITUBE(search place)): the tab Browse is on stays lit, and a tap on it goes back too.
         boolean hasSearch = searchLit && source.findItem(SEARCH_ITEM_ID) != null;
         bar.setSelectedItemId(hasSearch ? SEARCH_ITEM_ID : browse.mBottomNav.getSelectedItemId());
         com.google.android.material.navigation.NavigationBarView.OnItemSelectedListener goBack = item -> {
@@ -5401,13 +5401,13 @@ public class MobileBrowseActivity extends MobileActivity
             Activity player = playback instanceof Activity ? (Activity) playback : null;
             boolean keepPlayer = player != null && !player.isFinishing() && !player.isDestroyed()
                     && player.getTaskId() == screen.getTaskId();
-            // MEETUBE(issue #171): CLEAR_TOP also destroys the docked player between Browse and this screen.
+            // ORVITUBE(issue #171): CLEAR_TOP also destroys the docked player between Browse and this screen.
             screen.startActivity(new Intent(screen, MobileBrowseActivity.class)
                     .addFlags((keepPlayer ? Intent.FLAG_ACTIVITY_REORDER_TO_FRONT : Intent.FLAG_ACTIVITY_CLEAR_TOP)
                             | Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     .putExtra(EXTRA_NAV_TAB, item.getItemId()));
             if (keepPlayer) {
-                // MEETUBE(issue #171): close the other pages too (a channel under Search), and their stack entries.
+                // ORVITUBE(issue #171): close the other pages too (a channel under Search), and their stack entries.
                 for (MobileActivity open : ThemeMode.liveScreens()) {
                     if (open != browse && open != player && open.getTaskId() == screen.getTaskId()
                             && !open.isFinishing() && !open.isDestroyed()) {
@@ -5467,7 +5467,7 @@ public class MobileBrowseActivity extends MobileActivity
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
 
-        // MEETUBE(fullscreen): the fullscreen player turns Home with it, under its window. Following
+        // ORVITUBE(fullscreen): the fullscreen player turns Home with it, under its window. Following
         // it there re-laid the grid twice out of sight (two columns, then one), so Home came back
         // scrolled elsewhere with its cards rebinding as the player minimized. onResume squares
         // the grid with Home's own configuration when Home is next on screen. Once Home is
@@ -5530,7 +5530,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     private void handleBack() {
-        // MEETUBE(tv): Back from the page goes to the bottom bar first - a remote has no other way
+        // ORVITUBE(tv): Back from the page goes to the bottom bar first - a remote has no other way
         // down to it (Down keeps scrolling the feed). From the bar, Back does what it always did.
         if (com.newtube.mobile.ui.common.FocusRing.isTv(this) && !mBottomNav.hasFocus()) {
             View tab = mBottomNav.findViewById(mBottomNav.getSelectedItemId());
@@ -5548,13 +5548,13 @@ public class MobileBrowseActivity extends MobileActivity
             showYouPanel();
             return;
         }
-        // MEETUBE(issue #86): Subscriptions narrowed to one channel - Back widens it to All first.
+        // ORVITUBE(issue #86): Subscriptions narrowed to one channel - Back widens it to All first.
         if (!mYouShowing && mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS && mSubsChannel != null
                 && mStrip != null && mStrip.mode() == FeedStrip.MODE_AVATARS) {
             widenSubs();
             return;
         }
-        // MEETUBE(issue #79): Home narrowed to a chip - Back goes to All first, like a channel filter.
+        // ORVITUBE(issue #79): Home narrowed to a chip - Back goes to All first, like a channel filter.
         if (!mYouShowing && mHomeChip != null && mStrip != null && mStrip.mode() == FeedStrip.MODE_CHIPS) {
             onStripPicked(new FeedStrip.Item(mCurrentSectionId, getString(R.string.mobile_feed_all), null, null));
             return;
@@ -5564,7 +5564,7 @@ public class MobileBrowseActivity extends MobileActivity
         // NEWTUBE(back-home): so does back on any other tab (Subscriptions, History, Downloads) -
         // it used to exit the app from there, dropping the mini-player and the Home scroll. Only
         // Home itself exits.
-        // MEETUBE(issue #213): with Home removed, the first tab (or You) is where Back lands.
+        // ORVITUBE(issue #213): with Home removed, the first tab (or You) is where Back lands.
         int landing = landingItemId();
         boolean onLanding = landing == YOU_ITEM_ID ? mYouShowing
                 : !mYouShowing && toMenuItemId(mCurrentSectionId) == landing;
@@ -5577,7 +5577,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #213): the tab the app opens on and Back returns to - Home, or with Home
+     * ORVITUBE(issue #213): the tab the app opens on and Back returns to - Home, or with Home
      * removed the first bar tab that is a feed (Shorts is a player), else You.
      */
     private int landingItemId() {
@@ -5605,7 +5605,7 @@ public class MobileBrowseActivity extends MobileActivity
             }
 
             rebuildNavigation();
-            updateStrip(); // MEETUBE(feed-strip): a topic section arriving adds its chip
+            updateStrip(); // ORVITUBE(feed-strip): a topic section arriving adds its chip
         });
     }
 
@@ -5636,7 +5636,7 @@ public class MobileBrowseActivity extends MobileActivity
                 return;
             }
 
-            // MEETUBE(you order): a presenter refresh after Settings or a section move keeps You open.
+            // ORVITUBE(you order): a presenter refresh after Settings or a section move keeps You open.
             if (mYouShowing && !focusOnContent) {
                 rebuildNavigation();
                 return;
@@ -5654,7 +5654,7 @@ public class MobileBrowseActivity extends MobileActivity
                 return;
             }
 
-            // MEETUBE(issue #213): the boot selection of a removed Home opens the landing tab instead.
+            // ORVITUBE(issue #213): the boot selection of a removed Home opens the landing tab instead.
             if (section.getId() == MediaGroup.TYPE_HOME && !NavTabs.showHome(this)) {
                 int landing = landingItemId();
                 mSuppressNavCallback = true;
@@ -5680,7 +5680,7 @@ public class MobileBrowseActivity extends MobileActivity
             // sign-out boot fallback can select Music, which the preferred-tab selection
             // doesn't include (it lives in the You panel). Still drive the presenter so the
             // grid loads; syncNavHighlight no-ops when the section has no tab.
-            // MEETUBE(start screen): a start section without a tab of its own (History, a pinned
+            // ORVITUBE(start screen): a start section without a tab of its own (History, a pinned
             // channel) opens as a You row does: You lit, its title in the top bar, Back to You.
             // The bar may still be a posted rebuild at boot; build it first so the check is real.
             flushNavRebuild();
@@ -5717,7 +5717,7 @@ public class MobileBrowseActivity extends MobileActivity
             }
             if ((mSubsChannel != null || mHistoryQuery != null) && group.getAction() != VideoGroup.ACTION_SYNC
                     && group.getAction() != VideoGroup.ACTION_REMOVE_AUTHOR) {
-                return; // MEETUBE(feed-strip): the all-channels feed; "All" brings it back
+                return; // ORVITUBE(feed-strip): the all-channels feed; "All" brings it back
             }
             hideError();
 
@@ -5778,7 +5778,7 @@ public class MobileBrowseActivity extends MobileActivity
                     break;
                 case VideoGroup.ACTION_REMOVE_AUTHOR:
                     removeByAuthor(group.getVideos());
-                    // MEETUBE(issue #87): an unsubscribed strip channel leaves the strip as well as the feed.
+                    // ORVITUBE(issue #87): an unsubscribed strip channel leaves the strip as well as the feed.
                     if (mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS && mSubsChannels != null) {
                         boolean picked = false;
                         for (Video video : group.getVideos()) {
@@ -5976,12 +5976,12 @@ public class MobileBrowseActivity extends MobileActivity
             mContentGrid.setAlpha(1f); // no frost below: back from the switch's hiding
         }
         if (!popPickedCards() && mAdapter.getItemCount() > 0) {
-            Motion.frostIn(mContentGrid); // MEETUBE(frost): the new tab clears out of frosted glass
+            Motion.frostIn(mContentGrid); // ORVITUBE(frost): the new tab clears out of frosted glass
         }
         restoreItemAnimatorAfterLayout();
     }
 
-    /** MEETUBE(issue #73): the Subscriptions feed says which channels are live; their strip avatars glow. */
+    /** ORVITUBE(issue #73): the Subscriptions feed says which channels are live; their strip avatars glow. */
     private void markLiveChannels() {
         refreshSubscriptionCounter();
         boolean added = false;
@@ -6006,7 +6006,7 @@ public class MobileBrowseActivity extends MobileActivity
             loadRssShorts();
         }
         List<Video> list = segmented(mCurrentVideos);
-        // MEETUBE(issue #309): Shorts on Subscriptions hid every loaded card, and with nothing to
+        // ORVITUBE(issue #309): Shorts on Subscriptions hid every loaded card, and with nothing to
         // scroll nothing asked for the next page. Page on until the filter has a screen's worth.
         int loaded = mCurrentVideos.size();
         int cards = 0; // a row of Shorts tiles is three cards
@@ -6023,7 +6023,7 @@ public class MobileBrowseActivity extends MobileActivity
                 // would page all of Subscriptions behind it, and the channel's Shorts stayed blank.
                 loadSubsChannelPage();
             } else {
-                // MEETUBE(issue #328): Subscriptions is a shelf section, paged by onScrollNearEnd
+                // ORVITUBE(issue #328): Subscriptions is a shelf section, paged by onScrollNearEnd
                 // (onScrollEnd returns early there), so Shorts stayed blank. Both, as the scroll listener.
                 mPresenter.onScrollNearEnd(loaded);
                 mPresenter.onScrollEnd(mCurrentVideos.get(loaded - 1));
@@ -6052,7 +6052,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (pin) {
             // DiffUtil keeps the viewport anchored on a surviving card; pin the fresh top instead.
             mLayoutManager.scrollToPositionWithOffset(0, 0);
-            // MEETUBE(frost): the fresh feed replaces the remembered one out of blur - only when the
+            // ORVITUBE(frost): the fresh feed replaces the remembered one out of blur - only when the
             // top changed: History's fresh page is mostly the remembered one, and the page blinked.
             if (!topIds(mAdapter.getCurrentList()).equals(mFeedSwapOldTop)) {
                 Motion.frostIn(mContentGrid);
@@ -6127,7 +6127,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
         if (skipped && mCurrentVideos.isEmpty() && mSeenFallback == null) {
             // A topic with a short, fixed page (Gaming): all of it was seen - start over, never an empty feed.
-            // MEETUBE(issue #644): judged once the page's other shelves are in. A seen first shelf (the
+            // ORVITUBE(issue #644): judged once the page's other shelves are in. A seen first shelf (the
             // same 5 videos every load) used to clear the seen ones and come back on top of every refresh.
             mSeenFallback = videos;
             mSeenFallbackSection = mCurrentSectionId;
@@ -6172,7 +6172,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #43): on Home and its topics a shelf's Shorts (the TV Home's Shorts rows) fold
+     * ORVITUBE(issue #43): on Home and its topics a shelf's Shorts (the TV Home's Shorts rows) fold
      * into ONE full-width card at the first one's place, a row you swipe sideways (Settings > Shorts
      * on Home). Fewer than two make no shelf; they stay out, like every other stray Short.
      */
@@ -6222,7 +6222,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(downloads): the downloaded Shorts (portrait files, DownloadsBridge.isShort) fold into
+     * ORVITUBE(downloads): the downloaded Shorts (portrait files, DownloadsBridge.isShort) fold into
      * one shelf, three across, at the first one's place - even a single one.
      * ponytail: a download finishing later joins as a card of its own until the tab reloads.
      */
@@ -6306,7 +6306,7 @@ public class MobileBrowseActivity extends MobileActivity
         return result;
     }
 
-    /** MEETUBE(issue #43): the Home shelf {@code video} is on, or null. */
+    /** ORVITUBE(issue #43): the Home shelf {@code video} is on, or null. */
     @Nullable
     private List<Video> shelfOf(Video video) {
         List<Video> cards = isHomeChip(mCurrentSectionId) ? filterHomeKeywords(mCurrentVideos) : mCurrentVideos;
@@ -6333,14 +6333,14 @@ public class MobileBrowseActivity extends MobileActivity
 
     private boolean isVisibleFeedItem(Video video) {
         return video != null
-                // MEETUBE(shorts): Shorts still stay out of every feed but their own tab, and
+                // ORVITUBE(shorts): Shorts still stay out of every feed but their own tab, and
                 // History: it lists what you watched, Shorts included. And a Home shelf (issue #43).
                 // And Subscriptions and pinned channels, behind their All | Videos | Shorts pill.
                 && (!ShortsFilter.isShort(video) || (!ShortsFilter.off(this) && (video.belongsToShorts()
                     || video.belongsToHistory() || video.shortsShelf != null || isSegmentSection())))
                 && (!video.isChannel() || video.isPlaylistAsChannel())
                 && !isSearchQueryTile(video)
-                // MEETUBE(issue #482): Settings > Advanced > Music videos off: none on Home
+                // ORVITUBE(issue #482): Settings > Advanced > Music videos off: none on Home
                 && !(video.isMusic && isHomeChip(mCurrentSectionId) && com.newtube.mobile.PhoneOnlyPrefs.hidesMusic(this));
     }
 
@@ -6369,7 +6369,7 @@ public class MobileBrowseActivity extends MobileActivity
             String author = video.getAuthor();
             for (int i = mCurrentVideos.size() - 1; i >= 0; i--) {
                 String cardAuthor = mCurrentVideos.get(i).getAuthor();
-                // MEETUBE(issue #87): a strip channel is "Name", its feed cards "Name • @handle"
+                // ORVITUBE(issue #87): a strip channel is "Name", its feed cards "Name • @handle"
                 if (Helpers.equals(cardAuthor, author) || author != null && Helpers.startsWith(cardAuthor, author + " •")) {
                     mCurrentVideos.remove(i);
                 }
@@ -6476,7 +6476,7 @@ public class MobileBrowseActivity extends MobileActivity
             // button means "retry" rather than "run this error's own action".
             ErrorFragmentData actionData = data;
 
-            // MEETUBE(issue #545): the Home feed is switched off. Not a failed load: no old cards.
+            // ORVITUBE(issue #545): the Home feed is switched off. Not a failed load: no old cards.
             boolean feedOff = !hasSignInAction && isHomeFeedOff(mCurrentSectionId);
             if (feedOff) {
                 mLastSessionFallback = null;
@@ -6497,7 +6497,7 @@ public class MobileBrowseActivity extends MobileActivity
             setSkeletonVisible(false);
             mContentSwipe.setRefreshing(false);
 
-            // MEETUBE(issue #301): offline, Home is Smart Offline's saved batch, even over stale cards
+            // ORVITUBE(issue #301): offline, Home is Smart Offline's saved batch, even over stale cards
             // whose videos can't play without a connection.
             if (!hasSignInAction && mCurrentSectionId == MediaGroup.TYPE_HOME && !hasValidatedNetwork()
                     && showSavedBatch()) {
@@ -6536,7 +6536,7 @@ public class MobileBrowseActivity extends MobileActivity
                 // to carry, and running the section's own onAction here would be the wrong thing.
                 actionData = null;
             } else {
-                // Issue #19: TV, the one client that takes MeeTube's sign-in, never lists private or
+                // Issue #19: TV, the one client that takes OrviTube's sign-in, never lists private or
                 // unlisted uploads, not even to their owner, so an empty My videos needs saying why.
                 // A signed-in Home that YouTube returns empty is almost always watch history turned
                 // off on the account: YouTube serves no Home feed then, in its own app too.
@@ -6553,7 +6553,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #301): Smart Offline's unwatched saved videos as the feed, in batch order; a tap
+     * ORVITUBE(issue #301): Smart Offline's unwatched saved videos as the feed, in batch order; a tap
      * plays them on from their files in that order (queueDownloads). Back online, the real feed
      * replaces them. False when Smart Offline is off or has nothing saved.
      */
@@ -6562,7 +6562,7 @@ public class MobileBrowseActivity extends MobileActivity
     private com.newtube.mobile.ui.common.OfflineWatch mOfflineWatch;
 
     /**
-     * MEETUBE(issue #301): Wi-Fi and data off switch Home to the saved batch at once, not when a
+     * ORVITUBE(issue #301): Wi-Fi and data off switch Home to the saved batch at once, not when a
      * load fails, and the logo pill grows a red Offline label; back online, Home reloads.
      */
     private void syncOffline() {
@@ -6735,6 +6735,6 @@ public class MobileBrowseActivity extends MobileActivity
     }
     @Override
     protected boolean drawsUnderStatusBar() {
-        return true; // MEETUBE(edge to edge)
+        return true; // ORVITUBE(edge to edge)
     }
 }

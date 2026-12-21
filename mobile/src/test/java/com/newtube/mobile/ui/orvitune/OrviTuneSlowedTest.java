@@ -26,7 +26,7 @@ public class OrviTuneSlowedTest {
         float[] in = tone(0.5f);
         OrviTuneEq.setPlaying(true);
         assertArrayEquals(in, run(OrviTuneSlowed.processor(0f, 0f), in), 0f);
-        OrviTuneEq.setPlaying(false); // a MeeTube video, the effect set
+        OrviTuneEq.setPlaying(false); // a OrviTube video, the effect set
         assertArrayEquals(in, run(OrviTuneSlowed.processor(1f, 1f), in), 0f);
     }
 

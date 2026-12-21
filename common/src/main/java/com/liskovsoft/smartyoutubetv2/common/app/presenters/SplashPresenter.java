@@ -228,7 +228,7 @@ public class SplashPresenter extends BasePresenter<SplashView> {
         return mBridgePackageName;
     }
 
-    /** MEETUBE: music.youtube.com links open in OrviTune (set by the phone app); true when it took the link. */
+    /** ORVITUBE: music.youtube.com links open in OrviTune (set by the phone app); true when it took the link. */
     public static java.util.function.BiPredicate<Context, Intent> sMusicLink;
 
     private void initIntentChain() {
@@ -309,10 +309,10 @@ public class SplashPresenter extends BasePresenter<SplashView> {
                 PlaybackPresenter playbackPresenter = PlaybackPresenter.instance(getContext());
                 boolean finishOnEnded = IntentExtractor.hasFinishOnEndedFlag(intent);
                 boolean incognito = IntentExtractor.isIncognitoIntent(intent);
-                // MEETUBE(shorts): a /shorts/ link opens the Shorts player, the Shorts feed after it
+                // ORVITUBE(shorts): a /shorts/ link opens the Shorts player, the Shorts feed after it
                 // (ShortsOverlay), unless Settings > Advanced turned Shorts off (the phone's ShortsFilter.off).
                 if (IntentExtractor.isShortsUrl(intent) && !getContext()
-                        .getSharedPreferences("meetube_shorts", Context.MODE_PRIVATE).getBoolean("off", false)) {
+                        .getSharedPreferences("orvitube_shorts", Context.MODE_PRIVATE).getBoolean("off", false)) {
                     Video video = Video.from(videoId);
                     video.isShorts = true;
                     video.markShorts();

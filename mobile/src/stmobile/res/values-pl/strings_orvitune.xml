@@ -15,7 +15,7 @@
     <string name="orvitune_sleep_running">Wyłącznik czasowy · %1$s</string>
     <string name="orvitune_account">Konto i ustawienia</string>
     <string name="orvitune_add_account">Dodaj konto</string>
-    <string name="orvitune_to_meetube">Wróć do OrviTube</string>
+    <string name="orvitune_to_orvitube">Wróć do OrviTube</string>
     <string name="orvitune_show_all">Pokaż wszystko</string>
     <string name="orvitune_more">Więcej</string>
     <string name="orvitune_play">Odtwórz</string>
@@ -54,10 +54,10 @@
     <string name="orvitune_set_customize">Personalizacja</string>
     <string name="orvitune_set_brand_name">Nazwa OrviTune obok logo</string>
     <string name="orvitune_set_brand_name_summary">Po wyłączeniu w rogu strony głównej widać tylko serce</string>
-    <string name="orvitune_link_meetube">OrviTube →</string>
+    <string name="orvitune_link_orvitube">OrviTube →</string>
     <string name="orvitune_link_orvitune">OrviTune →</string>
     <string name="orvitune_home_hint">Dotknij ikony, aby przejść do OrviTune</string>
-    <string name="orvitune_meetube_hint">Dotknij ikony, aby przejść do OrviTube</string>
+    <string name="orvitune_orvitube_hint">Dotknij ikony, aby przejść do OrviTube</string>
     <string name="orvitune_cached">Utwory w pamięci podręcznej</string>
     <string name="orvitune_cached_summary">Do słuchania bez internetu</string>
     <string name="orvitune_local">Muzyka z telefonu</string>
@@ -498,7 +498,7 @@
         <item quantity="other">%1$d utworów zachowanych, %2$s</item>
     </plurals>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="orvitune_karaoke_off_title">Wyłączyć karaoke?</string>
     <string name="orvitune_karaoke_off_message">Utwór znów zagra z wokalem.</string>
     <string name="orvitune_karaoke_off_action">Wyłącz</string>

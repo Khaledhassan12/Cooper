@@ -22,8 +22,8 @@ import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 
 /**
- * A song's menu on MeeTube's frosted glass, in YouTube Music's order: Like, Dislike and Share across
- * the top, then its rows. Each action is MeeTube's own where it has one. OrviTune's lists open it from
+ * A song's menu on OrviTube's frosted glass, in YouTube Music's order: Like, Dislike and Share across
+ * the top, then its rows. Each action is OrviTube's own where it has one. OrviTune's lists open it from
  * a song's More; the music player opens it from its More, with its own rows added.
  */
 public final class OrviTuneSongMenu {
@@ -390,7 +390,7 @@ public final class OrviTuneSongMenu {
     }
 
     /**
-     * The player minimized may land on MeeTube (a song started from MeeTube's search, a link, the
+     * The player minimized may land on OrviTube (a song started from OrviTube's search, a link, the
      * notification), where the page waited until OrviTune was next opened: bring OrviTune up, its
      * onResume opens it. Over OrviTune this only reorders the instance already there.
      */
@@ -759,7 +759,7 @@ public final class OrviTuneSongMenu {
         place(a, popup, null, true);
     }
 
-    /** A frosted popup like MeeTube's: the page copied as it opens, blurred inside its corners; scrolls when taller than the screen. */
+    /** A frosted popup like OrviTube's: the page copied as it opens, blurred inside its corners; scrolls when taller than the screen. */
     static PopupWindow glassPopup(Activity a, LinearLayout content, int widthDp, int cornerDp) {
         content.setOrientation(LinearLayout.VERTICAL);
         int pad = OrviTuneAdapter.dp(a, 6);
@@ -887,7 +887,7 @@ public final class OrviTuneSongMenu {
         return copy;
     }
 
-    /** MEETUBE(issue #413): a long press on the music player's cover, with what is playing ("OPUS · 147 kbps"). */
+    /** ORVITUBE(issue #413): a long press on the music player's cover, with what is playing ("OPUS · 147 kbps"). */
     public static void songInfoForPlayer(Activity a, Video video, @Nullable String audio) {
         songInfo(a, OrviTune.item(video), audio);
     }

@@ -142,7 +142,7 @@ public final class OrviTuneAddons {
 
     @Nullable private static volatile List<Addon> sList;
 
-    /** Dolby Atmos may be asked for: this phone can decode it, and MeeTube's Dolby switch is on. Read with the list. */
+    /** Dolby Atmos may be asked for: this phone can decode it, and OrviTube's Dolby switch is on. Read with the list. */
     private static volatile boolean sAtmos;
 
     static List<Addon> list(Context context) {

@@ -16,7 +16,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * MEETUBE(back peek): the page before shows while the finger is still swiping back. The page
+ * ORVITUBE(back peek): the page before shows while the finger is still swiping back. The page
  * being left slides off with the swipe as a rounded card, and the one behind drifts in after it and
  * brightens. Both are still pictures the GPU only moves: nothing is scaled or blurred, as either
  * would make every {@link GlassView} on the page draw its frost again each frame. Android tells apps how far a back swipe is only since 14: below that, and for

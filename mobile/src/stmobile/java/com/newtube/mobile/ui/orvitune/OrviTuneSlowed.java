@@ -18,7 +18,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * ORVITUNE: Slowed + reverb for OrviTune songs. The speed is OrviTune's own song speed ({@link OrviTune#speed}),
  * and while this is on the pitch follows it (the slowed sound) unless Keep original pitch is on. The
  * processor adds a hall reverb (Freeverb's combs and allpasses) and a bass shelf below ~120 Hz, only on
- * OrviTune songs; off, or a MeeTube video, it is an untouched copy. Changes glide in over ~50 ms.
+ * OrviTune songs; off, or a OrviTube video, it is an untouched copy. Changes glide in over ~50 ms.
  */
 public final class OrviTuneSlowed {
     static final float[] SLOWED = {0.85f, 0.4f, 0.2f};

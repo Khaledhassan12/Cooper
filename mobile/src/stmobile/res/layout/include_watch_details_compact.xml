@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(watch-look): the compact watch page (the default; Settings > Customization > Watch
+<!-- ORVITUBE(watch-look): the compact watch page (the default; Settings > Customization > Watch
      page): a two-line title, one line of channel and numbers, then avatar, Subscribe and the
      actions as glass icons on one row, and the comments card showing the top comments one at a
      time (MobilePlaybackActivity.showNextTopComment). Same ids as include_watch_details_classic. -->
@@ -313,7 +313,7 @@
 
                 </LinearLayout>
 
-                <!-- MEETUBE(ask): Ask about this video (AskSheet). -->
+                <!-- ORVITUBE(ask): Ask about this video (AskSheet). -->
                 <LinearLayout
                     android:id="@+id/mobile_watch_ask"
                     style="@style/MobileWatchIconPill">
@@ -370,7 +370,7 @@
 
     </LinearLayout>
 
-    <!-- MEETUBE(hype): comments and "Hype this video" share one spot; a sideways swipe pages between. -->
+    <!-- ORVITUBE(hype): comments and "Hype this video" share one spot; a sideways swipe pages between. -->
     <com.newtube.mobile.ui.common.SwipeCards
         android:id="@+id/mobile_watch_swipe_cards"
         android:layout_width="match_parent"
@@ -459,7 +459,7 @@
 
     </LinearLayout>
 
-    <!-- MEETUBE(hype): the video's hype points, for videos in their first week. -->
+    <!-- ORVITUBE(hype): the video's hype points, for videos in their first week. -->
     <LinearLayout
         android:id="@+id/mobile_watch_hype_card"
         android:layout_width="match_parent"

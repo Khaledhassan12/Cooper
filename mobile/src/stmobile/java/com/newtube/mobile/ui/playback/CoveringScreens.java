@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * MEETUBE(issue #591): videos that play but never show on Android 8 and older.
+ * ORVITUBE(issue #591): videos that play but never show on Android 8 and older.
  *
  * <p>FLAG_ACTIVITY_REORDER_TO_FRONT there moves the activity but not its window, which stays where
  * it was created. With the mini player kept alive, every screen opened after it (Search, a channel)

@@ -132,7 +132,7 @@
     <string name="mobile_download_subtitles_current">Seçili</string>
     <string name="mobile_mini_needs_keep_activities">Mini oynatıcı için Geliştirici seçeneklerinde Etkinlikleri saklama kapalı olmalı</string>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="mobile_player_back">Geri</string>
     <string name="mobile_player_minimize">Küçült</string>
     <string name="mobile_player_open_orvitune">OrviTune’da aç</string>

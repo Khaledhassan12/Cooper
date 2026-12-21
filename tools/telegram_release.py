@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Announce a published release in the MeeTube Telegram group t.me/meetubecom.
+"""Announce a published release in the OrviTube Telegram group t.me/orvitubecom.
 
 Run by hand once the GitHub release is out: the version, the Highlights' titles from its
 CHANGELOG.md entry, download links and a thank you to the community, in one message.
-The bot is the beta one (@Meetubebetabot), token in the user env var TELEGRAM_BOT_TOKEN.
+The bot is the beta one (@OrviTubebetabot), token in the user env var TELEGRAM_BOT_TOKEN.
 
     python tools/telegram_release.py v3.7.5 --dry-run   # print it, post nothing
     python tools/telegram_release.py v3.7.5
-    python tools/telegram_release.py v3.7.5 --reddit    # print the r/MeeTube post to paste
+    python tools/telegram_release.py v3.7.5 --reddit    # print the r/OrviTube post to paste
 """
 import argparse
 import html
@@ -18,7 +18,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-CHAT = os.environ.get("TELEGRAM_RELEASE_CHAT", "@meetubecom")
+CHAT = os.environ.get("TELEGRAM_RELEASE_CHAT", "@orvitubecom")
 LIMIT = 4096  # Telegram's cap for one message
 MAX_TITLES = 8  # a short post; the rest go into "and N more"
 
@@ -50,8 +50,8 @@ def message(tag, name, repo, notes):
 
 def build(tag, name, repo, titles, more):
     page = f"https://github.com/{repo}/releases/tag/{tag}"
-    apk = f"https://github.com/{repo}/releases/download/{tag}/MeeTube_{tag.lstrip('v')}"
-    lines = [f"🚀 <b>MeeTube {html.escape(name)} is out</b>", "", "<b>What's new</b>"]
+    apk = f"https://github.com/{repo}/releases/download/{tag}/OrviTube_{tag.lstrip('v')}"
+    lines = [f"🚀 <b>OrviTube {html.escape(name)} is out</b>", "", "<b>What's new</b>"]
     lines += [f"• {html.escape(t, quote=False)}" for t in titles]
     if more:
         lines.append(f'• and {more} more fixes and changes, <a href="{page}">full changelog</a>')
@@ -60,19 +60,19 @@ def build(tag, name, repo, titles, more):
         f'⬇️ <a href="{apk}_arm64-v8a.apk">arm64-v8a</a> (most phones) · '
         f'<a href="{apk}_armeabi-v7a.apk">armeabi-v7a</a> (older phones) · '
         f'<a href="{apk}_universal.apk">universal</a> (not sure)',
-        "Already have MeeTube? It updates from inside the app.",
+        "Already have OrviTube? It updates from inside the app.",
         "",
-        "<b>Thank you, MeeTube Community!</b> Your bug reports, ideas and testing shaped this "
-        "release. Keep them coming here, and grab the betas early at t.me/meetubebeta.",
+        "<b>Thank you, OrviTube Community!</b> Your bug reports, ideas and testing shaped this "
+        "release. Keep them coming here, and grab the betas early at t.me/orvitubebeta.",
     ]
     return "\n".join(lines)
 
 
 def reddit(tag, name, repo, notes):
-    """Title and Markdown body to paste into r/MeeTube (Reddit's API is closed to us)."""
+    """Title and Markdown body to paste into r/OrviTube (Reddit's API is closed to us)."""
     titles, more = summary(notes)
     page = f"https://github.com/{repo}/releases/tag/{tag}"
-    apk = f"https://github.com/{repo}/releases/download/{tag}/MeeTube_{tag.lstrip('v')}"
+    apk = f"https://github.com/{repo}/releases/download/{tag}/OrviTube_{tag.lstrip('v')}"
     body = ["**What's new**", ""] + [f"- {t}" for t in titles[:MAX_TITLES]]
     if more + max(0, len(titles) - MAX_TITLES):
         body.append(f"- and {more + max(0, len(titles) - MAX_TITLES)} more fixes and changes, "
@@ -83,12 +83,12 @@ def reddit(tag, name, repo, notes):
         f"[armeabi-v7a]({apk}_armeabi-v7a.apk) (older phones) · "
         f"[universal]({apk}_universal.apk) (not sure)",
         "",
-        "Already have MeeTube? It updates from inside the app.",
+        "Already have OrviTube? It updates from inside the app.",
         "",
-        "**Thanks for using MeeTube!** Bugs, ideas or questions? Post them here. "
-        "Want new stuff first? Betas are at [t.me/meetubebeta](https://t.me/meetubebeta).",
+        "**Thanks for using OrviTube!** Bugs, ideas or questions? Post them here. "
+        "Want new stuff first? Betas are at [t.me/orvitubebeta](https://t.me/orvitubebeta).",
     ]
-    return f"🚀 MeeTube {name} is out", "\n".join(body)
+    return f"🚀 OrviTube {name} is out", "\n".join(body)
 
 
 def send(token, text):
@@ -105,7 +105,7 @@ def main():
     ap.add_argument("tag", help="published release tag, e.g. v3.7.5")
     ap.add_argument("--repo", default="yashoncode/meetube")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--reddit", action="store_true", help="print the r/MeeTube post to paste")
+    ap.add_argument("--reddit", action="store_true", help="print the r/OrviTube post to paste")
     args = ap.parse_args()
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

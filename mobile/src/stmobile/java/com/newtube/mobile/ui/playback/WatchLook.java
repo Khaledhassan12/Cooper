@@ -6,11 +6,11 @@ import android.content.SharedPreferences;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * MEETUBE(watch-look): Settings > Customization - the watch page compact (default) or classic, and
+ * ORVITUBE(watch-look): Settings > Customization - the watch page compact (default) or classic, and
  * which player buttons show (PlayerButton reads them).
  */
 public final class WatchLook {
-    private static final String PREFS = "meetube_ui";
+    private static final String PREFS = "orvitube_ui";
     private static final String KEY_CLASSIC = "watch_classic";
     private static final String KEY_HIDDEN = "player_button_hidden_";
 
@@ -61,7 +61,7 @@ public final class WatchLook {
         prefs(context).edit().putBoolean("player_pills_icons", icons).apply();
     }
 
-    // MEETUBE(issue #597): the gear menu's rows, by label, for videos and for Shorts each. "More" has no
+    // ORVITUBE(issue #597): the gear menu's rows, by label, for videos and for Shorts each. "More" has no
     // switch, so the sheet is never empty.
     public static final int[] VIDEO_MENU = {R.string.mobile_player_quality, R.string.mobile_player_audio_track,
             R.string.mobile_player_subtitles, R.string.mobile_transcript, R.string.mobile_ask_title,

@@ -21,7 +21,7 @@ import org.robolectric.annotation.ConscryptMode;
 import java.time.Duration;
 
 /**
- * MEETUBE(issue #632): the bar is away and one bubble is left at the right. The card rests over the
+ * ORVITUBE(issue #632): the bar is away and one bubble is left at the right. The card rests over the
  * bubble on that side and at the bottom on the other, whichever side it was on when the bar left.
  */
 @RunWith(RobolectricTestRunner.class)

@@ -16,7 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * MEETUBE(bounce): iOS-style overscroll on every list in the app, in place of Android 12's stretch.
+ * ORVITUBE(bounce): iOS-style overscroll on every list in the app, in place of Android 12's stretch.
  * Pulled past its start or end a list follows the finger with growing resistance and stretches a
  * little from the pulled edge; let go, it springs back with a bounce, and a fling into the end
  * bounces off it. A list set to never overscroll keeps that (RecyclerView asks for no effect).
@@ -50,7 +50,7 @@ public final class BounceOverscroll extends RecyclerView.EdgeEffectFactory {
     }
 
     /**
-     * MEETUBE(edge haptics): {@code list} ticks as a drag pulls it past its start or end, and clicks
+     * ORVITUBE(edge haptics): {@code list} ticks as a drag pulls it past its start or end, and clicks
      * at the farthest pull, while {@code when} says so (settings pages).
      */
     public static void edgeHaptics(@NonNull View list, @NonNull java.util.function.BooleanSupplier when) {
@@ -63,7 +63,7 @@ public final class BounceOverscroll extends RecyclerView.EdgeEffectFactory {
     }
 
     private static void applyTo(View view) {
-        // MEETUBE(scrollbars): no scroll indicator anywhere either - the same pass, every view.
+        // ORVITUBE(scrollbars): no scroll indicator anywhere either - the same pass, every view.
         view.setVerticalScrollBarEnabled(false);
         view.setHorizontalScrollBarEnabled(false);
         if (view instanceof RecyclerView && view.getTag(R.id.bounce_overscroll) == null) {
@@ -79,7 +79,7 @@ public final class BounceOverscroll extends RecyclerView.EdgeEffectFactory {
     }
 
     /**
-     * MEETUBE(watch bounce): {@code scroll} bounces off its end like the lists, with the edge haptics.
+     * ORVITUBE(watch bounce): {@code scroll} bounces off its end like the lists, with the edge haptics.
      * The end only: a pull down at the top of the watch page is the swipe to the mini player.
      */
     @android.annotation.SuppressLint("RestrictedApi") // its edge effects are public fields for this

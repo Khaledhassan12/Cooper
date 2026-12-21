@@ -20,7 +20,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import java.util.concurrent.Executors;
 
 /**
- * MEETUBE(issue #378): the app icon's menu (hold the icon): Shorts, Search, Subscriptions and OrviTune,
+ * ORVITUBE(issue #378): the app icon's menu (hold the icon): Shorts, Search, Subscriptions and OrviTune,
  * each one draggable onto the home screen. Every one goes through Splash, so a cold start runs its
  * set-up (prefs, master password) as the icon does; Home then hands over ({@link #take}).
  */
@@ -52,7 +52,7 @@ public final class AppShortcuts {
         Executors.newSingleThreadExecutor().execute(() -> {
             try {
                 java.util.List<ShortcutInfoCompat> list = new java.util.ArrayList<>();
-                if (!ShortsFilter.off(app)) { // MEETUBE: Settings > Advanced can turn Shorts and OrviTune off
+                if (!ShortsFilter.off(app)) { // ORVITUBE: Settings > Advanced can turn Shorts and OrviTune off
                     list.add(build(app, SHORTS, R.string.header_shorts, glyph(app, R.drawable.ic_nav_shorts_fill), 0));
                 }
                 list.add(build(app, SEARCH, R.string.title_search, glyph(app, R.drawable.ic_mobile_search), 1));
@@ -94,7 +94,7 @@ public final class AppShortcuts {
     private static Intent intent(Context context, String target) {
         // CLEAR_TOP: when an earlier shortcut or widget tap started the app's task, the same intent
         // is the task's base intent and Android only brought the task forward (whatever screen was
-        // last open, MeeTube's), never delivering the target. With it, Splash is added on top.
+        // last open, OrviTube's), never delivering the target. With it, Splash is added on top.
         return new Intent(ACTION).setClassName(context, SPLASH).putExtra(EXTRA_TARGET, target)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
     }

@@ -62,7 +62,7 @@ final class CoverGlow extends RecyclerView.ItemDecoration {
     @Override
     public void onDraw(@NonNull Canvas canvas, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
         if (!OrviTune.coverGlow(parent.getContext())) return;
-        // MEETUBE(issue #471): the Home effect's frames take the glow's share, for the same smoothness.
+        // ORVITUBE(issue #471): the Home effect's frames take the glow's share, for the same smoothness.
         if (com.newtube.mobile.ui.common.HomeEffect.running(parent.getContext())) return;
         for (int i = 0; i < parent.getChildCount(); i++) {
             draw(canvas, parent, parent.getChildAt(i));

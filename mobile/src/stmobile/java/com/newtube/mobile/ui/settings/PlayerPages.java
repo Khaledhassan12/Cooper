@@ -63,10 +63,10 @@ public final class PlayerPages {
     // Playback
     // ---------------------------------------------------------------------------------------------
 
-    /** MEETUBE(autoplay previews): Home's and the feeds' muted card previews, on their own page, with their quality. */
+    /** ORVITUBE(autoplay previews): Home's and the feeds' muted card previews, on their own page, with their quality. */
     static SettingsPages.Page previews(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
-        // MEETUBE(home autoplay): the centred Home card plays muted, as on YouTube. Off by default.
+        // ORVITUBE(home autoplay): the centred Home card plays muted, as on YouTube. Off by default.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_home_autoplay))
                 .option(context.getString(R.string.mobile_settings_home_autoplay_off),
                         context.getString(R.string.mobile_settings_home_autoplay_off_desc),
@@ -79,7 +79,7 @@ public final class PlayerPages {
                         com.newtube.mobile.ui.browse.HomePreview.ALWAYS)
                 .bind(() -> com.newtube.mobile.ui.browse.HomePreview.mode(context),
                         mode -> com.newtube.mobile.ui.browse.HomePreview.setMode(context, mode)));
-        // MEETUBE(feed autoplay): the same, on Search, Subscriptions and channel pages. Its own choice, off by default.
+        // ORVITUBE(feed autoplay): the same, on Search, Subscriptions and channel pages. Its own choice, off by default.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_feed_autoplay))
                 .option(context.getString(R.string.mobile_settings_home_autoplay_off),
                         context.getString(R.string.mobile_settings_feed_autoplay_off_desc),
@@ -135,7 +135,7 @@ public final class PlayerPages {
                 .option(context.getString(R.string.mobile_settings_video_ends_close), PlayerConstants.PLAYBACK_MODE_CLOSE)
                 .bind(playerData::getPlaybackMode, playerData::setPlaybackMode));
 
-        // MEETUBE(issue #134): Shorts loop or scroll on by themselves, apart from the mode above.
+        // ORVITUBE(issue #134): Shorts loop or scroll on by themselves, apart from the mode above.
         rows.add(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_short_ends))
                 .option(context.getString(R.string.mobile_settings_short_ends_loop), true)
                 .option(context.getString(R.string.mobile_settings_short_ends_next), false)
@@ -189,7 +189,7 @@ public final class PlayerPages {
 
         rows.add(sleepTimer(context, playerData));
         rows.add(pauseDim(context));
-        // MEETUBE(background): OEM battery managers kill an optimized app's screen-off audio.
+        // ORVITUBE(background): OEM battery managers kill an optimized app's screen-off audio.
         rows.add(SettingsRow.action(0, context.getString(R.string.mobile_settings_screen_off),
                 () -> context.getString(com.newtube.mobile.ui.playback.BackgroundPlay.isExempt(context)
                         ? R.string.mobile_settings_screen_off_on : R.string.mobile_settings_screen_off_off),
@@ -201,7 +201,7 @@ public final class PlayerPages {
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_seek_keep_playing),
                 context.getString(R.string.mobile_settings_seek_keep_playing_summary),
                 () -> keepPlayingWhileSeeking(context), on -> setKeepPlayingWhileSeeking(context, on)));
-        // MEETUBE(issue #491): the quality the seek bar drag loads its frames at; 720p by default.
+        // ORVITUBE(issue #491): the quality the seek bar drag loads its frames at; 720p by default.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_seek_preview_quality))
                 .option("360p", 360)
                 .option("480p", 480)
@@ -210,7 +210,7 @@ public final class PlayerPages {
                 .option(context.getString(R.string.mobile_settings_seek_preview_quality_same), 0)
                 .bind(() -> seekPreviewQuality(context, false), height -> setSeekPreviewQuality(context, false, height)));
 
-        // MEETUBE(issue #499): PiP and Background play, for videos and for Shorts each.
+        // ORVITUBE(issue #499): PiP and Background play, for videos and for Shorts each.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_videos)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_auto_pip),
                 context.getString(R.string.mobile_settings_auto_pip_summary),
@@ -224,7 +224,7 @@ public final class PlayerPages {
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_shorts_smooth),
                 context.getString(R.string.mobile_settings_shorts_smooth_summary),
                 () -> smoothShorts(context), on -> setSmoothShorts(context, on)));
-        // MEETUBE(issue #672): a tall short cropped to fill the whole screen, under the status bar too.
+        // ORVITUBE(issue #672): a tall short cropped to fill the whole screen, under the status bar too.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_shorts_edge),
                 context.getString(R.string.mobile_settings_shorts_edge_summary),
                 () -> shortsEdgeToEdge(context), on -> setShortsEdgeToEdge(context, on)));
@@ -248,12 +248,12 @@ public final class PlayerPages {
         // NEWTUBE(gestures): the optional player swipes (#12), on by default (PlayerGesturePrefs);
         // the fullscreen and minimize swipes are always on.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_gestures)));
-        // MEETUBE(issue #333): brightness and volume each on their own.
+        // ORVITUBE(issue #333): brightness and volume each on their own.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_gesture_brightness),
                 context.getString(R.string.mobile_settings_gesture_brightness_summary),
                 () -> PlayerGesturePrefs.isBrightnessSwipeOn(context),
                 on -> PlayerGesturePrefs.setBrightnessSwipeOn(context, on)));
-        // MEETUBE(issue #420): the swiped brightness on every video, after a restart too.
+        // ORVITUBE(issue #420): the swiped brightness on every video, after a restart too.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_gesture_remember_brightness),
                 context.getString(R.string.mobile_settings_gesture_remember_brightness_summary),
                 () -> PlayerGesturePrefs.isRememberBrightnessOn(context),
@@ -266,7 +266,7 @@ public final class PlayerPages {
                 context.getString(R.string.mobile_settings_gesture_seek_summary),
                 () -> PlayerGesturePrefs.isSeekSwipeOn(context),
                 on -> PlayerGesturePrefs.setSeekSwipeOn(context, on)));
-        // MEETUBE(double-tap seek, issue #6): how far a double tap jumps; 10 s stays the default.
+        // ORVITUBE(double-tap seek, issue #6): how far a double tap jumps; 10 s stays the default.
         SettingsRow.Choice<Integer> doubleTap = SettingsRow.choice(
                 context.getString(R.string.mobile_settings_double_tap_seek));
         for (int seconds : new int[] {3, 5, 10, 15, 30}) {
@@ -275,7 +275,7 @@ public final class PlayerPages {
         rows.add(doubleTap.bind(playerData::getSeekIncrementMs, playerData::setSeekIncrementMs));
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_watch_page)));
-        // MEETUBE(ambient): on by default in the dark theme, off in the light one.
+        // ORVITUBE(ambient): on by default in the dark theme, off in the light one.
         SettingsRow ambient = SettingsRow.toggle(context.getString(R.string.mobile_settings_ambient),
                 context.getString(R.string.mobile_settings_ambient_summary),
                 () -> com.newtube.mobile.ui.playback.AmbientGlow.isOn(context),
@@ -291,7 +291,7 @@ public final class PlayerPages {
                 speed -> com.newtube.mobile.ui.playback.AmbientGlow.setSpeed(context, speed));
         rows.add(speedRow);
         ambient.longPress(speedRow);
-        // MEETUBE(issue #516): the video's colours, its cover's, or one steady colour.
+        // ORVITUBE(issue #516): the video's colours, its cover's, or one steady colour.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_ambient_color))
                 .option(context.getString(R.string.mobile_settings_ambient_color_video),
                         context.getString(R.string.mobile_settings_ambient_color_video_desc), AmbientGlow.COLOR_VIDEO)
@@ -308,7 +308,7 @@ public final class PlayerPages {
                                 color -> AmbientGlow.setCustomColor(context, color));
                     }
                 }));
-        // MEETUBE(issue #446): Shorts' own switch, following the one above until set.
+        // ORVITUBE(issue #446): Shorts' own switch, following the one above until set.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_ambient_shorts),
                 context.getString(R.string.mobile_settings_ambient_shorts_summary),
                 () -> com.newtube.mobile.ui.playback.AmbientGlow.isOnShorts(context),
@@ -365,7 +365,7 @@ public final class PlayerPages {
 
     private static final String KEY_PAUSE_DIM = "pause_dim_minutes";
 
-    /** MEETUBE(issue #641): minutes paused before the player dims the screen; 0 never. */
+    /** ORVITUBE(issue #641): minutes paused before the player dims the screen; 0 never. */
     @SuppressWarnings("deprecation")
     public static int pauseDimMinutes(Context context) {
         return android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
@@ -422,7 +422,7 @@ public final class PlayerPages {
 
     private static final String KEY_CHANNEL_TABS = "youtube_channel_tabs";
 
-    /** MEETUBE(issue #470): channel pages show YouTube's tabs, not the TV app's shelves. Off by default. */
+    /** ORVITUBE(issue #470): channel pages show YouTube's tabs, not the TV app's shelves. Off by default. */
     @SuppressWarnings("deprecation")
     public static boolean youTubeChannelTabs(Context context) {
         return android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
@@ -438,7 +438,7 @@ public final class PlayerPages {
 
     private static final String KEY_BACKGROUND_PLAY = "background_play";
 
-    /** MEETUBE(issue #469): leaving the app (or swiping it away) keeps the sound going. On by default. */
+    /** ORVITUBE(issue #469): leaving the app (or swiping it away) keeps the sound going. On by default. */
     @SuppressWarnings("deprecation")
     public static boolean backgroundPlay(Context context) {
         return android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
@@ -452,12 +452,12 @@ public final class PlayerPages {
     }
 
     /**
-     * MEETUBE(smooth shorts): one switch for Shorts' lightest look. It turns off what redraws work on
+     * ORVITUBE(smooth shorts): one switch for Shorts' lightest look. It turns off what redraws work on
      * every frame of a short - Ambient mode on Shorts (copies and blurs video frames), the glass behind
      * its buttons (blurs the moving video under each one) and the faded top and bottom (one more pass
      * over the whole picture: Sharp top and bottom instead). Off puts back what those were before.
      */
-    private static final String SMOOTH_PREFS = "meetube_shorts_smooth";
+    private static final String SMOOTH_PREFS = "orvitube_shorts_smooth";
 
     static boolean smoothShorts(Context context) {
         return context.getSharedPreferences(SMOOTH_PREFS, Context.MODE_PRIVATE).getBoolean("on", false);
@@ -498,7 +498,7 @@ public final class PlayerPages {
     private static final String KEY_SHORTS_PIP = "shorts_pip_background";
     private static final String KEY_SHORTS_BACKGROUND = "shorts_background";
 
-    /** MEETUBE(issue #438): Shorts may float in PiP. On by default. */
+    /** ORVITUBE(issue #438): Shorts may float in PiP. On by default. */
     @SuppressWarnings("deprecation")
     private static final String KEY_SHORTS_EDGE = "shorts_edge_to_edge";
 
@@ -524,7 +524,7 @@ public final class PlayerPages {
     }
 
     /**
-     * MEETUBE(issue #499): Shorts' own background play: leaving or locking keeps the sound, and the
+     * ORVITUBE(issue #499): Shorts' own background play: leaving or locking keeps the sound, and the
      * headphones' Audio only carries into Shorts. Off by default: a short pauses, as it always did.
      */
     @SuppressWarnings("deprecation")
@@ -541,7 +541,7 @@ public final class PlayerPages {
 
     private static final String KEY_SEEK_KEEP_PLAYING = "seek_keep_playing";
 
-    /** MEETUBE(issue #439): dragging the seek bar keeps the video playing; it jumps on release. Off by default. */
+    /** ORVITUBE(issue #439): dragging the seek bar keeps the video playing; it jumps on release. Off by default. */
     @SuppressWarnings("deprecation")
     public static boolean keepPlayingWhileSeeking(Context context) {
         return android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
@@ -558,7 +558,7 @@ public final class PlayerPages {
     private static final String KEY_SEEK_PREVIEW_QUALITY_SHORTS = "seek_preview_quality_shorts";
 
     /**
-     * MEETUBE(issue #491): the drag's frames load at this height (0 = the video's own quality). 720p
+     * ORVITUBE(issue #491): the drag's frames load at this height (0 = the video's own quality). 720p
      * by default; Shorts have their own, the Short's quality: most of it is loaded already.
      */
     @SuppressWarnings("deprecation")
@@ -586,7 +586,7 @@ public final class PlayerPages {
 
     private static final String KEY_FORMAT_INFO = "quality_format_info";
 
-    /** MEETUBE(issue #455): the Quality menu shows each rung's codec and bitrate. Off by default. */
+    /** ORVITUBE(issue #455): the Quality menu shows each rung's codec and bitrate. Off by default. */
     @SuppressWarnings("deprecation")
     public static boolean showFormatInfo(Context context) {
         return android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
@@ -611,7 +611,7 @@ public final class PlayerPages {
                 context.getString(R.string.mobile_settings_force_quality_summary),
                 () -> com.newtube.mobile.player.Media3TrackAdapter.isForceQuality(context),
                 force -> com.newtube.mobile.player.Media3TrackAdapter.setForceQuality(context, force)));
-        // MEETUBE(issue #501): for playing and for downloads.
+        // ORVITUBE(issue #501): for playing and for downloads.
         SettingsRow.Choice<Integer> codec = SettingsRow.choice(context.getString(R.string.mobile_settings_codec));
         codec.option(context.getString(R.string.mobile_settings_codec_auto), context.getString(R.string.mobile_settings_codec_auto_desc), com.newtube.mobile.player.VideoCodec.AUTO);
         codec.option("AV1", context.getString(R.string.mobile_settings_codec_av1_desc), com.newtube.mobile.player.VideoCodec.AV1);
@@ -622,7 +622,7 @@ public final class PlayerPages {
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_format_info),
                 context.getString(R.string.mobile_settings_format_info_summary),
                 () -> showFormatInfo(context), show -> setShowFormatInfo(context, show)));
-        // MEETUBE(issue #35): only where the screen can show it.
+        // ORVITUBE(issue #35): only where the screen can show it.
         if (com.newtube.mobile.player.Media3PlayerController.isHdrDisplay(context)) {
             rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_hdr),
                     context.getString(R.string.mobile_settings_hdr_summary),
@@ -637,7 +637,7 @@ public final class PlayerPages {
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_quality), rows);
     }
 
-    // MEETUBE(issue #177): the audio rows have their own page next to Video quality.
+    // ORVITUBE(issue #177): the audio rows have their own page next to Video quality.
     static SettingsPages.Page audio(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
         PlayerTweaksData tweaks = PlayerTweaksData.instance(context);
@@ -649,7 +649,7 @@ public final class PlayerPages {
                 context.getString(R.string.mobile_settings_volume_boost_summary),
                 () -> AudioPreferences.isVolumeBoostEnabled(context),
                 enabled -> AudioPreferences.setVolumeBoostEnabled(context, enabled)));
-        boolean compressor = android.os.Build.VERSION.SDK_INT >= 28; // MEETUBE(issue #663): Android's compressor
+        boolean compressor = android.os.Build.VERSION.SDK_INT >= 28; // ORVITUBE(issue #663): Android's compressor
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_stable_volume),
                 context.getString(compressor ? R.string.mobile_settings_stable_volume_summary
                         : R.string.mobile_settings_stable_volume_summary_none),
@@ -676,7 +676,7 @@ public final class PlayerPages {
                         context.getString(R.string.orvitune_spatial_wide_summary), com.newtube.mobile.ui.orvitune.OrviTuneSpatial.WIDE)
                 .bind(() -> AudioPreferences.getSpatialLevel(context),
                         level -> AudioPreferences.setSpatialLevel(context, level)));
-        // MEETUBE(issue #256): which track a dubbed video starts on; a pick in the player still wins.
+        // ORVITUBE(issue #256): which track a dubbed video starts on; a pick in the player still wins.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_audio_language))
                 .option(context.getString(R.string.mobile_settings_audio_language_original),
                         context.getString(R.string.mobile_settings_audio_language_original_desc),
@@ -726,8 +726,8 @@ public final class PlayerPages {
      */
     private static SettingsRow defaultQuality(Context context, int which) {
         PlayerData playerData = PlayerData.instance(context);
-        // MEETUBE(quality-network): one row for Wi-Fi, one for mobile data ("Same as Wi-Fi" = none),
-        // MEETUBE(shorts-quality): and one for Shorts, Auto (up to 1080p) at first (issue #26).
+        // ORVITUBE(quality-network): one row for Wi-Fi, one for mobile data ("Same as Wi-Fi" = none),
+        // ORVITUBE(shorts-quality): and one for Shorts, Auto (up to 1080p) at first (issue #26).
         FormatItem current = which == QUALITY_MOBILE ? playerData.getCellularVideoFormat()
                 : which == QUALITY_SHORTS ? playerData.getShortsVideoFormat() : playerData.getWifiVideoFormat();
         SettingsRow.Pick<FormatItem> store = format -> {
@@ -857,7 +857,7 @@ public final class PlayerPages {
     // Captions
     // ---------------------------------------------------------------------------------------------
 
-    /** MEETUBE(dual captions): YouTube's translation of the captions as a second line, to learn by. */
+    /** ORVITUBE(dual captions): YouTube's translation of the captions as a second line, to learn by. */
     private static SettingsRow dualCaptions(Context context) {
         SettingsRow.Choice<String> choice = SettingsRow.<String>choice(context.getString(R.string.mobile_settings_caption_second))
                 .option(context.getString(R.string.mobile_settings_caption_second_off), "");
@@ -952,7 +952,7 @@ public final class PlayerPages {
     }
 
     /**
-     * MEETUBE(sponsorblock modes): one row per kind of part - its name, then Skip / Ask / Show / Off
+     * ORVITUBE(sponsorblock modes): one row per kind of part - its name, then Skip / Ask / Show / Off
      * side by side. Show = only its mark on the seek bar; Off = no mark, no skip. Skip and Ask mark it
      * too. Picking Skip keeps a "skip without a word" choice made before (the old list had both).
      */
@@ -1214,7 +1214,7 @@ public final class PlayerPages {
                 context.getString(R.string.mobile_settings_channel_tabs_summary),
                 () -> youTubeChannelTabs(context), on -> setYouTubeChannelTabs(context, on)));
 
-        // MEETUBE(ask): the key Ask about this video sends to Gemini.
+        // ORVITUBE(ask): the key Ask about this video sends to Gemini.
         rows.add(SettingsRow.action(0, context.getString(R.string.mobile_settings_gemini_key),
                 () -> context.getString(com.newtube.mobile.ui.playback.AskSheet.key(context).isEmpty()
                         ? R.string.mobile_settings_gemini_key_unset : R.string.mobile_settings_gemini_key_set),
@@ -1224,7 +1224,7 @@ public final class PlayerPages {
                 () -> com.newtube.mobile.ui.common.ShakeReport.isOn(context),
                 on -> com.newtube.mobile.ui.common.ShakeReport.setOn(context, on)));
 
-        // MEETUBE(parts off): OrviTune and Shorts can each go away entirely.
+        // ORVITUBE(parts off): OrviTune and Shorts can each go away entirely.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_parts)));
         rows.add(SettingsRow.toggle(context.getString(R.string.orvitune_name),
                 context.getString(R.string.mobile_settings_orvitune_on_summary),

@@ -91,7 +91,7 @@ public final class DownloadRegistry {
     }
 
     /**
-     * MEETUBE(issue #622): parts of unfinished downloads. Not in the cache dir any more: the system and phone
+     * ORVITUBE(issue #622): parts of unfinished downloads. Not in the cache dir any more: the system and phone
      * cleaners empty that, and a download reopened after a restart began again at 0%.
      */
     public static File partsDir(Context context) {

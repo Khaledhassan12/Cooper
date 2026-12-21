@@ -22,7 +22,7 @@ import io.reactivex.rxjava3.disposables.Disposable;
 
 public class UnlocalizedTitleProcessor implements OnDataChange, BrowseProcessor {
     private static final String TAG = UnlocalizedTitleProcessor.class.getSimpleName();
-    /** MEETUBE: a whole list at once started a thread per video (85 of them) while the player was opening. */
+    /** ORVITUBE: a whole list at once started a thread per video (85 of them) while the player was opening. */
     private static final int MAX_REQUESTS = 4;
     private final OnItemReady mOnItemReady;
     private final MediaItemService mItemService;

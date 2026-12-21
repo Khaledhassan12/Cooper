@@ -1,22 +1,22 @@
 # Discord status (add-on)
 
-MeeTube can show what you are watching, and OrviTune what you are listening to, as your Discord
-status: "Watching MeeTube" or "Listening to OrviTune", with the title, the channel or artist, the
+OrviTube can show what you are watching, and OrviTune what you are listening to, as your Discord
+status: "Watching OrviTube" or "Listening to OrviTune", with the title, the channel or artist, the
 thumbnail, a live progress bar and a button that opens the video. It is an optional add-on: the
 code that talks to Discord is downloaded only when someone turns it on, and the APK carries none
 of it.
 
 ## 1. How it works
 
-| Part | MeeTube |
+| Part | OrviTube |
 |---|---|
 | Sign in | A full-screen WebView opens `discord.com/login`; Discord's own page handles password, 2FA and passkeys. Once the URL leaves the sign-in pages, the add-on's script adds a fresh iframe, reads `localStorage.token` from it (Discord removes `localStorage` from the top window after boot) and hands it out through `alert()`, caught in `onJsAlert` and accepted only from discord.com and only if it looks like a token. 12 tries, 500 ms apart. The WebView user agent loses `; wv` and `Version/x`, or Discord serves a page that never draws the form. |
 | Token storage | Encrypted with an AES-256-GCM key in the Android Keystore, kept in `shared_prefs/discord.xml`. |
 | Talking to Discord | The user gateway, `wss://gateway.discord.gg/?v=9&encoding=json`, logged in with the user's token and identifying as the Discord Android app (`os=Android`, `browser=Discord Android`, `X-Super-Properties` of client 314.13, user agent `Discord-Android/314013;RNA`). Heartbeats with an ACK watchdog (an unanswered heartbeat drops the socket), RESUME on the `resume_gateway_url`, reconnect backoff 1 s to 60 s, and the wanted presence replayed on every READY/RESUMED. With nothing to show, a dropped socket is not redialled, and an idle session closes after 5 minutes. |
 | Publishing | Opcode 3 PRESENCE_UPDATE with one activity: `name`, `type` (2 Listening, 3 Watching), `details` (title), `state` (channel or artist), `timestamps.start/end`, `assets.large_image`, `buttons` + `metadata.button_urls`, `application_id`, `status_display_type`. Clearing is an activity-less presence. |
 | Artwork | `POST /api/v9/applications/{app id}/external-assets {"urls":[...]}` returns a Discord media proxy path, sent as `mp:<path>`. |
-| Application ids | MeeTube `1575206723822682123`, OrviTune `1575206880567890100` (`DiscordPresence.MEETUBE_APP_ID` / `ORVITUNE_APP_ID`); artwork and the button need them. |
-| Playback | One hook in `Media3PlayerController`, shared by MeeTube and OrviTune: play and a new video publish; pause clears (Discord's bar runs on its own clock, so a paused card would keep counting); a seek publishes new timestamps; speed is divided out of both timestamps and shown as `[1.25x]`; release clears. `OrviTune.isMusic(video)` picks Listening or Watching. Live videos get a start time only, so Discord shows time elapsed. Updates wait 1 s, so scrubbing or a quick pause and play sends one. |
+| Application ids | OrviTube `1575206723822682123`, OrviTune `1575206880567890100` (`DiscordPresence.ORVITUBE_APP_ID` / `ORVITUNE_APP_ID`); artwork and the button need them. |
+| Playback | One hook in `Media3PlayerController`, shared by OrviTube and OrviTune: play and a new video publish; pause clears (Discord's bar runs on its own clock, so a paused card would keep counting); a seek publishes new timestamps; speed is divided out of both timestamps and shown as `[1.25x]`; release clears. `OrviTune.isMusic(video)` picks Listening or Watching. Live videos get a start time only, so Discord shows time elapsed. Updates wait 1 s, so scrubbing or a quick pause and play sends one. |
 | Dependencies | None of its own: OkHttp (WebSockets) and org.json come from the app, so the add-on is about 19 KB of Java. |
 
 The timestamps are absolute instants: start = now minus position/speed, end = start plus
@@ -37,11 +37,11 @@ and storage are wiped right after the token is read.
 
 | File | Role |
 |---|---|
-| `discord-addon/src/main/java/io/yash/meetube/discord/Presence.java` | The add-on: gateway client, presence publishing, external-assets, token script, logout. Built with `./gradlew :discord-addon:addonDex`. |
+| `discord-addon/src/main/java/io/yash/orvitube/discord/Presence.java` | The add-on: gateway client, presence publishing, external-assets, token script, logout. Built with `./gradlew :discord-addon:addonDex`. |
 | `mobile/.../discord/DiscordAddon.java` | Download, verify, load; encrypted token; switches. |
 | `mobile/.../discord/DiscordPresence.java` | Player state to a presence: Watching or Listening, timestamps, speed, debounce. |
 | `mobile/.../ui/settings/DiscordPages.java` | Settings > Discord status, and the Discord login. OrviTune's Add-ons card opens the same page. |
-| `Media3PlayerController` | One-line `MEETUBE(discord)` hooks: play/pause, seek, speed, new video, release. |
+| `Media3PlayerController` | One-line `ORVITUBE(discord)` hooks: play/pause, seek, speed, new video, release. |
 
 ### Add-on contract (called by reflection)
 
@@ -78,7 +78,7 @@ the sign in.
 `gateway.discord.gg`, over TLS: on the gateway IDENTIFY/RESUME, and as the `Authorization`
 header of the external-assets, users/@me and logout calls. Thumbnail URLs (i.ytimg.com) are
 given to Discord so it can proxy them, which tells Discord which video is playing; that is the
-point of the feature. Nothing goes to MeeTube or any other server.
+point of the feature. Nothing goes to OrviTube or any other server.
 
 **At rest.** The token is encrypted with an AES-256-GCM key that lives in the Android Keystore
 and never leaves the device; the ciphertext is in `shared_prefs/discord.xml`, excluded from cloud
@@ -92,7 +92,7 @@ Discord's side, then deletes it locally. If the phone is offline at that moment 
 valid on Discord until the user signs that device out under Discord > Settings > Devices, or
 changes the password.
 
-**Downloaded code.** The add-on runs inside MeeTube's process with all of MeeTube's permissions.
+**Downloaded code.** The add-on runs inside OrviTube's process with all of OrviTube's permissions.
 It is fetched over HTTPS from this repo's GitHub release, and the app refuses any file whose size
 or SHA-256 differs from the values compiled into the APK, both on download and before each load,
 so a swapped release asset or a modified file on disk is never run. The file is kept read-only in

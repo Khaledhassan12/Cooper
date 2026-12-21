@@ -102,7 +102,7 @@ public class MobileChannelPostsActivity extends MobileActivity implements MiniPl
         open(context, channelId, name, null);
     }
 
-    /** MEETUBE(notifications): with {@code postId}, the page scrolls to that post and lights it up once. */
+    /** ORVITUBE(notifications): with {@code postId}, the page scrolls to that post and lights it up once. */
     public static void open(Context context, String channelId, @Nullable String name, @Nullable String postId) {
         context.startActivity(new Intent(context, MobileChannelPostsActivity.class)
                 .putExtra(CHANNEL_ID, channelId).putExtra(CHANNEL_NAME, name).putExtra(POST_ID, postId));
@@ -175,7 +175,7 @@ public class MobileChannelPostsActivity extends MobileActivity implements MiniPl
         mState = new PageLoadState(findViewById(R.id.mobile_page_load_state), () -> load(true));
         mFooter = new LoadMoreFailureAdapter(() -> load(false));
         mAdapter = new CommunityPostAdapter(this::openLink, this::openComments, this::like);
-        // MEETUBE(glass): the top bar frosts the posts under it; edge to edge, up under the status bar.
+        // ORVITUBE(glass): the top bar frosts the posts under it; edge to edge, up under the status bar.
         com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_posts_bar), findViewById(R.id.mobile_posts_source));
         underBars(findViewById(R.id.mobile_posts_bar), GROW, KEEP);
         underBars(mList, PAD, KEEP);
@@ -371,6 +371,6 @@ public class MobileChannelPostsActivity extends MobileActivity implements MiniPl
     @Override public int getMiniCardBottomOffsetPx() { return 0; }
     @Override
     protected boolean drawsUnderStatusBar() {
-        return true; // MEETUBE(edge to edge)
+        return true; // ORVITUBE(edge to edge)
     }
 }

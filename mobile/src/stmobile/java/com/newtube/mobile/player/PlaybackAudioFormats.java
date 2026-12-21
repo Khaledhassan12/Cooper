@@ -16,7 +16,7 @@ import java.util.Set;
 
 import io.reactivex.rxjava3.core.Observable;
 
-/** MEETUBE(issue #177): one selection for DASH, SABR and recovery, without mutating cached metadata. */
+/** ORVITUBE(issue #177): one selection for DASH, SABR and recovery, without mutating cached metadata. */
 final class PlaybackAudioFormats implements MediaItemFormatInfo {
     private final MediaItemFormatInfo mInfo;
     private final List<MediaFormat> mFormats;
@@ -37,7 +37,7 @@ final class PlaybackAudioFormats implements MediaItemFormatInfo {
                 }
             }
         }
-        // OFF: no DRC audio while a normal one is offered. ON, MEETUBE(issue #663): a normal stream
+        // OFF: no DRC audio while a normal one is offered. ON, ORVITUBE(issue #663): a normal stream
         // goes when its DRC twin (same itag and track) is there. ON used to keep both, the player took
         // the normal one, and the switch changed nothing. A track with no DRC twin still plays.
         List<MediaFormat> selected = new ArrayList<>();

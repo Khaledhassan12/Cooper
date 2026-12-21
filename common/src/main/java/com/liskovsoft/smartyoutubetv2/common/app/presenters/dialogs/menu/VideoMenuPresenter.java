@@ -101,7 +101,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
         int ACTION_ADD_TO_QUEUE = 5;
         int ACTION_PLAY_NEXT = 6;
         int ACTION_REMOVE_AUTHOR = 7;
-        /** MEETUBE(#65): the video is back in the playlist (Undo), or its removal failed. */
+        /** ORVITUBE(#65): the video is back in the playlist (Undo), or its removal failed. */
         int ACTION_RESTORE_TO_PLAYLIST = 8;
         void onItemAction(Video videoItem, int action);
     }
@@ -313,7 +313,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     /**
-     * MEETUBE(#65): the menu's "Remove from" without the menu, for a swipe on a playlist page:
+     * ORVITUBE(#65): the menu's "Remove from" without the menu, for a swipe on a playlist page:
      * removed, a snackbar with Undo, and the callback told either way (see ACTION_RESTORE_TO_PLAYLIST).
      */
     public void removeFromOwnPlaylist(Video video, String playlistId, String playlistTitle, VideoMenuCallback callback) {
@@ -323,7 +323,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     /**
-     * MEETUBE(#65): {@code onOwn} gets the playlist's title when {@code playlistId} is one of the
+     * ORVITUBE(#65): {@code onOwn} gets the playlist's title when {@code playlistId} is one of the
      * signed-in user's own playlists holding {@code video} (the menu's Remove test); never otherwise.
      */
     public void findOwnPlaylist(Video video, String playlistId, com.liskovsoft.sharedutils.rx.OnResult<String> onOwn) {
@@ -493,7 +493,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
             return;
         }
 
-        // MEETUBE(issue #316): the watch page's related videos too, as in YouTube.
+        // ORVITUBE(issue #316): the watch page's related videos too, as in YouTube.
         if ((!mVideo.belongsToHome() && !mVideo.belongsToShorts() && !mVideo.belongsToSuggestions())
                 || !mIsNotInterestedButtonEnabled) {
             return;
@@ -659,7 +659,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     /**
-     * MEETUBE(issue #496): the Shorts player's "Not interested" / "Don't recommend channel" rows:
+     * ORVITUBE(issue #496): the Shorts player's "Not interested" / "Don't recommend channel" rows:
      * true when the video carries YouTube's feedback data (signed in) and the row is on in the
      * menu settings, the card menu's own test.
      */
@@ -672,7 +672,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
                 ? MainUIData.MENU_ITEM_NOT_RECOMMEND_CHANNEL : MainUIData.MENU_ITEM_NOT_INTERESTED);
     }
 
-    /** MEETUBE(issue #496): the card menu's feedback without the menu; the callback gets ACTION_REMOVE once YouTube took it. */
+    /** ORVITUBE(issue #496): the card menu's feedback without the menu; the callback gets ACTION_REMOVE once YouTube took it. */
     public void sendFeedback(Video video, boolean channel, VideoMenuCallback callback) {
         mVideo = video;
         mCallback = callback;
@@ -751,7 +751,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     private void appendRemoveFromHistoryButton() {
-        // MEETUBE(#621): signed out, History is this phone's watched videos, which keep the group they were played from.
+        // ORVITUBE(#621): signed out, History is this phone's watched videos, which keep the group they were played from.
         if (mVideo == null || !mIsRemoveFromHistoryButtonEnabled || !(mVideo.belongsToHistory() || isLocalHistory(mVideo))) {
             return;
         }
@@ -765,7 +765,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
                 }));
     }
 
-    /** MEETUBE(#71): the menu's "Remove from history" without the menu, for a swipe on the History page. */
+    /** ORVITUBE(#71): the menu's "Remove from history" without the menu, for a swipe on the History page. */
     public void removeFromHistory(Video video) {
         RxHelper.disposeActions(mNotInterestedAction);
         mVideo = video;
@@ -774,7 +774,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     /**
-     * MEETUBE(#327): YouTube's answer decides. The old call ignored it, and a card without a token
+     * ORVITUBE(#327): YouTube's answer decides. The old call ignored it, and a card without a token
      * sent nothing at all, yet both said "Removed": the video came back on the next refresh.
      */
     private void removeFromHistory() {
@@ -783,7 +783,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
         String token = video.mediaItem != null ? video.mediaItem.getFeedbackToken() : null;
         String line = "feedback history-remove video=" + video.videoId;
         if (isLocalHistory(video)) {
-            // MEETUBE(#621): no account, no YouTube history: the phone's own list is the whole of it.
+            // ORVITUBE(#621): no account, no YouTube history: the phone's own list is the whole of it.
             NetPath.log(line + " local=y");
             VideoStateService.instance(getContext()).removeByVideoId(video.videoId);
             VideoStateService.instance(getContext()).persistNow();
@@ -1036,7 +1036,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
                         optionItem -> toggleSubscribe()));
     }
 
-    /** MEETUBE(phone subs): signed in, the list kept on this phone beside the account's (signed out Subscribe is it). */
+    /** ORVITUBE(phone subs): signed in, the list kept on this phone beside the account's (signed out Subscribe is it). */
     private void appendSubscribeOnPhoneButton() {
         if (!mIsSubscribeButtonEnabled || !PhoneUi.isEnabled() || !getSignInService().isSigned()
                 || mVideo == null || mVideo.isPlaylistAsChannel() || (!mVideo.isChannel() && !mVideo.hasVideo())) {

@@ -88,7 +88,7 @@ public final class SkeletonReveal {
     }
 
     /**
-     * MEETUBE(card pop-in): the first cards rise into place one after another (fade, a short lift and
+     * ORVITUBE(card pop-in): the first cards rise into place one after another (fade, a short lift and
      * a slight grow) while {@code skeleton} (may be null) fades away, then {@code onGone} runs. One
      * clock for all, and a frame counts at most 20 ms: a cold start stalls the main thread ~200 ms
      * right here, and a time-based animation jumped to its end, so the cards still landed at once.
@@ -239,7 +239,7 @@ public final class SkeletonReveal {
     }
 
     /**
-     * MEETUBE(refresh): the way back. The cards on screen dissolve into the skeleton laid over them,
+     * ORVITUBE(refresh): the way back. The cards on screen dissolve into the skeleton laid over them,
      * top first: each grey picture comes in over its own card, whose text steps aside for the grey
      * lines. Cut in one frame, a refresh blinked to grey with the old titles showing through. Call it
      * before the cards leave the adapter; their removal is slowed to last under the cover.

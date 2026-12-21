@@ -23,7 +23,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import java.util.function.BooleanSupplier;
 
 /**
- * MEETUBE(search fab, issue #511): NavHider's Morph, for every screen that shows the bar (Browse, a
+ * ORVITUBE(search fab, issue #511): NavHider's Morph, for every screen that shows the bar (Browse, a
  * channel, Search). A scroll down shrinks the bar into a Search bubble in the corner Settings picked,
  * or splits it into Home's and Search's, as OrviTune's; or Home's alone. A scroll up
  * stretches them back into the bar. One glass changing shape all the way (corners always round, so it

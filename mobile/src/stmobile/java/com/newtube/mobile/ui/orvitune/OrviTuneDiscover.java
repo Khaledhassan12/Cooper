@@ -573,7 +573,7 @@ public final class OrviTuneDiscover extends MobileActivity implements HomePrevie
     @Override
     protected void onStop() {
         super.onStop();
-        mStarted = false; // MEETUBE(issue #432): the song plays on in the background, as OrviTune's player does
+        mStarted = false; // ORVITUBE(issue #432): the song plays on in the background, as OrviTune's player does
         mMain.removeCallbacks(mTick);
     }
 
@@ -597,7 +597,7 @@ public final class OrviTuneDiscover extends MobileActivity implements HomePrevie
         }
     }
 
-    // ------------------------------------------------------------------ MEETUBE(issue #432) background play
+    // ------------------------------------------------------------------ ORVITUBE(issue #432) background play
 
     /**
      * The feed's player as a media session, served by {@link OrviTuneDiscoverService}: the media

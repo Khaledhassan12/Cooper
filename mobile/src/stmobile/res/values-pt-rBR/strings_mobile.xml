@@ -549,7 +549,7 @@
     <string name="mobile_about_creator">Criador</string>
     <string name="mobile_about_reporters">Relatores de problemas</string>
     <string name="mobile_about_reporters_summary">Obrigado a todos que relataram problemas</string>
-    <string name="mobile_about_reporters_note">Obrigado a todos que abriram um problema. Cada relato e cada ideia deixaram o MeeTube melhor.</string>
+    <string name="mobile_about_reporters_note">Obrigado a todos que abriram um problema. Cada relato e cada ideia deixaram o OrviTube melhor.</string>
     <string name="mobile_about_reporters_loading">Carregando do GitHub…</string>
     <string name="mobile_about_reporters_failed">Não foi possível carregar a lista do GitHub. Verifique sua conexão e abra esta página de novo.</string>
     <plurals name="mobile_about_reporters_count">
@@ -558,7 +558,7 @@
         <item quantity="other">%d relatos</item>
     </plurals>
     <string name="mobile_about_contributors">Colaboradores</string>
-    <string name="mobile_about_contributors_summary">Quem ajudou a criar o MeeTube e o que fez</string>
+    <string name="mobile_about_contributors_summary">Quem ajudou a criar o OrviTube e o que fez</string>
     <string name="mobile_about_contributors_code">Código e traduções</string>
     <string name="mobile_about_contributors_built_on">Construído sobre</string>
     <string name="mobile_about_credit_zh_tw">Tradução para chinês tradicional (#14)</string>

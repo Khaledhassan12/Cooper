@@ -21,7 +21,7 @@ import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * MEETUBE(glass switch): the iOS 26 switch, moving as liquidglass.theatom.lk's does. A 64x28dp
+ * ORVITUBE(glass switch): the iOS 26 switch, moving as liquidglass.theatom.lk's does. A 64x28dp
  * capsule (accent on, grey off) and a wide white pill knob with a soft shadow. Held, the knob
  * swells (a spring, with a wobble as it lets go) into a clear lens with a bright ring and the track
  * opens a see-through gap behind it. Position, swell, track colour and the lens's stretch are each
@@ -103,7 +103,7 @@ public class GlassSwitch extends SwitchMaterial {
         mSimple = NavLens.lowEnd(context);
         mSlop = ViewConfiguration.get(context).getScaledTouchSlop();
         mOn = ContextCompat.getColor(context, R.color.orvitube_accent);
-        mOff = ContextCompat.getColor(context, R.color.meetube_switch_off);
+        mOff = ContextCompat.getColor(context, R.color.orvitube_switch_off);
         setThumbDrawable(new ColorDrawable(Color.TRANSPARENT));
         setTrackDrawable(new ColorDrawable(Color.TRANSPARENT));
         setBackground(null);
@@ -117,7 +117,7 @@ public class GlassSwitch extends SwitchMaterial {
     }
 
     /**
-     * MEETUBE: an on/off menu row's switch, at its end. The row keeps its height (the 52dp box hangs
+     * ORVITUBE: an on/off menu row's switch, at its end. The row keeps its height (the 52dp box hangs
      * into the row's padding) and the track's end sits {@code trackEndPx} in from the row's edge, on
      * the chevrons' line. The row stays the one control: it does the flip, and TalkBack reads it as a switch.
      */
@@ -173,7 +173,7 @@ public class GlassSwitch extends SwitchMaterial {
             spring.start();
         }
         if (BatterySaver.lite()) {
-            spring.skipToEnd(); // MEETUBE(issue #93): no motion
+            spring.skipToEnd(); // ORVITUBE(issue #93): no motion
         }
     }
 

@@ -10,7 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 /**
- * MEETUBE(issue #471): a ConstraintLayout that, while {@link #setPanel} names a see-through panel
+ * ORVITUBE(issue #471): a ConstraintLayout that, while {@link #setPanel} names a see-through panel
  * that shows, draws none of the children under it: a background effect behind the page then shows
  * through the panel instead of the feed it covers. They keep their layout and state.
  */

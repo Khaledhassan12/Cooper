@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 /**
- * MEETUBE(issue #366): a downloaded video's SponsorBlock segments, saved next to it so its skips
+ * ORVITUBE(issue #366): a downloaded video's SponsorBlock segments, saved next to it so its skips
  * and seek-bar marks still work offline. Every category is saved; the user's choice applies on play.
  */
 public final class SponsorBlockOffline {

@@ -45,17 +45,17 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 /**
- * MEETUBE(issue #220): new uploads from your subscriptions in the notification shade, app closed or
+ * ORVITUBE(issue #220): new uploads from your subscriptions in the notification shade, app closed or
  * not. Every hour by default (online, battery not low) this reads the Subscriptions feed (the account's,
  * or the local subscriptions when signed out) and posts each video it hasn't seen; a tap plays it in
- * MeeTube. The first check only remembers what is there. Not push: a video shows up at the next check.
- * MEETUBE(issue #239): each channel has a bell (the channel page, Settings > Notifications); a channel
+ * OrviTube. The first check only remembers what is there. Not push: a video shows up at the next check.
+ * ORVITUBE(issue #239): each channel has a bell (the channel page, Settings > Notifications); a channel
  * whose bell is off is skipped. Kept locally: YouTube's own bell setting is not readable by this client.
  */
 public class NewUploadsWorker extends Worker {
     private static final String TAG = "NewUploads";
     private static final String WORK = "new_uploads";
-    private static final String CHANNEL_ID = "meetube_new_uploads";
+    private static final String CHANNEL_ID = "orvitube_new_uploads";
     private static final String PREFS = "new_uploads";
     private static final String KEY_ON = "on";
     private static final String KEY_SEEN = "seen";
@@ -90,7 +90,7 @@ public class NewUploadsWorker extends Worker {
         schedule(context);
     }
 
-    /** MEETUBE(issue #333): every channel's bell at once; off keeps each channel's own pick for later. */
+    /** ORVITUBE(issue #333): every channel's bell at once; off keeps each channel's own pick for later. */
     public static boolean isChannelsOn(Context context) {
         return prefs(context).getBoolean(KEY_CHANNELS, true);
     }
@@ -174,7 +174,7 @@ public class NewUploadsWorker extends Worker {
         } catch (Exception e) {
             Log.w(TAG, "feed: " + e); // signed out with no subscriptions, offline: the next check tries again
         }
-        if (YouTubeSignInService.instance().isSigned()) { // MEETUBE(phone subs): signed out they were the feed above
+        if (YouTubeSignInService.instance().isSigned()) { // ORVITUBE(phone subs): signed out they were the feed above
             try {
                 addAll(items, PhoneSubs.getFeed());
             } catch (Exception e) {
@@ -262,7 +262,7 @@ public class NewUploadsWorker extends Worker {
     private static void post(Context context, MediaItem item) {
         String videoId = item.getVideoId();
         Log.d(TAG, "new upload " + videoId);
-        // The same router a shared YouTube link goes through: it opens the player in MeeTube's task
+        // The same router a shared YouTube link goes through: it opens the player in OrviTube's task
         Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/watch?v=" + videoId))
                 .setComponent(new ComponentName(context, "com.liskovsoft.smartyoutubetv2.tv.ui.main.IntentRouterActivity"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -278,7 +278,7 @@ public class NewUploadsWorker extends Worker {
                 .setContentIntent(tap)
                 .setAutoCancel(true)
                 .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION);
-        // MEETUBE(issue #531): the channel's avatar is the round icon, so a glance tells whose video
+        // ORVITUBE(issue #531): the channel's avatar is the round icon, so a glance tells whose video
         // it is; the thumbnail stays the expanded picture. No avatar: the thumbnail, as before.
         Bitmap thumb = thumbnail(context, videoId);
         Bitmap avatar = avatar(context, item, videoId);

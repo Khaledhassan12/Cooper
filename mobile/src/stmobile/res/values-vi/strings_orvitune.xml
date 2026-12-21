@@ -15,7 +15,7 @@
     <string name="orvitune_sleep_running">Hẹn giờ tắt · %1$s</string>
     <string name="orvitune_account">Tài khoản và cài đặt</string>
     <string name="orvitune_add_account">Thêm tài khoản</string>
-    <string name="orvitune_to_meetube">Quay lại OrviTube</string>
+    <string name="orvitune_to_orvitube">Quay lại OrviTube</string>
     <string name="orvitune_show_all">Hiện tất cả</string>
     <string name="orvitune_more">Thêm</string>
     <string name="orvitune_play">Phát</string>
@@ -46,10 +46,10 @@
     <string name="orvitune_set_customize">Tùy biến</string>
     <string name="orvitune_set_brand_name">Hiện tên OrviTune cạnh logo</string>
     <string name="orvitune_set_brand_name_summary">Khi tắt, góc Trang chủ chỉ hiện biểu tượng trái tim</string>
-    <string name="orvitune_link_meetube">OrviTube →</string>
+    <string name="orvitune_link_orvitube">OrviTube →</string>
     <string name="orvitune_link_orvitune">OrviTune →</string>
     <string name="orvitune_home_hint">Chạm vào biểu tượng để mở OrviTune</string>
-    <string name="orvitune_meetube_hint">Chạm vào biểu tượng để mở OrviTube</string>
+    <string name="orvitune_orvitube_hint">Chạm vào biểu tượng để mở OrviTube</string>
     <string name="orvitune_cached">Bài hát đã lưu đệm</string>
     <string name="orvitune_cached_summary">Nghe không cần mạng</string>
     <string name="orvitune_storage_songs">Bài hát OrviTune (trong bộ nhớ đệm)</string>
@@ -125,7 +125,7 @@
     <string name="orvitune_eq_system_summary">Bảng chỉnh âm mặc định của điện thoại</string>
     <string name="orvitune_eq_system_none">Điện thoại này không có bảng chỉnh âm hệ thống</string>
     <string name="orvitune_eq_system_note">Chạy sau bộ chỉnh âm của OrviTune, trực tiếp trên âm thanh hệ thống. Bật cả hai sẽ áp dụng hiệu ứng của cả hai.</string>
-    <!-- The song menu (a song's three dots): YouTube Music's, on MeeTube's frosted glass. -->
+    <!-- The song menu (a song's three dots): YouTube Music's, on OrviTube's frosted glass. -->
     <string name="orvitune_dislike">Không thích</string>
     <string name="orvitune_liked_done">Đã thêm vào danh sách nhạc đã thích</string>
     <string name="orvitune_unliked">Đã xóa khỏi danh sách nhạc đã thích</string>
@@ -407,7 +407,7 @@
         <item quantity="other">Đã giữ %1$d bài hát, %2$s</item>
     </plurals>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="orvitune_karaoke_off_title">Tắt Karaoke?</string>
     <string name="orvitune_karaoke_off_message">Bài hát sẽ phát lại cùng giọng hát.</string>
     <string name="orvitune_karaoke_off_action">Tắt</string>

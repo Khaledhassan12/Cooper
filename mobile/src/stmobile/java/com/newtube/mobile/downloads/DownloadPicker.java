@@ -47,9 +47,9 @@ public final class DownloadPicker {
     private static final long REWORD_WINDOW_MS = 6_000;
 
     @Nullable private static Disposable sFetch;
-    /** MEETUBE(subtitles): the tracks of the video the dialog is for (one dialog at a time, like sFetch). */
+    /** ORVITUBE(subtitles): the tracks of the video the dialog is for (one dialog at a time, like sFetch). */
     @Nullable private static List<com.liskovsoft.mediaserviceinterfaces.data.MediaSubtitle> sSubtitles;
-    /** MEETUBE(issue #371): that video's description, saved when a download starts. */
+    /** ORVITUBE(issue #371): that video's description, saved when a download starts. */
     @Nullable private static String sDescription;
 
     private DownloadPicker() {
@@ -119,7 +119,7 @@ public final class DownloadPicker {
         String thumb = cardImage != null && cardImage.startsWith("http") ? cardImage
                 : "https://i.ytimg.com/vi/" + video.videoId + "/hqdefault.jpg";
 
-        // MEETUBE(download quality): Settings > Downloads can set one, then a tap downloads at once.
+        // ORVITUBE(download quality): Settings > Downloads can set one, then a tap downloads at once.
         DownloadOption preset = quality == AutoDownload.ASK ? null
                 : quality == AUDIO_LOW ? DownloadOptions.lowAudio(info.getAdaptiveFormats())
                 : AutoDownload.pick(options, quality);
@@ -128,8 +128,8 @@ public final class DownloadPicker {
             DownloadRegistry registry = DownloadRegistry.instance(context);
             DownloadItem existing = registry.findKept(video.videoId, preset.kind);
             if (song && existing != null && !existing.song) {
-                // MeeTube's own sound download of it: OrviTune's Downloads lists it now, where the
-                // "Already downloaded" note sends you (it was on MeeTube's page only, issue #468).
+                // OrviTube's own sound download of it: OrviTune's Downloads lists it now, where the
+                // "Already downloaded" note sends you (it was on OrviTube's page only, issue #468).
                 existing.song = true;
                 registry.notifyChanged();
             }
@@ -158,7 +158,7 @@ public final class DownloadPicker {
                     : option.totalBytes;
             String size = DownloadOptions.formatBytes(bytes);
             int mp3Kbps = option.isAudioOnly() ? DownloadFolder.mp3Kbps(context) : 0;
-            if (mp3Kbps > 0) { // MEETUBE(issue #665): the MP3 it is saved as, and that file's size
+            if (mp3Kbps > 0) { // ORVITUBE(issue #665): the MP3 it is saved as, and that file's size
                 format = "MP3" + MetaSeparator.DOT + mp3Kbps + " kbps";
                 long ms = clip ? clipEndMs - clipStartMs : lengthMs;
                 size = ms > 0 ? DownloadOptions.formatBytes(mp3Kbps * ms / 8) : "";
@@ -179,7 +179,7 @@ public final class DownloadPicker {
         }
 
         List<com.liskovsoft.mediaserviceinterfaces.data.MediaSubtitle> tracks = DownloadSubtitles.tracks(sSubtitles);
-        if (!clip && !tracks.isEmpty()) { // MEETUBE(subtitles): which language comes with it, or none
+        if (!clip && !tracks.isEmpty()) { // ORVITUBE(subtitles): which language comes with it, or none
             com.liskovsoft.mediaserviceinterfaces.data.MediaSubtitle picked = DownloadSubtitles.pick(context, sSubtitles);
             dialog.appendSingleButton(UiOptionItem.from(context.getString(R.string.mobile_download_subtitles),
                     picked != null ? picked.getName() : context.getString(R.string.mobile_download_subtitles_off),

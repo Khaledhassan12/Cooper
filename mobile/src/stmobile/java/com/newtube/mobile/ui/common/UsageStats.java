@@ -28,18 +28,18 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * MEETUBE(stats): daily on-screen time, playback time and opens for MeeTube and OrviTune.
- * Kept on this phone only (prefs "meetube_usage", the last 60 days); each greeting shows its side.
+ * ORVITUBE(stats): daily on-screen time, playback time and opens for OrviTube and OrviTune.
+ * Kept on this phone only (prefs "orvitube_usage", the last 60 days); each greeting shows its side.
  */
 public final class UsageStats {
-    private static final String PREFS = "meetube_usage";
+    private static final String PREFS = "orvitube_usage";
     private static final String APP = "a";
     private static final String WATCH = "w";
     private static final String VIDEOS = "v";
     private static final String ORVITUNE = "m";
     private static final String LISTEN = "l";
     private static final String SONGS = "s";
-    /** Battery percent the phone lost while playing on battery (screen and all, not MeeTube alone). */
+    /** Battery percent the phone lost while playing on battery (screen and all, not OrviTube alone). */
     private static final String BATTERY = "b";
     /** Playback ms on battery, the time BATTERY was lost over. */
     private static final String UNPLUGGED = "u";
@@ -144,7 +144,7 @@ public final class UsageStats {
     }
 
     /**
-     * MEETUBE(battery stats): books the percent lost since the last checkpoint when it was all played on
+     * ORVITUBE(battery stats): books the percent lost since the last checkpoint when it was all played on
      * battery. Android tells an app only the whole phone's level, so screen, radio and anything else
      * running count too. ponytail: whole percents, so each stretch can be up to 1% off; the phone's
      * charge counter (uAh) is finer but missing or wrong on many phones.

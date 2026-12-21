@@ -41,7 +41,7 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 /**
- * MEETUBE(voice-over): Yandex's AI voice translation over the playing video (the translate button by
+ * ORVITUBE(voice-over): Yandex's AI voice translation over the playing video (the translate button by
  * the seek bar). Yandex makes an mp3 of the video spoken in another language ({@link VoiceTranslator});
  * a second, sound-only player plays it in step with the video while the video's own sound goes quieter.
  *
@@ -60,7 +60,7 @@ import okhttp3.ResponseBody;
  */
 final class VoiceOver {
     private static final String TAG = "VoiceOver";
-    private static final String PREFS = "meetube_voice";
+    private static final String PREFS = "orvitube_voice";
     private static final long TICK_MS = 200;
     private static final long GIVE_UP_MS = 30 * 60_000;
     /** Yandex's links last two hours; keep them a little less. */

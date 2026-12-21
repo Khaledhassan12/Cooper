@@ -61,7 +61,7 @@
                  the texture is simply re-parented between this view and the Browse mini card
                  (same technique as the YouTube app). PlayerView still does aspect-ratio,
                  subtitles and the double-tap layer. -->
-            <!-- MEETUBE(glass): the video, recorded so the player's glass buttons (GlassDrawable)
+            <!-- ORVITUBE(glass): the video, recorded so the player's glass buttons (GlassDrawable)
                  frost it. Shorts margins and the edge fade apply to this box (applyShortsLayout). -->
             <com.newtube.mobile.ui.common.GlassSource
                 android:id="@+id/mobile_player_glass"
@@ -74,7 +74,7 @@
                     android:layout_height="match_parent"
                     android:layout_gravity="center" />
 
-                <!-- MEETUBE(shorts seek preview): the storyboard over the short's picture while a
+                <!-- ORVITUBE(shorts seek preview): the storyboard over the short's picture while a
                      drag's own frame is still loading; under the shorts buttons. -->
                 <com.newtube.mobile.ui.playback.SeekFilmstrip
                     android:id="@+id/mobile_shorts_seek_filmstrip"
@@ -92,7 +92,7 @@
                 app:yt_animationDuration="600"
                 app:yt_seekSeconds="10" />
 
-            <!-- MEETUBE(shorts): vertical-player overlay, under the controls. -->
+            <!-- ORVITUBE(shorts): vertical-player overlay, under the controls. -->
             <include layout="@layout/mobile_shorts_overlay" />
 
             <!-- Custom controls overlay. clickable so taps on empty space hide it. -->
@@ -136,7 +136,7 @@
                     android:src="@drawable/ic_player_minimize"
                     android:tint="@color/mobile_player_on_video" />
 
-                <!-- MEETUBE(audio-only): headphones - play the sound alone (the video track is dropped,
+                <!-- ORVITUBE(audio-only): headphones - play the sound alone (the video track is dropped,
                      the thumbnail stays), and Home keeps the audio going instead of a PiP window. -->
                 <com.newtube.mobile.ui.playback.PlayerButton
                     android:id="@+id/mobile_player_audio"
@@ -155,7 +155,7 @@
                 <!-- paddingEnd must clear the full top-right options row (mobile_player_options):
                      3 icon buttons * 48dp (no end margin) = 144dp. Otherwise the wrapped
                      title runs under the leftmost option (cast) icon. -->
-                <!-- MEETUBE(fullscreen): the title, and in the vertical fullscreen the channel under it
+                <!-- ORVITUBE(fullscreen): the title, and in the vertical fullscreen the channel under it
                      (placeTitle moves them below the top row there, YouTube's). -->
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -163,7 +163,7 @@
                     android:layout_gravity="top"
                     android:orientation="vertical">
 
-                <!-- MEETUBE(issue #165): in landscape, centred on the top row's 48dp buttons; margins,
+                <!-- ORVITUBE(issue #165): in landscape, centred on the top row's 48dp buttons; margins,
                      not padding, so the tappable title (issue #164: it opens the description)
                      never covers the buttons beside it. -->
                 <TextView
@@ -220,7 +220,7 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <!-- MEETUBE(issue #417): a song YouTube Music has goes on in OrviTune from where it
+                    <!-- ORVITUBE(issue #417): a song YouTube Music has goes on in OrviTune from where it
                          is (continueInOrviTune); shown only for those (updateMusicPill). -->
                     <com.newtube.mobile.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_orvitune"
@@ -347,7 +347,7 @@
                     android:paddingStart="8dp"
                     android:paddingEnd="4dp">
 
-                    <!-- MEETUBE(glass): position / duration on one glass pill. -->
+                    <!-- ORVITUBE(glass): position / duration on one glass pill. -->
                     <LinearLayout
                         android:id="@+id/mobile_player_time"
                         android:layout_width="wrap_content"
@@ -427,7 +427,7 @@
 
                     </FrameLayout>
 
-                    <!-- MEETUBE(issue #271): fullscreen and the normal player - the speed and the playing quality on
+                    <!-- ORVITUBE(issue #271): fullscreen and the normal player - the speed and the playing quality on
                          glass pills the time pill's size; a tap opens their sheets. Each can be switched off in Customize >
                          Player buttons (applySeekBarLayout). -->
                     <TextView
@@ -480,7 +480,7 @@
                         android:visibility="gone"
                         tools:text="EN" />
 
-                    <!-- MEETUBE(voice-over): Yandex voice translation (VoiceOver); the translate icon,
+                    <!-- ORVITUBE(voice-over): Yandex voice translation (VoiceOver); the translate icon,
                          plus the language it speaks while on. -->
                     <TextView
                         android:id="@+id/mobile_player_voice_pill"
@@ -498,7 +498,7 @@
                         android:textSize="12sp"
                         android:visibility="gone" />
 
-                    <!-- MEETUBE(fullscreen-actions): fullscreen only - hides (chevron down) or brings
+                    <!-- ORVITUBE(fullscreen-actions): fullscreen only - hides (chevron down) or brings
                          back (chevron up) the row of actions under the seek bar. -->
                     <ImageButton
                         android:id="@+id/mobile_player_actions_toggle"
@@ -523,7 +523,7 @@
 
                 </LinearLayout>
 
-                <!-- MEETUBE(fullscreen-actions): the watch page's actions, small, on one glass pill
+                <!-- ORVITUBE(fullscreen-actions): the watch page's actions, small, on one glass pill
                      under the seek bar in fullscreen (YouTube's, with Download for Save). Each one
                      taps its watch-page twin; applySeekBarLayout places the row and lifts the bar. -->
                 <LinearLayout
@@ -542,7 +542,7 @@
                         android:contentDescription="@string/mobile_watch_like"
                         android:src="@drawable/ic_watch_thumb_up_outline" />
 
-                    <!-- MEETUBE(issue #230): the watch page's count, beside its button. -->
+                    <!-- ORVITUBE(issue #230): the watch page's count, beside its button. -->
                     <TextView
                         android:id="@+id/mobile_player_like_count"
                         android:layout_width="wrap_content"
@@ -559,7 +559,7 @@
                         android:contentDescription="@string/mobile_watch_dislike"
                         android:src="@drawable/ic_watch_thumb_down_outline" />
 
-                    <!-- MEETUBE(issue #230): the watch page's count, beside its button. -->
+                    <!-- ORVITUBE(issue #230): the watch page's count, beside its button. -->
                     <TextView
                         android:id="@+id/mobile_player_dislike_count"
                         android:layout_width="wrap_content"
@@ -576,7 +576,7 @@
                         android:contentDescription="@string/mobile_comments_entry"
                         android:src="@drawable/ic_watch_comment" />
 
-                    <!-- MEETUBE(live chat, issue #32): a live stream's chat, from fullscreen too. -->
+                    <!-- ORVITUBE(live chat, issue #32): a live stream's chat, from fullscreen too. -->
                     <com.newtube.mobile.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_chat"
                         style="@style/MobilePlayerAction"
@@ -596,7 +596,7 @@
                         android:contentDescription="@string/mobile_watch_share"
                         android:src="@drawable/ic_watch_share" />
 
-                    <!-- MEETUBE(ask): Ask about this video from fullscreen too (AskSheet). -->
+                    <!-- ORVITUBE(ask): Ask about this video from fullscreen too (AskSheet). -->
                     <com.newtube.mobile.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_ask"
                         style="@style/MobilePlayerAction"
@@ -605,7 +605,7 @@
 
                 </LinearLayout>
 
-                <!-- MEETUBE(more videos, issue #196): bottom right of the landscape controls, a tap
+                <!-- ORVITUBE(more videos, issue #196): bottom right of the landscape controls, a tap
                      raises the same panel the swipe up does. -->
                 <TextView
                     android:id="@+id/mobile_player_more_hint"
@@ -628,7 +628,7 @@
                     android:textSize="13sp"
                     android:visibility="gone" />
 
-                <!-- MEETUBE(lock, issue #98): fullscreen only (applyControlsInsets); locks out every
+                <!-- ORVITUBE(lock, issue #98): fullscreen only (applyControlsInsets); locks out every
                      gesture until mobile_player_unlock is tapped. Hideable in Player buttons.
                      Top-left: FloatingLock moves it to wherever it was dragged (issue #124). -->
                 <com.newtube.mobile.ui.playback.PlayerButton
@@ -640,7 +640,7 @@
 
             </FrameLayout>
 
-            <!-- MEETUBE(lock): the one thing a locked player answers; a tap anywhere shows it. Icon
+            <!-- ORVITUBE(lock): the one thing a locked player answers; a tap anywhere shows it. Icon
                  only: the lock button's open padlock turns into this shut one, and a tap unlocks.
                  Placed by FloatingLock too. -->
             <com.newtube.mobile.ui.playback.PlayerButton
@@ -680,7 +680,7 @@
                 android:visibility="gone"
                 tools:text="2:10:42   Dictionaries" />
 
-            <!-- MEETUBE(issue #223): Chapter pop-ups - the chapter that just started, for a few
+            <!-- ORVITUBE(issue #223): Chapter pop-ups - the chapter that just started, for a few
                  seconds over the hidden controls; a tap goes to the next one. -->
             <TextView
                 android:id="@+id/mobile_player_chapter_pill"
@@ -732,7 +732,7 @@
                     android:layout_height="4dp"
                     android:layout_marginStart="12dp" />
 
-                <!-- MEETUBE(issue #420): the level as a percentage; one width for 0% to 100%, so
+                <!-- ORVITUBE(issue #420): the level as a percentage; one width for 0% to 100%, so
                      the pill holds still while the number changes. -->
                 <TextView
                     android:id="@+id/mobile_player_level_percent"
@@ -760,13 +760,13 @@
                 android:gravity="center_horizontal"
                 android:orientation="vertical">
 
-                <!-- MEETUBE(issue #77): a frosted glass disc with a thin white arc, like the
+                <!-- ORVITUBE(issue #77): a frosted glass disc with a thin white arc, like the
                      player's other glass, instead of a bare red spinner. -->
                 <ProgressBar
-                    style="@style/Widget.MeeTube.GlassSpinner"
+                    style="@style/Widget.OrviTube.GlassSpinner"
                     android:id="@+id/mobile_player_progress" />
 
-                <!-- MEETUBE(seek pill): during a double-tap burst the spinner's place shows where
+                <!-- ORVITUBE(seek pill): during a double-tap burst the spinner's place shows where
                      the video lands (MobilePlaybackActivity.showSeekTime). -->
                 <TextView
                     android:id="@+id/mobile_player_seek_time"
@@ -812,7 +812,7 @@
                 android:textSize="14sp"
                 android:visibility="gone" />
 
-            <!-- MEETUBE(sponsorblock): "Skip Sponsor" left of the fullscreen button while a segment
+            <!-- ORVITUBE(sponsorblock): "Skip Sponsor" left of the fullscreen button while a segment
                  that asks first plays; stays up with the controls hidden (applySeekBarLayout). -->
             <TextView
                 android:id="@+id/mobile_player_skip_segment"
@@ -999,7 +999,7 @@
 
             <include layout="@layout/mobile_next_countdown" />
 
-            <!-- MEETUBE(more videos, issue #24): swiped up over the fullscreen video (MoreVideosPanel).
+            <!-- ORVITUBE(more videos, issue #24): swiped up over the fullscreen video (MoreVideosPanel).
                  INVISIBLE, not GONE: measured from the start, so the first swipe knows its height. -->
             <LinearLayout
                 android:id="@+id/mobile_more_videos"
@@ -1043,7 +1043,7 @@
             android:layout_height="0dp"
             android:layout_weight="1">
 
-        <!-- MEETUBE(glass): the page the floating fullscreen button frosts. -->
+        <!-- ORVITUBE(glass): the page the floating fullscreen button frosts. -->
         <com.newtube.mobile.ui.common.GlassSource
             android:id="@+id/mobile_watch_glass"
             android:layout_width="match_parent"
@@ -1065,7 +1065,7 @@
                 android:orientation="vertical"
                 android:paddingBottom="24dp">
 
-                <!-- MEETUBE(watch-look): title, actions, channel and comments - compact or classic
+                <!-- ORVITUBE(watch-look): title, actions, channel and comments - compact or classic
                      (WatchLook), inflated before the views are found (MobilePlaybackActivity). -->
                 <ViewStub
                     android:id="@+id/mobile_watch_details"
@@ -1181,7 +1181,7 @@
 
                         </LinearLayout>
 
-                        <!-- MEETUBE(#345): shuffle this playlist (lit while on); Next and autoplay pick at random. -->
+                        <!-- ORVITUBE(#345): shuffle this playlist (lit while on); Next and autoplay pick at random. -->
                         <ImageView
                             android:id="@+id/mobile_watch_queue_shuffle"
                             android:layout_width="40dp"
@@ -1226,7 +1226,7 @@
                     android:textSize="16sp"
                     android:fontFamily="?attr/appFontMedium" />
 
-                <!-- MEETUBE(issue #74): All / From <channel> over the related list. -->
+                <!-- ORVITUBE(issue #74): All / From <channel> over the related list. -->
                 <HorizontalScrollView
                     android:id="@+id/mobile_watch_related_chips"
                     android:layout_width="match_parent"
@@ -1236,7 +1236,7 @@
                     android:scrollbars="none"
                     android:visibility="gone">
 
-                    <!-- MEETUBE(issue #105): glass pills, as Search's chips (GlassDrawable, set from
+                    <!-- ORVITUBE(issue #105): glass pills, as Search's chips (GlassDrawable, set from
                          code with the picked one filled: syncRelatedChips). A Material Chip keeps its
                          own background, so these are the search chip's TextView. -->
                     <LinearLayout
@@ -1268,7 +1268,7 @@
 
                 </HorizontalScrollView>
 
-                <!-- MEETUBE(glass segmented): the same chips as one glass bar, when Chips style is Segment. -->
+                <!-- ORVITUBE(glass segmented): the same chips as one glass bar, when Chips style is Segment. -->
                 <com.newtube.mobile.ui.common.GlassChipTrack
                     android:id="@+id/mobile_watch_related_track"
                     android:layout_width="match_parent"
@@ -1294,7 +1294,7 @@
 
         </com.newtube.mobile.ui.common.GlassSource>
 
-        <!-- MEETUBE(fullscreen): a floating glass button, bottom-right over the page, that takes the
+        <!-- ORVITUBE(fullscreen): a floating glass button, bottom-right over the page, that takes the
              playing video fullscreen. Under the comments panel, which covers it when open; the
              page (and with it this button) has no height in fullscreen and Shorts.
              Tinted, not frosted (glassOnGlass): its elevation floats it over the open comments
@@ -1364,7 +1364,7 @@
 
     </com.newtube.mobile.ui.playback.WatchRootLayout>
 
-    <!-- MEETUBE(issue #230): a wide landscape window's right column, YouTube's tablet page. The
+    <!-- ORVITUBE(issue #230): a wide landscape window's right column, YouTube's tablet page. The
          related views move in here from mobile_watch_content while it shows, and the comments,
          description, lyrics and transcript panels from mobile_watch_area, so they open full height
          over Up next (applyWatchSide). -->

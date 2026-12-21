@@ -7,7 +7,7 @@ import android.widget.RemoteViews;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
-/** MEETUBE(widget): Quick actions: Search, Voice search, Home, Shorts, Subscriptions and OrviTune. */
+/** ORVITUBE(widget): Quick actions: Search, Voice search, Home, Shorts, Subscriptions and OrviTune. */
 public class QuickActionsWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {

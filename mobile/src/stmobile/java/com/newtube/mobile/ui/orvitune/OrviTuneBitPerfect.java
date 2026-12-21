@@ -22,7 +22,7 @@ import androidx.media3.exoplayer.audio.ForwardingAudioSink;
  * ORVITUNE: Bit-perfect USB DAC output. On Android 14+, with a USB DAC plugged in, a song's PCM goes
  * to the DAC untouched and at its own sample rate: just before the song's AudioTrack opens, Android
  * is asked for the DAC's BIT_PERFECT mixer in exactly that format (AudioManager
- * setPreferredMixerAttributes), so the system mixer neither resamples nor mixes it. MeeTube videos,
+ * setPreferredMixerAttributes), so the system mixer neither resamples nor mixes it. OrviTube videos,
  * a DAC that doesn't offer that format, and the switch off all clear the request (the shared mixer
  * as usual). The volume boost stays off for it; the equalizer and Spatial sound still shape the samples.
  */

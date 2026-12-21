@@ -11,7 +11,7 @@
     <string name="orvitune_settings">Настройки OrviTune</string>
     <string name="orvitune_account">Аккаунт и настройки</string>
     <string name="orvitune_add_account">Добавить аккаунт</string>
-    <string name="orvitune_to_meetube">Вернуться в OrviTube</string>
+    <string name="orvitune_to_orvitube">Вернуться в OrviTube</string>
     <string name="orvitune_show_all">Показать все</string>
     <string name="orvitune_more">Ещё</string>
     <string name="orvitune_play">Воспроизвести</string>
@@ -100,10 +100,10 @@
     <string name="orvitune_eq_system_summary">Системная панель эквалайзера телефона</string>
     <string name="orvitune_eq_system_none">На этом телефоне нет панели эквалайзера</string>
     <string name="orvitune_eq_system_note">Обрабатывает звук после эквалайзера OrviTune, на уровне телефона. При включении обоих применяются обе настройки.</string>
-    <string name="orvitune_link_meetube">OrviTube →</string>
+    <string name="orvitune_link_orvitube">OrviTube →</string>
     <string name="orvitune_link_orvitune">OrviTune →</string>
     <string name="orvitune_home_hint">Нажмите на значок, чтобы перейти в OrviTune</string>
-    <string name="orvitune_meetube_hint">Нажмите на значок, чтобы перейти в OrviTube</string>
+    <string name="orvitune_orvitube_hint">Нажмите на значок, чтобы перейти в OrviTube</string>
     <string name="orvitune_cached">Песни в кеше</string>
     <string name="orvitune_cached_summary">Воспроизведение без сети</string>
     <string name="orvitune_local">Музыка на телефоне</string>
@@ -528,7 +528,7 @@
     <string name="orvitune_car_show">Показывать OrviTune в Android Auto</string>
     <string name="orvitune_car_show_summary">Android Auto скрывает приложения не из Play Маркета, пока вы их не разрешите. Нажмите здесь, чтобы открыть его настройки, прокрутите вниз и нажмите «Версия» около 10 раз, затем откройте меню с тремя точками, «Настройки для разработчиков» и включите «Неизвестные источники». Переподключитесь к машине, и OrviTune появится рядом с другими музыкальными приложениями.</string>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="orvitune_karaoke_off_title">Выключить караоке?</string>
     <string name="orvitune_karaoke_off_message">Песня снова зазвучит с вокалом.</string>
     <string name="orvitune_karaoke_off_action">Выключить</string>

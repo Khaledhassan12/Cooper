@@ -20,7 +20,7 @@
         android:focusable="false"
         android:importantForAccessibility="no" />
 
-    <!-- MEETUBE(app icon): a preview of the option, when it has one. -->
+    <!-- ORVITUBE(app icon): a preview of the option, when it has one. -->
     <ImageView
         android:id="@+id/settings_choice_icon"
         android:layout_width="40dp"

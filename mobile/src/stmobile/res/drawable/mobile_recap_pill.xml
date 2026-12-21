@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(recap, #487): the Recap button beside the name on You, a story-ring gradient. -->
+<!-- ORVITUBE(recap, #487): the Recap button beside the name on You, a story-ring gradient. -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40FFFFFF">
     <item>
         <shape android:shape="rectangle">

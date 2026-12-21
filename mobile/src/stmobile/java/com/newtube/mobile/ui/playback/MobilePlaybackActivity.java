@@ -197,7 +197,7 @@ public class MobilePlaybackActivity extends MobileActivity
     /** NEWTUBE(issue #9): the last known video display aspect (pixel aspect included), 0 = none yet. */
     private float mVideoAspect;
     private TextView mTitleView;
-    /** MEETUBE(fullscreen): the channel, under the title in the vertical fullscreen. */
+    /** ORVITUBE(fullscreen): the channel, under the title in the vertical fullscreen. */
     private TextView mPlayerAuthor;
     private ImageButton mBackButton;
     private ImageButton mPlayPauseButton;
@@ -213,18 +213,18 @@ public class MobilePlaybackActivity extends MobileActivity
     /** The row on the bar: time, current chapter, fullscreen. */
     @Nullable private View mBottomRow;
     /**
-     * MEETUBE(fullscreen-actions): like, dislike, comments, download and share on a pill under the
+     * ORVITUBE(fullscreen-actions): like, dislike, comments, download and share on a pill under the
      * bar in fullscreen, and the chevron that hides or shows it. Shown until the chevron hides it, and
      * the choice is kept.
      */
     @Nullable private View mActionsRow;
     @Nullable private ImageButton mActionsToggle;
-    /** MEETUBE(issue #271): fullscreen's speed and quality pills, beside the chevron. */
+    /** ORVITUBE(issue #271): fullscreen's speed and quality pills, beside the chevron. */
     private TextView mSpeedPill;
     private TextView mQualityPill;
     private TextView mAudioTrackPill;
     private TextView mVoicePill;
-    /** MEETUBE(voice-over): Yandex's voice translation over the video (the translate button). */
+    /** ORVITUBE(voice-over): Yandex's voice translation over the video (the translate button). */
     private final VoiceOver mVoiceOver = new VoiceOver(this, new VoiceOver.Host() {
         @Override
         public Media3PlayerController controller() {
@@ -258,28 +258,28 @@ public class MobilePlaybackActivity extends MobileActivity
     @Nullable private ImageButton mPlayerDislike;
     @Nullable private ImageButton mPlayerDownload;
     @Nullable private View mPlayerComments;
-    @Nullable private View mPlayerChat; // MEETUBE(live chat, issue #32): chat from the fullscreen pill
+    @Nullable private View mPlayerChat; // ORVITUBE(live chat, issue #32): chat from the fullscreen pill
     private boolean mActionsShown;
     /** The pill's comments button left fullscreen: open the panel once the page is back. */
     private boolean mCommentsAfterFullscreen;
     /** The comments were opened from the vertical fullscreen: closing them goes back to it. */
     private boolean mFullAfterComments;
-    // MEETUBE(issue #217): the description from the vertical fullscreen, as the comments: the page
+    // ORVITUBE(issue #217): the description from the vertical fullscreen, as the comments: the page
     // comes back with the panel under the video, and the fullscreen returns when it closes.
     private boolean mDescriptionAfterFullscreen;
     private boolean mFullAfterDescription;
-    // MEETUBE(issue #219): the Chapters list does the same from the vertical fullscreen.
+    // ORVITUBE(issue #219): the Chapters list does the same from the vertical fullscreen.
     private boolean mChaptersAfterFullscreen;
     private boolean mFullAfterChapters;
     /** Landscape comments: the panel in a column beside the video (layOutCommentsSide). */
     private boolean mCommentsSide;
-    private boolean mChatSide; // MEETUBE(live chat, issue #32): the landscape video beside the chat column
+    private boolean mChatSide; // ORVITUBE(live chat, issue #32): the landscape video beside the chat column
     private int mChatMargin; // the room the video gives the chat column (its end margin, once slid)
     @Nullable private android.animation.ValueAnimator mChatSlide;
-    private static final String PLAYER_UI_PREFS = "meetube_player_ui";
+    private static final String PLAYER_UI_PREFS = "orvitube_player_ui";
     private static final String KEY_ACTIONS_SHOWN = "fullscreen_actions";
     private static final String KEY_TIME_REMAINING = "time_remaining";
-    private boolean mTimeRemaining; // MEETUBE(issue #67): the time pill counts down, toggled by a tap
+    private boolean mTimeRemaining; // ORVITUBE(issue #67): the time pill counts down, toggled by a tap
     /** Previous / play-pause / next, and the top-right options: they step aside while scrubbing. */
     @Nullable private View mTransport;
     @Nullable private View mOptionsRow;
@@ -289,7 +289,7 @@ public class MobilePlaybackActivity extends MobileActivity
     @Nullable private View mLevelPill;
     @Nullable private ImageView mLevelIcon;
     @Nullable private LevelBar mLevelBar;
-    @Nullable private TextView mLevelPercent; // MEETUBE(issue #420)
+    @Nullable private TextView mLevelPercent; // ORVITUBE(issue #420)
     /** The controls faded aside for a seek-bar drag (setScrubChrome). */
     private boolean mScrubChromeHidden;
     private ProgressBar mProgressBar;
@@ -297,15 +297,15 @@ public class MobilePlaybackActivity extends MobileActivity
     private TextView mSetupHint;
     /** Persistent "why playback stopped" line (see {@link #showPlaybackNotice}). */
     private TextView mNoticeView;
-    /** MEETUBE(sponsorblock): "Skip Sponsor" by the fullscreen button (showSkipSegment). */
+    /** ORVITUBE(sponsorblock): "Skip Sponsor" by the fullscreen button (showSkipSegment). */
     private TextView mSkipSegmentPill;
-    /** MEETUBE(issue #417): Open in OrviTune, top right, for a song YouTube Music has. */
+    /** ORVITUBE(issue #417): Open in OrviTune, top right, for a song YouTube Music has. */
     private View mOrviTuneButton;
     private final Runnable mHideSkipSegment = this::hideSkipSegment;
-    /** MEETUBE(issue #223): Chapter pop-ups (showChapterPill). */
+    /** ORVITUBE(issue #223): Chapter pop-ups (showChapterPill). */
     private TextView mChapterPill;
     private final Runnable mHideChapterPill = this::hideChapterPill;
-    /** MEETUBE(up-next): the "Up next in N" card over an ended video. */
+    /** ORVITUBE(up-next): the "Up next in N" card over an ended video. */
     private NextCountdown mNextCountdown;
     private ImageButton mSubtitlesButton;
     private ImageButton mMoreButton;
@@ -349,11 +349,11 @@ public class MobilePlaybackActivity extends MobileActivity
     private View mWatchContent;
     private TextView mWatchTitle;
     private TextView mWatchMeta;
-    /** MEETUBE(ambient): the YouTube-style glow behind the watch page. */
+    /** ORVITUBE(ambient): the YouTube-style glow behind the watch page. */
     private AmbientGlow mAmbient;
-    /** MEETUBE(shorts): the vertical player mode for videos from the Shorts tab. */
+    /** ORVITUBE(shorts): the vertical player mode for videos from the Shorts tab. */
     private ShortsOverlay mShorts;
-    /** MEETUBE(issue #233): Shorts borrows the player; keep the docked video's full context. */
+    /** ORVITUBE(issue #233): Shorts borrows the player; keep the docked video's full context. */
     private Video mMiniBeforeShorts;
     private MiniPlayerBridge.MiniHost mMiniHostBeforeShorts;
     private long mMiniBeforeShortsPosition;
@@ -367,12 +367,12 @@ public class MobilePlaybackActivity extends MobileActivity
     private ImageView mWatchDislikeIcon;
     private TextView mWatchDislikeCount;
     private View mWatchShare;
-    /** MEETUBE(music): shown only once {@link MusicLink} says the video is in YouTube Music. */
+    /** ORVITUBE(music): shown only once {@link MusicLink} says the video is in YouTube Music. */
     private View mWatchMusic;
-    /** MEETUBE(lyrics): the open lyrics panel, closed when another video starts (its lines are the last song's). */
+    /** ORVITUBE(lyrics): the open lyrics panel, closed when another video starts (its lines are the last song's). */
     @Nullable
     private BottomSheetDialog mLyricsSheet;
-    /** MEETUBE(transcript): the open transcript, and the open video's caption links it is made from. */
+    /** ORVITUBE(transcript): the open transcript, and the open video's caption links it is made from. */
     private BottomSheetDialog mTranscriptSheet;
     private BottomSheetDialog mAskSheet;
     @Nullable
@@ -389,7 +389,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private TextView mWatchSubs;
     private TextView mWatchSubscribe;
     /**
-     * MEETUBE(watch-look): on the compact page Subscribe shrinks to the app's mark while the actions
+     * ORVITUBE(watch-look): on the compact page Subscribe shrinks to the app's mark while the actions
      * beside it are swiped, so they have the row (morphSubscribe). 0 = the label, 1 = the mark.
      */
     @Nullable
@@ -404,14 +404,14 @@ public class MobilePlaybackActivity extends MobileActivity
     private RecyclerView mWatchRelated;
     private RelatedVideoAdapter mRelatedAdapter;
     /**
-     * MEETUBE(issue #74): the chips over the related list. "All" is the related list itself; "From
+     * ORVITUBE(issue #74): the chips over the related list. "All" is the related list itself; "From
      * <channel>" shows that channel's uploads instead. YouTube's own topic chips come only to a
      * signed-in WEB /next, and WEB refuses the TV sign-in (see issue #79), so these are built here.
      * The chip's videos never enter mRelatedVideos: autoplay, the controller and the More videos
      * panel keep reading the real suggestions.
      */
     private View mRelatedChips;
-    /** MEETUBE(glass segmented): the chips as a segment bar, in place of mRelatedChips. */
+    /** ORVITUBE(glass segmented): the chips as a segment bar, in place of mRelatedChips. */
     private com.newtube.mobile.ui.common.GlassChipTrack mRelatedTrack;
     private final List<TextView> mTrackChips = new ArrayList<>();
     private TextView mAllChip;
@@ -430,21 +430,21 @@ public class MobilePlaybackActivity extends MobileActivity
     // Comments + live chat entries. Keys come from the loaded metadata. Comments open the panel
     // over the watch page (CommentsPanel); live chat opens its bottom sheet.
     private View mWatchCommentsEntry;
-    /** MEETUBE: the comments row is put away for the tablet's column panel; its own visibility meanwhile. */
+    /** ORVITUBE: the comments row is put away for the tablet's column panel; its own visibility meanwhile. */
     private boolean mCommentsEntryHidden;
     private int mCommentsEntryWas = View.VISIBLE;
-    /** MEETUBE: the live chat card covers a tablet's Up next column; its row is put away meanwhile. */
+    /** ORVITUBE: the live chat card covers a tablet's Up next column; its row is put away meanwhile. */
     private boolean mChatInColumn;
     private boolean mChatEntryWanted;
     private int mChatColumnPx;
     private TextView mWatchCommentsCount;
     private CommentsPanel mCommentsPanel;
-    // MEETUBE(lyrics-panel): portrait side panels share the comments panel's frame and motion.
+    // ORVITUBE(lyrics-panel): portrait side panels share the comments panel's frame and motion.
     private CommentsPanelLayout mDescriptionPanel;
     private CommentsPanelLayout mLyricsPanel;
     private CommentsPanelLayout mTranscriptPanel;
-    private CommentsPanelLayout mChaptersPanel; // MEETUBE(issue #238)
-    private CommentsPanelLayout mAskPanel; // MEETUBE(ask-panel)
+    private CommentsPanelLayout mChaptersPanel; // ORVITUBE(issue #238)
+    private CommentsPanelLayout mAskPanel; // ORVITUBE(ask-panel)
     private CommentsPanelLayout[] mSidePanels = new CommentsPanelLayout[0]; // the inflated ones only
     private float mSidePanelAlpha = 1f; // the morph's content alpha, for a panel inflated mid-morph
     private final Map<CommentsPanelLayout, Runnable> mSidePanelBindings = new LinkedHashMap<>();
@@ -453,7 +453,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private static final long COMMENTS_PREFETCH_DELAY_MS = 2_000;
     private final Runnable mPrefetchComments = this::prefetchComments;
     /**
-     * MEETUBE(watch-look): the compact watch page (WatchLook) - its comments card shows the top
+     * ORVITUBE(watch-look): the compact watch page (WatchLook) - its comments card shows the top
      * comments one at a time, the next every TOP_COMMENT_MS.
      */
     private boolean mWatchCompact;
@@ -462,7 +462,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private View mCommentTeaser;
     private ImageView mCommentTeaserAvatar;
     private TextView mCommentTeaserText;
-    /** MEETUBE(hype): beside the comments card (a swipe away), on the compact page only. */
+    /** ORVITUBE(hype): beside the comments card (a swipe away), on the compact page only. */
     private com.newtube.mobile.ui.common.SwipeCards mSwipeCards;
     private View mHypeCard;
     private TextView mHypePoints;
@@ -477,7 +477,7 @@ public class MobilePlaybackActivity extends MobileActivity
     /** Shown above the seek bar ONLY while scrubbing: a pill with the time and chapter under the finger. */
     private TextView mScrubChapterView;
     private SeekFilmstrip mSeekFilmstrip;
-    /** MEETUBE(shorts seek preview): the storyboard in the short's own box, under its buttons. */
+    /** ORVITUBE(shorts seek preview): the storyboard in the short's own box, under its buttons. */
     private SeekFilmstrip mShortsFilmstrip;
     /**
      * NEWTUBE(chapters, issue #13): above the seek bar while the controls are up and the bar is not
@@ -529,7 +529,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private TextView mQueueSubtitle;
     private ImageView mQueueChevron;
     private ImageView mQueueShuffle;
-    /** MEETUBE(#345): the shuffled pick for the video playing, kept so Next and the prefetch agree. */
+    /** ORVITUBE(#345): the shuffled pick for the video playing, kept so Next and the prefetch agree. */
     private String mShuffledFor;
     private Video mShuffledNext;
     private MaxHeightRecyclerView mQueueList;
@@ -543,12 +543,12 @@ public class MobilePlaybackActivity extends MobileActivity
 
     private Video mWatchVideo;
     private String mWatchVideoId;
-    /** MEETUBE(description): the Description sheet's views and calendar date, from the metadata. */
+    /** ORVITUBE(description): the Description sheet's views and calendar date, from the metadata. */
     @Nullable
     private String mDescriptionViews;
     @Nullable
     private String mDescriptionDate;
-    /** MEETUBE(exact counts): the likes as a whole number, -1 when YouTube sent only "144K". */
+    /** ORVITUBE(exact counts): the likes as a whole number, -1 when YouTube sent only "144K". */
     private long mLikeCountExact = -1;
     /** The same for the views; a TV client's /player reply has none, so this is /next's. */
     private long mViewCountExact = -1;
@@ -563,7 +563,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 int width = right - left;
                 // Not in PiP: a portrait layout override (a landscape tablet that left
                 // fullscreen in place) outlives the PiP window, which must stay video-only.
-                // MEETUBE(pip): a square or vertical video's PiP window is itself "portrait";
+                // ORVITUBE(pip): a square or vertical video's PiP window is itself "portrait";
                 // the 16:9 box here left it half black, the fullscreen FAB in the black.
                 if (width > 0 && !this.mIsInPip && !this.mPipEnterPending
                         && layoutOrientation()
@@ -696,19 +696,19 @@ public class MobilePlaybackActivity extends MobileActivity
     private final Runnable mOrientationSettleCheck = () -> onPhoneOrientation(mLastPhoneDegrees);
     /** True while in true background audio-only playback (video renderer dropped); see setBackgroundAudioMode. */
     private boolean mBackgroundAudioMode;
-    /** MEETUBE(audio-only): the headphones button is on - the video track stays dropped on screen too. */
+    /** ORVITUBE(audio-only): the headphones button is on - the video track stays dropped on screen too. */
     private boolean mAudioOnly;
     /** ORVITUNE: the music look, made the first time a OrviTune song plays (else never). */
     @Nullable
     private OrviTunePlayerSkin mOrviTune;
     /** ORVITUNE: sound-only was switched on for a song, so the next plain video turns it back off. */
     private boolean mOrviTuneAudioOnly;
-    /** MEETUBE(audio-only): the live session's state, for the mini card's headphones button. */
+    /** ORVITUBE(audio-only): the live session's state, for the mini card's headphones button. */
     static volatile boolean sAudioOnly;
     static final String EXTRA_AUDIO_TOGGLE = "toggle";
-    /** MEETUBE(shorts): onStop paused the short (no background play); onStart plays it again. */
+    /** ORVITUBE(shorts): onStop paused the short (no background play); onStart plays it again. */
     private boolean mShortPausedByLeave;
-    /** MEETUBE(issue #438): the headphones were on when Shorts took over; the next long video gets them back. */
+    /** ORVITUBE(issue #438): the headphones were on when Shorts took over; the next long video gets them back. */
     private boolean mAudioOnlyBeforeShorts;
     /** The PiP headphones closed the window: its exit is not a dismiss, the audio plays on. */
     private boolean mPipToAudio;
@@ -723,11 +723,11 @@ public class MobilePlaybackActivity extends MobileActivity
 
     // Picture-in-Picture play/pause RemoteAction wiring.
     static final String ACTION_PIP_TOGGLE = "com.newtube.mobile.action.PIP_TOGGLE";
-    /** MEETUBE(audio-only): the PiP window's headphones - close the window, keep the sound. */
+    /** ORVITUBE(audio-only): the PiP window's headphones - close the window, keep the sound. */
     static final String ACTION_PIP_AUDIO = "com.newtube.mobile.action.PIP_AUDIO";
     private static final int PIP_REQUEST_TOGGLE = 700;
     private static final int PIP_REQUEST_AUDIO = 701;
-    /** MEETUBE(shorts-pip): a short's PiP window walks the feed like YouTube's - previous / next. */
+    /** ORVITUBE(shorts-pip): a short's PiP window walks the feed like YouTube's - previous / next. */
     static final String ACTION_PIP_PREV = "com.newtube.mobile.action.PIP_PREV";
     static final String ACTION_PIP_NEXT = "com.newtube.mobile.action.PIP_NEXT";
     private static final int PIP_REQUEST_PREV = 702;
@@ -771,7 +771,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // overwrote the user's persisted global buffer preference. See createPlayerObjects().
 
         setContentView(R.layout.activity_mobile_playback);
-        // MEETUBE(watch-look): the watch page's top half, compact or classic, before any view is found.
+        // ORVITUBE(watch-look): the watch page's top half, compact or classic, before any view is found.
         mWatchCompact = !WatchLook.isClassic(this);
         android.view.ViewStub details = findViewById(R.id.mobile_watch_details);
         details.setLayoutResource(mWatchCompact
@@ -863,17 +863,17 @@ public class MobilePlaybackActivity extends MobileActivity
         sShortsNavLit = 0;
     }
 
-    /** MEETUBE(shorts slide): Browse's Shorts tab is opening this short, with no window animation. */
+    /** ORVITUBE(shorts slide): Browse's Shorts tab is opening this short, with no window animation. */
     public static long sShortsSlideIn;
     private boolean mShortsSlidingOut;
-    /** MEETUBE(shorts nav): the tab Browse's bar has lit as it opens a short; the copy lights the same. */
+    /** ORVITUBE(shorts nav): the tab Browse's bar has lit as it opens a short; the copy lights the same. */
     public static int sShortsNavLit;
     private int mShortsNavLit;
     /** Opened from Browse and not yet in Shorts mode: the bar is up from the first frame all the same. */
     private boolean mShortsOpening;
 
     /**
-     * MEETUBE(shorts slide): the short rises from the bottom of the screen (or sinks off it) while
+     * ORVITUBE(shorts slide): the short rises from the bottom of the screen (or sinks off it) while
      * the nav bar holds still - the bar undoes the video area's slide, as on a swipe, and Browse's
      * identical bar is under it. The backdrop goes see-through meanwhile, so the tab shows above.
      * (A window animation moved the whole window, bar and all.)
@@ -912,7 +912,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #440): the short closes over the tab that opened beneath it. Not a window
+     * ORVITUBE(issue #440): the short closes over the tab that opened beneath it. Not a window
      * animation, which some phones skip (vivo, Android 16), and no longer a fade of the whole
      * window: the short showed through the tab's thumbnails, a muddy double picture, and the blur
      * that hid it redrew the screen every frame.
@@ -1037,18 +1037,18 @@ public class MobilePlaybackActivity extends MobileActivity
             Video restored = Video.fromString(savedInstanceState.getString(STATE_VIDEO));
             if (restored != null && restored.hasVideo()) {
                 long savedMs = savedInstanceState.getLong(STATE_POSITION_MS, -1);
-                // MEETUBE(restore-position): under 5 s the saved spot is no better than a fresh start
+                // ORVITUBE(restore-position): under 5 s the saved spot is no better than a fresh start
                 // (seen: 741 ms after a background kill); watch history, kept on disk, then decides
                 // where to pick up (restorePosition, which also knows finished and live videos).
                 restored.pendingPosMs = savedMs >= 5_000 ? savedMs : 0;
                 NetPath.log("playback-activity restore=process-death video=" + restored.videoId
                         + " posMs=" + restored.pendingPosMs);
                 // ORVITUNE(restore-song): OrviTune's song marks live in memory and died with the process;
-                // unmarked, the song came back as a MeeTube video in MeeTube's mini player.
+                // unmarked, the song came back as a OrviTube video in OrviTube's mini player.
                 if (savedInstanceState.getBoolean(STATE_MUSIC)) {
                     com.newtube.mobile.ui.orvitune.OrviTune.keep(restored);
                 }
-                // MEETUBE(issue #673): toString() keeps no Shorts mark either; without it a short the
+                // ORVITUBE(issue #673): toString() keeps no Shorts mark either; without it a short the
                 // phone killed in the background came back in the normal player.
                 if (savedInstanceState.getBoolean(STATE_SHORTS)) {
                     restored.isShorts = true;
@@ -1084,10 +1084,10 @@ public class MobilePlaybackActivity extends MobileActivity
         return !hasSavedState && !hasPendingTransition && !presenterHasVideo;
     }
 
-    private static final String STATE_VIDEO = "meetube.playback.video";
-    private static final String STATE_POSITION_MS = "meetube.playback.positionMs";
-    private static final String STATE_MUSIC = "meetube.playback.music";
-    private static final String STATE_SHORTS = "meetube.playback.shorts";
+    private static final String STATE_VIDEO = "orvitube.playback.video";
+    private static final String STATE_POSITION_MS = "orvitube.playback.positionMs";
+    private static final String STATE_MUSIC = "orvitube.playback.music";
+    private static final String STATE_SHORTS = "orvitube.playback.shorts";
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
@@ -1133,11 +1133,11 @@ public class MobilePlaybackActivity extends MobileActivity
     private boolean mRoutedInWhileLeaving;
     private int mRoutedInRestoreAttempts;
 
-    /** MEETUBE(link-while-playing): paused with auto-enter armed, PiP not landed yet. */
+    /** ORVITUBE(link-while-playing): paused with auto-enter armed, PiP not landed yet. */
     private boolean mLeavingToAutoPip;
 
     /**
-     * MEETUBE(link-while-playing): the router routes a link here while the system pins us. Any
+     * ORVITUBE(link-while-playing): the router routes a link here while the system pins us. Any
      * start of this activity during that entry (the router's own, or Browse's launcher restore)
      * left it unfocusable behind Home, so nothing is started: the entry lands and
      * onPictureInPictureModeChanged expands it (mRoutedInWhileLeaving), or onStop brings us back
@@ -1237,7 +1237,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mTopScrim = findViewById(R.id.mobile_player_top_scrim);
         mBottomScrim = findViewById(R.id.mobile_player_bottom_scrim);
         mTitleView = findViewById(R.id.mobile_player_title);
-        mTitleView.setOnClickListener(v -> showDescriptionSheet()); // MEETUBE(issue #164)
+        mTitleView.setOnClickListener(v -> showDescriptionSheet()); // ORVITUBE(issue #164)
         mPlayerAuthor = findViewById(R.id.mobile_player_author);
         mBackButton = findViewById(R.id.mobile_player_back);
         mAudioButton = findViewById(R.id.mobile_player_audio);
@@ -1325,9 +1325,9 @@ public class MobilePlaybackActivity extends MobileActivity
         mSpeedButton = placeSpeedButton();
         mPrevButton = findViewById(R.id.mobile_player_previous);
         mNextButton = findViewById(R.id.mobile_player_next);
-        // MEETUBE(glass): every control over the video sits on a see-through tinted disc (time: a
+        // ORVITUBE(glass): every control over the video sits on a see-through tinted disc (time: a
         // pill); with Frosted player buttons on, a frosted disc of the video instead. Over HDR's
-        // SurfaceView (#35) there is nothing to frost, so the tint alone. MEETUBE(minimal buttons):
+        // SurfaceView (#35) there is nothing to frost, so the tint alone. ORVITUBE(minimal buttons):
         // with Player buttons on Minimal, no discs at all (applyButton).
         com.newtube.mobile.ui.common.GlassSource videoGlass =
                 com.newtube.mobile.ui.common.Glass.isPlayerFrost(this) ? findViewById(R.id.mobile_player_glass) : null;
@@ -1338,10 +1338,10 @@ public class MobilePlaybackActivity extends MobileActivity
             com.newtube.mobile.ui.common.GlassDrawable.applyButton(control, videoGlass, dp(4), true,
                     !com.newtube.mobile.ui.common.Glass.buttonBubble(this, key));
         }
-        // MEETUBE(toasts): the player's own message pills (zoom, 2x, brightness/volume, chapter,
+        // ORVITUBE(toasts): the player's own message pills (zoom, 2x, brightness/volume, chapter,
         // notices, skip) frosted like the app's message pill: the video under them, blurred, always -
         // each only costs while it shows.
-        int pillTint = ContextCompat.getColor(this, R.color.meetube_toast_glass);
+        int pillTint = ContextCompat.getColor(this, R.color.orvitube_toast_glass);
         for (View pill : new View[] {mZoomHintView, mTopPill, mLevelPill, mNoticeView,
                 findViewById(R.id.mobile_player_scrub_chapter), findViewById(R.id.mobile_player_chapter_pill),
                 mSkipSegmentPill, mSeekTime,
@@ -1377,7 +1377,7 @@ public class MobilePlaybackActivity extends MobileActivity
         com.newtube.mobile.ui.common.BounceOverscroll.bottom(mWatchScroll); // the end of Up next bounces and buzzes
         mWatchFab =findViewById(R.id.mobile_watch_fullscreen_fab);
         if (mWatchFab != null) {
-            // MEETUBE(fullscreen): an opaque outline makes the renderer skip the shadow's centre under
+            // ORVITUBE(fullscreen): an opaque outline makes the renderer skip the shadow's centre under
             // the button, and the see-through disc showed that hole as a lighter octagon; just under
             // 1 alpha marks it see-through, so the shadow is drawn evenly under all of it.
             mWatchFab.setOutlineProvider(new android.view.ViewOutlineProvider() {
@@ -1404,7 +1404,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mWatchDislike = findViewById(R.id.mobile_watch_dislike);
         mWatchDislikeIcon = findViewById(R.id.mobile_watch_dislike_icon);
         mWatchDislikeCount = findViewById(R.id.mobile_watch_dislike_count);
-        // MEETUBE(issue #230): the fullscreen pill shows the page's like and dislike counts too.
+        // ORVITUBE(issue #230): the fullscreen pill shows the page's like and dislike counts too.
         android.text.TextWatcher countMirror = new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
@@ -1434,7 +1434,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mSubscribeIcon = findViewById(R.id.mobile_watch_subscribe_icon);
         View actionsScroll = findViewById(R.id.mobile_watch_actions_scroll);
         if (actionsScroll != null) {
-            // MEETUBE(issue #158): a light tick where the actions run out, either way, either layout.
+            // ORVITUBE(issue #158): a light tick where the actions run out, either way, either layout.
             actionsScroll.setOnScrollChangeListener((v, x, y, oldX, oldY) -> {
                 if (x != oldX && (!v.canScrollHorizontally(1) || !v.canScrollHorizontally(-1))) {
                     Haptics.tick(v);
@@ -1448,7 +1448,7 @@ public class MobilePlaybackActivity extends MobileActivity
             // A press on a pill (most of the row) keeps the down from this listener: the row only
             // hears the drag once it takes it over, so the first event it hears is the start.
             float[] downX = {Float.NaN};
-            // MEETUBE(issue #158): one swipe shrinks Subscribe and scrolls the row with it (it used to
+            // ORVITUBE(issue #158): one swipe shrinks Subscribe and scrolls the row with it (it used to
             // hold the row still while it shrank, so reaching the end took two swipes).
             actionsScroll.setOnTouchListener((v, event) -> {
                 int action = event.getActionMasked();
@@ -1461,7 +1461,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 } else if (dx > slop && v.getScrollX() == 0) {
                     morphSubscribe(false); // pulled back to the start
                 }
-                // MEETUBE(watch-look): the bounce - where the row has nothing to scroll that way, its
+                // ORVITUBE(watch-look): the bounce - where the row has nothing to scroll that way, its
                 // pills follow the finger a little (less the further it goes) and spring back on release.
                 View pills = ((ViewGroup) v).getChildAt(0);
                 boolean end = action == android.view.MotionEvent.ACTION_UP
@@ -1507,7 +1507,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mRelatedChipViews = new TextView[] {mAllChip, mChannelChip, mNewChip, mWatchedChip};
         mPickedChip = mAllChip;
         for (TextView chip : mRelatedChipViews) {
-            // MEETUBE(issue #105): glass, as Search's chips; the page's own colours behind it.
+            // ORVITUBE(issue #105): glass, as Search's chips; the page's own colours behind it.
             com.newtube.mobile.ui.common.GlassDrawable.applyPage(chip, null, 0);
             chip.setTag(R.id.mobile_watch_related_chips, chip.getBackground());
             chip.setOnClickListener(v -> onRelatedChip((TextView) v));
@@ -1529,10 +1529,10 @@ public class MobilePlaybackActivity extends MobileActivity
         footBlur.setDownscale(4); // 28dp of blur hides the 4x; full size it was half the swipe jank
         com.newtube.mobile.ui.common.Glass.blur(footBlur, findViewById(R.id.mobile_player_glass));
         ViewCompat.setOnApplyWindowInsetsListener(shortsOverlay, (v, insets) -> {
-            // MEETUBE(shorts): the content is edge to edge only while a short fills the screen.
+            // ORVITUBE(shorts): the content is edge to edge only while a short fills the screen.
             Insets bars = isShortsMode() ? insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout()) : Insets.NONE;
-            // MEETUBE(shorts nav): upright, Browse's tab bar sits under the short; the short, its
+            // ORVITUBE(shorts nav): upright, Browse's tab bar sits under the short; the short, its
             // text and buttons end above it.
             boolean nav = mShortsNav != null && (isShortsMode() || mShortsOpening)
                     && !isLandscape() && !mIsInPip; // PiP: all video
@@ -1540,7 +1540,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 mShortsNav.setVisibility(nav ? View.VISIBLE : View.GONE);
             }
             int navSpace = nav ? shortsNavSpace() : 0;
-            // MEETUBE(shorts nav): OG Mode's bar is docked as Browse's - flush to the screen's edge,
+            // ORVITUBE(shorts nav): OG Mode's bar is docked as Browse's - flush to the screen's edge,
             // its tabs padded above the gesture area - so its height already holds that inset.
             boolean og = com.newtube.mobile.ui.common.YouTubeMode.isOn(this);
             boolean docked = nav && og;
@@ -1551,7 +1551,7 @@ public class MobilePlaybackActivity extends MobileActivity
             // The seek line and the title sit just over the bar (the line's 24dp touch strip
             // overlaps the pill's top edge; the 3dp line itself stays clear of it).
             insetShortsOverlay(v.findViewById(R.id.mobile_shorts_chrome), bars.top, bars.bottom, mShortsNav, Math.max(0, navSpace - dp(8)), docked);
-            // MEETUBE(shorts): the gradient blur runs from over the short's foot down behind the bar
+            // ORVITUBE(shorts): the gradient blur runs from over the short's foot down behind the bar
             // to the screen's edge, the short's colours bleeding on under it (no black block there).
             View foot = v.findViewById(R.id.mobile_shorts_foot_blur);
             foot.setVisibility(nav ? View.VISIBLE : View.GONE);
@@ -1564,9 +1564,9 @@ public class MobilePlaybackActivity extends MobileActivity
             pinShortTop();
             // The short fills the screen between the bars (cropped, as before); the ambient fill
             // takes the bars' strips, the video keeps crisp rounded edges on it.
-            View glass = findViewById(R.id.mobile_player_glass); // the video's box (MEETUBE(glass))
+            View glass = findViewById(R.id.mobile_player_glass); // the video's box (ORVITUBE(glass))
             FrameLayout.LayoutParams video = (FrameLayout.LayoutParams) glass.getLayoutParams();
-            // MEETUBE(issue #672): edge to edge, the box takes the status bar too and, without the
+            // ORVITUBE(issue #672): edge to edge, the box takes the status bar too and, without the
             // tab bar, the gesture area; setResizeMode crops a tall short to fill it.
             boolean edge = shortsEdgeToEdge();
             int videoTop = edge ? 0 : bars.top;
@@ -1579,8 +1579,8 @@ public class MobilePlaybackActivity extends MobileActivity
             if (mShorts != null) {
                 mShorts.alignPeek(videoTop, videoBottom);
             }
-            // MEETUBE(issue #265): sideways the whole short has crisp left and right edges on the blur.
-            // MEETUBE(shorts-pip): none in PiP - the short fills the little window, and its faded,
+            // ORVITUBE(issue #265): sideways the whole short has crisp left and right edges on the blur.
+            // ORVITUBE(shorts-pip): none in PiP - the short fills the little window, and its faded,
             // rounded ends there showed as blurred corners.
             mVideoArea.setEdgeFade(isShortsMode() && !isLandscape() && !mIsInPip && !edge ? glass : null,
                     mPlayerView != null ? mPlayerView.getContentFrame() : null,
@@ -1603,8 +1603,8 @@ public class MobilePlaybackActivity extends MobileActivity
                 }
                 if (on) {
                     hideControls();
-                    // MEETUBE(issue #173): once, tell that a long press hides the buttons.
-                    android.content.SharedPreferences prefs = getSharedPreferences("meetube_app", MODE_PRIVATE);
+                    // ORVITUBE(issue #173): once, tell that a long press hides the buttons.
+                    android.content.SharedPreferences prefs = getSharedPreferences("orvitube_app", MODE_PRIVATE);
                     if (!prefs.getBoolean("shorts_clean_tip", false)) {
                         prefs.edit().putBoolean("shorts_clean_tip", true).apply();
                         mVideoArea.postDelayed(() -> showZoomHint(getString(R.string.mobile_shorts_clean_tip), 3_500), 1_500);
@@ -1618,7 +1618,7 @@ public class MobilePlaybackActivity extends MobileActivity
                     toggleShortsMute(); // a long video after the shorts plays with its sound
                     mShorts.showMuted(false);
                 }
-                // MEETUBE(issue #438, #499): Shorts' background play off - a short always shows its picture.
+                // ORVITUBE(issue #438, #499): Shorts' background play off - a short always shows its picture.
                 if (on && mAudioOnly && !com.newtube.mobile.ui.settings.PlayerPages.shortsBackground(MobilePlaybackActivity.this)) {
                     mAudioOnlyBeforeShorts = true;
                     setAudioOnly(false, false);
@@ -1834,7 +1834,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 applyControlsInsets();
             }
             if (mShortsCommentsGone >= 0f) {
-                followShortsComments(mShortsCommentsGone); // MEETUBE(shorts): the box's new size
+                followShortsComments(mShortsCommentsGone); // ORVITUBE(shorts): the box's new size
             }
         });
 
@@ -1850,23 +1850,23 @@ public class MobilePlaybackActivity extends MobileActivity
         mPlayerView.setOnClickListener(v -> {
             if (isShortsMode()) {
                 mVideoArea.removeCallbacks(mShortsSingleTap);
-                // MEETUBE(issue #278): a touch during the slide, or just after the next short opens, is
+                // ORVITUBE(issue #278): a touch during the slide, or just after the next short opens, is
                 // the next flick starting, not a tap - it paused the short just swiped to.
                 if (mShorts.isPaging() || android.os.SystemClock.uptimeMillis() - mShortOpenedAt < 300) {
                     com.liskovsoft.smartyoutubetv2.common.misc.NetPath.log("shorts-tap ignored paging=" + mShorts.isPaging());
                     return;
                 }
-                // MEETUBE(issue #216): from the release, about the rest of the system's 300 ms
+                // ORVITUBE(issue #216): from the release, about the rest of the system's 300 ms
                 // double-tap window (counted from the touch down), so a pause follows the finger.
                 mVideoArea.postDelayed(mShortsSingleTap, 200);
                 return;
             }
             if (mMoreVideos != null && mMoreVideos.isShown()) {
-                mMoreVideos.close(); // MEETUBE(more videos): a tap on the video above it puts it away
+                mMoreVideos.close(); // ORVITUBE(more videos): a tap on the video above it puts it away
                 return;
             }
             boolean reveal = !mControlsVisible;
-            // MEETUBE(issue #368): a tap on a seek side may be a double-tap seek's first tap; the
+            // ORVITUBE(issue #368): a tap on a seek side may be a double-tap seek's first tap; the
             // controls wait out the rest of the double-tap window there, so a seek never flashes them.
             mVideoArea.removeCallbacks(mDelayedReveal);
             mRevealPending = reveal && mPlayer != null
@@ -1883,7 +1883,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // a seek puts the controls away (the seek ripple takes the screen), anything else undoes
         // the first tap's toggle.
         mPlayerView.setInstantSingleTap(true);
-        // MEETUBE(haptics): the video's own taps stay silent (a tap shows the controls); its
+        // ORVITUBE(haptics): the video's own taps stay silent (a tap shows the controls); its
         // double-tap seeks click per seek (YouTubeOverlay), its hold buzzes (beginHoldSpeed).
         mPlayerView.setHapticFeedbackEnabled(false);
         // NEWTUBE(hold-speed): press and hold the video = 2x for as long as the finger stays,
@@ -1893,7 +1893,7 @@ public class MobilePlaybackActivity extends MobileActivity
             @Override
             public boolean onHoldStart(float x, float y) {
                 if (isShortsMode() && mShorts != null) {
-                    // MEETUBE(shorts): held in its top-right quarter, 2x (where it can) and clean
+                    // ORVITUBE(shorts): held in its top-right quarter, 2x (where it can) and clean
                     // for the hold. Held anywhere else, issue #173: the buttons go and stay gone,
                     // swipe after swipe, until the next such hold brings them back.
                     if (x > mPlayerView.getWidth() / 2f && y < mPlayerView.getHeight() / 2f) {
@@ -1939,7 +1939,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
         // Tap on empty overlay space hides the controls (buttons/seek bar consume their own taps).
         mControlsRoot.setOnClickListener(v -> hideControls());
-        mControlsRoot.setHapticFeedbackEnabled(false); // MEETUBE(haptics): empty overlay space is the video's
+        mControlsRoot.setHapticFeedbackEnabled(false); // ORVITUBE(haptics): empty overlay space is the video's
         // NEWTUBE(motion): empty overlay space passes its touches to the player's tap detector (the
         // two views cover the same box), so the first tap's controls do not swallow the second tap
         // of a double tap, and a double tap seeks with the controls up too. A single tap still
@@ -2085,14 +2085,14 @@ public class MobilePlaybackActivity extends MobileActivity
                 touchPrefetchMs > 0 ? this::onRelatedPressed : null, touchPrefetchMs);
         mWatchRelated.setNestedScrollingEnabled(false);
         mWatchRelated.setHasFixedSize(false);
-        // MEETUBE: Android 8.1 and older give the first list that takes touch focus the focus when the
+        // ORVITUBE: Android 8.1 and older give the first list that takes touch focus the focus when the
         // page comes back (mini player, full screen), and the page then scrolled down to Up next.
         mWatchRelated.setFocusableInTouchMode(false);
         // NEWTUBE(watch-jump): no add/remove fade. The rows' first frame was an alpha-0 fade-in
         // start drawn in the same pass that hid the skeleton, and on a busy main thread (binding a
         // dozen rows while the video starts) that empty frame stayed up ~1 s.
         mWatchRelated.setItemAnimator(null);
-        // MEETUBE(list layout, issue #92): Up next has its own Video layout setting (Customize).
+        // ORVITUBE(list layout, issue #92): Up next has its own Video layout setting (Customize).
         mWatchRelated.setLayoutManager(new LinearLayoutManager(this));
         placeRelated(); // the card/row layout and the tablet grid
         mWatchRelated.setAdapter(mRelatedAdapter);
@@ -2106,7 +2106,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mQueueList.setFocusableInTouchMode(false); // as mWatchRelated above
         mQueueList.setAdapter(mQueueAdapter);
         mQueueList.setMaxHeight(Math.round(getResources().getDisplayMetrics().heightPixels * 0.5f));
-        // MEETUBE(issue #338): the playlist arrives a page at a time; near its last row ask for the next
+        // ORVITUBE(issue #338): the playlist arrives a page at a time; near its last row ask for the next
         // page, or the card ended there and the scroll ran on into Up next.
         mQueueList.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
@@ -2117,7 +2117,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 }
             }
         });
-        // MEETUBE(#345): a drag inside the card scrolls only the card. Nested scrolling handed what was
+        // ORVITUBE(#345): a drag inside the card scrolls only the card. Nested scrolling handed what was
         // left at either end (and the fling) to the watch page, which jumped under the finger.
         mQueueList.setNestedScrollingEnabled(false);
         mQueueList.addOnItemTouchListener(new RecyclerView.SimpleOnItemTouchListener() {
@@ -2142,7 +2142,7 @@ public class MobilePlaybackActivity extends MobileActivity
             syncQueueShuffle();
         });
 
-        // Expandable description: tap the title or the views/date row (MEETUBE: no chevron).
+        // Expandable description: tap the title or the views/date row (ORVITUBE: no chevron).
         findViewById(R.id.mobile_watch_header).setOnClickListener(v -> showDescriptionSheet());
 
         // Actions row. Like/Dislike/Subscribe go through the presenter's onButtonClicked vocabulary
@@ -2163,7 +2163,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mWatchSubscribe.setOnClickListener(v -> onSubscribeTapped());
         mWatchShare.setOnClickListener(v -> shareCurrentVideo(false));
         mWatchShare.setOnLongClickListener(v -> shareCurrentVideo(true)); // from this second (#68)
-        findViewById(R.id.mobile_watch_ask).setOnClickListener(v -> showAskSheet()); // MEETUBE(ask)
+        findViewById(R.id.mobile_watch_ask).setOnClickListener(v -> showAskSheet()); // ORVITUBE(ask)
         // Save opens the same add/remove-from-playlist sheet as gear -> More -> Save to playlist.
         mWatchSave.setOnClickListener(v -> {
             if (!WatchActionFeedback.blockIfSignedOut(this, R.string.msg_sign_in_to_save)) {
@@ -2174,7 +2174,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mWatchDownload.setOnClickListener(v -> onDownloadTapped());
         mWatchDownload.setOnLongClickListener(v -> onDownloadLongPressed());
         DownloadRegistry.instance(this).addListener(mDownloadsListener);
-        // MEETUBE(fullscreen-actions): the fullscreen pill taps the page's own buttons. Comments open
+        // ORVITUBE(fullscreen-actions): the fullscreen pill taps the page's own buttons. Comments open
         // beside the landscape video; the vertical fullscreen has no room, so it leaves for the page.
         mPlayerLike.setOnClickListener(v -> mWatchLike.performClick());
         mPlayerDislike.setOnClickListener(v -> mWatchDislike.performClick());
@@ -2183,7 +2183,7 @@ public class MobilePlaybackActivity extends MobileActivity
         View playerShare = findViewById(R.id.mobile_player_share);
         playerShare.setOnClickListener(v -> shareCurrentVideo(false));
         playerShare.setOnLongClickListener(v -> shareCurrentVideo(true));
-        findViewById(R.id.mobile_player_ask).setOnClickListener(v -> showAskSheet()); // MEETUBE(ask)
+        findViewById(R.id.mobile_player_ask).setOnClickListener(v -> showAskSheet()); // ORVITUBE(ask)
         mPlayerComments.setOnClickListener(v -> {
             if (isLandscape()) { // beside the video, YouTube's
                 hideControls();
@@ -2241,7 +2241,7 @@ public class MobilePlaybackActivity extends MobileActivity
             }
         };
         mWatchScroll.setOnScrollChangeListener(paging);
-        // MEETUBE(issue #230): Up next in its own column
+        // ORVITUBE(issue #230): Up next in its own column
         ((NestedScrollView) findViewById(R.id.mobile_watch_side_scroll)).setOnScrollChangeListener(paging);
 
         // Reflect the initial (empty) button states.
@@ -2251,7 +2251,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(player): the page's small portrait player gets smaller buttons (40dp; the play / pause
+     * ORVITUBE(player): the page's small portrait player gets smaller buttons (40dp; the play / pause
      * keeps its size) so they cover less of its picture; fullscreen keeps the full-size ones.
      */
     private void sizePlayerControls(boolean compact) {
@@ -2282,7 +2282,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
 
-        // MEETUBE(lyrics-panel): fullscreen and Shorts close the panels; returning shows the page.
+        // ORVITUBE(lyrics-panel): fullscreen and Shorts close the panels; returning shows the page.
         if (orientation == Configuration.ORIENTATION_LANDSCAPE
                 || isTallMode() || (mShorts != null && mShorts.isActive())) {
             closeSidePanelsImmediately();
@@ -2301,7 +2301,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 setResizeMode(PlayerData.instance(this).getResizeMode()); // the pinch's choice again
             }
             if (mAmbient != null) {
-                mAmbient.setFill(mVideoArea); // MEETUBE(ambient): sideways, the bands beside the video glow too
+                mAmbient.setFill(mVideoArea); // ORVITUBE(ambient): sideways, the bands beside the video glow too
             }
             applyWatchSide(0); // fullscreen: the video alone
             lp.height = LinearLayout.LayoutParams.MATCH_PARENT;
@@ -2330,7 +2330,7 @@ public class MobilePlaybackActivity extends MobileActivity
             Configuration config = getResources().getConfiguration();
             int width = Math.round(config.screenWidthDp
                     * getResources().getDisplayMetrics().density);
-            width -= applyWatchSide(width); // MEETUBE(issue #230): the page beside Up next
+            width -= applyWatchSide(width); // ORVITUBE(issue #230): the page beside Up next
             if (mAmbient != null) {
                 // Upright the page's glow is around the video, not in it; beside Up next the bands glow too.
                 mAmbient.setFill(ambientFillArea());
@@ -2350,13 +2350,13 @@ public class MobilePlaybackActivity extends MobileActivity
                 setResizeMode(PlayerData.instance(this).getResizeMode());
             }
             if (width > 0) {
-                // MEETUBE(shorts): a short fills the portrait screen; the watch page steps aside.
+                // ORVITUBE(shorts): a short fills the portrait screen; the watch page steps aside.
                 // So does any video in the vertical fullscreen (setPortraitFull).
                 lp.height = isTallMode() ? LinearLayout.LayoutParams.MATCH_PARENT : inlineBoxHeight(width);
                 lp.weight = 0;
                 mVideoArea.setLayoutParams(lp);
             }
-            // MEETUBE(shorts): a short's comments sit over a black page, not the watch page - so
+            // ORVITUBE(shorts): a short's comments sit over a black page, not the watch page - so
             // sliding them down never shows the short as an ordinary video.
             boolean shorts = mShorts != null && mShorts.isActive();
             if (mWatchScroll != null) {
@@ -2368,14 +2368,14 @@ public class MobilePlaybackActivity extends MobileActivity
             if (mCommentsPanel != null) {
                 mCommentsPanel.setSuspended(isTallMode());
                 if (mCommentsAfterFullscreen && !isTallMode()) {
-                    mCommentsAfterFullscreen = false; // MEETUBE(fullscreen-actions)
+                    mCommentsAfterFullscreen = false; // ORVITUBE(fullscreen-actions)
                     OneShotPreDrawListener.add(mWatchRoot, this::onCommentsEntryClicked);
                 }
             }
-            if (mDescriptionAfterFullscreen && !isTallMode()) { // MEETUBE(issue #217)
+            if (mDescriptionAfterFullscreen && !isTallMode()) { // ORVITUBE(issue #217)
                 OneShotPreDrawListener.add(mWatchRoot, this::showDescriptionSheet);
             }
-            if (mChaptersAfterFullscreen && !isTallMode()) { // MEETUBE(issue #219)
+            if (mChaptersAfterFullscreen && !isTallMode()) { // ORVITUBE(issue #219)
                 OneShotPreDrawListener.add(mWatchRoot, this::showChaptersSheet);
             }
             // Portrait already presents the complete title immediately below the video. Repeating
@@ -2389,13 +2389,13 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #230): YouTube's tablet page. In a wide landscape window that shows the page
+     * ORVITUBE(issue #230): YouTube's tablet page. In a wide landscape window that shows the page
      * (a tablet out of fullscreen), Up next moves out from under the video into its own column on
      * the right, and the video, its details and the comments take the rest. Anything else (a phone,
      * fullscreen, Shorts, the vertical fullscreen, PiP) puts it back. Returns the column's width;
      * {@code width} is the window's, 0 to put the column away.
      */
-    /** MEETUBE(issue #230): the Up next column is up (applyWatchSide). */
+    /** ORVITUBE(issue #230): the Up next column is up (applyWatchSide). */
     private boolean mSideApplied;
 
     /**
@@ -2454,7 +2454,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (side != mSideApplied) {
             mSideApplied = side;
             placeRelated();
-            // MEETUBE: on a tablet the page and the Up next column are two rounded cards.
+            // ORVITUBE: on a tablet the page and the Up next column are two rounded cards.
             roundCorners(mWatchRoot, side);
             roundCorners(mWatchSide, side);
             // The panels open over the whole column, not in the strip under the video.
@@ -2469,7 +2469,7 @@ public class MobilePlaybackActivity extends MobileActivity
             }
         }
         mWatchSide.setVisibility(side ? View.VISIBLE : View.GONE);
-        if (mAmbient != null) { // MEETUBE(issue #6, meetube-tv): the column glows with the page
+        if (mAmbient != null) { // ORVITUBE(issue #6, orvitube-tv): the column glows with the page
             mAmbient.setSide(side ? findViewById(R.id.mobile_watch_side_scroll) : null, ambientPageColor());
         }
         ViewGroup.LayoutParams columnLp = mWatchSide.getLayoutParams();
@@ -2486,7 +2486,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(fullscreen-actions): YouTube's landscape comments. While {@code side}, the page is a
+     * ORVITUBE(fullscreen-actions): YouTube's landscape comments. While {@code side}, the page is a
      * row: the video on the left and, on the right, the watch area as a column that holds the
      * comments panel. Otherwise the usual column (in fullscreen the video takes all of it).
      */
@@ -2503,13 +2503,13 @@ public class MobilePlaybackActivity extends MobileActivity
         lp.width = side ? Math.round(width * 0.4f) : LinearLayout.LayoutParams.MATCH_PARENT;
         lp.height = side ? LinearLayout.LayoutParams.MATCH_PARENT : 0;
         lp.weight = side ? 0 : 1;
-        // MEETUBE(live chat, issue #32): beside the video the comments float as a rounded card, like
+        // ORVITUBE(live chat, issue #32): beside the video the comments float as a rounded card, like
         // the live chat's, a margin in from the edges and the video.
         int margin = side ? LiveChatSheet.cardMarginPx(area) : 0;
         lp.setMargins(margin, margin, margin, margin);
         area.setLayoutParams(lp);
         LiveChatSheet.roundCard(area, side);
-        // MEETUBE(issue #214): behind a dragged panel, the video's own black, not a grey block.
+        // ORVITUBE(issue #214): behind a dragged panel, the video's own black, not a grey block.
         area.setBackgroundColor(side ? Color.BLACK : Color.TRANSPARENT);
     }
 
@@ -2517,7 +2517,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private void setCommentsSide(boolean side) {
         if (mCommentsSide != side && (!side || isSideways())) {
             mCommentsSide = side;
-            // MEETUBE(issue #214): the picture glides aside as the panel comes up (and back as it
+            // ORVITUBE(issue #214): the picture glides aside as the panel comes up (and back as it
             // goes), as it does for the description card, instead of jumping first.
             ViewGroup frame = mPlayerView != null ? mPlayerView.getContentFrame() : null;
             int[] at = new int[2];
@@ -2656,7 +2656,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // exactly that gap with one dense line per load event.
         // NEWTUBE(quality-start): video rung switches, every build (a user's diagnostic log too).
         mPlayer.addAnalyticsListener(new com.newtube.mobile.player.VideoRungLog());
-        mPlayer.addAnalyticsListener(mDropWatch); // MEETUBE(issue #396)
+        mPlayer.addAnalyticsListener(mDropWatch); // ORVITUBE(issue #396)
         if (BuildConfig.DEBUG) {
             mPlayer.addAnalyticsListener(new androidx.media3.exoplayer.util.EventLogger());
             mPlayer.addAnalyticsListener(new NetPathLoadListener(this));
@@ -2694,7 +2694,7 @@ public class MobilePlaybackActivity extends MobileActivity
             });
         }
         mPlayer.setPlayWhenReady(true);
-        // MEETUBE(sleep-timer): "End of video" pauses where autoplay would open the next one.
+        // ORVITUBE(sleep-timer): "End of video" pauses where autoplay would open the next one.
         SleepTimer.attach(mPlayer, this::sleepNow);
         mPlayer.addListener(mSleepEndListener);
         mBenchTicker = com.newtube.mobile.player.BenchTicker.startIfEnabled(
@@ -2726,7 +2726,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // still forever. The still + black video area do its job now.
         mPlayerView.setShutterBackgroundColor(Color.TRANSPARENT);
 
-        showSeekTime(false); // MEETUBE(issue #265): a new player never inherits a burst's pill
+        showSeekTime(false); // ORVITUBE(issue #265): a new player never inherits a burst's pill
         // Wire the YouTube-style double-tap seek overlay to the live player.
         // NOTE: PerformListener.shouldForward() compiles to an abstract method (the Kotlin default
         // body lives in DefaultImpls, invisible to Java), so it must be implemented here. We use the
@@ -2738,7 +2738,7 @@ public class MobilePlaybackActivity extends MobileActivity
                         // FAST-SEEK: the overlay seeks the raw player during the animation; the
                         // directional keyframe-snap is installed per tap in shouldForward.
                         mYouTubeOverlay.setVisibility(View.VISIBLE);
-                        // MEETUBE(seek pill): Settings > Customization picks it per burst.
+                        // ORVITUBE(seek pill): Settings > Customization picks it per burst.
                         mYouTubeOverlay.pillStyle(com.newtube.mobile.ui.common.SeekStyle.isPill(MobilePlaybackActivity.this));
                     }
 
@@ -2748,7 +2748,7 @@ public class MobilePlaybackActivity extends MobileActivity
                             mVideoArea.pop(forward);
                         }
                         // The overlay seeks right after this call: read the position once it has.
-                        // MEETUBE(issue #265): only while the burst still runs (a show landing after
+                        // ORVITUBE(issue #265): only while the burst still runs (a show landing after
                         // onAnimationEnd left the pill up for good), and it goes by itself a moment
                         // after the last tap whatever happens to the overlay.
                         if (mSeekTime != null) {
@@ -2771,7 +2771,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
                     @Override
                     public Boolean shouldForward(Player player, DoubleTapPlayerView playerView, float posX) {
-                        // MEETUBE(double-tap seek, issue #6): Settings > Player picks the jump.
+                        // ORVITUBE(double-tap seek, issue #6): Settings > Player picks the jump.
                         mYouTubeOverlay.seekSeconds(Math.max(1,
                                 PlayerData.instance(MobilePlaybackActivity.this).getSeekIncrementMs() / 1000));
                         Boolean forward = doubleTapSeekForward(player, posX);
@@ -2890,7 +2890,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #641): paused for the minutes set in Settings, the screen dims under a black
+     * ORVITUBE(issue #641): paused for the minutes set in Settings, the screen dims under a black
      * layer, for TV boxes and screens that never time out on their own. A touch or a key lifts it
      * (that touch does nothing else), playing takes it away.
      */
@@ -2964,7 +2964,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mWatchVideo != null) {
             com.newtube.mobile.ui.browse.TrendingRanks.bind(findViewById(R.id.mobile_watch_trending_rank), mWatchVideo.belongsToShorts() ? null : mWatchVideo.videoId);
         }
-        if (mShortPausedByLeave) { // MEETUBE(shorts): back in the app - the short plays on
+        if (mShortPausedByLeave) { // ORVITUBE(shorts): back in the app - the short plays on
             mShortPausedByLeave = false;
             if (mShorts != null && mShorts.isActive() && mExoPlayerController != null) {
                 mExoPlayerController.setPlayWhenReady(true);
@@ -2989,7 +2989,7 @@ public class MobilePlaybackActivity extends MobileActivity
             mOrviTune.restore(); // ORVITUNE: back from the mini card, the music look comes back
         }
         if (MiniPlayerBridge.isActive() && MiniPip.isHostEntering()) {
-            // MEETUBE(mini-pip): resumed only because Home under us left for its PiP task; the
+            // ORVITUBE(mini-pip): resumed only because Home under us left for its PiP task; the
             // card is the PiP window, so keep the video there. The system stops us right after.
             logPip("resume-skipped host-entering-pip");
             if (MiniPip.isHostEnteringFrom(getTaskId())) {
@@ -3010,8 +3010,8 @@ public class MobilePlaybackActivity extends MobileActivity
         PlayerTransitionBridge.trace("resume launch=" + (launch != null));
 
         mIsResumed = true;
-        applyAmbientSetting(); // MEETUBE(ambient): the Settings switch, read on every resume
-        if (isShortsMode()) { // MEETUBE(issue #672): back from Settings with edge to edge switched
+        applyAmbientSetting(); // ORVITUBE(ambient): the Settings switch, read on every resume
+        if (isShortsMode()) { // ORVITUBE(issue #672): back from Settings with edge to edge switched
             ViewCompat.requestApplyInsets(findViewById(R.id.mobile_shorts_overlay));
             setResizeMode(PlayerData.instance(this).getResizeMode());
         }
@@ -3023,7 +3023,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (!isPlayerSheetShown()) {
             setControlsGlassLive(true); // a picker screen that a sheet handed over to is gone
         }
-        // MEETUBE(issue #396): which switch left the buttons unfrosted, for a diagnostic log
+        // ORVITUBE(issue #396): which switch left the buttons unfrosted, for a diagnostic log
         NetPath.log("glass resume frost=" + com.newtube.mobile.ui.common.Glass.isPlayerFrost(this)
                 + " lite=" + com.newtube.mobile.ui.common.BatterySaver.lite() + " sheet=" + isPlayerSheetShown()
                 + " surfaceView=" + mHdrOutput + " highFpsTexture=" + mHighFpsOnTexture);
@@ -3055,7 +3055,7 @@ public class MobilePlaybackActivity extends MobileActivity
             mTimeBar.setVisibility(View.VISIBLE);
             updateSeekBarLine();
         }
-        updateSeekBarLine(); // MEETUBE(issue #200): back from Settings with the line turned off
+        updateSeekBarLine(); // ORVITUBE(issue #200): back from Settings with the line turned off
         // The PiP exit ended in the fullscreen UI, so it was an expand, not a dismiss.
         mPipDismissPending = false;
         if (mPipToAudio && mAudioOnly) {
@@ -3185,13 +3185,13 @@ public class MobilePlaybackActivity extends MobileActivity
     @Override
     protected void onPause() {
         if (mVideoArea != null) {
-            mVideoArea.removeCallbacks(mShortsSingleTap); // MEETUBE(issue #172): no tap after leaving.
+            mVideoArea.removeCallbacks(mShortsSingleTap); // ORVITUBE(issue #172): no tap after leaving.
         }
         if (mPresenter != null) {
             mPresenter.onViewPaused();
         }
 
-        // MEETUBE(link-while-playing): auto-enter armed, so the system is pinning us now
+        // ORVITUBE(link-while-playing): auto-enter armed, so the system is pinning us now
         mLeavingToAutoPip = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && shouldAutoEnterPip();
         mIsResumed = false;
         if (mAmbient != null) {
@@ -3213,7 +3213,7 @@ public class MobilePlaybackActivity extends MobileActivity
         stopProgressUpdates();
         cancelAutoHide();
         if (mShorts != null) {
-            mShorts.releasePeek(); // MEETUBE(shorts peek): no idle decoder in the background
+            mShorts.releasePeek(); // ORVITUBE(shorts peek): no idle decoder in the background
         }
         if (mExoPlayerController != null && mExoPlayerController.isHoldSpeedOn()) {
             endHoldSpeed(); // the finger's lift can't reach a stopped window
@@ -3234,7 +3234,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
 
-        // MEETUBE(link-while-playing): the link's PiP entry never landed. On vivo the router's
+        // ORVITUBE(link-while-playing): the link's PiP entry never landed. On vivo the router's
         // finish hands focus to Home mid-entry and the PiP is dropped, so we stop behind Home with
         // the new video loaded. Bring our task back instead of going to the background.
         if (mRoutedInWhileLeaving && !mIsInPip && !isFinishing()) {
@@ -3253,7 +3253,7 @@ public class MobilePlaybackActivity extends MobileActivity
         boolean videoPausesOnLeave = !com.newtube.mobile.ui.settings.PlayerPages.backgroundPlay(this)
                 && !com.newtube.mobile.ui.orvitune.OrviTune.isMusic(getVideo());
         if (isShortUp() && !isFinishing() && !com.newtube.mobile.ui.settings.PlayerPages.shortsBackground(this)) {
-            // MEETUBE(shorts): no background play for Shorts - leaving pauses, coming back plays.
+            // ORVITUBE(shorts): no background play for Shorts - leaving pauses, coming back plays.
             // (Home with a short playing opens PiP instead; this is a paused short or the screen off.)
             // In PiP too (#499): a PiP window only stops when the screen goes off, and the short
             // played on, locked, so the only way to stop it was to turn Shorts' PiP off as well.
@@ -3465,7 +3465,7 @@ public class MobilePlaybackActivity extends MobileActivity
             logPip("leave-skip reason=unsupported");
             return;
         }
-        if (!autoPip()) { // MEETUBE(issue #103, #499): onStop carries on as audio, or pauses
+        if (!autoPip()) { // ORVITUBE(issue #103, #499): onStop carries on as audio, or pauses
             logPip("leave-skip reason=off");
             return;
         }
@@ -3479,7 +3479,7 @@ public class MobilePlaybackActivity extends MobileActivity
             logPip("leave-skip reason=internal-navigation");
             return;
         }
-        // MEETUBE(audio-only): leaving a playing video always opens PiP, unless the headphones are
+        // ORVITUBE(audio-only): leaving a playing video always opens PiP, unless the headphones are
         // on - then onStop keeps the audio going.
         if (mAudioOnly) {
             logPip("leave-skip reason=audio-mode");
@@ -3515,7 +3515,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         applyWatchLayoutForOrientation(orientation);
         if (mShorts != null && mShorts.isActive()) {
-            applyShortsLayout(); // MEETUBE(issue #57): the short's zoom and glow for the new shape
+            applyShortsLayout(); // ORVITUBE(issue #57): the short's zoom and glow for the new shape
         }
         applySystemBarsForOrientation(orientation);
         updateFullscreenIcon(orientation);
@@ -3547,7 +3547,7 @@ public class MobilePlaybackActivity extends MobileActivity
     @Override
     protected boolean onThemeChanged(int night) {
         dismissPlayerSheets();
-        closeSidePanelsImmediately(); // MEETUBE(lyrics-panel): open again in the new theme
+        closeSidePanelsImmediately(); // ORVITUBE(lyrics-panel): open again in the new theme
         for (androidx.fragment.app.Fragment fragment : getSupportFragmentManager().getFragments()) {
             if (fragment instanceof androidx.fragment.app.DialogFragment) {
                 ((androidx.fragment.app.DialogFragment) fragment).dismissAllowingStateLoss();
@@ -3593,12 +3593,12 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
         if (mControlsVisible && com.newtube.mobile.ui.common.FocusRing.isTv(this)) {
-            hideControls(); // MEETUBE(tv): the remote's Back closes the controls before it leaves the video
+            hideControls(); // ORVITUBE(tv): the remote's Back closes the controls before it leaves the video
             return;
         }
         if (!mBackPreview && mMorphAnimator == null && !mMorphStartPending && !mMagnetDragging
                 && mMorphFraction != 0f) {
-            // MEETUBE(fullscreen): a morph left half-way with nothing moving it locks out Back, the
+            // ORVITUBE(fullscreen): a morph left half-way with nothing moving it locks out Back, the
             // drags and the controls; Back puts the page back instead of closing the player.
             resetMorph();
             return;
@@ -3619,7 +3619,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 mCommentsPanel.close();
                 return;
             }
-            // MEETUBE(issue #107): a short slides down off the screen as a window animation - the
+            // ORVITUBE(issue #107): a short slides down off the screen as a window animation - the
             // system composes it, so the tab opening beneath (sShortsClosed) can't drop its frames.
             com.newtube.mobile.ui.browse.MobileBrowseActivity.sShortsClosed = true;
             if (mMiniBeforeShorts != null && mPresenter != null && mPlayer != null) {
@@ -3666,7 +3666,7 @@ public class MobilePlaybackActivity extends MobileActivity
         finish();
     }
 
-    /** MEETUBE(issue #233): return to the same host with the borrowed mini session paused. */
+    /** ORVITUBE(issue #233): return to the same host with the borrowed mini session paused. */
     private boolean restoreMiniAfterShorts() {
         Video video = mMiniBeforeShorts;
         if (video == null || mPresenter == null || mPlayer == null) {
@@ -3722,7 +3722,7 @@ public class MobilePlaybackActivity extends MobileActivity
         });
     }
 
-    // ORVITUNE: MeeTube and OrviTune share this one player but each keeps its own session. The side
+    // ORVITUNE: OrviTube and OrviTune share this one player but each keeps its own session. The side
     // whose song or video is replaced by the other side's parks it here; going back to that side
     // brings it back paused where it was (MiniPlayerBridge.claim), parking the other one in turn.
     private static final class Parked {
@@ -3822,7 +3822,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
         if (mPortraitFull && !isLandscape()) {
-            // MEETUBE(fullscreen): Back here only leaves the vertical fullscreen (handleBack), so no
+            // ORVITUBE(fullscreen): Back here only leaves the vertical fullscreen (handleBack), so no
             // minimize preview - it was left mid-shrink with every gesture locked out.
             return;
         }
@@ -3925,7 +3925,7 @@ public class MobilePlaybackActivity extends MobileActivity
             mTimeBar.setAlpha(content);
         }
         if (mWatchFab != null) {
-            mWatchFab.setAlpha(content); // MEETUBE(fullscreen): the floating button goes with the page
+            mWatchFab.setAlpha(content); // ORVITUBE(fullscreen): the floating button goes with the page
         }
         if (mCommentsPanel != null) {
             mCommentsPanel.setMorphAlpha(content);
@@ -3934,8 +3934,8 @@ public class MobilePlaybackActivity extends MobileActivity
         for (CommentsPanelLayout panel : mSidePanels) {
             panel.setAlpha(content);
         }
-        LyricsSheet.setMorphAlpha(mLyricsSheet, content); // MEETUBE(lyrics)
-        LyricsSheet.setMorphAlpha(mTranscriptSheet, content); // MEETUBE(transcript)
+        LyricsSheet.setMorphAlpha(mLyricsSheet, content); // ORVITUBE(lyrics)
+        LyricsSheet.setMorphAlpha(mTranscriptSheet, content); // ORVITUBE(transcript)
         float backdrop = 1f - p;
         if (mWatchScroll != null && mWatchScroll.getBackground() != null) {
             mWatchScroll.getBackground().mutate().setAlpha(Math.round(255f * backdrop));
@@ -3994,7 +3994,7 @@ public class MobilePlaybackActivity extends MobileActivity
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        // MEETUBE(issue #461): Android 13 (Samsung) expands the PiP back to full screen without an
+        // ORVITUBE(issue #461): Android 13 (Samsung) expands the PiP back to full screen without an
         // onResume, so the dismiss flag stayed set. The next onStop (the swipe into the mini player)
         // then ran the PiP-dismiss finishAndRemoveTask, and with the player back in Browse's task
         // that closed the whole app. Focus in full screen means the user is looking at it: an expand.
@@ -4014,14 +4014,14 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     protected boolean shouldInsetContentForSystemBars() {
-        // MEETUBE(shorts): a short runs under the status and navigation bars, edge to edge; its
+        // ORVITUBE(shorts): a short runs under the status and navigation bars, edge to edge; its
         // overlay keeps clear of them itself (the listener on it in bindViews).
-        // MEETUBE(fullscreen): so does the vertical fullscreen, its bars hidden.
+        // ORVITUBE(fullscreen): so does the vertical fullscreen, its bars hidden.
         return layoutOrientation() != Configuration.ORIENTATION_LANDSCAPE && !isTallMode();
     }
 
     /**
-     * MEETUBE(fullscreen): the bars' room whether they show yet or not (Android 11+). Leaving the
+     * ORVITUBE(fullscreen): the bars' room whether they show yet or not (Android 11+). Leaving the
      * vertical fullscreen the page lays out while the bars are still hidden; their visible insets
      * put it at the very top, then dropped it by the status bar once they were back.
      */
@@ -4067,15 +4067,15 @@ public class MobilePlaybackActivity extends MobileActivity
                     ? box.getWidth() : getResources().getDisplayMetrics().widthPixels;
             int height = box.getHeight() > 0
                     ? box.getHeight() : getResources().getDisplayMetrics().heightPixels;
-            // MEETUBE(issue #303): or the screen's corners, over the black bars, like YouTube.
+            // ORVITUBE(issue #303): or the screen's corners, over the black bars, like YouTube.
             int strip = cornerControls(this) ? 0 : controlsStrip(width, height, mVideoAspect, getResizeMode());
-            // MEETUBE(issue #339): both sides keep the wider one's room, so the camera's side
+            // ORVITUBE(issue #339): both sides keep the wider one's room, so the camera's side
             // does not leave the controls sitting off-centre toward the other edge.
             left = right = Math.max(Math.max(bars.left, bars.right), strip);
             top = bars.top;
             bottom = bars.bottom;
         } else if (mPortraitFull) {
-            // MEETUBE(fullscreen): the video runs under the hidden status bar, so the top row
+            // ORVITUBE(fullscreen): the video runs under the hidden status bar, so the top row
             // drops below the camera's band (the bars' room, visible or not) instead of flanking it.
             WindowInsetsCompat rootInsets = ViewCompat.getRootWindowInsets(mControlsRoot);
             if (rootInsets != null) {
@@ -4093,7 +4093,7 @@ public class MobilePlaybackActivity extends MobileActivity
         bleedScrim(mBottomScrim, left, 0, right, bottom);
         applySeekBarLayout(left, top, right, bottom);
         placeTitle();
-        // MEETUBE(lock, issue #98): fullscreen only, vertical or landscape; leaving it unlocks.
+        // ORVITUBE(lock, issue #98): fullscreen only, vertical or landscape; leaving it unlocks.
         boolean full = isLandscape() || mPortraitFull;
         if (mPlayerLock != null) {
             mPlayerLock.setVisibility(full ? View.VISIBLE : View.GONE);
@@ -4105,7 +4105,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(fullscreen): the vertical fullscreen lays the top out like YouTube's: the title under
+     * ORVITUBE(fullscreen): the vertical fullscreen lays the top out like YouTube's: the title under
      * the top row, the screen's width, and the channel under it. Elsewhere the title sits between
      * the top-left buttons and the options (landscape), or is gone (portrait: the page has it).
      */
@@ -4139,12 +4139,12 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mTimeBar == null) {
             return;
         }
-        // MEETUBE(fullscreen): the vertical fullscreen floats the bar like landscape does, just over
+        // ORVITUBE(fullscreen): the vertical fullscreen floats the bar like landscape does, just over
         // the gesture bar (applyControlsInsets).
         boolean inline = !isLandscape() && !mPortraitFull;
         int side = inline ? 0 : dp(12);
         int lift = inline ? 0 : dp(8);
-        // MEETUBE(fullscreen-actions): the actions pill takes the bar's place and the bar, with
+        // ORVITUBE(fullscreen-actions): the actions pill takes the bar's place and the bar, with
         // everything over it, rises above the pill. The chevron beside fullscreen flips it.
         boolean actions = !inline && mActionsShown && !mLockedChrome;
         if (mActionsRow != null && mActionsToggle != null) {
@@ -4156,7 +4156,7 @@ public class MobilePlaybackActivity extends MobileActivity
             mActionsToggle.setContentDescription(getString(actions
                     ? R.string.mobile_player_hide_actions : R.string.mobile_player_show_actions));
         }
-        // MEETUBE(issue #271): fullscreen, and the normal player unless Customize > Player buttons
+        // ORVITUBE(issue #271): fullscreen, and the normal player unless Customize > Player buttons
         // turns it off there (not songs, Shorts or a locked player).
         boolean pills = (!inline || WatchLook.isShown(this, "mobile_player_pills_inline"))
                 && !mLockedChrome && !orviTuneSong() && !isShortsMode();
@@ -4228,7 +4228,7 @@ public class MobilePlaybackActivity extends MobileActivity
         boolean casting = mCastOverlay != null && mCastOverlay.getVisibility() == View.VISIBLE;
         boolean line = PlayerTimeBar.isLineOn(this) && !isLandscape() && !mIsInPip && !mPipEnterPending && !casting
                 && (video == null || !video.isLive)
-                && !isShortsMode(); // MEETUBE(shorts): the overlay draws its own scrub line
+                && !isShortsMode(); // ORVITUBE(shorts): the overlay draws its own scrub line
         if (line != mTimeBar.isLineWhenHidden()) {
             mTimeBar.setLineWhenHidden(line);
             if (!mControlsVisible) {
@@ -4342,13 +4342,13 @@ public class MobilePlaybackActivity extends MobileActivity
      * keeps the 16:9 control box instead of a thin column; 0 when the video covers the width: a
      * wider film, or a fill/zoom resize mode. An unknown aspect (no video size yet) counts as 16:9.
      */
-    /** MEETUBE(issue #303): fullscreen controls at the screen corners instead of the video edges. */
+    /** ORVITUBE(issue #303): fullscreen controls at the screen corners instead of the video edges. */
     public static boolean cornerControls(Context context) {
-        return context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).getBoolean("controls_corners", false);
+        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("controls_corners", false);
     }
 
     public static void setCornerControls(Context context, boolean on) {
-        context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).edit().putBoolean("controls_corners", on).apply();
+        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("controls_corners", on).apply();
     }
 
     static int controlsStrip(int width, int height, float videoAspect, int resizeMode) {
@@ -4505,7 +4505,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     /**
      * The inline video box: the video's own shape across the window's width, like YouTube's
-     * (MEETUBE, issue #13: a square music video sat in a 16:9 box with bars at its sides). Never
+     * (ORVITUBE, issue #13: a square music video sat in a 16:9 box with bars at its sides). Never
      * shorter than 16:9, so a wider film keeps the 16:9 box, and never taller than two thirds of
      * the window, YouTube's cap for a vertical video, so the title and buttons stay in sight. In a
      * landscape-shaped window (a tablet that left fullscreen without rotating), where a full-width
@@ -4525,7 +4525,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 return Math.min(height, Math.round(windowHeight * 0.6f));
             }
             if (mShorts != null && mShorts.isCommentsOpen()) {
-                // MEETUBE(shorts): YouTube's split for a short's comments - the short in the top
+                // ORVITUBE(shorts): YouTube's split for a short's comments - the short in the top
                 // third, the comments under it. The two-thirds cap below left them a third (#27).
                 return windowHeight / 3;
             }
@@ -4537,14 +4537,14 @@ public class MobilePlaybackActivity extends MobileActivity
         return height;
     }
 
-    /** MEETUBE(issue #230): Up next's own column beside the page, wide landscape windows only. */
+    /** ORVITUBE(issue #230): Up next's own column beside the page, wide landscape windows only. */
     @Nullable private ViewGroup mWatchSide;
 
-    /** MEETUBE(issue #13): the playing video's shape for the inline box; 0 = not known, 16:9. */
+    /** ORVITUBE(issue #13): the playing video's shape for the inline box; 0 = not known, 16:9. */
     private float mInlineAspect;
 
     /**
-     * MEETUBE(issue #13): the inline box takes {@code aspect}, growing or shrinking in place while
+     * ORVITUBE(issue #13): the inline box takes {@code aspect}, growing or shrinking in place while
      * the page is on screen. Called with the tracks' shape as a video opens, before its first
      * frame, then with the decoded size. Elsewhere (fullscreen, PiP) the box picks it up when the
      * page lays out again.
@@ -4566,11 +4566,11 @@ public class MobilePlaybackActivity extends MobileActivity
         applyPortraitVideoHeight(mWatchRoot.getWidth());
     }
 
-    /** MEETUBE(issue #36): how much of a tall video's box the page has scrolled away, px. */
+    /** ORVITUBE(issue #36): how much of a tall video's box the page has scrolled away, px. */
     private int mTallBoxCollapse;
 
     /**
-     * MEETUBE(issue #36): YouTube's page under a tall video - scrolled up, the page first shrinks
+     * ORVITUBE(issue #36): YouTube's page under a tall video - scrolled up, the page first shrinks
      * the box down to 16:9, then moves; back at its top, pulled down, it grows the box again
      * before anything else. Returns the part of {@code dy} the box took.
      */
@@ -4605,7 +4605,7 @@ public class MobilePlaybackActivity extends MobileActivity
         return taken;
     }
 
-    /** MEETUBE(issue #13): the shape of the biggest video track, 0 without one. */
+    /** ORVITUBE(issue #13): the shape of the biggest video track, 0 without one. */
     private static float tracksAspect(androidx.media3.common.Tracks tracks) {
         androidx.media3.common.Format biggest = null;
         for (androidx.media3.common.Tracks.Group group : tracks.getGroups()) {
@@ -4633,7 +4633,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE: the window is sideways, page layout or not: a tablet turned sideways keeps the page
+     * ORVITUBE: the window is sideways, page layout or not: a tablet turned sideways keeps the page
      * (naturalLayout), yet its Shorts comments and live chat belong in a column on the right.
      */
     private boolean isSideways() {
@@ -4714,11 +4714,11 @@ public class MobilePlaybackActivity extends MobileActivity
     private void applyPipVideoOnlyLayout() {
         cancelAutoHide();
         hideControls();
-        // MEETUBE(lyrics): a sheet's window belongs to this activity, so it shrank into the pinned
+        // ORVITUBE(lyrics): a sheet's window belongs to this activity, so it shrank into the pinned
         // window too (the lyrics panel left open over the launcher, issue #30).
         dismissPlayerSheets();
         if (mShorts != null) {
-            mShorts.setInPip(true); // MEETUBE(shorts-pip): only the short, no side buttons
+            mShorts.setInPip(true); // ORVITUBE(shorts-pip): only the short, no side buttons
         }
         // NEWTUBE(hold-speed): a hold does not follow the video into PiP (no touch ends it there).
         cancelHoldSpeed();
@@ -4756,7 +4756,7 @@ public class MobilePlaybackActivity extends MobileActivity
             mCommentsPanel.setSuspended(true);
         }
         closeSidePanelsImmediately();
-        applyWatchSide(0); // MEETUBE(issue #230): no Up next column in the pinned window
+        applyWatchSide(0); // ORVITUBE(issue #230): no Up next column in the pinned window
         if (mVideoArea != null) {
             mVideoArea.setVisibility(View.VISIBLE);
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) mVideoArea.getLayoutParams();
@@ -4829,26 +4829,26 @@ public class MobilePlaybackActivity extends MobileActivity
                 && !mIsEnded
                 && mExoPlayerController != null
                 && mExoPlayerController.getPlayWhenReady()
-                && !mAudioOnly // MEETUBE(audio-only): Home keeps the sound going, no PiP window
-                && autoPip(); // MEETUBE(issue #103)
+                && !mAudioOnly // ORVITUBE(audio-only): Home keeps the sound going, no PiP window
+                && autoPip(); // ORVITUBE(issue #103)
     }
 
     private boolean isShortUp() {
         return mShorts != null && mShorts.isActive();
     }
 
-    /** MEETUBE(issue #499): Settings > Player has PiP for videos and for Shorts, each its own. */
+    /** ORVITUBE(issue #499): Settings > Player has PiP for videos and for Shorts, each its own. */
     private boolean autoPip() {
         return isShortUp() ? com.newtube.mobile.ui.settings.PlayerPages.shortsPip(this) : MiniPip.isAutoEnabled(this);
     }
 
-    /** MEETUBE(issue #438): a short is up and Settings > Player turned Shorts' PiP off. */
+    /** ORVITUBE(issue #438): a short is up and Settings > Player turned Shorts' PiP off. */
     private boolean noShortsPip() {
         return isShortUp() && !com.newtube.mobile.ui.settings.PlayerPages.shortsPip(this);
     }
 
     /**
-     * MEETUBE(audio-only): the headphones button. On: the video track is dropped (no video
+     * ORVITUBE(audio-only): the headphones button. On: the video track is dropped (no video
      * downloaded or decoded, as in background audio), the thumbnail takes the video's place, and
      * Home keeps the sound playing with the media notification instead of opening a PiP window.
      * Lasts for this player session, so the next video plays as audio too.
@@ -4875,7 +4875,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     // ---------------------------------------------------------------------------------
     // ORVITUNE: a song started from OrviTune plays here in the music look. Nothing below runs for a
-    // MeeTube video: updateOrviTune only hides a skin that exists and undoes OrviTune's own sound-only.
+    // OrviTube video: updateOrviTune only hides a skin that exists and undoes OrviTune's own sound-only.
 
     /** OrviTune's Streaming quality changed: the song playing takes it at once. */
     void applyOrviTuneQuality() {
@@ -4894,12 +4894,12 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         if (!music) {
             if (mOrviTune != null) {
-                mOrviTune.dropVideo(); // a MeeTube video gets its picture back
+                mOrviTune.dropVideo(); // a OrviTube video gets its picture back
                 mOrviTune.hide();
                 ViewCompat.requestApplyInsets(findViewById(android.R.id.content));
             }
             if (mRelatedStale && item != null) {
-                renderRelatedList(); // MEETUBE: held while the song played
+                renderRelatedList(); // ORVITUBE: held while the song played
             }
             if (item != null && mOrviTuneAudioOnly && mAudioOnly) {
                 setAudioOnly(false, false); // OrviTune turned it on; the video gets its picture back
@@ -5112,7 +5112,7 @@ public class MobilePlaybackActivity extends MobileActivity
             width = mPlayer.getVideoFormat().width;
             height = mPlayer.getVideoFormat().height;
         } else if (mVideoAspect > 0) {
-            // MEETUBE(shorts pip): between videos (PiP next) the format is gone for a moment; the
+            // ORVITUBE(shorts pip): between videos (PiP next) the format is gone for a moment; the
             // 16:9 default then turned the portrait window landscape. Keep the last known shape.
             width = Math.round(mVideoAspect * 1000);
             height = 1000;
@@ -5160,7 +5160,7 @@ public class MobilePlaybackActivity extends MobileActivity
         return new RemoteAction(Icon.createWithResource(this, iconRes), label, label, intent);
     }
 
-    /** MEETUBE(audio-only): headphones in the PiP window - the window closes, the sound plays on. */
+    /** ORVITUBE(audio-only): headphones in the PiP window - the window closes, the sound plays on. */
     @RequiresApi(Build.VERSION_CODES.O)
     private RemoteAction buildAudioOnlyAction() {
         PendingIntent intent = PendingIntent.getBroadcast(this, PIP_REQUEST_AUDIO,
@@ -5186,7 +5186,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (isFinishing() || isDestroyed()) {
             return;
         }
-        // MEETUBE(pip-smooth): in PiP every push makes SystemUI reload the action icons on the thread
+        // ORVITUBE(pip-smooth): in PiP every push makes SystemUI reload the action icons on the thread
         // that moves the PiP window (137 ms stalls logged on wmshell.main), and buffering flips
         // pushed twice each. Only a new play/pause icon or shape is worth a push there.
         if (mIsInPip) {
@@ -5270,7 +5270,7 @@ public class MobilePlaybackActivity extends MobileActivity
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
 
         mIsInPip = isInPictureInPictureMode;
-        // MEETUBE(shorts-pip): drop the nav band and top pin, or the short sat in the window's top part over its blur.
+        // ORVITUBE(shorts-pip): drop the nav band and top pin, or the short sat in the window's top part over its blur.
         ViewCompat.requestApplyInsets(findViewById(R.id.mobile_shorts_overlay));
         if (isInPictureInPictureMode && mMoreVideos != null) {
             mMoreVideos.hide(); // the PiP window shows only the video
@@ -5333,7 +5333,7 @@ public class MobilePlaybackActivity extends MobileActivity
             // dismiss ends with onStop. On the older PiP shell the dismissal onStop ran BEFORE this
             // callback, so if we're already stopped this exit can only be a dismissal - finish now.
             if (mPipToAudio) {
-                // MEETUBE(audio-only): the PiP headphones, not a dismiss. Already stopped: onStop ran
+                // ORVITUBE(audio-only): the PiP headphones, not a dismiss. Already stopped: onStop ran
                 // while still pinned and skipped the background-audio switch, so make it here.
                 if (mIsStopped) {
                     setBackgroundAudioMode(true);
@@ -5549,7 +5549,7 @@ public class MobilePlaybackActivity extends MobileActivity
         int code = event.getKeyCode();
         if (code != KeyEvent.KEYCODE_VOLUME_UP && code != KeyEvent.KEYCODE_VOLUME_DOWN && code != KeyEvent.KEYCODE_VOLUME_MUTE
                 && liftPauseDim(event.getAction() == KeyEvent.ACTION_UP)) {
-            return true; // MEETUBE(issue #641)
+            return true; // ORVITUBE(issue #641)
         }
         if (com.newtube.mobile.ui.common.FocusRing.isTv(this) && onRemoteKey(event)) {
             return true;
@@ -5558,7 +5558,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(tv): the remote on the player (issue #21). Hidden controls: OK plays or pauses and shows
+     * ORVITUBE(tv): the remote on the player (issue #21). Hidden controls: OK plays or pauses and shows
      * them, Left and Right seek on the bar, Up and Down bring them up. Shown, the keys move between
      * them as focus does anywhere, and each one keeps them up. A short: Up and Down change it, OK
      * plays or pauses, unless one of its buttons has the focus.
@@ -6090,7 +6090,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     private void showControlsInternal(boolean animate) {
         if (isShortsMode()) {
-            return; // MEETUBE(shorts): the overlay is the chrome
+            return; // ORVITUBE(shorts): the overlay is the chrome
         }
         hideChapterPill(); // the chapter button above the bar names it now
         if (mIsInPip || mPipEnterPending) {
@@ -6101,7 +6101,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
         mControlsVisible = true;
-        // MEETUBE(shorts): a short above its comments keeps only play / pause, the time and the bar;
+        // ORVITUBE(shorts): a short above its comments keeps only play / pause, the time and the bar;
         // minimize, audio, cast, captions, settings, previous / next and fullscreen are a video's.
         int videoOnly = mShorts != null && mShorts.isCommentsOpen() ? View.INVISIBLE : View.VISIBLE;
         for (View control : new View[] {mBackButton, mAudioButton, mSpeedButton, mOptionsRow, mPrevButton, mNextButton, mFullscreenButton}) {
@@ -6241,7 +6241,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #121): a play from outside the screen (a headset or Bluetooth button, the lock
+     * ORVITUBE(issue #121): a play from outside the screen (a headset or Bluetooth button, the lock
      * screen, the notification) brings the controls up, as a pause from outside does (issue #101),
      * so the resumed state is visible. They hide on the usual timer once it plays (onAutoHideTick).
      */
@@ -6375,7 +6375,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         if (windowOrientation == Configuration.ORIENTATION_PORTRAIT && !isShortsMode()
                 && isVerticalVideo()) {
-            // MEETUBE(issue NewTube#69): a vertical video's fullscreen is upright, filling the
+            // ORVITUBE(issue NewTube#69): a vertical video's fullscreen is upright, filling the
             // screen (the pull-down's vertical fullscreen); rotating it only pillarboxed it.
             setPortraitFull(!mPortraitFull);
             armAutoHide();
@@ -6475,7 +6475,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #254): the layout a window shows without a fullscreen override. A phone turned
+     * ORVITUBE(issue #254): the layout a window shows without a fullscreen override. A phone turned
      * sideways goes fullscreen; a tablet turned sideways keeps the page, with Up next in its own
      * column beside the video (applyWatchSide), as YouTube's tablet app does. Fullscreen there is
      * the button's override.
@@ -6520,14 +6520,14 @@ public class MobilePlaybackActivity extends MobileActivity
             return true;
         }
         if (com.newtube.mobile.ui.common.FocusRing.isTv(this)) {
-            return true; // MEETUBE(tv): a TV never turns - a portrait request only letterboxed the app
+            return true; // ORVITUBE(tv): a TV never turns - a portrait request only letterboxed the app
         }
         return getApplicationContext().getResources().getConfiguration()
                 .smallestScreenWidthDp >= 600;
     }
 
     /**
-     * MEETUBE(issue #357): a floating (freeform) window, like HyperOS's Floating Window. It is
+     * ORVITUBE(issue #357): a floating (freeform) window, like HyperOS's Floating Window. It is
      * multi-window, but unlike split screen it turns sideways when the app asks for landscape
      * (HyperOS: isLandcapeFreeform), so fullscreen is a real landscape window there, not the
      * video letterboxed in a tall one. The windowing mode is hidden API: read it from the
@@ -6693,12 +6693,12 @@ public class MobilePlaybackActivity extends MobileActivity
             addMenuRow(content, sheet, R.drawable.ic_player_transcript, R.string.mobile_transcript,
                     null, true, this::showTranscriptSheet);
         }
-        // MEETUBE(ask): Ask about this video, here for Shorts too (their ⋮ opens this sheet).
+        // ORVITUBE(ask): Ask about this video, here for Shorts too (their ⋮ opens this sheet).
         addMenuRow(content, sheet, R.drawable.ic_watch_ask, R.string.mobile_ask_title, null, true, this::showAskSheet);
         // Speed: the native preset sheet; the exhaustive TV dialog nests behind its "More speeds".
         addMenuRow(content, sheet, R.drawable.ic_player_speed, R.string.mobile_player_speed,
                 currentSpeedLabel(), true, this::showSpeedSheet);
-        // MEETUBE(issue #236): Settings > Player's equalizer, here so a preset fits the video playing.
+        // ORVITUBE(issue #236): Settings > Player's equalizer, here so a preset fits the video playing.
         addMenuRow(content, sheet, R.drawable.ic_player_equalizer, R.string.mobile_settings_equalizer,
                 com.newtube.mobile.ui.settings.EqualizerSheet.summary(this).toString(), true,
                 () -> showPlayerSheet(com.newtube.mobile.ui.settings.EqualizerSheet.create(this)));
@@ -6713,7 +6713,7 @@ public class MobilePlaybackActivity extends MobileActivity
             addMenuRow(content, sheet, R.drawable.ic_player_pip, R.string.mobile_player_pip,
                     null, false, this::enterPipFromMenu);
         }
-        // MEETUBE(ambient): the video's colours around it - on unless turned off here or in Settings.
+        // ORVITUBE(ambient): the video's colours around it - on unless turned off here or in Settings.
         // Long press: how fast the glow follows the picture (issue #367).
         View ambient = addGearSwitchRow(content, sheet, R.drawable.ic_player_brightness_high, R.string.mobile_settings_ambient,
                 AmbientGlow.isOn(this, isShortsMode()), this::toggleAmbient);
@@ -6727,14 +6727,14 @@ public class MobilePlaybackActivity extends MobileActivity
                 return true;
             });
         }
-        // MEETUBE(issue #108): this Short, out of the Shorts player into the regular one.
+        // ORVITUBE(issue #108): this Short, out of the Shorts player into the regular one.
         if (mShorts != null && mShorts.isActive()) {
             addMenuRow(content, sheet, R.drawable.ic_player_fullscreen, R.string.mobile_menu_watch_regular,
                     null, false, this::openShortAsVideo);
-            // MEETUBE(issue #134): Settings > Playback > When a short ends, here too.
+            // ORVITUBE(issue #134): Settings > Playback > When a short ends, here too.
             addGearSwitchRow(content, sheet, R.drawable.ic_player_autoplay, R.string.mobile_shorts_autoscroll,
                     !PlayerTweaksData.instance(this).isLoopShortsEnabled(), this::toggleShortsAutoscroll);
-            // MEETUBE(issue #496): the feeds' Not interested / Don't recommend channel, for the playing Short.
+            // ORVITUBE(issue #496): the feeds' Not interested / Don't recommend channel, for the playing Short.
             addShortFeedbackRow(content, sheet, false, R.drawable.ic_menu_block, R.string.not_interested);
             addShortFeedbackRow(content, sheet, true, R.drawable.ic_menu_remove, R.string.not_recommend_channel);
         }
@@ -6746,11 +6746,11 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(ambient): start or drop the glow (and the vertical fullscreen's fill) as the Ambient
+     * ORVITUBE(ambient): start or drop the glow (and the vertical fullscreen's fill) as the Ambient
      * mode switch says - Settings, or the gear sheet's own row.
      */
     private void applyAmbientSetting() {
-        boolean ambient = AmbientGlow.isOn(this, isShortsMode()); // MEETUBE(issue #446): Shorts have their own
+        boolean ambient = AmbientGlow.isOn(this, isShortsMode()); // ORVITUBE(issue #446): Shorts have their own
         if (ambient && mAmbient == null && mVideoTexture != null && mWatchContent != null) {
             mAmbient = new AmbientGlow(mWatchContent, mVideoTexture, ambientPageColor());
             mAmbient.setBar(findViewById(android.R.id.content)); // the status bar glows too
@@ -6775,14 +6775,14 @@ public class MobilePlaybackActivity extends MobileActivity
         return androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background);
     }
 
-    /** MEETUBE(issue #230): the tablet page with Up next in its own column. */
+    /** ORVITUBE(issue #230): the tablet page with Up next in its own column. */
     private boolean isWatchSideShown() {
         return mWatchSide != null && mWatchSide.getVisibility() == View.VISIBLE;
     }
 
     /**
      * The video box whose black bands take the ambient fill: sideways, tall (shorts, vertical
-     * fullscreen) and the tablet page beside Up next (issue #6, meetube-tv); upright on a phone the
+     * fullscreen) and the tablet page beside Up next (issue #6, orvitube-tv); upright on a phone the
      * glow is under the video instead.
      */
     @Nullable
@@ -6790,7 +6790,7 @@ public class MobilePlaybackActivity extends MobileActivity
         return isTallMode() || isLandscape() || isWatchSideShown() ? mVideoArea : null;
     }
 
-    /** MEETUBE(autoplay): on unless "When a video ends" is Pause or Close the player. */
+    /** ORVITUBE(autoplay): on unless "When a video ends" is Pause or Close the player. */
     private boolean isAutoplayOn() {
         int mode = PlayerData.instance(this).getPlaybackMode();
         return mode != PlayerConstants.PLAYBACK_MODE_PAUSE && mode != PlayerConstants.PLAYBACK_MODE_CLOSE;
@@ -6802,7 +6802,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #108): reopen the Short as a copy outside the Shorts tab (copy() drops
+     * ORVITUBE(issue #108): reopen the Short as a copy outside the Shorts tab (copy() drops
      * markShorts() too), so the player loads it again in the regular layout with Up next.
      */
     private void openShortAsVideo() {
@@ -6815,7 +6815,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mPresenter.openVideo(regular);
     }
 
-    /** MEETUBE(issue #496): once YouTube took the feedback, the next Short slides up, as a removed feed card leaves. */
+    /** ORVITUBE(issue #496): once YouTube took the feedback, the next Short slides up, as a removed feed card leaves. */
     private void addShortFeedbackRow(LinearLayout content, BottomSheetDialog sheet, boolean channel, int icon, int label) {
         com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.VideoMenuPresenter menu =
                 com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.VideoMenuPresenter.instance(this);
@@ -6836,7 +6836,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE: Volume boost from a player menu. The playing sound follows at once: the player's volume
+     * ORVITUBE: Volume boost from a player menu. The playing sound follows at once: the player's volume
      * goes to what it would start at now (a song's own, like bit-perfect's, wins as it does there).
      */
     private void toggleVolumeBoost() {
@@ -6977,7 +6977,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 : getString(R.string.mobile_quality_auto_short);
     }
 
-    /** MEETUBE(issue #271): the fullscreen pills' text, "1x" / "1.5x" and the playing rung ("Auto" before one plays). */
+    /** ORVITUBE(issue #271): the fullscreen pills' text, "1x" / "1.5x" and the playing rung ("Auto" before one plays). */
     private void updateFullscreenPills() {
         if (WatchLook.iconPills(this)) {
             return; // round icons: nothing to write
@@ -7036,7 +7036,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(voice-over): the translate button, with the bottom row's buttons on a recorded video. Off it
+     * ORVITUBE(voice-over): the translate button, with the bottom row's buttons on a recorded video. Off it
      * is the icon alone; on, the icon and the language it speaks ("RU"), with "…" while Yandex works.
      */
     private void updateVoicePill() {
@@ -7117,13 +7117,13 @@ public class MobilePlaybackActivity extends MobileActivity
         mShownSheets.add(new java.lang.ref.WeakReference<>(dialog));
         mSheetsOrientation = layoutOrientation();
         Window window = dialog.getWindow();
-        // MEETUBE(fullscreen): landscape and vertical fullscreen both hide the bars.
+        // ORVITUBE(fullscreen): landscape and vertical fullscreen both hide the bars.
         androidx.core.view.WindowInsetsCompat pageInsets =
                 androidx.core.view.ViewCompat.getRootWindowInsets(getWindow().getDecorView());
         boolean landscape = mSheetsOrientation == Configuration.ORIENTATION_LANDSCAPE;
         boolean immersive = landscape || (pageInsets != null
                 && !pageInsets.isVisible(androidx.core.view.WindowInsetsCompat.Type.statusBars()));
-        // MEETUBE(tv): not on a TV - no bars to keep away, and the window sometimes never got the
+        // ORVITUBE(tv): not on a TV - no bars to keep away, and the window sometimes never got the
         // focus back, so the remote's keys went on to the player under the sheet.
         boolean focusLater = immersive && !com.newtube.mobile.ui.common.FocusRing.isTv(this);
         if (focusLater && window != null) {
@@ -7234,7 +7234,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(glass): off while a sheet or a picker covers the controls - dimmed under it, their
+     * ORVITUBE(glass): off while a sheet or a picker covers the controls - dimmed under it, their
      * frost cost the video its smoothness and showed nothing (#28). Back on as the last one goes.
      */
     private void setControlsGlassLive(boolean live) {
@@ -7245,7 +7245,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(issue #597): a row of the gear sheet's first level, unless Settings > Player menu hides it (then null). */
+    /** ORVITUBE(issue #597): a row of the gear sheet's first level, unless Settings > Player menu hides it (then null). */
     @Nullable
     private View addGearRow(LinearLayout container, BottomSheetDialog sheet, int iconRes,
                             int labelRes, String trailing, boolean chevron, Runnable action) {
@@ -7531,7 +7531,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mTimeBar.setDuration(Math.max(duration, 0));
         mTimeBar.setPosition(position);
         if (shorts) {
-            mShorts.setProgress(position, Math.max(duration, 0)); // MEETUBE(shorts): its own scrub line
+            mShorts.setProgress(position, Math.max(duration, 0)); // ORVITUBE(shorts): its own scrub line
         }
         Utils.postDelayed(mLineUpdateRunnable, shorts && isPlaying() ? 100
                 : isPlaying() ? barUpdateDelayMs(100, 1_000) : 1_000);
@@ -7600,7 +7600,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (isLive) {
             com.newtube.mobile.ui.common.LiveRingView.markLive(getVideo().channelId);
         }
-        if (mWatchAvatar != null) { // MEETUBE(issue #73): the channel's glowing live ring
+        if (mWatchAvatar != null) { // ORVITUBE(issue #73): the channel's glowing live ring
             com.newtube.mobile.ui.common.LiveRingView.bind(findViewById(R.id.mobile_watch_avatar_live), mWatchAvatar, isLive, 0);
         }
         updateSeekBarLine();
@@ -7656,7 +7656,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
         @Override
         public void onTracksChanged(androidx.media3.common.Tracks tracks) {
-            // MEETUBE(issue #13): the new video's shape before its first frame, so the box is
+            // ORVITUBE(issue #13): the new video's shape before its first frame, so the box is
             // ready when the picture arrives instead of jumping under it.
             setInlineAspect(tracksAspect(tracks));
             mHdrTrack = isSurfaceViewTrack(tracks);
@@ -7672,7 +7672,7 @@ public class MobilePlaybackActivity extends MobileActivity
             if (mPlayer != null) {
                 handleUiStateChange(playWhenReady, mPlayer.getPlaybackState());
             }
-            // MEETUBE(issue #101): a pause from outside the screen (earphones pulled, a headset or
+            // ORVITUBE(issue #101): a pause from outside the screen (earphones pulled, a headset or
             // Bluetooth button, another app's sound) brings the controls up, so the paused state is
             // visible. They stay while paused, as after a tap (onAutoHideTick).
             if (!playWhenReady && reason != Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM
@@ -7793,7 +7793,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 finishHdrSwap();
             }
             if (mHdrOutput) {
-                // MEETUBE(issue #35): the frame went to the HDR SurfaceView, which the still-lift
+                // ORVITUBE(issue #35): the frame went to the HDR SurfaceView, which the still-lift
                 // can't watch: count it as the texture's, and lift a hand-off still here.
                 mLastTextureFrameRealtimeMs = android.os.SystemClock.elapsedRealtime();
                 if (mStillAwaitFrame && !mStillAwaitReady) {
@@ -7849,7 +7849,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     // ---------------------------------------------------------------------------------
-    // MEETUBE(issue #35): HDR output. Android shows HDR only from a SurfaceView; the session
+    // ORVITUBE(issue #35): HDR output. Android shows HDR only from a SurfaceView; the session
     // TextureView above tone-maps it to SDR (measured on a vivo V2404: SurfaceFlinger composites
     // the SurfaceView layer as BT2020_ITU_PQ, the window as sRGB/P3 even in COLOR_MODE_HDR). So
     // while an HDR track plays in the resting watch page or fullscreen, the codec draws into a
@@ -7893,7 +7893,7 @@ public class MobilePlaybackActivity extends MobileActivity
             }
             mHdrSurface.setVisibility(View.VISIBLE);
             setVideoGlassSampling(false);
-            // MEETUBE(issue #396): the frost can't read a SurfaceView, so say why the buttons went clear,
+            // ORVITUBE(issue #396): the frost can't read a SurfaceView, so say why the buttons went clear,
             // and that it's HDR when it is (issue #568). Each message once a run.
             int why = mHdrVideo ? R.string.mobile_frost_off_hdr_toast : R.string.mobile_frost_off_toast;
             if (com.newtube.mobile.ui.common.Glass.isPlayerFrost(this) && sFrostOffShown.add(why)) {
@@ -7931,7 +7931,7 @@ public class MobilePlaybackActivity extends MobileActivity
             setVideoGlassSampling(true);
         }
         if (mAmbient != null) {
-            mAmbient.setSurface(mHdrOutput ? mHdrSurface : null); // MEETUBE(ambient): glow from where the frames are
+            mAmbient.setSurface(mHdrOutput ? mHdrSurface : null); // ORVITUBE(ambient): glow from where the frames are
         }
     }
 
@@ -7968,7 +7968,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * HDR (only in the manifest with the HDR setting on) or high frame rate. MEETUBE(issue #259):
+     * HDR (only in the manifest with the HDR setting on) or high frame rate. ORVITUBE(issue #259):
      * 60 fps on the texture stuttered on a realme P3 Pro although its decoder rendered a clean
      * 60/s: texture frames wait on the UI thread's composition, and only a SurfaceView gets
      * media3's Surface#setFrameRate hint, which locks a 120 Hz panel to an even cadence.
@@ -7976,17 +7976,17 @@ public class MobilePlaybackActivity extends MobileActivity
     private static final String KEY_HIGH_FPS_TEXTURE_SLOW = "high_fps_texture_slow_2"; // _2: #568, the first was set by one hiccup
 
     /**
-     * MEETUBE(issue #396): with Frosted buttons, high frame rate stays on the texture the frost can
+     * ORVITUBE(issue #396): with Frosted buttons, high frame rate stays on the texture the frost can
      * read, unless this phone already dropped frames there (#259's stutter; see mDropWatch). A vivo
      * V2404 (7 Gen 3) played 1440p60 there with 2 dropped frames in 20 s, frosted.
      */
     private boolean frostsHighFps() {
         return com.newtube.mobile.ui.common.Glass.isPlayerFrost(this)
-                && !getSharedPreferences("meetube_player", MODE_PRIVATE).getBoolean(KEY_HIGH_FPS_TEXTURE_SLOW, false);
+                && !getSharedPreferences("orvitube_player", MODE_PRIVATE).getBoolean(KEY_HIGH_FPS_TEXTURE_SLOW, false);
     }
 
     /**
-     * MEETUBE(issue #568): one bad report is no proof of a slow phone: media3 also reports when a
+     * ORVITUBE(issue #568): one bad report is no proof of a slow phone: media3 also reports when a
      * video pauses, and one late moment skips to the next keyframe, 50 frames or more at once. One
      * such report used to take the frost off 60 fps videos for good. Faster than 1x drops frames anywhere.
      * ponytail: three bad reports in one video; lower it if slow phones stutter too long before the move.
@@ -8011,7 +8011,7 @@ public class MobilePlaybackActivity extends MobileActivity
                     || ++mSlowReports < SLOW_REPORTS) {
                 return;
             }
-            getSharedPreferences("meetube_player", MODE_PRIVATE).edit().putBoolean(KEY_HIGH_FPS_TEXTURE_SLOW, true).apply();
+            getSharedPreferences("orvitube_player", MODE_PRIVATE).edit().putBoolean(KEY_HIGH_FPS_TEXTURE_SLOW, true).apply();
             NetPath.log("high-fps texture slow dropped=" + droppedFrames + " in " + elapsedMs + "ms -> surfaceview");
             mHighFpsOnTexture = false;
             mHdrTrack = true;
@@ -8067,11 +8067,11 @@ public class MobilePlaybackActivity extends MobileActivity
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
-    /** MEETUBE(shorts): the paged-away short's last frame, over the video while the next one opens. */
+    /** ORVITUBE(shorts): the paged-away short's last frame, over the video while the next one opens. */
     private ImageView mShortFreeze;
 
     /**
-     * MEETUBE(shorts): a swipe opens the next short as the finger lifts, while the old one is still
+     * ORVITUBE(shorts): a swipe opens the next short as the finger lifts, while the old one is still
      * sliding away. The old one keeps its last frame (half size is plenty for 200 ms of motion) over
      * whatever the new open draws - its still, its first frames - until the slide ends.
      */
@@ -8080,7 +8080,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private long mShortFreezeReadyAt;
 
     /**
-     * MEETUBE(shorts jank): the frozen frame was a getBitmap() at the open, mid-slide, which held the
+     * ORVITUBE(shorts jank): the frozen frame was a getBitmap() at the open, mid-slide, which held the
      * main thread 8-12 ms (a dropped frame in every swipe). Now a PixelCopy starts at the lift and is
      * in well before the open (40% of the slide). ponytail: that frame is ~100 ms older than the one
      * the open would have read; nothing moves enough in 100 ms of a sliding short to show it.
@@ -8193,7 +8193,7 @@ public class MobilePlaybackActivity extends MobileActivity
     };
 
     private void liftLoadingStill(String lift) {
-        // MEETUBE(shorts peek): the peek's real frame stood over this short - it goes in this
+        // ORVITUBE(shorts peek): the peek's real frame stood over this short - it goes in this
         // frame, and so does the thumbnail under it (a fade showed the thumbnail between the
         // peek's frame and the video: a twitch on every swipe).
         if (mNewVideoStill && mShorts != null && mShorts.onPictureVisible(mStillVideoId)
@@ -8377,7 +8377,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (match) {
             return new android.graphics.drawable.BitmapDrawable(getResources(), tapped);
         }
-        // MEETUBE(shorts swipe): not in Shorts. The still there is the paged-AWAY short's picture,
+        // ORVITUBE(shorts swipe): not in Shorts. The still there is the paged-AWAY short's picture,
         // the wrong one to seed, and copying it on the CPU was half of the open's main-thread time,
         // mid-slide (a fast swipe through Shorts dropped frames on every page).
         if (!isShortsMode() && mVideoStill.getVisibility() == View.VISIBLE && mVideoStill.getDrawable() != null
@@ -8428,7 +8428,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // while a related row now draws a narrow one - so asking for one fixed size would put a
         // fresh ~114 KB download in the critical path for half of all opens. Ask for the wide one
         // FROM CACHE ONLY and let the narrow one (also cached, by the related row) serve the miss.
-        // MEETUBE(shorts): a short fills the screen - its portrait still, from the network if need be
+        // ORVITUBE(shorts): a short fills the screen - its portrait still, from the network if need be
         // (the Shorts overlay has usually preloaded it into memory for its swipe peek already).
         mVideoStill.setScaleType(!item.belongsToShorts() ? ImageView.ScaleType.FIT_XY
                 : ShortsOverlay.fillsScreen(this) ? ImageView.ScaleType.CENTER_CROP : ImageView.ScaleType.FIT_CENTER);
@@ -8457,7 +8457,7 @@ public class MobilePlaybackActivity extends MobileActivity
                             .override(mStillW, mStillH)
                             .centerCrop()
                             .placeholder(seed)
-                            // MEETUBE(up next): what a full-width card drew instead
+                            // ORVITUBE(up next): what a full-width card drew instead
                             .error(Glide.with(getApplicationContext())
                                     .load(com.newtube.mobile.ui.browse.VideoCardAdapter.VideoViewHolder.sharp(this, thumb))
                                     .onlyRetrieveFromCache(true)
@@ -8646,11 +8646,11 @@ public class MobilePlaybackActivity extends MobileActivity
     private static final int SWIPE_BRIGHTNESS = 4;
     private static final int SWIPE_VOLUME = 5;
     private static final int SWIPE_SEEK = 6;
-    /** MEETUBE(shorts): a vertical drag that pages to the next / previous short. */
+    /** ORVITUBE(shorts): a vertical drag that pages to the next / previous short. */
     private static final int SWIPE_SHORTS = 7;
-    /** MEETUBE(more videos, issue #24): the landscape panel of Up next cards, under the finger. */
+    /** ORVITUBE(more videos, issue #24): the landscape panel of Up next cards, under the finger. */
     private static final int SWIPE_MORE_VIDEOS = 8;
-    /** MEETUBE(fullscreen): up out of the vertical fullscreen, the box shrinking under the finger. */
+    /** ORVITUBE(fullscreen): up out of the vertical fullscreen, the box shrinking under the finger. */
     private static final int SWIPE_PORTRAIT_EXIT = 9;
 
     @Nullable
@@ -8695,7 +8695,7 @@ public class MobilePlaybackActivity extends MobileActivity
         return watch;
     }
 
-    /** MEETUBE(shorts): the top bar's mute, kept from short to short until it is tapped again or Shorts end. */
+    /** ORVITUBE(shorts): the top bar's mute, kept from short to short until it is tapped again or Shorts end. */
     private boolean mShortsMuted;
     private float mShortsVolumeBeforeMute = 1f;
 
@@ -8714,15 +8714,15 @@ public class MobilePlaybackActivity extends MobileActivity
         return mShortsMuted;
     }
 
-    /** MEETUBE(shorts): how far a short's open comments are off the screen (0 open, 1 gone); -1 none. */
+    /** ORVITUBE(shorts): how far a short's open comments are off the screen (0 open, 1 gone); -1 none. */
     private float mShortsCommentsGone = -1f;
     private final int[] mShortsBoxAt = new int[2];
-    /** MEETUBE(shorts): the short's picture height full screen, as its comments opened. */
+    /** ORVITUBE(shorts): the short's picture height full screen, as its comments opened. */
     private int mShortsFullPicture;
     private float mShortsFullCenter;
 
     /**
-     * MEETUBE(shorts): the short above its comments grows and shrinks with the sheet a frame at a
+     * ORVITUBE(shorts): the short above its comments grows and shrinks with the sheet a frame at a
      * time, like YouTube's (#27). Scaled from its top centre and lifted, the box reaches down to
      * the sheet's top edge; with the sheet gone it covers the whole window, where the full-screen
      * layout then puts it, so the switch at the end does not show. Re-applied after each layout
@@ -8779,7 +8779,7 @@ public class MobilePlaybackActivity extends MobileActivity
     };
 
     /**
-     * MEETUBE(shorts): the short's picture (its fitted frame) clipped to round corners (0 = square)
+     * ORVITUBE(shorts): the short's picture (its fitted frame) clipped to round corners (0 = square)
      * and shrunk to {@code inset} of its box about its centre.
      */
     private void shapeShortsCard(float radius, float inset) {
@@ -8803,7 +8803,7 @@ public class MobilePlaybackActivity extends MobileActivity
         frame.invalidateOutline();
     }
 
-    /** MEETUBE(shorts): a short's comments are gone - the short takes the full screen again. */
+    /** ORVITUBE(shorts): a short's comments are gone - the short takes the full screen again. */
     private void onShortsCommentsClosed() {
         boolean followed = mShortsCommentsGone >= 0.99f;
         mShortsCommentsGone = -1f;
@@ -8851,7 +8851,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(shorts): leave the comments - the box takes the full screen at once and is scaled
+     * ORVITUBE(shorts): leave the comments - the box takes the full screen at once and is scaled
      * down to where the short was, then grows into place (top-centre pivot), so the short swells
      * back instead of jumping.
      */
@@ -8878,7 +8878,7 @@ public class MobilePlaybackActivity extends MobileActivity
         });
     }
 
-    /** MEETUBE(shorts): a tap waits out a possible second tap - one pauses, two like. */
+    /** ORVITUBE(shorts): a tap waits out a possible second tap - one pauses, two like. */
     private final Runnable mShortsSingleTap = () -> {
         togglePlayPause();
         if (mShorts != null && mPlayer != null) {
@@ -8889,7 +8889,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private void likeShort() {
         boolean liked = getButtonState(R.id.action_thumbs_up) == BUTTON_ON;
         if (mWatchLike != null) {
-            mWatchLike.performClick(); // MEETUBE(issue #265): a double tap on a liked short unlikes it
+            mWatchLike.performClick(); // ORVITUBE(issue #265): a double tap on a liked short unlikes it
         }
         if (!liked) {
             mShorts.popHeart();
@@ -8898,7 +8898,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     /** Shorts filling the portrait screen (not while its comments are open, nor in landscape). */
     /**
-     * MEETUBE(fullscreen): YouTube's vertical fullscreen - the video fills the upright screen and
+     * ORVITUBE(fullscreen): YouTube's vertical fullscreen - the video fills the upright screen and
      * the page steps aside, with the system bars hidden. Entered by pulling the page down from its
      * top (the title); left by Back, a swipe up or down on the video, or turning the phone sideways.
      */
@@ -8932,7 +8932,7 @@ public class MobilePlaybackActivity extends MobileActivity
             android.transition.TransitionManager.beginDelayedTransition((ViewGroup) mWatchRoot,
                     new android.transition.ChangeBounds().setDuration(PORTRAIT_FULL_MS).setInterpolator(Motion.EMPHASIZED));
         }
-        // MEETUBE(fullscreen): the bars' room goes or comes back in this same layout, so the box moves
+        // ORVITUBE(fullscreen): the bars' room goes or comes back in this same layout, so the box moves
         // once - it used to jump by the status bar when the bars' insets landed mid-move.
         refreshContentInsets();
         applyWatchLayoutForOrientation(Configuration.ORIENTATION_PORTRAIT);
@@ -8995,10 +8995,10 @@ public class MobilePlaybackActivity extends MobileActivity
     public boolean dispatchTouchEvent(android.view.MotionEvent event) {
         int action = event.getActionMasked();
         if (liftPauseDim(action == android.view.MotionEvent.ACTION_UP || action == android.view.MotionEvent.ACTION_CANCEL)) {
-            return true; // MEETUBE(issue #641): the whole touch only lifts the dim
+            return true; // ORVITUBE(issue #641): the whole touch only lifts the dim
         }
         if (mPlayerLocked) {
-            // MEETUBE(lock, issue #98): a locked player answers only its unlock button - no swipe,
+            // ORVITUBE(lock, issue #98): a locked player answers only its unlock button - no swipe,
             // tap, pinch or double tap reaches it. A tap anywhere else shows the button.
             if (action == android.view.MotionEvent.ACTION_DOWN) {
                 mUnlockTouch = mPlayerUnlock.getVisibility() == View.VISIBLE && isOn(mPlayerUnlock, event);
@@ -9021,7 +9021,7 @@ public class MobilePlaybackActivity extends MobileActivity
         return pullToPortraitFull(event) || super.dispatchTouchEvent(event);
     }
 
-    /** MEETUBE(lock, issue #98): the fullscreen lock, and whether this touch is the unlock button's. */
+    /** ORVITUBE(lock, issue #98): the fullscreen lock, and whether this touch is the unlock button's. */
     private View mPlayerLock;
     private View mPlayerUnlock;
     private FloatingLock mFloatingLock;
@@ -9034,7 +9034,7 @@ public class MobilePlaybackActivity extends MobileActivity
             hideControls(); // the bar, time and chapter leave with it
         }
     };
-    /** MEETUBE(lock): the alphas the locked look took away, given back on unlock. */
+    /** ORVITUBE(lock): the alphas the locked look took away, given back on unlock. */
     private final java.util.Map<View, Float> mLockedAlphas = new java.util.HashMap<>();
     @Nullable private Drawable[] mLockedChapterIcons;
     private boolean mLockedChrome;
@@ -9056,7 +9056,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(lock): a locked player still says where the video is - the seek bar, the time and the
+     * ORVITUBE(lock): a locked player still says where the video is - the seek bar, the time and the
      * current chapter, without its chevron (nothing takes a tap) - and nothing else: the top row,
      * the transport, the lock, fullscreen and the actions row (likes, comments...) step aside.
      */
@@ -9120,9 +9120,9 @@ public class MobilePlaybackActivity extends MobileActivity
         return x >= 0 && y >= 0 && x < view.getWidth() && y < view.getHeight();
     }
 
-    /** MEETUBE(issue #173): Shorts without their buttons, toggled by a long press, kept across swipes. */
+    /** ORVITUBE(issue #173): Shorts without their buttons, toggled by a long press, kept across swipes. */
     private boolean mShortsClean;
-    /** MEETUBE(issue #278): uptime when the playing video last changed. */
+    /** ORVITUBE(issue #278): uptime when the playing video last changed. */
     private long mShortOpenedAt;
 
     /** True while the gesture is the pull that entered the vertical fullscreen (it is swallowed). */
@@ -9148,7 +9148,7 @@ public class MobilePlaybackActivity extends MobileActivity
                     if (dy < 10 * density) {
                         return false;
                     }
-                    // MEETUBE(fullscreen): a pull from here on - the page follows the finger.
+                    // ORVITUBE(fullscreen): a pull from here on - the page follows the finger.
                     mPullConsumed = true;
                     android.view.MotionEvent cancel = android.view.MotionEvent.obtain(event);
                     cancel.setAction(android.view.MotionEvent.ACTION_CANCEL);
@@ -9223,7 +9223,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 || (mOrviTune != null && mOrviTune.isShown())) {
             return false;
         }
-        // MEETUBE(#345): a pull on the playlist card scrolls it back up while it can.
+        // ORVITUBE(#345): a pull on the playlist card scrolls it back up while it can.
         if (mQueueList != null && mQueueList.isShown() && mQueueList.canScrollVertically(-1) && isOn(mQueueList, event)) {
             return false;
         }
@@ -9244,7 +9244,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(shorts): keep the overlay's buttons and text clear of the system bars while its
+     * ORVITUBE(shorts): keep the overlay's buttons and text clear of the system bars while its
      * scrims run on under them - padding the whole overlay cut each scrim off in a hard line at
      * the status bar and the navigation bar. The XML values are kept in each child's tag.
      */
@@ -9286,11 +9286,11 @@ public class MobilePlaybackActivity extends MobileActivity
     private Bitmap mRestoreStill;
     private boolean mRestoreStillPending;
 
-    /** MEETUBE(shorts nav): the pill under the short, null while no Browse is open to copy its tabs. */
+    /** ORVITUBE(shorts nav): the pill under the short, null while no Browse is open to copy its tabs. */
     @Nullable
     private View mShortsNav;
 
-    /** MEETUBE(shorts nav): Browse's tab bar under the short, Shorts lit; another tab closes the short onto it. */
+    /** ORVITUBE(shorts nav): Browse's tab bar under the short, Shorts lit; another tab closes the short onto it. */
     private void setupShortsNav() {
         com.google.android.material.bottomnavigation.BottomNavigationView bar = findViewById(R.id.mobile_shorts_bottom_nav);
         View pill = findViewById(R.id.mobile_shorts_nav_glass);
@@ -9373,10 +9373,10 @@ public class MobilePlaybackActivity extends MobileActivity
         getOnBackPressedDispatcher().onBackPressed(); // the short's own close, onto that tab
     }
 
-    /** MEETUBE(shorts nav): the pill's measured height plus its own margin; the usual clearance until laid out. */
+    /** ORVITUBE(shorts nav): the pill's measured height plus its own margin; the usual clearance until laid out. */
     private int shortsNavSpace() {
         if (mShortsNav == null || mShortsNav.getHeight() == 0) {
-            return getResources().getDimensionPixelSize(R.dimen.meetube_nav_clearance);
+            return getResources().getDimensionPixelSize(R.dimen.orvitube_nav_clearance);
         }
         Object base = mShortsNav.getTag(); // insetShortsOverlay keeps the XML margins here
         int margin = base instanceof int[] ? ((int[]) base)[2]
@@ -9384,7 +9384,7 @@ public class MobilePlaybackActivity extends MobileActivity
         return mShortsNav.getHeight() + margin;
     }
 
-    /** MEETUBE(shorts nav): an upright short sits right under the status bar, any spare band below it. */
+    /** ORVITUBE(shorts nav): an upright short sits right under the status bar, any spare band below it. */
     private boolean mShortPinWatched;
 
     private void pinShortTop() {
@@ -9429,7 +9429,7 @@ public class MobilePlaybackActivity extends MobileActivity
         applyAmbientSetting(); // the bands around a short glow; Shorts have their own switch (issue #446)
         updateSeekBarLine();
         if (isShortsMode()) {
-            // MEETUBE(shorts): the controls a tap showed on the short above its comments (paused, they
+            // ORVITUBE(shorts): the controls a tap showed on the short above its comments (paused, they
             // never auto-hide) stayed over the full-screen short once the comments closed.
             hideControls();
         }
@@ -9462,7 +9462,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private MagneticDrag mFullscreenMagnet;
     /** SWIPE_ENTER_FULLSCREEN / SWIPE_EXIT_FULLSCREEN while one is under the finger or settling. */
     private int mFullscreenSwipe;
-    /** MEETUBE(fullscreen): the vertical fullscreen is being left by a swipe UP - its pull goes up. */
+    /** ORVITUBE(fullscreen): the vertical fullscreen is being left by a swipe UP - its pull goes up. */
     private boolean mFullscreenSwipeUp;
     @Nullable
     private ValueAnimator mFullscreenSettle;
@@ -9488,7 +9488,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return beginSeekSwipe(downRawX + dx);
         }
         if (isShortsMode()) {
-            // MEETUBE(issue #172): a pending tap must not pause a swiped-to short.
+            // ORVITUBE(issue #172): a pending tap must not pause a swiped-to short.
             mVideoArea.removeCallbacks(mShortsSingleTap);
             hideControls();
             mShorts.startDrag(dy);
@@ -9499,7 +9499,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 if (direction == PlayerContainerLayout.UP && beginPortraitExitDrag(dy)) {
                     return SWIPE_PORTRAIT_EXIT;
                 }
-                // MEETUBE(fullscreen): up or down, a swipe on the vertical fullscreen goes back to the page.
+                // ORVITUBE(fullscreen): up or down, a swipe on the vertical fullscreen goes back to the page.
                 int swipe = beginFullscreenSwipe(SWIPE_EXIT_FULLSCREEN);
                 mFullscreenSwipeUp = direction == PlayerContainerLayout.UP;
                 return swipe;
@@ -9520,7 +9520,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (direction == PlayerContainerLayout.DOWN) {
             return beginFullscreenSwipe(SWIPE_EXIT_FULLSCREEN);
         }
-        // MEETUBE(more videos): up, between the level zones, raises the Up next cards over the video.
+        // ORVITUBE(more videos): up, between the level zones, raises the Up next cards over the video.
         if (mMoreVideos != null && !isCastOverlayShown() && mMoreVideos.begin()) {
             hideControls();
             return SWIPE_MORE_VIDEOS;
@@ -9690,7 +9690,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(fullscreen): the up swipe out of the vertical fullscreen - the box's full height, the finger's start. */
+    /** ORVITUBE(fullscreen): the up swipe out of the vertical fullscreen - the box's full height, the finger's start. */
     private int mPortraitExitFrom;
     private float mPortraitExitStartDy;
     /** setPortraitFull(false) at the end of that swipe: the page is already up, no fade in. */
@@ -9886,7 +9886,7 @@ public class MobilePlaybackActivity extends MobileActivity
                     + " detached=" + detached);
         }
         if (mPortraitFull && !isLandscape() && mFullscreenSwipe == SWIPE_EXIT_FULLSCREEN) {
-            // MEETUBE(fullscreen): the pull comes off in step with the box's shrink (same time, same
+            // ORVITUBE(fullscreen): the pull comes off in step with the box's shrink (same time, same
             // curve), so the video moves one way only - an up swipe's pull used to dip down first.
             settleFullscreenPull(PORTRAIT_FULL_MS, Motion.STANDARD);
             setPortraitFull(false); // the vertical fullscreen leaves without a rotation
@@ -10007,7 +10007,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private float mMorphFraction;
     private ValueAnimator mMorphAnimator;
     private static final long MORPH_MAX_STEP_MS = 24;
-    /** MEETUBE(open-morph): the tapped card's flight into the player: eases in, then settles long. */
+    /** ORVITUBE(open-morph): the tapped card's flight into the player: eases in, then settles long. */
     private static final android.view.animation.Interpolator OPEN_FLY =
             new android.view.animation.PathInterpolator(0.3f, 0f, 0.1f, 1f);
     /**
@@ -10022,7 +10022,7 @@ public class MobilePlaybackActivity extends MobileActivity
      */
     /** NEWTUBE(motion): when a tap on the video last revealed the controls (0 = it hid them). */
     private long mInstantRevealAt;
-    /** MEETUBE(issue #368): a seek-side tap's reveal, held for the rest of the double-tap window. */
+    /** ORVITUBE(issue #368): a seek-side tap's reveal, held for the rest of the double-tap window. */
     private boolean mRevealPending;
     private final Runnable mDelayedReveal = () -> {
         mRevealPending = false;
@@ -10099,12 +10099,12 @@ public class MobilePlaybackActivity extends MobileActivity
         video.set(0, 0, mVideoArea.getWidth(), mVideoArea.getHeight());
         mContainer.offsetDescendantRectToMyCoords(mVideoArea, video);
 
-        // MEETUBE(issue #13): the card is 16:9 and fits the video in it, so a box of another shape
+        // ORVITUBE(issue #13): the card is 16:9 and fits the video in it, so a box of another shape
         // (a square or vertical video's) lands centred on the card, where the card shows its picture.
         float cardH = MiniSize.height(this);
         float scale = video.width() > 0 && video.height() > 0
                 ? Math.min(picW / video.width(), cardH / video.height()) : 0.44f;
-        // MEETUBE(issue #273): the card's own end margin (8dp for Default); 12dp landed it 4dp short and it jumped right.
+        // ORVITUBE(issue #273): the card's own end margin (8dp for Default); 12dp landed it 4dp short and it jumped right.
         float targetX = mContainer.getWidth() - MiniSize.endMargin(this) - cardW + picLeft + (picW - video.width() * scale) / 2f;
         float targetY = hostBottom(host) - bottomNav - margin - (cardH + video.height() * scale) / 2f;
 
@@ -10117,7 +10117,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(youtube mode): where the destination host's content ends, in this container's
+     * ORVITUBE(youtube mode): where the destination host's content ends, in this container's
      * coordinates. A docked bar's host draws under the gesture area while this container stops above
      * it, so measuring from our own bottom landed the morph a gesture-bar's height above the card.
      */
@@ -10153,7 +10153,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #99): the mini card letterboxes the video (issue #13), so a square or vertical
+     * ORVITUBE(issue #99): the mini card letterboxes the video (issue #13), so a square or vertical
      * video's box lands centred on the card at one scale, as {@link #computeMorphTarget()} does for
      * the home corner, instead of stretched to the card's 16:9. Runs after computeMorphTarget(Rect).
      */
@@ -10231,11 +10231,11 @@ public class MobilePlaybackActivity extends MobileActivity
             mWatchContent.setAlpha(contentAlpha);
         }
         if (mWatchSide != null) {
-            mWatchSide.setAlpha(contentAlpha); // MEETUBE(issue #230): the Up next column goes with the page
+            mWatchSide.setAlpha(contentAlpha); // ORVITUBE(issue #230): the Up next column goes with the page
         }
         float backdrop = morphBackdropAlpha(settled, mMorphOverOwnBackdrop); // NEWTUBE(no-host-minimize)
         if (setMorphBlur(settled)) {
-            // MEETUBE(minimize blur): Home shows through blurred, not under a black sheet - the black
+            // ORVITUBE(minimize blur): Home shows through blurred, not under a black sheet - the black
             // goes in the first quarter, a light dim stays and clears with the blur.
             backdrop = Math.max(0f, 1f - 4f * settled) * 0.65f + 0.35f * (1f - settled);
         }
@@ -10251,7 +10251,7 @@ public class MobilePlaybackActivity extends MobileActivity
             mTimeBar.setAlpha(contentAlpha); // outside the controls since NEWTUBE(seek bar): fade it too
         }
         if (mWatchFab != null) {
-            mWatchFab.setAlpha(contentAlpha); // MEETUBE(fullscreen): the floating button goes with the page
+            mWatchFab.setAlpha(contentAlpha); // ORVITUBE(fullscreen): the floating button goes with the page
         }
         if (mCommentsPanel != null) {
             mCommentsPanel.setMorphAlpha(contentAlpha);
@@ -10260,7 +10260,7 @@ public class MobilePlaybackActivity extends MobileActivity
         for (CommentsPanelLayout panel : mSidePanels) {
             panel.setAlpha(contentAlpha);
         }
-        LyricsSheet.setMorphAlpha(mLyricsSheet, contentAlpha); // MEETUBE(lyrics): fades like the comments
+        LyricsSheet.setMorphAlpha(mLyricsSheet, contentAlpha); // ORVITUBE(lyrics): fades like the comments
         LyricsSheet.setMorphAlpha(mTranscriptSheet, contentAlpha);
     }
 
@@ -10281,7 +10281,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private static final float MORPH_BLUR_DP = 24f;
 
     /**
-     * MEETUBE(minimize blur): blur what is behind the window (Home) by the morph's progress, full at
+     * ORVITUBE(minimize blur): blur what is behind the window (Home) by the morph's progress, full at
      * the start, none on the card; off (and false) at rest, over our own backdrop, or where the
      * system has no cross-window blur (before Android 12, battery saver, some devices).
      *
@@ -10313,7 +10313,7 @@ public class MobilePlaybackActivity extends MobileActivity
             backdrop.mutate().setAlpha(drawableAlpha);
         }
         View content = findViewById(android.R.id.content);
-        if (content != null && content.getBackground() != null) { // MEETUBE(ambient): the status bar glow
+        if (content != null && content.getBackground() != null) { // ORVITUBE(ambient): the status bar glow
             content.getBackground().setAlpha(Math.round(255f * Math.max(0f, Math.min(1f, alpha))));
         }
     }
@@ -10329,7 +10329,7 @@ public class MobilePlaybackActivity extends MobileActivity
             restoreVideoAreaOutline();
             return;
         }
-        // MEETUBE(issue #528): never rounder than a Default card set flatter (square lands square).
+        // ORVITUBE(issue #528): never rounder than a Default card set flatter (square lands square).
         float cornerDp = MiniSize.type(this) == MiniSize.DEFAULT
                 ? Math.min(MORPH_CORNER_DP, MiniSize.cornerDp(this)) : MORPH_CORNER_DP;
         mMorphCornerLocalPx = scale > 0f ? cornerDp * density * f / scale : 0f;
@@ -10396,7 +10396,7 @@ public class MobilePlaybackActivity extends MobileActivity
             mTimeBar.setAlpha(1f);
         }
         if (mWatchFab != null) {
-            mWatchFab.setAlpha(1f); // MEETUBE(fullscreen): the floating button goes with the page
+            mWatchFab.setAlpha(1f); // ORVITUBE(fullscreen): the floating button goes with the page
         }
         if (mCommentsPanel != null) {
             mCommentsPanel.setMorphAlpha(1f);
@@ -10405,7 +10405,7 @@ public class MobilePlaybackActivity extends MobileActivity
         for (CommentsPanelLayout panel : mSidePanels) {
             panel.setAlpha(1f);
         }
-        LyricsSheet.setMorphAlpha(mLyricsSheet, 1f); // MEETUBE(lyrics)
+        LyricsSheet.setMorphAlpha(mLyricsSheet, 1f); // ORVITUBE(lyrics)
         LyricsSheet.setMorphAlpha(mTranscriptSheet, 1f);
     }
 
@@ -10423,7 +10423,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mMorphAnimator != null) {
             mMorphAnimator.cancel();
         }
-        // MEETUBE(open-morph): a clock that moves at most one frame's step per frame. The player
+        // ORVITUBE(open-morph): a clock that moves at most one frame's step per frame. The player
         // builds its page while the box flies, so frames land 25-40 ms apart; a wall clock jumped
         // across most of the path in two or three of them. This one shows every step, a little
         // longer when the phone is busy.
@@ -10473,7 +10473,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(open-morph): a related card's picture flies up into the video box as its video
+     * ORVITUBE(open-morph): a related card's picture flies up into the video box as its video
      * starts, the in-player twin of the card-to-player morph. Drawn on the window's overlay, so
      * the list and the box underneath keep working. The box's still is the same picture, shown at
      * the tap: it stays hidden while the card flies (two copies read as ghosting) and the card
@@ -10525,7 +10525,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     private boolean canStartDismissDrag() {
         return !mScrubbing && mPlayer != null && mMorphAnimator == null
-                && !(mShorts != null && mShorts.isActive()); // MEETUBE(shorts): no mini card
+                && !(mShorts != null && mShorts.isActive()); // ORVITUBE(shorts): no mini card
     }
 
     private void onDismissDrag(float dy) {
@@ -10690,7 +10690,7 @@ public class MobilePlaybackActivity extends MobileActivity
      * player. Called once the release animation has landed on the mini-card rectangle.
      */
     private void minimizeByDrag() {
-        // MEETUBE(issue #421): the mini player is this activity kept alive behind the host, and
+        // ORVITUBE(issue #421): the mini player is this activity kept alive behind the host, and
         // "Don't keep activities" destroys it the moment the host covers it, taking playback with
         // it. Close it as the off setting (#188) does and say why, instead of a card that flashes.
         boolean destroyedWhenHidden = systemDestroysHiddenActivities();
@@ -10734,7 +10734,7 @@ public class MobilePlaybackActivity extends MobileActivity
             if (isFinishing() || isDestroyed() || mIsInPip || mPipEnterPending) {
                 return;
             }
-            // MEETUBE(restore-minimize): we ARE the resumed top. After a process-death restore Home
+            // ORVITUBE(restore-minimize): we ARE the resumed top. After a process-death restore Home
             // resumed after us and its addTop (the root: clears the stack) made it the logical top,
             // so startView skipped the reorder and left this transparent window over the card -
             // which then kept the video surface when the app came back (blank video).
@@ -10794,7 +10794,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mPlayer == null) {
             return false;
         }
-        // MEETUBE(lyrics): the panel goes with the watch page. Left open, its window outlived the
+        // ORVITUBE(lyrics): the panel goes with the watch page. Left open, its window outlived the
         // minimize and resetMorph faded it back in over the mini player (issue #30).
         closeSidePanelsImmediately();
         if (mLyricsSheet != null) {
@@ -10846,7 +10846,7 @@ public class MobilePlaybackActivity extends MobileActivity
                     "mini handoff detach t=" + android.os.SystemClock.uptimeMillis());
         }
         MiniPlayerBridge.activate(this);
-        // MEETUBE(issue #233): Shorts entry points replace Playlist before setVideo reaches us.
+        // ORVITUBE(issue #233): Shorts entry points replace Playlist before setVideo reaches us.
         mMiniQueue = new ArrayList<>(Playlist.instance().getAll());
         mMiniQueueShuffled = QueuePlaybackMode.coversQueueOf(getVideo());
         updateHdrOutput(); // the card shows the session texture (#35)
@@ -10907,7 +10907,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // finishReally(false) (not finish()): the card's host (Browse or OrviTune) is already in the
         // foreground; finish()'s root-screen branch would send the whole app to the background when
         // the player was deep-linked (no parent view), yanking Browse away mid-scroll. And no parent
-        // launch either: with the player at the task's root it relaunched MeeTube's Home over
+        // launch either: with the player at the task's root it relaunched OrviTube's Home over
         // OrviTune when a song's card was swiped away.
         finishReally(false);
     }
@@ -10995,7 +10995,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(up-next): hold autoplay behind the countdown card - only while someone is looking at
+     * ORVITUBE(up-next): hold autoplay behind the countdown card - only while someone is looking at
      * this player (resumed, not PiP, not Shorts); otherwise the next video opens at once. A short
      * that ended (Loop shorts off, issue #134) slides on to the next one, as a swipe up does.
      */
@@ -11014,7 +11014,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 && com.newtube.mobile.ui.orvitune.OrviTune.musicPlayer(this)) {
             return false;
         }
-        // MEETUBE(#353): one download into the next plays on at once, like a playlist on the phone.
+        // ORVITUBE(#353): one download into the next plays on at once, like a playlist on the phone.
         if (next != null && next.isLocal() && getVideo() != null && getVideo().isLocal()) {
             return false;
         }
@@ -11056,7 +11056,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #223): Chapter pop-ups used to open the shared dialog, which on the phone is a
+     * ORVITUBE(issue #223): Chapter pop-ups used to open the shared dialog, which on the phone is a
      * whole sheet activity - a dimmed scrim over the video that took focus and stayed until the
      * next chapter. Now a pill above the bar for a few seconds; a tap goes to the next chapter.
      */
@@ -11094,7 +11094,7 @@ public class MobilePlaybackActivity extends MobileActivity
     /** NEWTUBE(motion): the buffering spinner's state, see showProgressBar. */
     private boolean mSpinnerShown;
     /**
-     * MEETUBE(shorts): a short opening shows its still, like YouTube's, not a spinner over it; the
+     * ORVITUBE(shorts): a short opening shows its still, like YouTube's, not a spinner over it; the
      * spinner (white there) comes only for a load or stall longer than this.
      */
     private static final long SHORTS_SPINNER_DELAY_MS = 1000;
@@ -11117,10 +11117,10 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(seek pill): the center label a double-tap burst shows instead of the spinner. */
+    /** ORVITUBE(seek pill): the center label a double-tap burst shows instead of the spinner. */
     private TextView mSeekTime;
     private boolean mSeekTimeShown;
-    /** MEETUBE(issue #265): a double tap's pill leaves this long after the last tap at the latest. */
+    /** ORVITUBE(issue #265): a double tap's pill leaves this long after the last tap at the latest. */
     private static final long SEEK_TIME_TAP_HIDE_MS = 1500;
     private final Runnable mSeekTimeTapHide = () -> {
         if (!mScrubbing) {
@@ -11181,12 +11181,12 @@ public class MobilePlaybackActivity extends MobileActivity
                         .setDuration(SEEK_TIME_IN_MS).setInterpolator(Motion.EMPHASIZED_DECELERATE).start();
                 return;
             }
-            // MEETUBE(seek pill): out of the player's bottom-left corner, where its time lives
+            // ORVITUBE(seek pill): out of the player's bottom-left corner, where its time lives
             mSeekTime.setVisibility(View.VISIBLE);
             mSeekTime.setAlpha(0f);
             androidx.core.view.OneShotPreDrawListener.add(mSeekTime, () -> {
                 if (!mSeekTimeShown) {
-                    // MEETUBE(issue #358): a hide came in before this frame (a quick flick seek).
+                    // ORVITUBE(issue #358): a hide came in before this frame (a quick flick seek).
                     // Flying in now would cancel that hide, and a cancelled animation drops its
                     // end action, so the pill stayed in the middle for good.
                     return;
@@ -11509,7 +11509,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     private void showRelatedSkeleton() {
         if (isRelatedHidden()) {
-            // MEETUBE(issue #122): Settings > Hide Up next - no list is coming, so no label or
+            // ORVITUBE(issue #122): Settings > Hide Up next - no list is coming, so no label or
             // placeholder rows for one. Runs on every new video, the first open included.
             if (mWatchRelatedLabel != null) {
                 mWatchRelatedLabel.setVisibility(View.GONE);
@@ -11645,7 +11645,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
 
         mSubtitleManager = new Media3SubtitleManager(subtitleView, findViewById(R.id.mobile_player_glass));
-        // MEETUBE(dual captions): before the manager, so a new track's lines are asked for first.
+        // ORVITUBE(dual captions): before the manager, so a new track's lines are asked for first.
         mDualCaptions = new DualCaptions(this, mPlayer);
         mDualCaptions.setTracks(mCaptionInfo != null ? mCaptionInfo.getSubtitles() : null);
         mPlayer.addListener(mDualCaptions);
@@ -11668,10 +11668,10 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     @Nullable private String mHeatmapVideoId;
-    /** MEETUBE(seek preview): the drag paused a playing video; letting go plays it again. */
+    /** ORVITUBE(seek preview): the drag paused a playing video; letting go plays it again. */
     private boolean mPlayAfterScrub;
     /**
-     * MEETUBE(seek preview): while dragging, the paused player itself jumps to the keyframe nearest
+     * ORVITUBE(seek preview): while dragging, the paused player itself jumps to the keyframe nearest
      * the finger, so the preview is the video's own picture, not the storyboard's tiny one. One seek
      * at a time: the next goes out once the last has landed (READY), to the finger's latest spot.
      */
@@ -11679,7 +11679,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private long mScrubTarget;
     private long mScrubSeekAt = -1;
     /**
-     * MEETUBE(issue #491): the last seek's frame is drawn. The paused player draws it long before
+     * ORVITUBE(issue #491): the last seek's frame is drawn. The paused player draws it long before
      * READY (that waits for seconds of video and audio), so waiting for READY kept the blurry
      * storyboard up for a whole drag on mobile data.
      */
@@ -11704,7 +11704,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // release seek resolves with the bounded default, not a leaked directional
         // NEXT/PREVIOUS_SYNC (see the seek-burst watchdog doc).
         endUserSeekBurst();
-        // MEETUBE(seek preview): YouTube pauses while the preview shows; no sound runs under it.
+        // ORVITUBE(seek preview): YouTube pauses while the preview shows; no sound runs under it.
         // Keep playing while seeking (issue #439, off by default): the video plays on where it was,
         // the storyboard alone previews the drag, and letting go seeks once. Not on a Short: its
         // preview is its own picture, so with the switch on a Short's drag showed no preview at all.
@@ -11815,7 +11815,7 @@ public class MobilePlaybackActivity extends MobileActivity
     };
 
     /**
-     * MEETUBE(issue #491): the drag's frames load at the Seek preview quality (720p by default):
+     * ORVITUBE(issue #491): the drag's frames load at the Seek preview quality (720p by default):
      * the best stream up to it, so a keyframe comes in fast and sharp whatever is playing.
      * Not on HDR: an SDR stream would swap the HDR surface back and forth.
      */
@@ -11835,7 +11835,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(most replayed, hype): the new video's graph over the seek bar and its hype points card.
+     * ORVITUBE(most replayed, hype): the new video's graph over the seek bar and its hype points card.
      * Playback comes first: neither asks anything until the video has been PLAYING a while
      * (WATCH_EXTRAS_DELAY_MS, checked again until it plays), so startup never shares the network
      * or a core with them, and their threads run at background priority.
@@ -12168,7 +12168,7 @@ public class MobilePlaybackActivity extends MobileActivity
         setTextIfChanged(mScrubChapterView, TextUtils.isEmpty(title) ? time : time + "   " + title);
         if (mSeekFilmstrip != null && mScrubbing) {
             mSeekFilmstrip.update(positionMs);
-            // MEETUBE(seek preview): the double-tap seek's glass pill, flown in from the corner on the
+            // ORVITUBE(seek preview): the double-tap seek's glass pill, flown in from the corner on the
             // drag's first move, then only its text changes
             CharSequence label = seekLabel(positionMs, mTimeBar != null && mTimeBar.isMostReplayedAt(positionMs), title);
             if (mSeekTimeShown && mSeekTime != null) {
@@ -12315,7 +12315,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mChapterVideos.isEmpty()) {
             return;
         }
-        // MEETUBE(issue #219): like the comments - upright fullscreen goes back to the page, the list
+        // ORVITUBE(issue #219): like the comments - upright fullscreen goes back to the page, the list
         // opens under the video, and the fullscreen comes back when it closes.
         if (mPortraitFull && !isLandscape()) {
             mChaptersAfterFullscreen = true;
@@ -12325,7 +12325,7 @@ public class MobilePlaybackActivity extends MobileActivity
         boolean fromFull = mChaptersAfterFullscreen;
         mChaptersAfterFullscreen = false;
         long positionMs = mExoPlayerController != null ? mExoPlayerController.getPositionMs() : 0;
-        // MEETUBE(issue #238): upright in the panel under the video, as the transcript: the video
+        // ORVITUBE(issue #238): upright in the panel under the video, as the transcript: the video
         // keeps its taps (the controls hide as usual) and the seek dot draws over the panel's edge.
         if (canShowSidePanel()) {
             if (!prepareSidePanel(chaptersPanel())) {
@@ -12356,7 +12356,7 @@ public class MobilePlaybackActivity extends MobileActivity
         });
         mChaptersSheet = dialog;
         mFullAfterChapters = fromFull;
-        // MEETUBE(issue #219): no dim over the video; sideways a card on the right beside it, as the
+        // ORVITUBE(issue #219): no dim over the video; sideways a card on the right beside it, as the
         // description and comments.
         if (dialog.getWindow() != null) {
             dialog.getWindow().setDimAmount(0f);
@@ -12441,7 +12441,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
 
         com.google.android.material.bottomsheet.BottomSheetDialog dialog =
-                Haptics.watch(new com.google.android.material.bottomsheet.BottomSheetDialog(this)); // MEETUBE(glass): frosted
+                Haptics.watch(new com.google.android.material.bottomsheet.BottomSheetDialog(this)); // ORVITUBE(glass): frosted
         View content = getLayoutInflater().inflate(R.layout.sheet_mobile_quality, null);
         dialog.setContentView(content);
 
@@ -12472,7 +12472,7 @@ public class MobilePlaybackActivity extends MobileActivity
             }
         }
 
-        // MEETUBE(issue #85): the rungs this phone's decoder reports beyond it (a 2160p60 on a 2K30
+        // ORVITUBE(issue #85): the rungs this phone's decoder reports beyond it (a 2160p60 on a 2K30
         // decoder), which YouTube offers anyway - each in its place by size and frame rate.
         // A rung already offered in a playable codec is not repeated.
         java.util.ArrayDeque<java.util.Map.Entry<String, FormatItem>> beyond = new java.util.ArrayDeque<>();
@@ -12495,7 +12495,7 @@ public class MobilePlaybackActivity extends MobileActivity
             beyond.addAll(beyondRungs.entrySet());
         }
 
-        // MEETUBE(quality): neither row writes the Settings quality - a pick here is this video's
+        // ORVITUBE(quality): neither row writes the Settings quality - a pick here is this video's
         // only, and the next video opens at Settings' again. Each also drops the error fixer's
         // session override, which restoreVideoFormat would otherwise re-apply over the pick.
         addQualityRow(qualityList, getString(R.string.mobile_quality_auto), autoActive, () -> {
@@ -12543,7 +12543,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #455): "1080p60  VP9 · 4.2 Mbps" with Settings > Video quality > Codec and bitrate
+     * ORVITUBE(issue #455): "1080p60  VP9 · 4.2 Mbps" with Settings > Video quality > Codec and bitrate
      * on, the info smaller and faint (the theme's text colour, so both themes); else the rung alone.
      */
     private CharSequence withFormatInfo(String label, FormatItem item) {
@@ -12643,7 +12643,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(voice-over): the translate button's sheet: what Yandex is doing, on/off, the two languages,
+     * ORVITUBE(voice-over): the translate button's sheet: what Yandex is doing, on/off, the two languages,
      * and the levels of the voice and of the video's own sound (both kept for every video).
      */
     private void showVoiceSheet() {
@@ -12922,7 +12922,7 @@ public class MobilePlaybackActivity extends MobileActivity
         moveLastUsedCaptionsFirst(autoTracks);
 
         com.google.android.material.bottomsheet.BottomSheetDialog dialog =
-                Haptics.watch(new com.google.android.material.bottomsheet.BottomSheetDialog(this)); // MEETUBE(glass): frosted
+                Haptics.watch(new com.google.android.material.bottomsheet.BottomSheetDialog(this)); // ORVITUBE(glass): frosted
         View content = getLayoutInflater().inflate(R.layout.sheet_mobile_captions, null);
         dialog.setContentView(content);
 
@@ -12990,7 +12990,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     // ---------------------------------------------------------------------------------
-    // MEETUBE(sleep-timer): gear -> Sleep timer (SleepTimer holds the countdown).
+    // ORVITUBE(sleep-timer): gear -> Sleep timer (SleepTimer holds the countdown).
     // ---------------------------------------------------------------------------------
 
     private final Player.Listener mSleepEndListener = new Player.Listener() {
@@ -13063,7 +13063,7 @@ public class MobilePlaybackActivity extends MobileActivity
         showPlayerSheet(dialog);
     }
 
-    /** The glow speed picker, MeeTube's (Settings > Player) or a OrviTune song's own. */
+    /** The glow speed picker, OrviTube's (Settings > Player) or a OrviTune song's own. */
     void showGlowSpeedSheet(boolean orviTune) {
         cancelAutoHide();
         BottomSheetDialog dialog = Haptics.watch(new BottomSheetDialog(this));
@@ -13126,7 +13126,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
 
         com.google.android.material.bottomsheet.BottomSheetDialog dialog =
-                Haptics.watch(new com.google.android.material.bottomsheet.BottomSheetDialog(this)); // MEETUBE(glass): frosted
+                Haptics.watch(new com.google.android.material.bottomsheet.BottomSheetDialog(this)); // ORVITUBE(glass): frosted
         View content = getLayoutInflater().inflate(R.layout.sheet_mobile_speed, null);
         dialog.setContentView(content);
 
@@ -13164,7 +13164,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     private void applySpeed(float speed, boolean confirm) {
-        if (orviTuneSong()) { // MEETUBE(issue #265): songs' own speed; the videos' stays as it was
+        if (orviTuneSong()) { // ORVITUBE(issue #265): songs' own speed; the videos' stays as it was
             com.newtube.mobile.ui.orvitune.OrviTune.setSpeed(this, speed);
             setSpeed(speed);
             if (confirm) {
@@ -13189,7 +13189,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #265): any speed from 0.25x to 4x in 0.01 steps, over the presets: the speed in
+     * ORVITUBE(issue #265): any speed from 0.25x to 4x in 0.01 steps, over the presets: the speed in
      * large type, a slider, and - / + for one hundredth at a time. Each change applies at once.
      */
     private void addFineSpeed(LinearLayout list, float current) {
@@ -13197,7 +13197,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #627): pitch from 0.5 to 2, under the speed slider. Kept for every video like the
+     * ORVITUBE(issue #627): pitch from 0.5 to 2, under the speed slider. Kept for every video like the
      * TV's Pitch effect (VideoStateController.restorePitch); with Natural voice off it follows the speed.
      */
     private void addFinePitch(LinearLayout list) {
@@ -13274,7 +13274,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * The comments row on the page, and its button on the fullscreen pill (MEETUBE(fullscreen-actions)),
+     * The comments row on the page, and its button on the fullscreen pill (ORVITUBE(fullscreen-actions)),
      * which only shows once there are comments: the row's reserved space means nothing there.
      */
     private void setCommentsEntryVisibility(int visibility) {
@@ -13294,12 +13294,12 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mCommentsKey == null || mCommentsPanel == null) {
             return;
         }
-        closeSidePanelsImmediately(); // MEETUBE(lyrics-panel): one panel at a time
+        closeSidePanelsImmediately(); // ORVITUBE(lyrics-panel): one panel at a time
         // NEWTUBE(comments-panel): the open-time image hold is NOT lifted here (the old sheet did):
         // that resumed every queued watch-page image before the first frame. Avatars wait for the
         // hold's normal release like the rest of the page.
         Utils.removeCallbacks(mPrefetchComments);
-        // MEETUBE(issue #36): a tall video shrinks to 16:9, leaving the comments the room YouTube gives them.
+        // ORVITUBE(issue #36): a tall video shrinks to 16:9, leaving the comments the room YouTube gives them.
         // Not a short's box: followShortsComments scales it with the sheet, and a bounds transition
         // on top re-laid the player (and resized its video) every frame - dropped frames, a zoomed flash.
         if (mWatchRoot != null && mIsResumed && (mShorts == null || !mShorts.isCommentsOpen())) {
@@ -13310,7 +13310,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mCommentsPanel.open(focus);
     }
 
-    /** MEETUBE(issue #391): the song's comments slide up over the music look, down to where the watch page's would. */
+    /** ORVITUBE(issue #391): the song's comments slide up over the music look, down to where the watch page's would. */
     private void openOrviTuneComments() {
         View panel = findViewById(R.id.mobile_comments_panel);
         if (mOrviTune == null || panel == null || mCommentsPanel == null) {
@@ -13336,7 +13336,7 @@ public class MobilePlaybackActivity extends MobileActivity
         onCommentsEntryClicked();
     }
 
-    /** MEETUBE(issue #391): closed, the panel goes back to the watch page. */
+    /** ORVITUBE(issue #391): closed, the panel goes back to the watch page. */
     private void returnOrviTuneComments() {
         View panel = findViewById(R.id.mobile_comments_panel);
         if (mCommentsPanelHome == null || panel == null) {
@@ -13378,7 +13378,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(watch-look): the card's line while there is no comment to show. The teaser stays up
+     * ORVITUBE(watch-look): the card's line while there is no comment to show. The teaser stays up
      * at its fixed two lines, so the card keeps one height from loading to the last comment.
      */
     private void showTeaserText(int textRes) {
@@ -13414,7 +13414,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mCommentTeaserText.setAlpha(1f);
     }
 
-    /** MEETUBE(watch-look): the next top comment on the compact page's card, faded across. */
+    /** ORVITUBE(watch-look): the next top comment on the compact page's card, faded across. */
     private void showNextTopComment() {
         if (mCommentTeaser == null) {
             return;
@@ -13502,14 +13502,14 @@ public class MobilePlaybackActivity extends MobileActivity
 
         @Override
         public void onCommentsPanelMoved(float gone) {
-            // MEETUBE(issue #214): beside the video, the card's rim leaves with the panel.
+            // ORVITUBE(issue #214): beside the video, the card's rim leaves with the panel.
             View area = mCommentsSide ? findViewById(R.id.mobile_watch_area) : null;
             if (area != null && area.getForeground() != null) {
                 // Gone within the drag's first sixth: it stays at the card's top while the panel
                 // goes down, so a slow fade left a lone outline above the dragged panel.
                 area.getForeground().setAlpha(Math.round(255 * Math.max(0f, 1f - gone * 6f)));
             }
-            // MEETUBE(shorts): as the comments slide the short grows or shrinks with them.
+            // ORVITUBE(shorts): as the comments slide the short grows or shrinks with them.
             followShortsComments(gone);
             liftWatchFab(1f - gone);
         }
@@ -13517,16 +13517,16 @@ public class MobilePlaybackActivity extends MobileActivity
         @Override
         public void onCommentsPanelShown(boolean shown) {
             if (shown) {
-                closeSidePanelsImmediately(); // MEETUBE(lyrics-panel): also covers a deferred open
+                closeSidePanelsImmediately(); // ORVITUBE(lyrics-panel): also covers a deferred open
             }
-            // MEETUBE(shorts): the comments of a short closed - it fills the screen again.
+            // ORVITUBE(shorts): the comments of a short closed - it fills the screen again.
             if (!shown && mShorts != null && mShorts.isCommentsOpen()) {
                 onShortsCommentsClosed();
             } else if (!shown && mShortsCommentsGone >= 0f) { // Shorts left with the comments up
                 mShortsCommentsGone = -1f;
                 resetShortsBox();
             }
-            // MEETUBE(fullscreen-actions): the landscape comments closed - the video takes the screen back.
+            // ORVITUBE(fullscreen-actions): the landscape comments closed - the video takes the screen back.
             if (!shown && mCommentsSide && mCommentsPanel != null && !mCommentsPanel.isOpen()) {
                 setCommentsSide(false);
             }
@@ -13545,7 +13545,7 @@ public class MobilePlaybackActivity extends MobileActivity
     };
 
     /**
-     * MEETUBE: the fullscreen button floats over the open comments panel; it rises with the panel
+     * ORVITUBE: the fullscreen button floats over the open comments panel; it rises with the panel
      * so it sits above the "Add a comment…" bar fixed at the panel's bottom, not on it.
      */
     private void liftWatchFab(float shown) {
@@ -13555,7 +13555,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(ask-panel): Ask has no fullscreen button; it comes back when Ask closes. */
+    /** ORVITUBE(ask-panel): Ask has no fullscreen button; it comes back when Ask closes. */
     private void hideFabForAsk(boolean open) {
         if (mWatchFab == null) {
             return;
@@ -13738,7 +13738,7 @@ public class MobilePlaybackActivity extends MobileActivity
             Utils.postDelayed(mReleaseWatchMetadata, WATCH_METADATA_TIMEOUT_MS);
             clearSuggestions();
             resetWatchHeader();
-            if (TextUtils.isEmpty(item.description)) { // MEETUBE(issue #371): a download's, offline too
+            if (TextUtils.isEmpty(item.description)) { // ORVITUBE(issue #371): a download's, offline too
                 item.description = com.newtube.mobile.downloads.DownloadDescription.read(this, item.videoId);
             }
             // A new video closes the comments panel and forgets the old video's comments.
@@ -13811,7 +13811,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     private void resetWatchHeader() {
-        AskSheet.forget(); // MEETUBE(ask): a new video; the last one's unsaved chat goes
+        AskSheet.forget(); // ORVITUBE(ask): a new video; the last one's unsaved chat goes
         if (mAskSheet != null) {
             mAskSheet.dismiss();
             mAskSheet = null;
@@ -13936,7 +13936,7 @@ public class MobilePlaybackActivity extends MobileActivity
             // line has, so the swap below doesn't jump. The absolute date is the fallback.
             String relativeDate = metadata.getRelativePublishedDate();
             String date = cleanPublishedDate(!TextUtils.isEmpty(relativeDate) ? relativeDate : metadata.getPublishedDate());
-            // MEETUBE(description): the Description sheet's row shows the calendar date, as YouTube's does.
+            // ORVITUBE(description): the Description sheet's row shows the calendar date, as YouTube's does.
             if (!TextUtils.isEmpty(views)) {
                 mDescriptionViews = views;
             }
@@ -13981,7 +13981,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
             setChannelIcon(metadata.getAuthorImageUrl());
             com.newtube.mobile.ui.common.ChannelAvatars.put(this, metadata.getChannelId(),
-                    metadata.getAuthor(), metadata.getAuthorImageUrl()); // MEETUBE(card avatars)
+                    metadata.getAuthor(), metadata.getAuthorImageUrl()); // ORVITUBE(card avatars)
 
             // Counts: prefer the real values already synced onto the Video; fall back to metadata.
             if (isCountUnset(mWatchLikeCount) && !TextUtils.isEmpty(metadata.getLikeCount())) {
@@ -14001,7 +14001,7 @@ public class MobilePlaybackActivity extends MobileActivity
             setButtonState(R.id.action_thumbs_down,
                     metadata.getLikeStatus() == MediaItemMetadata.LIKE_STATUS_DISLIKE ? BUTTON_ON : BUTTON_OFF);
             setButtonState(R.id.action_subscribe, metadata.isSubscribed() ? BUTTON_ON : BUTTON_OFF);
-            // MEETUBE(issue #45): YouTube's count holds the like it reports; a tap moves it from there.
+            // ORVITUBE(issue #45): YouTube's count holds the like it reports; a tap moves it from there.
             mLikedInRaw = metadata.getLikeStatus() == MediaItemMetadata.LIKE_STATUS_LIKE ? 1 : 0;
             showLikeCount(true);
 
@@ -14061,12 +14061,12 @@ public class MobilePlaybackActivity extends MobileActivity
         return PlayerTweaksData.instance(this).isReturnYouTubeDislikeEnabled();
     }
 
-    /** MEETUBE(issue #230): the tablet layouts (Up next column, counts on the pill); never a phone. */
+    /** ORVITUBE(issue #230): the tablet layouts (Up next column, counts on the pill); never a phone. */
     private boolean isTablet() {
         return getApplicationContext().getResources().getConfiguration().smallestScreenWidthDp >= 600;
     }
 
-    /** MEETUBE(issue #230): on a tablet, the fullscreen pill's counts follow the watch page's. */
+    /** ORVITUBE(issue #230): on a tablet, the fullscreen pill's counts follow the watch page's. */
     private void syncPillCounts() {
         mirrorCount(mWatchLikeCount, findViewById(R.id.mobile_player_like_count));
         mirrorCount(mWatchDislikeCount, findViewById(R.id.mobile_player_dislike_count));
@@ -14087,7 +14087,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(description): the title opens YouTube's Description panel (DescriptionSheet) under the
+     * ORVITUBE(description): the title opens YouTube's Description panel (DescriptionSheet) under the
      * video, instead of unfolding the description into the page.
      */
     private void showDescriptionSheet() {
@@ -14096,7 +14096,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         CharSequence likes = isCountUnset(mWatchLikeCount) ? null : mWatchLikeCount.getText();
         boolean shorts = mShorts != null && mShorts.isActive();
-        // MEETUBE(issue #217): upright fullscreen goes back to the page first, like its comments button.
+        // ORVITUBE(issue #217): upright fullscreen goes back to the page first, like its comments button.
         if (mPortraitFull && !isLandscape() && !shorts) {
             mDescriptionAfterFullscreen = true;
             setPortraitFull(false);
@@ -14112,10 +14112,10 @@ public class MobilePlaybackActivity extends MobileActivity
             extras.avatar = mWatchAvatar.getDrawable();
             extras.subscribe = mWatchSubscribe;
             extras.openChannel = this::openCurrentChannel;
-            extras.seek = ms -> seekFromList(ms, null); // MEETUBE(issue #175)
+            extras.seek = ms -> seekFromList(ms, null); // ORVITUBE(issue #175)
             extras.durationMs = getDurationMs();
         }
-        // MEETUBE(exact counts): Video details in whole numbers - the likes moved by the person's
+        // ORVITUBE(exact counts): Video details in whole numbers - the likes moved by the person's
         // own tap like the short count (showLikeCount), the views from this video's /player reply,
         // or from /next when that has none.
         if (mLikeCountExact > 0 && mLikedInRaw != -1) {
@@ -14127,7 +14127,7 @@ public class MobilePlaybackActivity extends MobileActivity
             extras.views = Helpers.parseLong(mCaptionInfo.getViewCount());
         }
         if (extras.views <= 0) extras.views = mViewCountExact;
-        // MEETUBE(description-panel): portrait lives under the video, so its seek dot draws over the edge.
+        // ORVITUBE(description-panel): portrait lives under the video, so its seek dot draws over the edge.
         if (canShowSidePanel()) {
             if (!prepareSidePanel(descriptionPanel())) {
                 return;
@@ -14148,7 +14148,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
-    // MEETUBE(lyrics-panel): one Back handler for the open panel, ahead of the player's.
+    // ORVITUBE(lyrics-panel): one Back handler for the open panel, ahead of the player's.
     private void setupSidePanels() {
         mSidePanelBackCallback = new androidx.activity.OnBackPressedCallback(false) {
             @Nullable private androidx.activity.BackEventCompat mLastBackEvent;
@@ -14264,11 +14264,11 @@ public class MobilePlaybackActivity extends MobileActivity
             public void onPanelClosed() {
                 releaseSidePanelBinding(panel);
                 updateSidePanelsShown();
-                if (panel == mDescriptionPanel && mFullAfterDescription) { // MEETUBE(issue #217)
+                if (panel == mDescriptionPanel && mFullAfterDescription) { // ORVITUBE(issue #217)
                     mFullAfterDescription = false;
                     setPortraitFull(true);
                 }
-                if (panel == mChaptersPanel && mFullAfterChapters) { // MEETUBE(issue #219)
+                if (panel == mChaptersPanel && mFullAfterChapters) { // ORVITUBE(issue #219)
                     mFullAfterChapters = false;
                     if (!isFinishing() && mMorphFraction == 0f) {
                         setPortraitFull(true);
@@ -14314,7 +14314,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     private void updateSidePanelsShown(boolean commentsShown) {
         boolean shown = openSidePanel() != null;
-        // MEETUBE: a tablet's comments open in the Up next column; the page's comments row would
+        // ORVITUBE: a tablet's comments open in the Up next column; the page's comments row would
         // show them twice. Gone while they are open there, back when they close.
         boolean hideEntry = commentsShown && isWatchSideShown();
         if (mWatchCommentsEntry != null && hideEntry != mCommentsEntryHidden) {
@@ -14337,7 +14337,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
-    // MEETUBE(transcript-panel): release polling, search and late answers on every close path.
+    // ORVITUBE(transcript-panel): release polling, search and late answers on every close path.
     private void releaseSidePanelBinding(CommentsPanelLayout panel) {
         Runnable release = mSidePanelBindings.remove(panel);
         if (release != null) {
@@ -14356,14 +14356,14 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     }
 
-    // MEETUBE(lyrics-panel): an interrupted close already cleared isOpen; reset Back and TalkBack too.
+    // ORVITUBE(lyrics-panel): an interrupted close already cleared isOpen; reset Back and TalkBack too.
     private void closeSidePanelsImmediately() {
         for (CommentsPanelLayout panel : mSidePanels) {
             closeSidePanelImmediately(panel);
         }
     }
 
-    /** MEETUBE(transcript): the captions the open video's transcript is made from, or null. */
+    /** ORVITUBE(transcript): the captions the open video's transcript is made from, or null. */
     @Nullable
     private com.liskovsoft.mediaserviceinterfaces.data.MediaSubtitle transcriptTrack() {
         Video video = getVideo();
@@ -14373,8 +14373,8 @@ public class MobilePlaybackActivity extends MobileActivity
         return TranscriptSheet.pick(mCaptionInfo.getSubtitles());
     }
 
-    /** MEETUBE(transcript): the transcript under the video (in fullscreen, a plain sheet). */
-    /** MEETUBE(transcript words): what the Transcript reads and drives of the video. */
+    /** ORVITUBE(transcript): the transcript under the video (in fullscreen, a plain sheet). */
+    /** ORVITUBE(transcript words): what the Transcript reads and drives of the video. */
     private TranscriptSheet.Playback transcriptPlayback() {
         return new TranscriptSheet.Playback() {
             @Override
@@ -14384,7 +14384,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
             @Override
             public void seek(long positionMs) {
-                // MEETUBE(issue #495): the line's own start. The player-wide tolerance landed on a
+                // ORVITUBE(issue #495): the line's own start. The player-wide tolerance landed on a
                 // keyframe up to 5 s early, so a tap showed the line's time and then jumped back.
                 seekFromList(positionMs, SeekParameters.EXACT);
             }
@@ -14418,7 +14418,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (track == null || isFinishing()) {
             return false;
         }
-        // MEETUBE(transcript-panel): portrait shares the description panel's place and motion.
+        // ORVITUBE(transcript-panel): portrait shares the description panel's place and motion.
         if (canShowSidePanel()) {
             if (!prepareSidePanel(transcriptPanel())) {
                 return mTranscriptPanel.isOpen();
@@ -14434,13 +14434,13 @@ public class MobilePlaybackActivity extends MobileActivity
         return true;
     }
 
-    /** MEETUBE(ask): Ask about this video, under the video like the transcript (in fullscreen, a plain sheet). */
+    /** ORVITUBE(ask): Ask about this video, under the video like the transcript (in fullscreen, a plain sheet). */
     private void showAskSheet() {
         Video video = getVideo();
         if (video == null || TextUtils.isEmpty(video.videoId) || isFinishing()) {
             return;
         }
-        // MEETUBE(ask-panel): portrait, under the video like the comments: same drag, minimize and Back.
+        // ORVITUBE(ask-panel): portrait, under the video like the comments: same drag, minimize and Back.
         if (canShowSidePanel() && !(mShorts != null && mShorts.isActive())) {
             if (prepareSidePanel(askPanel())) {
                 mSidePanelBindings.put(mAskPanel, AskSheet.bindPanel(this, mAskPanel, video.videoId,
@@ -14457,7 +14457,7 @@ public class MobilePlaybackActivity extends MobileActivity
         showPlayerSheet(mAskSheet, !(mShorts != null && mShorts.isActive())); // sideways, beside the video, as Description
     }
 
-    /** MEETUBE(watch-look): Subscribe's label color, kept faded while it shows as the mark. */
+    /** ORVITUBE(watch-look): Subscribe's label color, kept faded while it shows as the mark. */
     private void setSubscribeTextColor(int color) {
         mSubscribeTextColor = color;
         applySubscribeMorph(mSubscribeMorph, -1);
@@ -14570,7 +14570,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // NEWTUBE(haptics): the tap took effect - a click and a pop of the thumb, like YouTube's.
         boolean like = actionId == R.id.action_thumbs_up;
         Haptics.click(like ? mWatchLike : mWatchDislike);
-        // MEETUBE(burst): a like splashes - on the Shorts thumb or the fullscreen pill when the tap
+        // ORVITUBE(burst): a like splashes - on the Shorts thumb or the fullscreen pill when the tap
         // came from there.
         boolean pill = mActionsRow != null && mActionsRow.isShown();
         View likeIcon = mShorts != null && mShorts.isActive() ? mShorts.likeIcon() : pill ? mPlayerLike : mWatchLikeIcon;
@@ -14582,7 +14582,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 undoRating(ratingBefore, ratingAfter));
     }
 
-    /** MEETUBE(issue #45): the like count as YouTube gave it, for {@link #showLikeCount}. */
+    /** ORVITUBE(issue #45): the like count as YouTube gave it, for {@link #showLikeCount}. */
     @Nullable
     private CharSequence mLikeCountRaw;
     /** Whether {@link #mLikeCountRaw} holds this account's like: 1/0, -1 until metadata says. */
@@ -14708,7 +14708,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 mShorts.setSubscribed(on);
             }
             // NEWTUBE(theme): the main-action pill while not subscribed (white on the dark page,
-            // near-black on the light one). MEETUBE(glass): once subscribed, a glass pill like the
+            // near-black on the light one). ORVITUBE(glass): once subscribed, a glass pill like the
             // action row's - bg_watch_subscribe's selected state.
             mWatchSubscribe.setSelected(on);
             setSubscribeTextColor(getColorInt(on
@@ -14760,7 +14760,7 @@ public class MobilePlaybackActivity extends MobileActivity
         return getString(R.string.mobile_download_badge_queued);
     }
 
-    /** MEETUBE(download-folder): a long press picks where downloads are saved. */
+    /** ORVITUBE(download-folder): a long press picks where downloads are saved. */
     private boolean onDownloadLongPressed() {
         if (!DownloadFolder.isSupported()) {
             return false;
@@ -14819,7 +14819,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(share-at-time, issue #68): a tap shares the plain link, a long press shares it from
+     * ORVITUBE(share-at-time, issue #68): a tap shares the plain link, a long press shares it from
      * the second playing now ({@code ?t=}); a live stream or the very start shares plain.
      */
     private boolean shareCurrentVideo(boolean atPosition) {
@@ -14842,7 +14842,7 @@ public class MobilePlaybackActivity extends MobileActivity
         return true;
     }
 
-    /** MEETUBE(music): the Music pill shows for videos YouTube Music has, and only those. */
+    /** ORVITUBE(music): the Music pill shows for videos YouTube Music has, and only those. */
     private void updateMusicPill(@Nullable Video video) {
         String videoId = video != null ? video.videoId : null;
         if (mWatchMusic == null || Helpers.equals(videoId, mMusicPillVideoId)) {
@@ -14880,7 +14880,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #417): the song goes on in OrviTune's player from where it is, the same stream
+     * ORVITUBE(issue #417): the song goes on in OrviTune's player from where it is, the same stream
      * (shown only for videos YouTube Music has, so OrviTune has it too).
      */
     private void continueInOrviTune() {
@@ -14892,13 +14892,13 @@ public class MobilePlaybackActivity extends MobileActivity
         com.newtube.mobile.ui.orvitune.OrviTune.continueAsSong(this, video, mExoPlayerController.getPositionMs());
     }
 
-    /** MEETUBE(lyrics): the Music pill opens the song's lyrics (LyricsSheet) under the video. */
+    /** ORVITUBE(lyrics): the Music pill opens the song's lyrics (LyricsSheet) under the video. */
     private void showLyricsSheet() {
         Video video = getVideo();
         if (video == null || TextUtils.isEmpty(video.videoId) || isFinishing()) {
             return;
         }
-        // MEETUBE(lyrics-panel): portrait shares the description panel's place and motion.
+        // ORVITUBE(lyrics-panel): portrait shares the description panel's place and motion.
         if (canShowSidePanel()) {
             if (!prepareSidePanel(lyricsPanel())) {
                 return;
@@ -15084,7 +15084,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
         if (mShorts != null && mShorts.isActive()) {
-            // MEETUBE(shorts swipe): nobody sees Up next under a short; building it (chips, a history
+            // ORVITUBE(shorts swipe): nobody sees Up next under a short; building it (chips, a history
             // look-up per video, card binds) took ~30 ms of the main thread on each paged-to short.
             // It is built when Shorts are left.
             mRelatedStale = true;
@@ -15117,7 +15117,7 @@ public class MobilePlaybackActivity extends MobileActivity
         });
     }
 
-    /** MEETUBE(issue #74): a new video: "All" again, and no channel chip until its metadata names one. */
+    /** ORVITUBE(issue #74): a new video: "All" again, and no channel chip until its metadata names one. */
     private void resetRelatedChips() {
         RxHelper.disposeActions(mChipAction);
         mChipMetadata = null;
@@ -15162,7 +15162,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #104): the related videos you have watched ({@code watched}) or not - by your
+     * ORVITUBE(issue #104): the related videos you have watched ({@code watched}) or not - by your
      * history: YouTube's progress on the card, this phone's resume points and the History feed.
      */
     private List<Video> relatedSeen(boolean watched) {
@@ -15188,7 +15188,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #105): the picked chip is a solid pill in the text colour, the rest glass.
+     * ORVITUBE(issue #105): the picked chip is a solid pill in the text colour, the rest glass.
      * New to you and Watched show only while the related list has some of each.
      */
     private void syncRelatedChips() {
@@ -15530,13 +15530,13 @@ public class MobilePlaybackActivity extends MobileActivity
             mCrossfade.analyzeNext(formatInfo); // ORVITUNE(automix): the next song is known; find both beats
         }
         if (preloadMedia && mShorts != null && !mBackgroundAudioMode) {
-            mShorts.preparePeek(formatInfo, mExoPlayerController); // MEETUBE(shorts peek)
+            mShorts.preparePeek(formatInfo, mExoPlayerController); // ORVITUBE(shorts peek)
         }
     }
 
     @Override
     public void openSabr(MediaItemFormatInfo formatInfo) {
-        mCaptionInfo = formatInfo; // MEETUBE(transcript)
+        mCaptionInfo = formatInfo; // ORVITUBE(transcript)
         if (mDualCaptions != null) {
             mDualCaptions.setTracks(formatInfo.getSubtitles());
         }
@@ -15555,7 +15555,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     public void openDash(MediaItemFormatInfo formatInfo) {
-        mCaptionInfo = formatInfo; // MEETUBE(transcript)
+        mCaptionInfo = formatInfo; // ORVITUBE(transcript)
         if (mDualCaptions != null) {
             mDualCaptions.setTracks(formatInfo.getSubtitles());
         }
@@ -15584,19 +15584,19 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     public void openHlsVod(MediaItemFormatInfo formatInfo) {
-        mCaptionInfo = formatInfo; // MEETUBE(transcript)
+        mCaptionInfo = formatInfo; // ORVITUBE(transcript)
         mExoPlayerController.openHlsVod(formatInfo);
     }
 
     @Override
     public void openProgressive(MediaItemFormatInfo formatInfo) {
-        mCaptionInfo = formatInfo; // MEETUBE(transcript)
+        mCaptionInfo = formatInfo; // ORVITUBE(transcript)
         mExoPlayerController.openProgressive(formatInfo);
     }
 
     @Override
     public void openMerged(MediaItemFormatInfo formatInfo, String hlsPlaylistUrl) {
-        mCaptionInfo = formatInfo; // MEETUBE(transcript)
+        mCaptionInfo = formatInfo; // ORVITUBE(transcript)
         mExoPlayerController.openMerged(formatInfo, hlsPlaylistUrl);
     }
 
@@ -15675,7 +15675,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if ((durationMs <= 0 || durationMs > Video.MAX_LIVE_DURATION_MS) && liveDurationMs != 0) {
             durationMs = liveDurationMs;
         }
-        // MEETUBE(live seek bar): the bar ends at the live edge, which moves on with the clock, so
+        // ORVITUBE(live seek bar): the bar ends at the live edge, which moves on with the clock, so
         // playing live keeps the dot at the end instead of a crawl and a snap back each refresh.
         long edge = mExoPlayerController.getLiveEdgeMs();
         if (edge > 0) {
@@ -15781,7 +15781,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     public void setSpeed(float speed) {
-        if (orviTuneSong()) { // MEETUBE(issue #265): a song keeps its own speed, and the video speed stays saved
+        if (orviTuneSong()) { // ORVITUBE(issue #265): a song keeps its own speed, and the video speed stays saved
             mExoPlayerController.setSpeed(com.newtube.mobile.ui.orvitune.OrviTune.speed(this), false);
             if (com.newtube.mobile.ui.orvitune.OrviTuneSlowed.isOn(this)) setPitch(1f); // ORVITUNE: Slowed's pitch follows the new speed
             return;
@@ -15841,7 +15841,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 // like YouTube, with the ambient glow in the bands.
                 mode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT;
             } else if (isLandscape()) {
-                // MEETUBE(issue #265): sideways the zoom setting cropped a short to a band of its
+                // ORVITUBE(issue #265): sideways the zoom setting cropped a short to a band of its
                 // middle; it shows whole, 9:16 in the centre, the ambient glow blurred in the sides.
                 mode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT;
             } else if (shortsEdgeToEdge()) {
@@ -15849,9 +15849,9 @@ public class MobilePlaybackActivity extends MobileActivity
             }
         } else if (mPortraitFull && !isLandscape() || mCommentsSide || mChatSide
                 || mShorts != null && mShorts.isCommentsOpen()) {
-            // MEETUBE(fullscreen): the whole picture, upright; ambient mode fills the bands. A pinch's
+            // ORVITUBE(fullscreen): the whole picture, upright; ambient mode fills the bands. A pinch's
             // "fill" (landscape) would crop a 16:9 video to a sliver of its middle here - and to
-            // its middle beside the landscape comments (MEETUBE(fullscreen-actions)), and a short
+            // its middle beside the landscape comments (ORVITUBE(fullscreen-actions)), and a short
             // to a band of its middle in the third above its comments (#27).
             mode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT;
         }
@@ -15861,7 +15861,7 @@ public class MobilePlaybackActivity extends MobileActivity
         applyControlsInsets(); // fill/zoom: the controls span the width (controlsStrip)
     }
 
-    /** MEETUBE(issue #672): Settings' edge to edge Shorts, upright on a phone, outside PiP. */
+    /** ORVITUBE(issue #672): Settings' edge to edge Shorts, upright on a phone, outside PiP. */
     private boolean shortsEdgeToEdge() {
         return isShortsMode() && !isLandscape() && !mIsInPip && ShortsOverlay.fillsScreen(this)
                 && com.newtube.mobile.ui.settings.PlayerPages.shortsEdgeToEdge(this);
@@ -15914,7 +15914,7 @@ public class MobilePlaybackActivity extends MobileActivity
             mExoPlayerController.setOnVideoLoaded(null);
         }
         parkOtherSide(item); // ORVITUNE: before mMiniQueue below is the new video's
-        // MEETUBE(issue #233): every Shorts entry reaches here before replacing the old Video or
+        // ORVITUBE(issue #233): every Shorts entry reaches here before replacing the old Video or
         // resetting its position. Keep the original object: copy() drops playlistParams/localUri.
         if (item != null && item.belongsToShorts()) {
             Video previous = getVideo();
@@ -15959,9 +15959,9 @@ public class MobilePlaybackActivity extends MobileActivity
             }
             cancelHoldSpeed();
             if (mVideoArea != null) {
-                mVideoArea.removeCallbacks(mShortsSingleTap); // MEETUBE(issue #172): taps stay with their video.
+                mVideoArea.removeCallbacks(mShortsSingleTap); // ORVITUBE(issue #172): taps stay with their video.
                 mShortOpenedAt = android.os.SystemClock.uptimeMillis();
-                mVideoArea.resetZoom(); // MEETUBE(issue #55): each video starts whole
+                mVideoArea.resetZoom(); // ORVITUBE(issue #55): each video starts whole
             }
             // NEWTUBE(gestures): a drag held across an autoplay would have seeked the new video to
             // the old one's spot (the bar's and a swipe's alike): it ends here, seeking nothing.
@@ -15981,7 +15981,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // (YouTube does exactly this). Also gives the very first open a thumbnail instead of black.
         runOnUiThread(() -> {
             maybeShowLoadingStill(item);
-            showAudioCover(item); // MEETUBE(audio-only): the next video's thumbnail
+            showAudioCover(item); // ORVITUBE(audio-only): the next video's thumbnail
             updateMusicPill(item);
             updateOrviTune(item);
         });

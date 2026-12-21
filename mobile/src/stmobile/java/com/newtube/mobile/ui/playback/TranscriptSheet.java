@@ -39,7 +39,7 @@ import java.util.function.BooleanSupplier;
 import okhttp3.Request;
 
 /**
- * MEETUBE(transcript): the video's transcript under it, like YouTube's panel. YouTube's own
+ * ORVITUBE(transcript): the video's transcript under it, like YouTube's panel. YouTube's own
  * get_transcript refuses this app (LyricsSources), but its panel is the caption track, and the
  * player already holds those links: one is fetched as json3 (an event per caption) here. The
  * uploader's captions win over the automatic ones, and the language line under the title picks
@@ -47,7 +47,7 @@ import okhttp3.Request;
  * Re-sync brings it back; a tap plays from a line; the search field keeps the matching lines.
  */
 final class TranscriptSheet {
-    /** MEETUBE(issue #495): the track picked in the language menu ("ja", "en/asr"), for this app run. */
+    /** ORVITUBE(issue #495): the track picked in the language menu ("ja", "en/asr"), for this app run. */
     @Nullable
     private static String sChosen;
     /** Fast enough for the word being said to light on time. */
@@ -80,7 +80,7 @@ final class TranscriptSheet {
         long endMs;
         final String text;
         final String time;
-        /** MEETUBE(transcript words): where each timed word starts in {@link #text}, and when it is said. */
+        /** ORVITUBE(transcript words): where each timed word starts in {@link #text}, and when it is said. */
         final int[] wordAt;
         final long[] wordMs;
         /** In the second captions language, once its batch is back; null until then or when off. */
@@ -160,7 +160,7 @@ final class TranscriptSheet {
                 : track.getName().replace("*", "").trim();
     }
 
-    /** MEETUBE(ask): the whole transcript as "[m:ss] words" lines, for AskSheet. Off the main thread. */
+    /** ORVITUBE(ask): the whole transcript as "[m:ss] words" lines, for AskSheet. Off the main thread. */
     static String timedText(@NonNull MediaSubtitle track) throws Exception {
         String url = track.getBaseUrl().replaceAll("([?&])fmt=[^&]*", "$1fmt=json3");
         StringBuilder out = new StringBuilder();
@@ -193,7 +193,7 @@ final class TranscriptSheet {
         return dialog;
     }
 
-    // MEETUBE(transcript-panel): a fresh body resets the search, list and their listeners.
+    // ORVITUBE(transcript-panel): a fresh body resets the search, list and their listeners.
     static Runnable bindPanel(@NonNull CommentsPanelLayout panel, @NonNull MediaSubtitle track,
                               @Nullable List<MediaSubtitle> tracks, @NonNull Playback playback, boolean noLyrics) {
         ViewGroup sheet = (ViewGroup) panel.getSheet();
@@ -257,14 +257,14 @@ final class TranscriptSheet {
                 }
                 List<Line> answer = lines;
                 main.post(() -> {
-                    // MEETUBE(transcript-panel): ignore the previous binding's answer, and the previous track's
+                    // ORVITUBE(transcript-panel): ignore the previous binding's answer, and the previous track's
                     if (bound[0] && ticket == loads[0]) {
                         stopFollowing[0] = show(content, answer, playback, active);
                     }
                 });
             });
         };
-        // MEETUBE(issue #495): the language line opens the video's other tracks; one picked reloads the list.
+        // ORVITUBE(issue #495): the language line opens the video's other tracks; one picked reloads the list.
         language.setOnClickListener(!pickable ? null : v -> {
             if (menu[0] != null) {
                 return;
@@ -319,7 +319,7 @@ final class TranscriptSheet {
         language.setContentDescription(pickable ? context.getString(R.string.mobile_transcript_language) + ": " + name : null);
     }
 
-    /** MEETUBE(issue #495): the video's caption tracks under the language line, the shown one checked. */
+    /** ORVITUBE(issue #495): the video's caption tracks under the language line, the shown one checked. */
     private static PopupWindow trackMenu(TextView anchor, List<MediaSubtitle> choices, MediaSubtitle shown,
                                          java.util.function.Consumer<MediaSubtitle> picked) {
         android.content.Context context = anchor.getContext();
@@ -366,7 +366,7 @@ final class TranscriptSheet {
         LinearLayoutManager layout = new LinearLayoutManager(list.getContext());
         list.setLayoutManager(layout);
         String language = DualCaptions.language(content.getContext());
-        // MEETUBE(transcript words): Play this line, once. The end is acted on only after the player
+        // ORVITUBE(transcript words): Play this line, once. The end is acted on only after the player
         // was seen inside the line: right after the seek it can still report the old position.
         long[] replay = {-1, -1}; // start, end; -1 when off
         boolean[] armed = {false};
@@ -394,7 +394,7 @@ final class TranscriptSheet {
             replay[1] = -1;
             list.removeCallbacks(replayWatch);
         };
-        // MEETUBE(issue #495): a drag leaves the list where the reader put it, until Re-sync or a line's tap.
+        // ORVITUBE(issue #495): a drag leaves the list where the reader put it, until Re-sync or a line's tap.
         boolean[] following = {true};
         TextView resync = content.findViewById(R.id.transcript_sheet_resync);
         Runnable followAgain = () -> {
@@ -468,7 +468,7 @@ final class TranscriptSheet {
             @Override
             public void run() {
                 if (!showing.getAsBoolean() || !list.isAttachedToWindow()) {
-                    return; // MEETUBE(transcript-panel): the panel stays attached while closed
+                    return; // ORVITUBE(transcript-panel): the panel stays attached while closed
                 }
                 long at = playback.positionMs();
                 int said = adapter.said(at);
@@ -491,7 +491,7 @@ final class TranscriptSheet {
                             return boxStart + (boxEnd - boxStart) / 4 - viewStart; // a quarter down
                         }
                     };
-                    // MEETUBE(issue #311): opened mid-video, the smooth scroll ran from line 0 through
+                    // ORVITUBE(issue #311): opened mid-video, the smooth scroll ran from line 0 through
                     // every row to the one said, restarted on each tick until it got there: a stutter.
                     // Off screen it jumps; a scroll already running is left to finish.
                     View row = layout.findViewByPosition(said);
@@ -531,7 +531,7 @@ final class TranscriptSheet {
     }
 
     /**
-     * MEETUBE(dual captions): every line in the second captions language too, as the player's second
+     * ORVITUBE(dual captions): every line in the second captions language too, as the player's second
      * caption line (DualCaptions): batches from the line being said to the end, then the start.
      */
     private static void translate(List<Line> lines, Adapter adapter, long positionMs, String language,
@@ -658,7 +658,7 @@ final class TranscriptSheet {
     }
 
     /**
-     * MEETUBE(transcript words): the word's card over the row: the word, its Google translation and
+     * ORVITUBE(transcript words): the word's card over the row: the word, its Google translation and
      * dictionary meanings, and the line's. The video waits while it is open and goes on after it if
      * it was playing.
      */

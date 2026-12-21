@@ -75,7 +75,7 @@
     <string name="mobile_settings_advanced">Nâng cao</string>
     <string name="mobile_settings_storage">Bộ nhớ</string>
     <string name="mobile_settings_storage_summary">Dung lượng máy và bộ nhớ đệm</string>
-    <!-- MEETUBE(issue #93) -->
+    <!-- ORVITUBE(issue #93) -->
     <string name="mobile_settings_battery">Tiết kiệm pin</string>
     <string name="mobile_settings_battery_manual">Chế độ tiết kiệm pin</string>
     <string name="mobile_settings_battery_manual_summary">Tắt hiệu ứng ngay lập tức, bất kể điện thoại có bật Tiết kiệm pin hay không</string>
@@ -115,7 +115,7 @@
     <string name="mobile_settings_voice_search_summary">Vừa mở Tìm kiếm là bắt đầu nghe giọng nói luôn</string>
     <string name="mobile_settings_new_uploads">Thông báo khi có video mới</string>
     <string name="mobile_settings_new_uploads_summary">Video mới từ các kênh đã đăng ký sẽ hiện trên thanh thông báo</string>
-    <!-- MEETUBE(issue #239): Settings > Notifications -->
+    <!-- ORVITUBE(issue #239): Settings > Notifications -->
     <string name="mobile_settings_notifications">Thông báo</string>
     <string name="mobile_settings_notify_on">Video mới, kiểm tra mỗi %1$s</string>
     <string name="mobile_settings_notify_off">Tắt</string>
@@ -271,7 +271,7 @@
     <string name="mobile_settings_auto_backup_off">Không bao giờ</string>
     <string name="mobile_settings_backup_note">Bản sao lưu lưu lại toàn bộ thiết lập của bạn trong OrviTube. Những dữ liệu thuộc về tài khoản YouTube như kênh đăng ký và lịch sử vẫn nằm trên tài khoản đó. Android cũng tự lưu thiết lập OrviTube vào tài khoản Google của bạn và khôi phục khi bạn cài lại OrviTube với cùng tài khoản.</string>
 
-    <!-- MEETUBE(home-rows): General > Home layout (issue #4). -->
+    <!-- ORVITUBE(home-rows): General > Home layout (issue #4). -->
     <string name="mobile_settings_home_layout">Bố cục Trang chủ</string>
     <string name="mobile_settings_app_icon">Biểu tượng ứng dụng</string>
     <string name="mobile_app_icon_default">Cổ điển (Mặc định)</string>
@@ -307,7 +307,7 @@
     <string name="mobile_settings_home_layout_rows_desc">Mỗi chủ đề là một hàng vuốt ngang, giống SmartTube</string>
     <string name="mobile_settings_home_shorts">Shorts trên Trang chủ</string>
     <string name="mobile_settings_home_shorts_summary">Hiện hàng Shorts vuốt ngang tại những vị trí YouTube chèn vào</string>
-    <!-- MEETUBE(glass, issue #80; minimal buttons) -->
+    <!-- ORVITUBE(glass, issue #80; minimal buttons) -->
     <string name="mobile_settings_chip_style">Kiểu thẻ chọn</string>
     <string name="mobile_settings_chip_style_segment">Bong bóng trượt</string>
     <string name="mobile_settings_chip_style_segment_desc">Thẻ chủ đề Trang chủ và bộ lọc tìm kiếm nằm chung trong một thanh kính; nhấn giữ mục đang chọn và kéo như một thấu kính</string>
@@ -320,11 +320,11 @@
     <string name="mobile_settings_player_buttons_frosted_desc">Các nút tròn làm mờ hình ảnh phía dưới. Tốn pin hơn và có thể giật trên máy yếu</string>
     <string name="mobile_settings_player_buttons_minimal">Tối giản</string>
     <string name="mobile_settings_player_buttons_minimal_desc">Không có vòng tròn nền, chỉ hiện biểu tượng kèm bóng đổ nhẹ như YouTube</string>
-    <!-- MEETUBE(performance) -->
+    <!-- ORVITUBE(performance) -->
     <string name="mobile_settings_performance">Hiệu năng</string>
     <string name="mobile_settings_high_refresh">Chế độ hiệu năng cao</string>
     <string name="mobile_settings_high_refresh_summary">Giữ ứng dụng chạy ở %1$d Hz để chuyển động mượt nhất. Tốn pin hơn; Android có thể hạ xuống khi máy nóng hoặc bật tiết kiệm pin</string>
-    <!-- MEETUBE(nav lens, issue #46) -->
+    <!-- ORVITUBE(nav lens, issue #46) -->
     <string name="mobile_settings_tab_motion">Hiệu ứng chuyển thẻ</string>
     <string name="mobile_settings_nav_lens">Thấu kính chọn thẻ</string>
     <string name="mobile_settings_nav_lens_size">Kích thước thấu kính</string>
@@ -332,10 +332,10 @@
     <string name="mobile_settings_nav_lens_refraction">Độ khúc xạ của thấu kính</string>
     <string name="mobile_settings_nav_lens_frost">Độ mờ của thấu kính</string>
     <string name="mobile_settings_tab_motion_summary">Thấu kính thủy tinh trượt sang thẻ được chọn và thanh công cụ rung nhẹ. Mặc định tắt trên máy yếu</string>
-    <!-- MEETUBE(bar reset) -->
+    <!-- ORVITUBE(bar reset) -->
     <string name="mobile_settings_tabs_reset">Đặt lại thanh về mặc định</string>
     <string name="mobile_settings_tabs_reset_summary">Trang chủ, Shorts, Tìm kiếm, Đăng ký, Bạn</string>
-    <!-- MEETUBE(list layout, issue #82) -->
+    <!-- ORVITUBE(list layout, issue #82) -->
     <string name="mobile_settings_video_layout">Bố cục danh sách video</string>
     <string name="mobile_settings_video_layout_cards">Thẻ lớn</string>
     <string name="mobile_settings_video_layout_cards_desc">Ảnh thu nhỏ kích thước lớn cho mỗi video</string>
@@ -343,7 +343,7 @@
     <string name="mobile_settings_video_layout_list_desc">Ảnh thu nhỏ bên cạnh tiêu đề, hiển thị được nhiều video hơn trên màn hình</string>
 
     <!-- Playback -->
-    <!-- MEETUBE(background): the battery-optimization exemption row (Playback). -->
+    <!-- ORVITUBE(background): the battery-optimization exemption row (Playback). -->
     <string name="mobile_settings_screen_off">Tiếp tục phát khi tắt màn hình</string>
     <string name="mobile_settings_screen_off_on">Đã cho phép: trình tiết kiệm pin sẽ không ngắt âm thanh</string>
     <string name="mobile_settings_screen_off_off">Trình tiết kiệm pin có thể ngắt âm thanh. Chạm để cho phép OrviTube chạy nền</string>
@@ -414,11 +414,11 @@
     <!-- Video quality -->
     <string name="mobile_settings_quality_intro">Chất lượng mặc định khi bắt đầu video. Bạn vẫn có thể đổi cho từng video trong cài đặt trình phát.</string>
     <string name="mobile_settings_default_quality">Chất lượng mặc định</string>
-    <!-- MEETUBE(quality-network): one default per network; "%1$s" are the two picks' labels. -->
+    <!-- ORVITUBE(quality-network): one default per network; "%1$s" are the two picks' labels. -->
     <string name="mobile_settings_quality_wifi">Khi dùng Wi-Fi</string>
     <string name="mobile_settings_quality_mobile">Khi dùng dữ liệu di động</string>
     <string name="mobile_settings_quality_same">Giống như Wi-Fi</string>
-    <!-- MEETUBE(shorts-quality): issue #26. -->
+    <!-- ORVITUBE(shorts-quality): issue #26. -->
     <string name="mobile_settings_quality_shorts">Shorts</string>
     <string name="mobile_settings_quality_both">Wi-Fi: %1$s · Dữ liệu di động: %2$s</string>
     <string name="mobile_settings_quality_auto">Tự động (tối đa %1$dp)</string>
@@ -517,7 +517,7 @@
     <!-- About -->
     <string name="mobile_settings_version">Phiên bản</string>
     <string name="mobile_settings_update_notify_summary">Thông báo cho bạn khi có phiên bản mới, ngay cả khi đã đóng ứng dụng</string>
-    <!-- MEETUBE(customize): the Customization page's groups and its tiles' short names -->
+    <!-- ORVITUBE(customize): the Customization page's groups and its tiles' short names -->
     <string name="mobile_settings_customize_look">Giao diện</string>
     <string name="mobile_settings_customize_layout">Bố cục</string>
     <string name="mobile_settings_customize_effects">Hiệu ứng và phản hồi</string>
@@ -588,7 +588,7 @@
     <string name="mobile_settings_haptics_strong">Mạnh</string>
     <string name="mobile_settings_refresh_sound">Âm thanh làm mới</string>
     <string name="mobile_settings_refresh_sound_summary">Tiếng tách nhẹ khi bạn kéo trang xuống để làm mới</string>
-    <!-- MEETUBE(settings-transfer): Backup > Share or move your settings. -->
+    <!-- ORVITUBE(settings-transfer): Backup > Share or move your settings. -->
     <string name="mobile_settings_transfer">Chia sẻ hoặc chuyển cài đặt</string>
     <string name="mobile_settings_transfer_export">Lưu cài đặt ra tệp</string>
     <string name="mobile_settings_transfer_export_summary">Lưu lại dùng sau hoặc chuyển sang điện thoại khác</string>
@@ -600,14 +600,14 @@
     <string name="mobile_settings_transfer_import_confirm">Cài đặt hiện tại của bạn sẽ bị thay thế bằng nội dung trong tệp và OrviTube sẽ khởi động lại. Tài khoản, lịch sử xem, tệp tải xuống và mật khẩu vẫn giữ nguyên. Danh sách phát OrviTune trong tệp được thêm vào danh sách của bạn.</string>
     <string name="mobile_settings_transfer_import_button">Nhập</string>
     <string name="mobile_settings_transfer_include">Nội dung đưa vào</string>
-    <string name="mobile_settings_transfer_meetube">Thiết lập OrviTube</string>
+    <string name="mobile_settings_transfer_orvitube">Thiết lập OrviTube</string>
     <string name="mobile_settings_transfer_orvitune">Thiết lập và danh sách phát OrviTune</string>
     <string name="mobile_settings_transfer_both">Cả hai</string>
     <string name="mobile_settings_transfer_saved">Đã lưu cài đặt</string>
     <string name="mobile_settings_transfer_imported">Đã nhập cài đặt. OrviTube đang khởi động lại</string>
     <string name="mobile_settings_transfer_failed">Không thể lưu tệp cài đặt</string>
     <string name="mobile_settings_transfer_not_settings">Đó không phải là tệp cài đặt của OrviTube</string>
-    <!-- MEETUBE(issue #177): phone player audio. -->
+    <!-- ORVITUBE(issue #177): phone player audio. -->
     <string name="mobile_settings_stable_volume">Âm lượng ổn định</string>
     <string name="mobile_settings_stable_volume_summary">Cho phép nén âm thanh của YouTube làm dịu bớt các đoạn quá to hoặc quá nhỏ. Áp dụng từ video tiếp theo</string>
     <string name="mobile_settings_audio_language">Ngôn ngữ âm thanh</string>
@@ -651,7 +651,7 @@
     <string name="mobile_settings_feed_autoplay_off_desc">Các trang này chỉ hiện hình thu nhỏ</string>
     <string name="mobile_settings_home_preview_continue">Phát tiếp từ đoạn xem trước ở Trang chủ</string>
     <string name="mobile_settings_home_preview_continue_summary">Khi chạm vào video đang phát xem trước, trình phát sẽ mở ngay tại đoạn đang chiếu</string>
-    <!-- MEETUBE(coffee): a small thank-you, wherever you are sipping. -->
+    <!-- ORVITUBE(coffee): a small thank-you, wherever you are sipping. -->
     <string name="mobile_settings_coffee_title">Ủng hộ Yashwanth ☕</string>
     <string name="mobile_settings_coffee_subtitle">Khoản ủng hộ được gửi tới Yashwanth, nhà phát triển OrviTube. Bạn đang ở đâu?</string>
     <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
@@ -667,7 +667,7 @@
     <string name="mobile_settings_coffee_scan">Hoặc quét từ điện thoại khác</string>
     <string name="mobile_settings_coffee_footer">Hoàn toàn tự nguyện. Một ⭐ trên GitHub cũng quý giá không kém ❤️</string>
 
-    <!-- MEETUBE(tv install): the phone walks through an ADB install on the TV. -->
+    <!-- ORVITUBE(tv install): the phone walks through an ADB install on the TV. -->
     <string name="mobile_settings_tv_title">Cài đặt lên TV</string>
     <string name="mobile_settings_tv_summary">Cài OrviTube TV lên Android TV ngay từ điện thoại này</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
@@ -811,7 +811,7 @@
     <string name="mobile_settings_home_effect_home_only_summary">Chỉ hiện trên Trang chủ của OrviTube và OrviTune, không hiện ở các trang khác</string>
     <string name="mobile_effects_hint">Thử hiệu ứng nền</string>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="mobile_settings_download_audio_format">Định dạng âm thanh tải xuống</string>
     <string name="mobile_settings_download_audio_m4a">M4A (bản gốc của YouTube)</string>
     <string name="mobile_settings_download_audio_m4a_desc">Lưu đúng như YouTube gửi, không mất chất lượng, có ngay</string>

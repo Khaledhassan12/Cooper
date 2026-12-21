@@ -57,7 +57,7 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
      * Up-next list the playing video isn't present at all.
      */
     private String mCurrentVideoId;
-    /** MEETUBE(list layout): full-width cards (item_mobile_related_card) instead of rows. */
+    /** ORVITUBE(list layout): full-width cards (item_mobile_related_card) instead of rows. */
     private boolean mCards;
 
     /** Set before the list binds (Customization > Video layout: Cards). */
@@ -174,7 +174,7 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
             super(itemView);
 
             mThumbnail = itemView.findViewById(R.id.related_thumbnail);
-            // MEETUBE(issue #477): Customization's Video corners, when picked (the card clips the glass).
+            // ORVITUBE(issue #477): Customization's Video corners, when picked (the card clips the glass).
             if (itemView.findViewById(R.id.related_thumbnail_glass).getParent()
                     instanceof com.google.android.material.card.MaterialCardView) {
                 com.google.android.material.card.MaterialCardView card = (com.google.android.material.card.MaterialCardView)
@@ -182,7 +182,7 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
                 card.setRadius(com.newtube.mobile.ui.common.YouTubeMode.cornerPx(itemView.getContext(), false, card.getRadius()));
             }
             mBadge = itemView.findViewById(R.id.related_badge);
-            // MEETUBE(up next scroll): the duration pill keeps its plain dark chip (bg_video_badge), no frost.
+            // ORVITUBE(up next scroll): the duration pill keeps its plain dark chip (bg_video_badge), no frost.
             // A frosted pill is a blur layer, and under the playing video HWUI re-rendered every visible one
             // on every frame: GPU 11 ms a frame while scrolling vs 2-9 ms without, on a 120 Hz phone.
             mWatchProgress = itemView.findViewById(R.id.related_watch_progress);
@@ -203,7 +203,7 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
                     clickListener.onRelatedClick(mVideo, mThumbnail);
                 }
             });
-            // MEETUBE(issue #66): a hold opens the video's menu, the feeds' (queue, playlist, share...).
+            // ORVITUBE(issue #66): a hold opens the video's menu, the feeds' (queue, playlist, share...).
             itemView.setOnLongClickListener(v -> {
                 if (mVideo == null) {
                     return false;
@@ -349,7 +349,7 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
             // NEWTUBE(net): downsampling happens on the DEVICE, so a 640px sddefault still crosses the
             // wire in full before Glide throws most of it away. Ask the CDN for the row's actual size
             // instead: 12 of these bind at once and the difference is ~1.3 MB vs ~300 KB per open.
-            // MEETUBE(up next): a full-width card takes the sharp one Home does; 320-480 px looked blurry on it.
+            // ORVITUBE(up next): a full-width card takes the sharp one Home does; 320-480 px looked blurry on it.
             thumbnailUrl = getItemViewType() == 1
                     ? com.newtube.mobile.ui.browse.VideoCardAdapter.VideoViewHolder.sharp(context, thumbnailUrl)
                     : ClickbaitRemover.fitThumbnail(thumbnailUrl, relatedThumbWidthPx(context));

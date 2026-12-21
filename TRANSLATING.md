@@ -1,6 +1,6 @@
-# Translating MeeTube
+# Translating OrviTube
 
-MeeTube is translated through pull requests on GitHub: edit the string files for your language and
+OrviTube is translated through pull requests on GitHub: edit the string files for your language and
 open a pull request in this repository. Merged translations ship in the next release.
 
 ## What to translate
@@ -20,7 +20,7 @@ them.
 - Match the tone of YouTube's own app in your language. If YouTube calls it "Watch later", use its
   translation of "Watch later". People recognise those words.
 - Keep it short. Most strings are buttons, menu items and one-line messages on a phone screen.
-- Keep **MeeTube**, **SmartTube**, **YouTube**, **SponsorBlock**, **DeArrow** and **Return YouTube
+- Keep **OrviTube**, **SmartTube**, **YouTube**, **SponsorBlock**, **DeArrow** and **Return YouTube
   Dislike** as they are.
 - Keep placeholders such as `%1$s` and `%2$d` exactly as written. You can move them within the
   sentence.

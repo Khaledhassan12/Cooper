@@ -116,7 +116,7 @@ def lead(bullet):
 
 def display_brand(text):
     text = re.sub(r"\bOrviTune", "OrviTune", text)
-    return re.sub(r"\bMeeTube(?!\s+TV\b)", "OrviTube", text)
+    return re.sub(r"\bOrviTube(?!\s+TV\b)", "OrviTube", text)
 
 
 def parse_changelog(path):

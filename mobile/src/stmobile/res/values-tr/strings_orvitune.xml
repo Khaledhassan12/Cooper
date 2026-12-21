@@ -50,7 +50,7 @@
     <string name="orvitune_sleep_running">Uyku zamanlayıcısı · %1$s</string>
     <string name="orvitune_account">Hesap ve ayarlar</string>
     <string name="orvitune_add_account">Hesap ekle</string>
-    <string name="orvitune_to_meetube">MeeTube\'a dön</string>
+    <string name="orvitune_to_orvitube">OrviTube\'a dön</string>
     <string name="orvitune_show_all">Tümünü göster</string>
     <string name="orvitune_more">Daha fazla</string>
     <string name="orvitune_play">Oynat</string>
@@ -67,7 +67,7 @@
     <string name="orvitune_widget_pill">OrviTune hap</string>
     <string name="orvitune_widget_pill_desc">Şarkı ve karıştır düğmesiyle ince bir hap</string>
     <string name="orvitune_set_widgets">Widget\'lar</string>
-    <string name="orvitune_widgets_note">OrviTune kapak veya OrviTune hap eklemek için ana ekranına uzun bas, Widget\'lar\'a dokun ve MeeTube\'u seç. Hiçbir şey çalmıyorken son şarkını, bıraktığın yerde duraklatılmış olarak gösterirler.</string>
+    <string name="orvitune_widgets_note">OrviTune kapak veya OrviTune hap eklemek için ana ekranına uzun bas, Widget\'lar\'a dokun ve OrviTube\'u seç. Hiçbir şey çalmıyorken son şarkını, bıraktığın yerde duraklatılmış olarak gösterirler.</string>
     <string name="orvitune_mood">Ruh halini bul</string>
     <string name="orvitune_because_played">Dinlediğin için</string>
     <string name="orvitune_error">YouTube Music\'e ulaşılamadı.</string>
@@ -90,9 +90,9 @@
     <string name="orvitune_set_customize">Özelleştirme</string>
     <string name="orvitune_set_brand_name">Logonun yanında OrviTune adı</string>
     <string name="orvitune_set_brand_name_summary">Kapalıyken Ana sayfanın köşesinde yalnızca kalp görünür</string>
-    <string name="orvitune_link_meetube">MeeTube →</string>
+    <string name="orvitune_link_orvitube">OrviTube →</string>
     <string name="orvitune_home_hint">OrviTune\'a geçmek için simgeye dokun</string>
-    <string name="orvitune_meetube_hint">MeeTube\'a geçmek için simgeye dokun</string>
+    <string name="orvitune_orvitube_hint">OrviTube\'a geçmek için simgeye dokun</string>
     <string name="orvitune_cached">Önbellekteki şarkılar</string>
     <string name="orvitune_cached_summary">İnternet olmadan çal</string>
     <string name="orvitune_local_folders">Telefondaki müzik klasörleri</string>
@@ -168,7 +168,7 @@
     <string name="orvitune_eq">OrviTune Ekolayzır</string>
     <string name="orvitune_eq_sound">Ses</string>
     <string name="orvitune_eq_off">Kapalı</string>
-    <string name="orvitune_eq_note">OrviTune şarkılarını telefona ulaşmadan önce uygulama içinde şekillendirir. MeeTube videoları kendi seslerini korur.</string>
+    <string name="orvitune_eq_note">OrviTune şarkılarını telefona ulaşmadan önce uygulama içinde şekillendirir. OrviTube videoları kendi seslerini korur.</string>
     <string name="orvitune_eq_dynamic">Dinamik</string>
     <string name="orvitune_eq_manual">Manuel</string>
     <string name="orvitune_eq_tone">Ton</string>
@@ -323,7 +323,7 @@
     <string name="orvitune_lyrics_line">Şarkı çubuğunun üstünde sözler</string>
     <string name="orvitune_lyrics_line_summary">Söylenen satır, şarkı çubuğunun üstünde. Kapalıyken sözler Şarkı sözleri düğmesiyle bir dokunuş uzakta</string>
     <string name="orvitune_word_lyrics">Kelime kelime sözler</string>
-    <string name="orvitune_word_lyrics_summary">Sözlerde kelime zamanlaması varsa her kelimeyi söylendiği anda yakar. Kapalıyken satırın tamamı birden yanar. MeeTube\'un sözlerinde de</string>
+    <string name="orvitune_word_lyrics_summary">Sözlerde kelime zamanlaması varsa her kelimeyi söylendiği anda yakar. Kapalıyken satırın tamamı birden yanar. OrviTube\'un sözlerinde de</string>
     <string name="orvitune_smooth_switch_summary">Atladığında, geri gittiğinde veya başka bir şarkı seçtiğinde, çalan şarkı kısılarak biter ve sonraki açılarak gelir</string>
     <string name="orvitune_bit_perfect">Bit-perfect USB DAC</string>
     <string name="orvitune_bit_perfect_summary">Bir USB DAC takılıyken şarkılar ona dokunulmadan, kendi örnekleme hızlarında, Android\'in karıştırıcısını atlayarak ulaşır. Sonraki şarkıyla başlar. Saf bir sinyal için ekolayzırı düz, Uzamsal sesi kapalı ve Sesi %100\'de tut</string>
@@ -365,7 +365,7 @@
     <string name="orvitune_smooth_switch_hint">Şarkı geçişleri yavaş mı geliyor? OrviTune ayarlarından Yumuşak şarkı geçişleri\'ni kapat</string>
     <string name="orvitune_speed_dial_summary">Ana sayfadaki Tekrar dinle, kare kutucuklu sayfalar olarak, bir bakışta dokuz tane</string>
     <string name="orvitune_home_shortcut">Ana ekrana ekle</string>
-    <string name="orvitune_home_shortcut_summary">Doğrudan OrviTune\'a açılan bir OrviTune simgesi. MeeTube\'un simgesine basılı tuttuğunda menüde de bulunur.</string>
+    <string name="orvitune_home_shortcut_summary">Doğrudan OrviTune\'a açılan bir OrviTune simgesi. OrviTube\'un simgesine basılı tuttuğunda menüde de bulunur.</string>
     <string name="orvitune_set_playback">Oynatma</string>
     <string name="orvitune_stream_high">Yüksek</string>
     <string name="orvitune_stream_high_summary">Bir şarkının sahip olduğu en iyi ses, yaklaşık 160 kbps\'ye kadar</string>

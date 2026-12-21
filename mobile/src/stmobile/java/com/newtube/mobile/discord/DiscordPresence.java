@@ -16,7 +16,7 @@ import java.lang.ref.WeakReference;
 import java.util.Locale;
 
 /**
- * MEETUBE(discord): the player's state as a Discord activity. A OrviTune song is "Listening to
+ * ORVITUBE(discord): the player's state as a Discord activity. A OrviTune song is "Listening to
  * OrviTune", anything else "Watching OrviTube". Discord runs the progress bar on its own clock from
  * two instants, so only play, pause, seek, speed and a new video send anything; a pause takes the
  * card down, or Discord would keep counting. Updates wait 1 s, so scrubbing or a quick pause and
@@ -24,10 +24,10 @@ import java.util.Locale;
  */
 public final class DiscordPresence {
     /**
-     * Upstream MeeTube and OrviTune Discord application ids (discord.com/developers/applications). Empty
+     * Upstream OrviTube and OrviTune Discord application ids (discord.com/developers/applications). Empty
      * means no artwork and no button on the card; the rest works without them.
      */
-    static final String MEETUBE_APP_ID = "1575206723822682123";
+    static final String ORVITUBE_APP_ID = "1575206723822682123";
     static final String ORVITUNE_APP_ID = "1575206880567890100";
     private static final long DEBOUNCE_MS = 1000;
     private static final long IDLE_CLOSE_MS = 5 * 60_000;
@@ -85,7 +85,7 @@ public final class DiscordPresence {
             if (speed != 1f) title += String.format(Locale.ROOT, " [%.2fx]", speed);
             JSONObject a = new JSONObject()
                     .put("type", music ? "listening" : "watching")
-                    .put("appId", music ? ORVITUNE_APP_ID : MEETUBE_APP_ID)
+                    .put("appId", music ? ORVITUNE_APP_ID : ORVITUBE_APP_ID)
                     .put("name", music ? "OrviTune" : "OrviTube")
                     .put("details", title)
                     .put("state", video.getAuthor() != null ? video.getAuthor() : "")

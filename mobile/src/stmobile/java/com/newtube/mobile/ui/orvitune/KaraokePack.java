@@ -38,7 +38,7 @@ import java.util.zip.ZipInputStream;
 import dalvik.system.DexClassLoader;
 
 /**
- * MEETUBE(issue #281): Only people who turn on Karaoke download its runtime and model, so neither adds to the APK size.
+ * ORVITUBE(issue #281): Only people who turn on Karaoke download its runtime and model, so neither adds to the APK size.
  * The runtime and the YkAI Model are each verified and published in private storage, and deleting the model removes both.
  */
 public final class KaraokePack {

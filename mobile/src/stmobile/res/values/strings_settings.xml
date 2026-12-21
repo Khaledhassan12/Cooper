@@ -108,7 +108,7 @@
     <string name="mobile_settings_advanced">Advanced</string>
     <string name="mobile_settings_storage">Storage</string>
     <string name="mobile_settings_storage_summary">Phone space and the cache</string>
-    <!-- MEETUBE(issue #93) -->
+    <!-- ORVITUBE(issue #93) -->
     <string name="mobile_settings_battery">Battery Saver</string>
     <string name="mobile_settings_battery_manual">Battery saving mode</string>
     <string name="mobile_settings_battery_manual_summary">Effects off now, whether the phone\'s Battery Saver is on or not</string>
@@ -190,7 +190,7 @@
     <string name="mobile_settings_voice_search_summary">Opening Search starts listening</string>
     <string name="mobile_settings_new_uploads">Notify about new uploads</string>
     <string name="mobile_settings_new_uploads_summary">New videos from your subscriptions show up in the notification shade</string>
-    <!-- MEETUBE(issue #239): Settings > Notifications -->
+    <!-- ORVITUBE(issue #239): Settings > Notifications -->
     <string name="mobile_settings_notifications">Notifications</string>
     <string name="mobile_settings_notify_on">New uploads, checked every %1$s</string>
     <string name="mobile_settings_notify_off">Off</string>
@@ -350,7 +350,7 @@
     <string name="mobile_settings_watch_history_off_shown">Don\'t save, keep showing</string>
     <string name="mobile_settings_watch_history_off_shown_desc">Stops saving what you watch; History keeps what it has</string>
     <string name="mobile_you_history_empty">No watch history</string>
-    <!-- MEETUBE(recap, #487) -->
+    <!-- ORVITUBE(recap, #487) -->
     <string name="mobile_recap">Recap</string>
     <string name="mobile_recap_share">Share</string>
     <string name="mobile_recap_hey">Hey %1$s,</string>
@@ -381,7 +381,7 @@
     <string name="mobile_settings_auto_backup_off">Never</string>
     <string name="mobile_settings_backup_note">A backup holds everything you set up in OrviTube. What belongs to your YouTube account, like subscriptions and history, stays there. Android also saves your OrviTube settings to your Google account by itself and brings them back when you reinstall OrviTube with the same account.</string>
 
-    <!-- MEETUBE(home-rows): General > Home layout (issue #4). -->
+    <!-- ORVITUBE(home-rows): General > Home layout (issue #4). -->
     <string name="mobile_settings_home_layout">Home layout</string>
     <string name="mobile_settings_app_icon">App icon</string>
     <string name="mobile_app_icon_default">OrviTube (Default)</string>
@@ -428,7 +428,7 @@
     <string name="mobile_settings_home_layout_rows_desc">A row you swipe sideways for each topic, like SmartTube</string>
     <string name="mobile_settings_home_shorts">Shorts on Home</string>
     <string name="mobile_settings_home_shorts_summary">A row of Shorts you swipe sideways, where YouTube puts one</string>
-    <!-- MEETUBE(glass, issue #80; minimal buttons) -->
+    <!-- ORVITUBE(glass, issue #80; minimal buttons) -->
     <string name="mobile_settings_chip_style">Chips style</string>
     <string name="mobile_settings_chip_style_segment">Segment bubble</string>
     <string name="mobile_settings_chip_style_segment_desc">Home topic chips and the search filters sit in one glass bar; press the pick and drag it like a lens</string>
@@ -446,18 +446,18 @@
     <string name="mobile_settings_player_buttons_frosted_desc">The discs blur the picture under them. Uses more battery, and can stutter on slower phones</string>
     <string name="mobile_settings_player_buttons_minimal">Minimal</string>
     <string name="mobile_settings_player_buttons_minimal_desc">No discs, just the icons with a soft shadow, like YouTube</string>
-    <!-- MEETUBE(performance) -->
+    <!-- ORVITUBE(performance) -->
     <string name="mobile_settings_performance">Performance</string>
-    <!-- MEETUBE(issue #426) -->
+    <!-- ORVITUBE(issue #426) -->
     <string name="mobile_settings_message_pills">Pop-up messages</string>
     <string name="mobile_settings_message_pills_summary">The short message at the bottom after you like, save or download something. Off hides them everywhere</string>
     <string name="mobile_settings_high_refresh">High performance mode</string>
     <string name="mobile_settings_high_refresh_summary">Keeps the app at %1$d Hz for the smoothest motion. Uses more battery; Android may lower it when the phone is hot or the battery saver is on</string>
-    <!-- MEETUBE(nav lens, issue #46) -->
+    <!-- ORVITUBE(nav lens, issue #46) -->
     <string name="mobile_settings_tab_motion">Tab switch animation</string>
     <string name="mobile_settings_nav_style">Navigation bar style</string>
     <string name="mobile_settings_nav_style_summary">Also applies to OrviTune\'s navigation bar. Tap a tab in the preview to see it switch.</string>
-    <string name="mobile_settings_nav_style_meetube">OrviTube</string>
+    <string name="mobile_settings_nav_style_orvitube">OrviTube</string>
     <string name="mobile_settings_nav_style_glassy">Glassy glass</string>
     <string name="mobile_settings_nav_style_jelly">Minimal jelly</string>
     <string name="mobile_settings_nav_size">Size</string>
@@ -471,12 +471,12 @@
     <string name="mobile_settings_nav_lens_frost">Lens frost</string>
     <string name="mobile_settings_nav_lens_clear">Lens transparency</string>
     <string name="mobile_settings_tab_motion_summary">A glass lens glides to the tab and the bar wiggles. Off on slower phones until you turn it on</string>
-    <!-- MEETUBE(bar reset) -->
+    <!-- ORVITUBE(bar reset) -->
     <string name="mobile_settings_nav_reset">Reset navigation bar to default</string>
     <string name="mobile_settings_nav_reset_summary">The default OrviTube bar: style, size, spacing, glass, lens, glow, tab names and hiding</string>
     <string name="mobile_settings_tabs_reset">Reset bar to default</string>
     <string name="mobile_settings_tabs_reset_summary">Home, Shorts, Search, Subs, You</string>
-    <!-- MEETUBE(list layout, issue #82) -->
+    <!-- ORVITUBE(list layout, issue #82) -->
     <string name="mobile_settings_video_layout">Video layout</string>
     <string name="mobile_settings_video_layout_cards">Cards</string>
     <string name="mobile_settings_video_layout_cards_desc">A big thumbnail for each video</string>
@@ -484,7 +484,7 @@
     <string name="mobile_settings_video_layout_list_desc">A small thumbnail beside the title, more videos on screen</string>
 
     <!-- Playback -->
-    <!-- MEETUBE(background): the battery-optimization exemption row (Playback). -->
+    <!-- ORVITUBE(background): the battery-optimization exemption row (Playback). -->
     <string name="mobile_settings_screen_off">Keep playing with the screen off</string>
     <string name="mobile_settings_screen_off_on">Allowed: battery saver won\'t stop the audio</string>
     <string name="mobile_settings_screen_off_off">Battery saver may stop the audio. Tap to allow OrviTube in the background</string>
@@ -500,7 +500,7 @@
     <string name="mobile_settings_mini_type_minimal2">Minimal 2</string>
     <string name="mobile_settings_mini_type_disabled">Disabled</string>
     <string name="mobile_settings_mini_type_disabled_desc">Swiping the player down closes the video instead of shrinking it</string>
-    <!-- MEETUBE(issue #528): the Default mini player's look -->
+    <!-- ORVITUBE(issue #528): the Default mini player's look -->
     <string name="mobile_settings_mini_look">Mini player look</string>
     <string name="mobile_settings_mini_look_summary">The floating card while a video plays in the corner</string>
     <string name="mobile_settings_mini_corners">Corners</string>
@@ -601,11 +601,11 @@
     <!-- Video quality -->
     <string name="mobile_settings_quality_intro">The quality videos start in. You can change it for one video from the player\'s settings.</string>
     <string name="mobile_settings_default_quality">Default quality</string>
-    <!-- MEETUBE(quality-network): one default per network; "%1$s" are the two picks' labels. -->
+    <!-- ORVITUBE(quality-network): one default per network; "%1$s" are the two picks' labels. -->
     <string name="mobile_settings_quality_wifi">On Wi-Fi</string>
     <string name="mobile_settings_quality_mobile">On mobile data</string>
     <string name="mobile_settings_quality_same">Same as Wi-Fi</string>
-    <!-- MEETUBE(shorts-quality): issue #26. -->
+    <!-- ORVITUBE(shorts-quality): issue #26. -->
     <string name="mobile_settings_quality_shorts">Shorts</string>
     <string name="mobile_settings_quality_both">Wi-Fi: %1$s · Mobile data: %2$s</string>
     <string name="mobile_settings_quality_auto">Auto (up to %1$dp)</string>
@@ -704,7 +704,7 @@
     <!-- About -->
     <string name="mobile_settings_version">Version</string>
     <string name="mobile_settings_update_notify_summary">Tells you when a new version is out, even with the app closed</string>
-    <!-- MEETUBE(customize): the Customization page's groups and its tiles' short names -->
+    <!-- ORVITUBE(customize): the Customization page's groups and its tiles' short names -->
     <string name="mobile_settings_customize_look">Look</string>
     <string name="mobile_settings_customize_layout">Layout</string>
     <string name="mobile_settings_customize_effects">Effects and feedback</string>
@@ -785,7 +785,7 @@
     <string name="mobile_settings_haptics_strong">Strong</string>
     <string name="mobile_settings_refresh_sound">Refresh sound</string>
     <string name="mobile_settings_refresh_sound_summary">A soft pop when you pull a page to refresh it</string>
-    <!-- MEETUBE(settings-transfer): Backup > Share or move your settings. -->
+    <!-- ORVITUBE(settings-transfer): Backup > Share or move your settings. -->
     <string name="mobile_settings_transfer">Share or move your settings</string>
     <string name="mobile_settings_transfer_export">Save settings to a file</string>
     <string name="mobile_settings_transfer_export_summary">Keep them for later or move them to another phone</string>
@@ -797,14 +797,14 @@
     <string name="mobile_settings_transfer_import_confirm">Your settings are replaced by the file\'s and OrviTube restarts. Your accounts, watch history, downloads and passwords stay as they are. OrviTune playlists in the file are added to yours.</string>
     <string name="mobile_settings_transfer_import_button">Import</string>
     <string name="mobile_settings_transfer_include">What to include</string>
-    <string name="mobile_settings_transfer_meetube">OrviTube settings</string>
+    <string name="mobile_settings_transfer_orvitube">OrviTube settings</string>
     <string name="mobile_settings_transfer_orvitune">OrviTune settings and playlists</string>
     <string name="mobile_settings_transfer_both">Both</string>
     <string name="mobile_settings_transfer_saved">Settings saved</string>
     <string name="mobile_settings_transfer_imported">Settings imported. OrviTube is restarting</string>
     <string name="mobile_settings_transfer_failed">Couldn\'t save the settings file</string>
     <string name="mobile_settings_transfer_not_settings">That isn\'t a OrviTube settings file</string>
-    <!-- MEETUBE(issue #177): phone player audio. -->
+    <!-- ORVITUBE(issue #177): phone player audio. -->
     <string name="mobile_settings_spatial_off_desc">Videos as they were recorded</string>
     <string name="mobile_settings_stable_volume">Stable volume</string>
     <string name="mobile_settings_stable_volume_summary">Allow YouTube\'s compressed audio to soften loud and quiet parts. Applies to the next video you open</string>
@@ -860,7 +860,7 @@
     <string name="mobile_settings_preview_quality_4k_desc">Sharpest, uses the most data and battery</string>
     <string name="mobile_settings_home_preview_continue">Continue from Home preview</string>
     <string name="mobile_settings_home_preview_continue_summary">A video you tap while its preview plays opens where the preview got to</string>
-    <!-- MEETUBE(coffee): a small thank-you, wherever you are sipping. -->
+    <!-- ORVITUBE(coffee): a small thank-you, wherever you are sipping. -->
     <string name="mobile_settings_coffee_title">Support Yashwanth ☕</string>
     <string name="mobile_settings_coffee_subtitle">Donations go to Yashwanth, the original OrviTube developer. Where are you donating from?</string>
     <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
@@ -877,7 +877,7 @@
     <string name="mobile_settings_coffee_scan">Or scan from another phone</string>
     <string name="mobile_settings_coffee_footer">Totally optional. A ⭐ on GitHub helps just as much ❤️</string>
 
-    <!-- MEETUBE(tv install): the phone walks through an ADB install on the TV. -->
+    <!-- ORVITUBE(tv install): the phone walks through an ADB install on the TV. -->
     <string name="mobile_settings_tv_title">Install on TV</string>
     <string name="mobile_settings_tv_summary">Put OrviTube TV on your Android TV from this phone</string>
     <string name="mobile_settings_tv_android">Google TV / Android TV</string>
@@ -971,7 +971,7 @@
     <string name="mobile_settings_notify_channels_master_summary">Off: no channel notifies you. Every channel keeps its own bell setting for when it is back on</string>
     <string name="mobile_settings_notify_select_all">Select all</string>
 
-    <!-- MEETUBE(discord): Settings > Discord status -->
+    <!-- ORVITUBE(discord): Settings > Discord status -->
     <string name="discord_status">Discord status</string>
     <string name="discord_addon">Discord add-on</string>
     <string name="discord_addon_get">Not downloaded. Tap to get it (%1$s)</string>
@@ -1036,7 +1036,7 @@
     <string name="mobile_settings_romanized_lyrics">Romanized lyrics</string>
     <string name="mobile_settings_romanized_lyrics_summary">Show a Latin-letter pronunciation guide below lyrics in supported languages</string>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="mobile_settings_download_audio_format">Audio download format</string>
     <string name="mobile_settings_download_audio_m4a">M4A (YouTube\'s own)</string>
     <string name="mobile_settings_download_audio_m4a_desc">Saved as YouTube sends it, nothing lost, ready right away</string>

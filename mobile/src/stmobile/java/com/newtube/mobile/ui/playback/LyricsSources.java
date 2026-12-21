@@ -22,7 +22,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 
 /**
- * MEETUBE(lyrics): the lyrics sources that answer without a
+ * ORVITUBE(lyrics): the lyrics sources that answer without a
  * key today, each asked by {@link Lyrics} for one recording. Every one returns null on a miss.
  * <ul>
  *   <li>lrc.red and BiniLyrics: Apple Music's TTML (word or line timing), by ISRC or by name;</li>

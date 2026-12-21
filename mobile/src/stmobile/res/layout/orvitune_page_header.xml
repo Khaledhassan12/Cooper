@@ -73,7 +73,7 @@
             android:foreground="?attr/selectableItemBackgroundBorderless"
             app:glassCornerRadius="25dp"
             app:glassLiquid="true"
-            app:glassTint="?attr/meetubeNavTint">
+            app:glassTint="?attr/orvitubeNavTint">
 
             <ImageView
                 android:id="@+id/orvitune_add_icon"
@@ -97,7 +97,7 @@
             android:foreground="?attr/selectableItemBackgroundBorderless"
             app:glassCornerRadius="25dp"
             app:glassLiquid="true"
-            app:glassTint="?attr/meetubeNavTint">
+            app:glassTint="?attr/orvitubeNavTint">
 
             <ImageView
                 android:layout_width="22dp"
@@ -141,7 +141,7 @@
             android:foreground="?attr/selectableItemBackgroundBorderless"
             app:glassCornerRadius="25dp"
             app:glassLiquid="true"
-            app:glassTint="?attr/meetubeNavTint">
+            app:glassTint="?attr/orvitubeNavTint">
 
             <ImageView
                 android:layout_width="22dp"
@@ -164,7 +164,7 @@
             android:foreground="?attr/selectableItemBackgroundBorderless"
             app:glassCornerRadius="25dp"
             app:glassLiquid="true"
-            app:glassTint="?attr/meetubeNavTint">
+            app:glassTint="?attr/orvitubeNavTint">
 
             <ImageView
                 android:layout_width="22dp"
@@ -186,7 +186,7 @@
         android:layout_marginTop="16dp"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
-        app:glassTint="?attr/meetubeNavTint">
+        app:glassTint="?attr/orvitubeNavTint">
 
         <EditText
             android:id="@+id/orvitune_find_field"

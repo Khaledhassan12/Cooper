@@ -14,7 +14,7 @@ import java.util.List;
  * NEWTUBE(shorts): NewTube has no Shorts. Every list the phone shows - the feeds, search results,
  * channel pages and their tabs, playlists, Up next - drops them, always; there is no setting (the
  * shared "Hide content" Shorts rows and the Shorts section are not shown on the phone, and nothing
- * here reads their prefs). MEETUBE brought Shorts back where they are asked for: the Shorts tab, a
+ * here reads their prefs). ORVITUBE brought Shorts back where they are asked for: the Shorts tab, a
  * block in search, a channel's own Shorts tab - those lists keep theirs - and a shared
  * youtube.com/shorts/ link, which opens the Shorts player (SplashPresenter; the normal one when off).
  *
@@ -27,15 +27,15 @@ public final class ShortsFilter {
     }
 
     /**
-     * MEETUBE(shorts off): Settings > Advanced - no Shorts anywhere, as in NewTube: no Shorts tab,
+     * ORVITUBE(shorts off): Settings > Advanced - no Shorts anywhere, as in NewTube: no Shorts tab,
      * Home shelf, search block, Shorts chip or channel Shorts tab, and every list drops them.
      */
     public static boolean off(android.content.Context context) {
-        return context.getSharedPreferences("meetube_shorts", android.content.Context.MODE_PRIVATE).getBoolean("off", false);
+        return context.getSharedPreferences("orvitube_shorts", android.content.Context.MODE_PRIVATE).getBoolean("off", false);
     }
 
     public static void setOff(android.content.Context context, boolean off) {
-        context.getSharedPreferences("meetube_shorts", android.content.Context.MODE_PRIVATE).edit().putBoolean("off", off).apply();
+        context.getSharedPreferences("orvitube_shorts", android.content.Context.MODE_PRIVATE).edit().putBoolean("off", off).apply();
         AppShortcuts.publish(context); // the app icon's menu loses or gets back its Shorts
     }
 
@@ -227,7 +227,7 @@ public final class ShortsFilter {
     }
 
     /**
-     * MEETUBE(shorts): a tapped short opens the vertical player with the shorts around it in
+     * ORVITUBE(shorts): a tapped short opens the vertical player with the shorts around it in
      * {@code shorts} as its queue, so a swipe walks on through them.
      */
     public static void queueAround(List<Video> shorts, Video tapped) {

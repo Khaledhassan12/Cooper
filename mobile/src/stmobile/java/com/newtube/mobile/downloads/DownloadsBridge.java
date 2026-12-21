@@ -76,7 +76,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
     private final AtomicBoolean mPruning = new AtomicBoolean();
 
     /**
-     * MEETUBE(#551): a finished download whose file the user deleted leaves the list. Checked off
+     * ORVITUBE(#551): a finished download whose file the user deleted leaves the list. Checked off
      * the main thread (one open per file); each removal refreshes the tab through the registry.
      */
     private void pruneGone(List<DownloadItem> items) {
@@ -94,7 +94,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
             } finally {
                 mPruning.set(false);
             }
-        }, "meetube-downloads-prune").start();
+        }, "orvitube-downloads-prune").start();
     }
 
     @Override
@@ -134,7 +134,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
     private final Map<String, Boolean> mShorts = new HashMap<>();
 
     /**
-     * MEETUBE(shorts): a downloaded short (a finished file, portrait, 3 minutes or less) plays in the
+     * ORVITUBE(shorts): a downloaded short (a finished file, portrait, 3 minutes or less) plays in the
      * Shorts player. Read from the file: a download never recorded it. Remembered per download.
      */
     public boolean isShort(@Nullable Video card) {

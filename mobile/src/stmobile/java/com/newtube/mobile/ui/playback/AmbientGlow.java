@@ -26,7 +26,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * MEETUBE(ambient): YouTube's ambient mode. Every couple of seconds a tiny frame is read off the
+ * ORVITUBE(ambient): YouTube's ambient mode. Every couple of seconds a tiny frame is read off the
  * playing video, box-blurred, saturated, and painted as the watch page's background behind the
  * title - a soft glow that spreads down from the player and fades into the page colour. New frames
  * cross-fade in so the glow drifts with the scene instead of jumping.
@@ -51,7 +51,7 @@ public final class AmbientGlow implements Runnable {
     private static long FADE_MS = FADES_MS[2];
     private static final int GLOW_ALPHA = 210; // ~0.8: YouTube's glow reads strong right under the video
 
-    private static final String PREFS = "meetube_player";
+    private static final String PREFS = "orvitube_player";
     private static final String KEY_ON = "ambient_mode";
     private static final String KEY_SHORTS = "ambient_mode_shorts";
 
@@ -116,7 +116,7 @@ public final class AmbientGlow implements Runnable {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("ambient_speed", speed).apply();
     }
 
-    /** MEETUBE(issue #516): where the glow's colour comes from. */
+    /** ORVITUBE(issue #516): where the glow's colour comes from. */
     public static final int COLOR_VIDEO = 0;
     public static final int COLOR_COVER = 1;
     public static final int COLOR_ACCENT = 2;
@@ -147,7 +147,7 @@ public final class AmbientGlow implements Runnable {
     }
 
     /**
-     * MEETUBE(issue #446): Shorts have their own switch; until it is set, they follow {@link #isOn},
+     * ORVITUBE(issue #446): Shorts have their own switch; until it is set, they follow {@link #isOn},
      * except on a low-end phone, where they start off (the glow costs frames on every swipe).
      */
     public static boolean isOnShorts(Context context) {
@@ -211,7 +211,7 @@ public final class AmbientGlow implements Runnable {
     }
 
     /**
-     * MEETUBE(issue #6, meetube-tv): {@code column} (the tablet's Up next column beside the video)
+     * ORVITUBE(issue #6, orvitube-tv): {@code column} (the tablet's Up next column beside the video)
      * glows from its top too, so the light reaches across the whole page; null gives it back
      * {@code pageColor}.
      */
@@ -327,7 +327,7 @@ public final class AmbientGlow implements Runnable {
         mCoverId = id;
         mStaticFrame = null;
         mCoverLoading = true;
-        // MEETUBE(issue #601): a downloaded video's saved cover, so the glow works offline too
+        // ORVITUBE(issue #601): a downloaded video's saved cover, so the glow works offline too
         com.newtube.mobile.downloads.DownloadItem download = com.newtube.mobile.downloads.DownloadRegistry
                 .instance(mHost.getContext()).findDone(id, com.newtube.mobile.downloads.DownloadOption.KIND_VIDEO);
         java.io.File saved = download != null && download.thumbPath != null ? new java.io.File(download.thumbPath) : null;
@@ -475,7 +475,7 @@ public final class AmbientGlow implements Runnable {
     @Nullable static volatile int[] sEdgeLeft;
     @Nullable static volatile int[] sEdgeRight;
 
-    /** MEETUBE(playlist page): shared tiny-bitmap box blur for ambient video frames and playlist covers. */
+    /** ORVITUBE(playlist page): shared tiny-bitmap box blur for ambient video frames and playlist covers. */
     public static void blur(Bitmap bitmap) {
         int w = bitmap.getWidth();
         int h = bitmap.getHeight();
@@ -548,7 +548,7 @@ public final class AmbientGlow implements Runnable {
                 paint(canvas, box.left, box.top, box.right, box.bottom);
                 return;
             }
-            // MEETUBE(shorts swipe): only the bands the video leaves are painted; under the video
+            // ORVITUBE(shorts swipe): only the bands the video leaves are painted; under the video
             // plain black. The whole-box fill was two or three full-screen passes a frame, the
             // bulk of a Shorts swipe's GPU time on a 120 Hz phone.
             int save = canvas.save();

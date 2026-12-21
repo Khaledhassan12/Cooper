@@ -20,7 +20,7 @@ import java.util.concurrent.Executors;
 public final class OrviTuneWatchtime {
     /** What the player is playing now. */
     public interface Source {
-        /** The OrviTune song playing, or null (a MeeTube video, nothing). */
+        /** The OrviTune song playing, or null (a OrviTube video, nothing). */
         @Nullable
         String songId();
 

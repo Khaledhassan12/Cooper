@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.newtube.mobile.ui.common.AccentCard;
 
 /**
- * MEETUBE(settings cards): each run of rows between headers sits on the You page's glass card
+ * ORVITUBE(settings cards): each run of rows between headers sits on the You page's glass card
  * ({@link AccentCard}: a faint fill, an accent glow, a hairline warming to the accent). Headers,
  * notes, dividers and custom views break a run (unless carded); the rows are inset into the card and the first and
  * last clip their press ripple to its rounded corners.
@@ -114,7 +114,7 @@ final class SettingsCards extends RecyclerView.ItemDecoration {
     }
 
     /**
-     * MEETUBE(issue #528): removed carded rows keep their card while they fade, one card for each
+     * ORVITUBE(issue #528): removed carded rows keep their card while they fade, one card for each
      * run of them, at their alpha; without it the card vanished at once under the fading text.
      */
     private void drawFading(Canvas canvas, RecyclerView parent) {

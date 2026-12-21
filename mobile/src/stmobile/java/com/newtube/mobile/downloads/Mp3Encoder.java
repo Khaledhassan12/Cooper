@@ -31,7 +31,7 @@ import java.nio.ShortBuffer;
 import java.nio.charset.StandardCharsets;
 
 /**
- * MEETUBE(issue #665): an audio download saved as MP3. Android has no MP3 encoder, so the platform
+ * ORVITUBE(issue #665): an audio download saved as MP3. Android has no MP3 encoder, so the platform
  * decodes the downloaded AAC and jump3r (LAME ported to Java) encodes it. Its own wrapper needs
  * javax.sound, which Android lacks, so the encoder's modules are wired here the way it wires them.
  */

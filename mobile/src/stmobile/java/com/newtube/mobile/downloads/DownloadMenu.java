@@ -40,7 +40,7 @@ public final class DownloadMenu {
                         dialog.closeDialog();
                         share(context, item);
                     }));
-            if (!storage.isPrivate(item.outputUri)) { // MeeTube's own storage has no folder to show
+            if (!storage.isPrivate(item.outputUri)) { // OrviTube's own storage has no folder to show
                 dialog.appendSingleButton(UiOptionItem.from(context.getString(R.string.mobile_download_open_folder),
                         optionItem -> {
                             dialog.closeDialog();
@@ -48,7 +48,7 @@ public final class DownloadMenu {
                         }));
             }
         }
-        if (PartialPlay.canPlay(context, item)) { // MEETUBE(issue #619)
+        if (PartialPlay.canPlay(context, item)) { // ORVITUBE(issue #619)
             dialog.appendSingleButton(UiOptionItem.from(context.getString(R.string.mobile_download_play_part),
                     optionItem -> {
                         dialog.closeDialog();

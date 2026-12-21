@@ -18,7 +18,7 @@ import com.newtube.mobile.ui.common.Haptics;
 import java.util.function.IntConsumer;
 
 /**
- * MEETUBE(search filters, #11): YouTube's own "Search filters" dialog - Type, Duration, Upload date
+ * ORVITUBE(search filters, #11): YouTube's own "Search filters" dialog - Type, Duration, Upload date
  * and Prioritize dropdowns, then the Features chips - with YouTube's current choices. It replaces
  * the TV presenter's radio list, which still offered filters YouTube has dropped (last hour, sort by
  * upload date or rating).
@@ -75,7 +75,7 @@ final class SearchFiltersDialog {
 
         for (int r = 0; r < ROWS.length; r++) {
             int[][] all = ROWS[r];
-            if (r == 0 && com.newtube.mobile.ui.common.ShortsFilter.off(activity)) { // MEETUBE(shorts off)
+            if (r == 0 && com.newtube.mobile.ui.common.ShortsFilter.off(activity)) { // ORVITUBE(shorts off)
                 java.util.List<int[]> kept = new java.util.ArrayList<>();
                 for (int[] entry : all) {
                     if (entry.length < 2 || entry[1] != SearchOptions.TYPE_SHORTS) kept.add(entry);
@@ -103,7 +103,7 @@ final class SearchFiltersDialog {
         features.setChipSpacingHorizontal(gap); // plain pills carry no touch padding as Chips did
         features.setChipSpacingVertical(gap);
         for (int[] feature : FEATURES) {
-            // MEETUBE(glass): frosted pills as Search's chips; a picked one is the solid pill.
+            // ORVITUBE(glass): frosted pills as Search's chips; a picked one is the solid pill.
             TextView chip = (TextView) inflater.inflate(R.layout.mobile_search_chip, features, false);
             ((ViewGroup.MarginLayoutParams) chip.getLayoutParams()).setMarginEnd(0); // the group spaces them
             chip.setElevation(0); // on the dialog's glass, not over a page
@@ -137,7 +137,7 @@ final class SearchFiltersDialog {
                     onApply.accept(result);
                 })
                 .show());
-        // MEETUBE(glass): frosted with the results under it, like the sheets (the 28dp card's corners).
+        // ORVITUBE(glass): frosted with the results under it, like the sheets (the 28dp card's corners).
         View panel = filters.findViewById(androidx.appcompat.R.id.parentPanel);
         if (panel != null) {
             panel.post(() -> com.newtube.mobile.ui.common.SheetGlass.frost(panel, activity.getWindow(),

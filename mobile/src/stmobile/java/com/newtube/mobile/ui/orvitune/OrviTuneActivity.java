@@ -39,9 +39,9 @@ import java.util.Deque;
 import java.util.List;
 
 /**
- * ORVITUNE: the music screen. Four tabs on MeeTube's glass bar (Home, Explore, Library, Search);
+ * ORVITUNE: the music screen. Four tabs on OrviTube's glass bar (Home, Explore, Library, Search);
  * a card opens its album, playlist, artist or mood page over the tab, Back steps out again.
- * A song plays in MeeTube's player in its music look ({@link OrviTune#play}); minimized, it docks
+ * A song plays in OrviTube's player in its music look ({@link OrviTune#play}); minimized, it docks
  * here as the usual mini card.
  */
 public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge.MiniHost, OrviTuneAdapter.Host {
@@ -113,14 +113,14 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         super.onCreate(state);
         OrviTuneSongCache.warmUp(this);
         setContentView(R.layout.activity_orvitune);
-        com.newtube.mobile.ui.common.Motion.frostIn(findViewById(android.R.id.content)); // comes in out of MeeTube's blur
-        // The mini card reorders its last host through ViewManager; Back from here is MeeTube.
+        com.newtube.mobile.ui.common.Motion.frostIn(findViewById(android.R.id.content)); // comes in out of OrviTube's blur
+        // The mini card reorders its last host through ViewManager; Back from here is OrviTube.
         ViewManager.instance(this).register(OrviTuneActivity.class, OrviTuneActivity.class,
                 com.newtube.mobile.ui.browse.MobileBrowseActivity.class);
         registerBackHandler(mBackPeek);
 
         mList = findViewById(R.id.orvitune_list);
-        // MEETUBE(edge haptics): its settings pages tick at their ends, as MeeTube's do.
+        // ORVITUBE(edge haptics): its settings pages tick at their ends, as OrviTube's do.
         com.newtube.mobile.ui.common.BounceOverscroll.edgeHaptics(mList, () -> current().settings != 0);
         mProgress = findViewById(R.id.orvitune_progress);
         mMessage = findViewById(R.id.orvitune_message);
@@ -175,7 +175,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
                 mChipBar.onScrolled(dy, !view.canScrollVertically(-1));
             }
         });
-        // As MeeTube Home's: chips slide away on scroll down, and the frost's bottom follows them up.
+        // As OrviTube Home's: chips slide away on scroll down, and the frost's bottom follows them up.
         View topRow = findViewById(R.id.orvitune_top);
         topFrost.getViewTreeObserver().addOnPreDrawListener(() -> {
             float bottom = topRow.getBottom();
@@ -200,14 +200,14 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
             back();
         });
         View brand = findViewById(R.id.orvitune_brand);
-        com.newtube.mobile.ui.common.Stretch.attach(brand); // MEETUBE(stretch, #489): pulled, it stretches
+        com.newtube.mobile.ui.common.Stretch.attach(brand); // ORVITUBE(stretch, #489): pulled, it stretches
         mSnowCap = com.newtube.mobile.ui.common.SnowCap.install(brand);
-        brand.setOnClickListener(v -> { // Home's brand pill: back to MeeTube
+        brand.setOnClickListener(v -> { // Home's brand pill: back to OrviTube
             Haptics.click(v);
             com.newtube.mobile.ui.common.Motion.nudge(v);
             OrviTune.leave(this);
         });
-        // ORVITUNE(greeting): holding the brand opens the music greeting, as on MeeTube.
+        // ORVITUNE(greeting): holding the brand opens the music greeting, as on OrviTube.
         GreetingOverlay greeting = new GreetingOverlay(this, findViewById(R.id.mobile_greet_overlay),
                 source, true, () -> push(settingsPage(OrviTuneSettings.SETTINGS)));
         brand.setOnLongClickListener(v -> {
@@ -225,11 +225,11 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
             showAccountMenu();
         });
         View clear = findViewById(R.id.orvitune_search_clear);
-        clear.setOnClickListener(v -> { // clear the query, keep typing, as MeeTube's Search
+        clear.setOnClickListener(v -> { // clear the query, keep typing, as OrviTube's Search
             mSearchField.setText(null);
             typeSearch();
         });
-        View hum = findViewById(R.id.orvitune_search_hum); // MeeTube's hum to search, and its switch
+        View hum = findViewById(R.id.orvitune_search_hum); // OrviTube's hum to search, and its switch
         hum.setVisibility(com.newtube.mobile.ui.search.HumSearch.isEnabled(this) ? View.VISIBLE : View.GONE);
         hum.setOnClickListener(v -> {
             if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) humSearch();
@@ -239,13 +239,13 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         mTagAdapter = new com.newtube.mobile.ui.search.SearchTagAdapter(tag -> {
             mSearchField.setText(tag.tag);
             search(tag.tag);
-        }, tag -> false, tag -> { // the NW arrow: into the field to refine, as MeeTube's Search
+        }, tag -> false, tag -> { // the NW arrow: into the field to refine, as OrviTube's Search
             mSearchField.setText(tag.tag);
             mSearchField.setSelection(tag.tag.length());
         });
         mSuggestSongs = new OrviTuneAdapter(this); // the songs, albums and artists YouTube Music suggests, under the words
         mSuggestions.setAdapter(new androidx.recyclerview.widget.ConcatAdapter(mTagAdapter, mSuggestSongs));
-        // Tapping back into the field brings the suggestions back for its text (MeeTube's Search).
+        // Tapping back into the field brings the suggestions back for its text (OrviTube's Search).
         mSearchField.setOnFocusChangeListener((v, focused) -> {
             if (focused) loadSuggestions();
         });
@@ -282,7 +282,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         menu.add(Menu.NONE, EXPLORE, 1, R.string.orvitune_explore).setIcon(R.drawable.ic_orvitune_explore);
         menu.add(Menu.NONE, LIBRARY, 2, R.string.orvitune_library).setIcon(R.drawable.ic_orvitune_library);
         menu.add(Menu.NONE, SEARCH, 3, R.string.orvitune_search).setIcon(R.drawable.ic_mobile_search);
-        // MeeTube's own bar: its lens, glow, drag and tab-name setting (Settings > Tabs, MeeTube's).
+        // OrviTube's own bar: its lens, glow, drag and tab-name setting (Settings > Tabs, OrviTube's).
         mNavBar = new GlassNavBar(this, findViewById(R.id.orvitune_nav_glass), mNav,
                 findViewById(R.id.orvitune_nav_lens), new GlassNavBar.Listener() {
                     @Override
@@ -315,15 +315,15 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         sOpen = new java.lang.ref.WeakReference<>(this);
     }
 
-    /** OrviTune's screen while it is open, so Convert to video can close it (Back then lands in MeeTube). */
+    /** OrviTune's screen while it is open, so Convert to video can close it (Back then lands in OrviTube). */
     @Nullable
     private static java.lang.ref.WeakReference<OrviTuneActivity> sOpen;
 
-    /** Closes OrviTune's screen under the player: the video converted to is MeeTube's now, and so is Back. */
+    /** Closes OrviTune's screen under the player: the video converted to is OrviTube's now, and so is Back. */
     static void closeUnderPlayer() {
         OrviTuneActivity open = sOpen != null ? sOpen.get() : null;
         if (open == null || open.isFinishing() || open.isDestroyed()) return;
-        // After the player is up, so MeeTube never flashes between them.
+        // After the player is up, so OrviTube never flashes between them.
         open.getWindow().getDecorView().postDelayed(() -> {
             if (!open.isFinishing()) open.finish();
         }, 700);
@@ -394,7 +394,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         mStack.clear();
         boolean opening = tab == SEARCH && mTab != SEARCH;
         if (opening) {
-            com.newtube.mobile.ui.search.SiriGlow.play(this); // MeeTube's Search glow, as its Search opens
+            com.newtube.mobile.ui.search.SiriGlow.play(this); // OrviTube's Search glow, as its Search opens
         }
         mTab = tab;
         show(current(), false);
@@ -468,13 +468,13 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
             mNavBar.select(HOME);
             switchTab(HOME);
         } else {
-            // Back out of Home leaves the app with the song playing; only the brand pill goes to MeeTube.
+            // Back out of Home leaves the app with the song playing; only the brand pill goes to OrviTube.
             moveTaskToBack(true);
         }
     }
 
     /**
-     * MEETUBE(back peek): the page before shows while the finger is still swiping back. All pages share
+     * ORVITUBE(back peek): the page before shows while the finger is still swiping back. All pages share
      * one list, so a picture of this one is laid over the list and the list really goes back under it.
      */
     private final com.newtube.mobile.ui.common.BackPeek mBackPeek = new com.newtube.mobile.ui.common.BackPeek() {
@@ -584,7 +584,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         boolean brand = !pushed && page.tab == HOME;
         findViewById(R.id.orvitune_brand).setVisibility(brand ? View.VISIBLE : View.GONE);
         if (brand) showBrand();
-        syncMeeTubeHint(brand);
+        syncOrviTubeHint(brand);
         mTitle.setVisibility(search || brand ? View.GONE : View.VISIBLE);
         boolean library = !pushed && page.tab == LIBRARY;
         View librarySearch = librarySearch();
@@ -661,7 +661,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
             }
             render(page);
         };
-        if (!pushed && tab == HOME && mOffline) { // MEETUBE(issue #301): offline, Home is the songs on this phone
+        if (!pushed && tab == HOME && mOffline) { // ORVITUBE(issue #301): offline, Home is the songs on this phone
             OrviTune.run(this, () -> {
                 List<MusicApi.Shelf> saved = OrviTune.downloads(this);
                 if (!saved.isEmpty() && saved.get(0).title == null) saved.get(0).title = getString(R.string.header_downloads);
@@ -770,7 +770,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         List<MusicApi.Shelf> saved = OrviTune.downloads(this);
         int count = saved.isEmpty() ? 0 : saved.get(saved.size() - 1).items.size();
         downloads.subtitle = getResources().getQuantityString(R.plurals.orvitune_download_count, count, count);
-        MusicApi.Item history = new MusicApi.Item(); // the songs played in OrviTune, never MeeTube's History
+        MusicApi.Item history = new MusicApi.Item(); // the songs played in OrviTune, never OrviTube's History
         history.kind = MusicApi.CARD;
         history.title = getString(R.string.orvitune_history);
         history.browseId = OrviTune.HISTORY;
@@ -1032,7 +1032,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         if (current() == page) mAdapter.append(rows);
     };
 
-    /** All, Songs, Videos, Albums, Artists, Playlists (and Add-ons, with one on): MeeTube's glass segment over the results. */
+    /** All, Songs, Videos, Albums, Artists, Playlists (and Add-ons, with one on): OrviTube's glass segment over the results. */
     private View filterRow() {
         Boolean addons = OrviTuneAddons.on(this);
         if (mFilterRow == null || !addons.equals(mFilterRow.getTag())) {
@@ -1104,11 +1104,11 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
     }
 
     /**
-     * MEETUBE(issue #471): MeeTube's Home effect on Home. The cover backdrop's frame stays empty
+     * ORVITUBE(issue #471): OrviTube's Home effect on Home. The cover backdrop's frame stays empty
      * there but paints the page colour over the top of the screen, so it steps aside meanwhile.
      */
-    /** MEETUBE(issue #471): on every tab's own page (not an album's, with its cover), or Home only if picked so. */
-    /** MEETUBE(issue #471): snow on the brand pill while it snows. */
+    /** ORVITUBE(issue #471): on every tab's own page (not an album's, with its cover), or Home only if picked so. */
+    /** ORVITUBE(issue #471): snow on the brand pill while it snows. */
     private com.newtube.mobile.ui.common.SnowCap mSnowCap;
 
     private void syncHomeEffect(boolean root, boolean home) {
@@ -1142,7 +1142,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
     }
 
     private void render(Page page) {
-        if (!mStill) com.newtube.mobile.ui.common.Motion.frostIn(mList); // pages come in out of blur, as MeeTube's
+        if (!mStill) com.newtube.mobile.ui.common.Motion.frostIn(mList); // pages come in out of blur, as OrviTube's
         for (OrviTuneAdapter.Row row : page.rows) { // the head's cover is the big one
             if (row.type == OrviTuneAdapter.HEADER && row.item.art != null && !row.item.art.equals(page.art)) {
                 page.art = row.item.art;
@@ -1167,7 +1167,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         }
         mList.post(this::followBackdrop); // a page come back to mid-scroll
         if (!mStill && page.settings == 0 && !page.rows.isEmpty()) {
-            // MeeTube's card pop: once laid out, the page's cards rise in one after another
+            // OrviTube's card pop: once laid out, the page's cards rise in one after another
             int generation = mGeneration;
             com.newtube.mobile.ui.common.SkeletonReveal.fadeOverCards(null, mList,
                     () -> generation == mGeneration, () -> { });
@@ -1653,7 +1653,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         mImport.launch(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"));
     }
 
-    /** A frosted popup like MeeTube's: the page copied as it opens, blurred inside 18dp corners. */
+    /** A frosted popup like OrviTube's: the page copied as it opens, blurred inside 18dp corners. */
     private android.widget.PopupWindow glassPopup(android.widget.LinearLayout content, int widthDp) {
         return glassPopup(content, widthDp, 18);
     }
@@ -1704,8 +1704,8 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
     }
 
     /**
-     * The avatar's popup: MeeTube's accounts, the same list as its Accounts sheet (a tap switches
-     * MeeTube and OrviTune together, OneAccount), Add account (or Sign in), then Settings.
+     * The avatar's popup: OrviTube's accounts, the same list as its Accounts sheet (a tap switches
+     * OrviTube and OrviTune together, OneAccount), Add account (or Sign in), then Settings.
      */
     private void showAccountMenu() {
         android.widget.LinearLayout content = new android.widget.LinearLayout(this);
@@ -1790,21 +1790,21 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
 
     private final OrviTuneSettings.Host mSettingsHost = which -> push(settingsPage(which));
 
-    /** "Tap the icon to switch to MeeTube" under Home's brand pill, until its X or the first switch back. */
-    private void syncMeeTubeHint(boolean home) {
-        View hint = findViewById(R.id.orvitune_meetube_hint);
-        if (!home || !OrviTune.meeTubeHint(this)) {
+    /** "Tap the icon to switch to OrviTube" under Home's brand pill, until its X or the first switch back. */
+    private void syncOrviTubeHint(boolean home) {
+        View hint = findViewById(R.id.orvitune_orvitube_hint);
+        if (!home || !OrviTune.orviTubeHint(this)) {
             hint.setVisibility(View.GONE);
             return;
         }
         OrviTune.showSwitchHint(this, hint, findViewById(R.id.orvitune_brand), findViewById(R.id.orvitune_blur),
-                R.id.orvitune_meetube_hint_close, () -> OrviTune.leave(this), () -> OrviTune.closeMeeTubeHint(this));
+                R.id.orvitune_orvitube_hint_close, () -> OrviTune.leave(this), () -> OrviTune.closeOrviTubeHint(this));
     }
 
     private boolean mOffline;
     private com.newtube.mobile.ui.common.OfflineWatch mOfflineWatch;
 
-    /** MEETUBE(issue #301): with no connection the brand pill grows a red Offline label, as MeeTube's. */
+    /** ORVITUBE(issue #301): with no connection the brand pill grows a red Offline label, as OrviTube's. */
     private void syncOffline() {
         boolean offline = com.newtube.mobile.ui.common.OfflineWatch.offline(this);
         if (offline == mOffline) return;
@@ -1831,7 +1831,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         ViewGroup.MarginLayoutParams heartLp = (ViewGroup.MarginLayoutParams) heart.getLayoutParams();
         heartLp.setMarginEnd(name ? OrviTuneAdapter.dp(this, 8) : 0);
         heart.setLayoutParams(heartLp); // a start/end margin only re-resolves on setLayoutParams: the old 8dp stayed, heart off-centre
-        // YouTube mode: no pill, the heart flush with the page's 16dp edge, as MeeTube's logo.
+        // YouTube mode: no pill, the heart flush with the page's 16dp edge, as OrviTube's logo.
         boolean pill = name || mYouTubeBar || mOffline; // offline, the heart alone grows into a pill
         row.setGravity(pill ? android.view.Gravity.CENTER_VERTICAL : android.view.Gravity.CENTER);
         row.setPaddingRelative(pill && !mYouTubeBar ? OrviTuneAdapter.dp(this, 14) : 0, 0,
@@ -2050,7 +2050,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         return (mNavBar != null && mNavBar.onTouch(event)) || super.dispatchTouchEvent(event);
     }
 
-    /** ORVITUNE(status bar): the page runs up under the status bar, frosted there as MeeTube's Settings. */
+    /** ORVITUNE(status bar): the page runs up under the status bar, frosted there as OrviTube's Settings. */
     @Override
     protected androidx.core.graphics.Insets contentInsets(androidx.core.view.WindowInsetsCompat windowInsets) {
         androidx.core.graphics.Insets bars = super.contentInsets(windowInsets);
@@ -2086,7 +2086,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
     /** The frost runs 40dp past the row (or the chips) so its fade ends below them. */
     private static final int FADE_DP = 40;
     private static final int SETTINGS_FADE_DP = 20;
-    /** MEETUBE(youtube mode): MeeTube Home's top bar, one flat frost with the brand and avatar on it. */
+    /** ORVITUBE(youtube mode): OrviTube Home's top bar, one flat frost with the brand and avatar on it. */
     private boolean mYouTubeBar;
     private int mStatusTop;
     private int mListBase;
@@ -2096,13 +2096,13 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         boolean chips = mStack.isEmpty() && mTab == HOME && !OrviTune.sHomeChips.isEmpty() && mHomeChipRow != null;
         mChipBar.setActive(chips);
         int chipsHeight = chips ? OrviTuneAdapter.dp(this, CHIPS_DP) : 0;
-        // A settings page wears MeeTube Settings' bar: the light frost, solid, fading over its last 20dp.
+        // A settings page wears OrviTube Settings' bar: the light frost, solid, fading over its last 20dp.
         boolean settings = !mYouTubeBar && current().settings != 0;
         int frost = mStatusTop + OrviTuneAdapter.dp(this, 64) + chipsHeight
                 + (mYouTubeBar ? 0 : OrviTuneAdapter.dp(this, settings ? SETTINGS_FADE_DP : FADE_DP));
         if (settings) {
             mTopFrost.setBlur(8f);
-            mTopFrost.setTint(androidx.core.content.ContextCompat.getColor(this, R.color.meetube_glass_tint));
+            mTopFrost.setTint(androidx.core.content.ContextCompat.getColor(this, R.color.orvitube_glass_tint));
             mTopFrost.setFadeBottom(OrviTuneAdapter.dp(this, SETTINGS_FADE_DP));
         } else if (!mYouTubeBar) {
             mTopFrost.setBlur(24f);
@@ -2122,7 +2122,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
 
     /**
      * The top bar frosts in over the first 48dp of scroll; at the top of a page it's clear. In YouTube
-     * mode a tab's bar is always frosted, as MeeTube Home's; a pushed page keeps its cover clear.
+     * mode a tab's bar is always frosted, as OrviTube Home's; a pushed page keeps its cover clear.
      */
     private void syncTopFrost() {
         float alpha = mYouTubeBar && mStack.isEmpty() || !mYouTubeBar && current().settings != 0 ? 1f
@@ -2130,11 +2130,11 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         if (mTopFrost.getAlpha() != alpha) mTopFrost.setAlpha(alpha);
     }
 
-    /** MEETUBE(youtube mode): as MeeTube's setUpYouTubeTopBar, the brand and avatar lose their pills. */
+    /** ORVITUBE(youtube mode): as OrviTube's setUpYouTubeTopBar, the brand and avatar lose their pills. */
     private void setUpYouTubeTopBar() {
         mTopFrost.setFadeBottom(0);
         TypedValue tint = new TypedValue();
-        getTheme().resolveAttribute(R.attr.meetubeNavTint, tint, true);
+        getTheme().resolveAttribute(R.attr.orvitubeNavTint, tint, true);
         mTopFrost.setTint(tint.data);
         ((com.newtube.mobile.ui.common.GlassView) findViewById(R.id.orvitune_brand)).setPlain();
         ((com.newtube.mobile.ui.common.GlassView) findViewById(R.id.orvitune_settings)).setPlain();
@@ -2151,7 +2151,7 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         return false; // OG Mode: the bar docks to the edge; the floating pill rides above the gesture area
     }
 
-    /** MEETUBE(gesture bar): the pill (the mini pill and its circles follow it) and the lists' ends. */
+    /** ORVITUBE(gesture bar): the pill (the mini pill and its circles follow it) and the lists' ends. */
     @Override
     protected void onDrawUnderNavigationBar(int px) {
         if (mYouTubeBar) {
@@ -2173,16 +2173,16 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
         mSwipe.postDelayed(mSyncPull, 1000); // off since onPause
         placeMiniCard();
         syncMini();
-        mNavBar.syncLabels(); // MeeTube's Settings > Tabs may have changed while away
+        mNavBar.syncLabels(); // OrviTube's Settings > Tabs may have changed while away
         syncHomeEffect(mStack.isEmpty(), mStack.isEmpty() && mTab == HOME); // a new pick in Settings lands here
         ((com.newtube.mobile.ui.common.HomeEffect) findViewById(R.id.orvitune_home_effect)).setPaused(false);
-        // MEETUBE(nav style): the mini player and the circles the bar folds into wear the bar's style.
+        // ORVITUBE(nav style): the mini player and the circles the bar folds into wear the bar's style.
         for (int id : new int[] {R.id.orvitune_mini, R.id.orvitune_mini_tab, R.id.orvitune_mini_search}) {
             com.newtube.mobile.ui.common.NavStyle.applyGlass(findViewById(id));
         }
-        showAvatar(); // signed in or switched on MeeTube's You page meanwhile
+        showAvatar(); // signed in or switched on OrviTube's You page meanwhile
         String account = accountKey();
-        if (!account.equals(mAccount)) { // switched in OrviTune's settings (or MeeTube's) meanwhile
+        if (!account.equals(mAccount)) { // switched in OrviTune's settings (or OrviTube's) meanwhile
             boolean first = mAccount == null;
             mAccount = account;
             if (!first) {
@@ -2239,15 +2239,15 @@ public class OrviTuneActivity extends MobileActivity implements MiniPlayerBridge
 
     @Override
     public boolean prepareMiniPlayerForHandoff(Runnable onDrawn) {
-        mMiniPlayer.hide(); // MeeTube's video card never shows here
+        mMiniPlayer.hide(); // OrviTube's video card never shows here
         if (!mPill.sync()) return false;
         mPill.whenDrawn(onDrawn);
         return true;
     }
 
     /**
-     * OrviTune's own song docks as the pill. A MeeTube video is MeeTube's: it pauses and the song it
-     * replaced comes back paused (MiniPlayerBridge.claim); the video waits for MeeTube the same way.
+     * OrviTune's own song docks as the pill. A OrviTube video is OrviTube's: it pauses and the song it
+     * replaced comes back paused (MiniPlayerBridge.claim); the video waits for OrviTube the same way.
      */
     private void syncMini() {
         mPill.land(); // OrviTune is on top again: a song that just landed shows its own cover

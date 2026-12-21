@@ -51,7 +51,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 
 /**
- * MEETUBE(android auto, issue #253): OrviTune in the car, as sound only. Android Auto browses
+ * ORVITUBE(android auto, issue #253): OrviTune in the car, as sound only. Android Auto browses
  * OrviTune's Home, Library, Liked music and the songs downloaded from OrviTune, and plays them on
  * this service's own player: the phone's player, screens and media session never take part (when
  * the car starts a song, the phone's video pauses on its own, losing audio focus). No video ever
@@ -301,7 +301,7 @@ public class CarMediaService extends MediaLibraryService {
         public ListenableFuture<LibraryResult<MediaItem>> onGetLibraryRoot(@NonNull MediaLibrarySession session,
                 @NonNull MediaSession.ControllerInfo browser, @Nullable LibraryParams params) {
             if (params != null && params.isRecent) {
-                // The phone's media controls ask this to offer a "resume" card: MeeTube has none.
+                // The phone's media controls ask this to offer a "resume" card: OrviTube has none.
                 return Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_NOT_SUPPORTED));
             }
             // The look the car allows: albums and playlists as big cover tiles, songs as a list.
@@ -392,7 +392,7 @@ public class CarMediaService extends MediaLibraryService {
         public ListenableFuture<MediaSession.MediaItemsWithStartPosition> onSetMediaItems(@NonNull MediaSession session,
                 @NonNull MediaSession.ControllerInfo controller, @NonNull List<MediaItem> items, int startIndex,
                 long startPositionMs) {
-            // "Play <song> on MeeTube": the Assistant sends only the words; play the songs they find.
+            // "Play <song> on OrviTube": the Assistant sends only the words; play the songs they find.
             String spoken = items.size() == 1 && items.get(0).mediaId.isEmpty()
                     ? (String) items.get(0).requestMetadata.searchQuery : null;
             if (spoken != null) {

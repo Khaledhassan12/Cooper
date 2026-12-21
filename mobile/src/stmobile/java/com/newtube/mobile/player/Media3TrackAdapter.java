@@ -52,7 +52,7 @@ public class Media3TrackAdapter {
     private List<String> mPreferredLanguages = new ArrayList<>();
     private boolean mAutoDubs;
     /**
-     * MEETUBE(issue #85): the quality sheet's pick of a rung this phone's decoder reports it can't
+     * ORVITUBE(issue #85): the quality sheet's pick of a rung this phone's decoder reports it can't
      * play ({@link #getVideoFormatsBeyondDecoder}); only this exact item may pin such a track, so
      * Auto, Settings and every other pick still see supported tracks only. Static: it outlives an
      * engine restart, like the per-video pick it is (PlayerData.setVideoVideoFormat).
@@ -61,12 +61,12 @@ public class Media3TrackAdapter {
     private static volatile FormatItem sBeyondDecoderPick;
 
     /**
-     * MEETUBE(force quality): Settings > Video quality > "Force quality". Auto and every "Up to" cap
+     * ORVITUBE(force quality): Settings > Video quality > "Force quality". Auto and every "Up to" cap
      * then play the highest stream under the cap (1080p, or 720p on a video that tops out there)
      * instead of adapting to the measured bandwidth. Read on the next video's selection.
      */
     private static volatile boolean sForceQuality = true;
-    private static final String PREFS = "meetube_player";
+    private static final String PREFS = "orvitube_player";
     private static final String KEY_FORCE_QUALITY = "force_quality";
 
     static void loadForceQuality(android.content.Context context) {
@@ -86,7 +86,7 @@ public class Media3TrackAdapter {
     }
 
     /**
-     * MEETUBE(#596): Settings > Captions > Caption language. When captions are on they are always
+     * ORVITUBE(#596): Settings > Captions > Caption language. When captions are on they are always
      * in this language: the video's own track, else its auto-generated one, else YouTube's
      * translation; none at all rather than another language. "" follows the last pick instead.
      */
@@ -107,7 +107,7 @@ public class Media3TrackAdapter {
         sManualCaption = item;
     }
 
-    /** MEETUBE(issue #625): the CC button's track: the setting's language first, else this one, never off. */
+    /** ORVITUBE(issue #625): the CC button's track: the setting's language first, else this one, never off. */
     private static volatile FormatItem sTappedCaption;
 
     public static void noteTappedCaption(FormatItem item) {
@@ -120,7 +120,7 @@ public class Media3TrackAdapter {
         sCaptionLanguage = code;
     }
 
-    /** MEETUBE(#596): Settings > Captions > Captions on Shorts. Off, a Short never shows them. */
+    /** ORVITUBE(#596): Settings > Captions > Captions on Shorts. Off, a Short never shows them. */
     public static boolean isShortsCaptions(android.content.Context context) {
         return context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
                 .getBoolean(KEY_SHORTS_CAPTIONS, true);
@@ -140,7 +140,7 @@ public class Media3TrackAdapter {
     }
 
     /**
-     * MEETUBE(issue #256): with no pick, a dubbed video starts on the first of these languages
+     * ORVITUBE(issue #256): with no pick, a dubbed video starts on the first of these languages
      * ("pt-BR", most wanted first) it has, before falling back to the original. AI dubs
      * ("dubbed-auto") count only with {@code autoDubs}. Empty: always the original.
      */
@@ -181,11 +181,11 @@ public class Media3TrackAdapter {
                 .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, disabled));
     }
 
-    /** MEETUBE(issue #491): the parameters before a seek bar drag capped the video; null when none is held. */
+    /** ORVITUBE(issue #491): the parameters before a seek bar drag capped the video; null when none is held. */
     private DefaultTrackSelector.Parameters mHeldParameters;
 
     /**
-     * MEETUBE(issue #491): during a seek bar drag the video loads the best stream up to
+     * ORVITUBE(issue #491): during a seek bar drag the video loads the best stream up to
      * {@code height}; 0 puts the parameters from before the drag back. Re-resolving targets waits
      * meanwhile, or the cap's own track change would undo it at once.
      */
@@ -226,7 +226,7 @@ public class Media3TrackAdapter {
     }
 
     /**
-     * MEETUBE(aac-256): Premium accounts can get itag 141 (AAC 256 kbps). media3 ranks audio by
+     * ORVITUBE(aac-256): Premium accounts can get itag 141 (AAC 256 kbps). media3 ranks audio by
      * sample rate before bitrate, so Opus 251 (48 kHz, ~160 kbps) beat it every time. When 141 is
      * here, add AAC to the preferred types (after Dolby's, which still win). A preference, not an
      * override: the AAC set still adapts down to 140 on a weak signal.
@@ -314,7 +314,7 @@ public class Media3TrackAdapter {
     }
 
     /**
-     * MEETUBE(issue #85): the video tracks {@link #getFormats} leaves out because the decoder
+     * ORVITUBE(issue #85): the video tracks {@link #getFormats} leaves out because the decoder
      * reports their size or frame rate beyond it (a 2160p60 on a 2K30 decoder) - not those of a
      * codec it has no decoder for. YouTube offers these anyway, and many decoders understate
      * themselves; a pick of one goes through {@link #allowBeyondDecoder}. Same order as getFormats.
@@ -409,7 +409,7 @@ public class Media3TrackAdapter {
             // Soft preference; media3 falls back to whatever the stream actually has.
             MediaTrack track = item.getTrack();
             String codec = track != null && track.format != null ? track.format.codecs : null;
-            // MEETUBE(issue #501): the Preferred codec setting over the preset's own.
+            // ORVITUBE(issue #501): the Preferred codec setting over the preset's own.
             String preferred = VideoCodec.mime(VideoCodec.sCodec);
             builder.setPreferredVideoMimeTypes(preferred != null ? new String[]{preferred} : mimeTypesForCodec(codec));
             // Fixed on the best track under the ceiling, no adapting (and so no viewport cap either).
@@ -490,7 +490,7 @@ public class Media3TrackAdapter {
     }
 
     /**
-     * MEETUBE(#596): the caption track in {@code code}: the video's own, then auto-generated, then a
+     * ORVITUBE(#596): the caption track in {@code code}: the video's own, then auto-generated, then a
      * translation. A track is that language by its code (the SABR route sets it) or by its name,
      * which starts with the language's name in YouTube's hl ("English (auto-generated)*", "English*").
      */
@@ -591,7 +591,7 @@ public class Media3TrackAdapter {
     }
 
     /**
-     * MEETUBE(issue #256): the track in the most wanted preferred language the video has: same
+     * ORVITUBE(issue #256): the track in the most wanted preferred language the video has: same
      * region first ("pt-BR" plays "pt-br" over "pt-pt"; a track or preference without a region
      * matches any), then the language in another region, then the next language. Within one,
      * the original beats a human dub beats an AI dub, then the highest bitrate. Audio description
@@ -693,7 +693,7 @@ public class Media3TrackAdapter {
     }
 
     /**
-     * MEETUBE(issue #35): HDR streams are in the manifest only with the HDR setting on, so Auto plays
+     * ORVITUBE(issue #35): HDR streams are in the manifest only with the HDR setting on, so Auto plays
      * them when this device can: the HDR set with the tallest playable rung within the preset's
      * size ceiling (VP9 on a tie), adapting inside it. The preset's frame rate and codec are left
      * out - YouTube's HDR is 60 fps VP9.2 or AV1, so a "30fps avc" preset would always rule it out -
@@ -788,7 +788,7 @@ public class Media3TrackAdapter {
                 continue;
             }
             for (int i = 0; i < group.length; i++) {
-                // MEETUBE(issue #85): a track beyond the decoder only for the sheet's pick of it,
+                // ORVITUBE(issue #85): a track beyond the decoder only for the sheet's pick of it,
                 // and only by its exact id - never as a fallback or nearest rung.
                 boolean beyond = !group.isTrackSupported(i);
                 if (beyond && !(video && item == sBeyondDecoderPick
@@ -832,7 +832,7 @@ public class Media3TrackAdapter {
             }
         }
 
-        // MEETUBE(issue #58): a pick carried to a video without that stream (another codec or
+        // ORVITUBE(issue #58): a pick carried to a video without that stream (another codec or
         // frame rate, or no such rung) plays the nearest rung at or below it. Leaving Auto in
         // place opened at 240p while the Quality row kept reading the pick.
         if (partialIdMatch != null) {

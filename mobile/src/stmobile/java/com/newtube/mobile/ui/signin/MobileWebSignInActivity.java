@@ -37,7 +37,7 @@ public class MobileWebSignInActivity extends MobileActivity {
     /** Intent extra: add an account next to the signed-in ones instead of starting over. */
     public static final String EXTRA_ADD = "add_account";
     /**
-     * Intent extra, MEETUBE(one sign-in): a page to open once signed in on the web, in the same
+     * Intent extra, ORVITUBE(one sign-in): a page to open once signed in on the web, in the same
      * session (the TV sign-in's approval page); the page stays open, the TV screen closes it.
      */
     public static final String EXTRA_THEN_URL = "then_url";
@@ -220,7 +220,7 @@ public class MobileWebSignInActivity extends MobileActivity {
                             mStatus.setVisibility(View.GONE);
                             mWeb.loadUrl(mThenUrl);
                         } else {
-                            // MEETUBE(one sign-in): signed in on the web from live chat, comments or
+                            // ORVITUBE(one sign-in): signed in on the web from live chat, comments or
                             // OrviTune: the same account is signed in for videos too, when it isn't yet.
                             OneAccount.finishEverywhere(this, found.name);
                             finish();
@@ -233,7 +233,7 @@ public class MobileWebSignInActivity extends MobileActivity {
                 runOnUiThread(() -> {
                     if (!active(attempt)) return;
                     if (mThenUrl != null && mWeb != null) {
-                        // MEETUBE(one sign-in): where YouTube refuses the web account (#399, some
+                        // ORVITUBE(one sign-in): where YouTube refuses the web account (#399, some
                         // countries), the sign-in for videos still goes through, in the same session.
                         mWebDone = true;
                         mFinishingSignIn = false;

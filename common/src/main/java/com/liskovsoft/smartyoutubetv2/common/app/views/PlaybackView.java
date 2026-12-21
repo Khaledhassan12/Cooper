@@ -26,7 +26,7 @@ public interface PlaybackView extends PlayerManager {
     default void showPlaybackNotice(String message) {}
 
     /**
-     * MEETUBE(up-next): the video ended and autoplay is about to open {@code next} (null while the
+     * ORVITUBE(up-next): the video ended and autoplay is about to open {@code next} (null while the
      * suggestions are still loading). Return true to hold the advance behind the view's own
      * countdown, which runs {@code playNext} when it is done (or the user taps Play now); false
      * (the default, or a player nobody is looking at) advances at once.
@@ -36,20 +36,20 @@ public interface PlaybackView extends PlayerManager {
     }
 
     /**
-     * MEETUBE: the first video of the Up next list this view shows, for autoplay to play instead of
+     * ORVITUBE: the first video of the Up next list this view shows, for autoplay to play instead of
      * YouTube's hidden autoplay pick (they were different videos). Null (the default): YouTube's pick.
      */
     default com.liskovsoft.smartyoutubetv2.common.app.models.data.Video firstUpNext() {
         return null;
     }
 
-    /** MEETUBE(#345): a random video of the playlist card, for a queue shuffled there. Null: none. */
+    /** ORVITUBE(#345): a random video of the playlist card, for a queue shuffled there. Null: none. */
     default com.liskovsoft.smartyoutubetv2.common.app.models.data.Video shuffledNext() {
         return null;
     }
 
     /**
-     * MEETUBE(sponsorblock): offer a SponsorBlock skip as a small pill on the player for
+     * ORVITUBE(sponsorblock): offer a SponsorBlock skip as a small pill on the player for
      * {@code timeoutMs}, {@code skip} on a tap. Return false (the default) for the TV's dialog.
      */
     default boolean showSkipSegment(String category, Runnable skip, long timeoutMs) {
@@ -57,17 +57,17 @@ public interface PlaybackView extends PlayerManager {
     }
 
     /**
-     * MEETUBE(issue #223): the chapter that just started, as a short-lived pill on the player
+     * ORVITUBE(issue #223): the chapter that just started, as a short-lived pill on the player
      * ({@code next} on a tap). Return false (the default) for the TV's dialog.
      */
     default boolean showChapterPill(String title, Runnable next) {
         return false;
     }
 
-    /** MEETUBE(sponsorblock): take the skip pill down (skipped, or the segment is over). */
+    /** ORVITUBE(sponsorblock): take the skip pill down (skipped, or the segment is over). */
     default void hideSkipSegment() {}
 
-    /** MEETUBE(link-while-playing): the router's open is taken by the player itself, so no start. */
+    /** ORVITUBE(link-while-playing): the router's open is taken by the player itself, so no start. */
     default boolean takeRoutedOpen() {
         return false;
     }

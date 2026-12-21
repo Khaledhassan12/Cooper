@@ -35,10 +35,10 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * MEETUBE(settings-transfer): the app's settings as one JSON file - saved for later, shared with a
+ * ORVITUBE(settings-transfer): the app's settings as one JSON file - saved for later, shared with a
  * friend, or imported back - and the invisible host for the system file pickers it needs.
  *
- * <p>What goes in is picked on the Backup page ({@link #SCOPE_MEETUBE}, {@link #SCOPE_ORVITUNE} or
+ * <p>What goes in is picked on the Backup page ({@link #SCOPE_ORVITUBE}, {@link #SCOPE_ORVITUNE} or
  * {@link #SCOPE_BOTH}); an import applies whatever the file holds. OrviTune's part is its own prefs
  * file, with its phone playlists, which an import adds to the ones here instead of replacing them.
  *
@@ -51,7 +51,7 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
     private static final String EXTRA_IMPORT = "import";
     private static final int REQUEST_EXPORT = 1;
     private static final int REQUEST_IMPORT = 2;
-    private static final String FORMAT = "meetube-settings";
+    private static final String FORMAT = "orvitube-settings";
     /** A settings file is a few KB; anything far bigger is not one. */
     private static final int MAX_BYTES = 2 * 1024 * 1024;
 
@@ -60,9 +60,9 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
             "video_player_tweaks_data", "search_data", "content_block_data", "sidebar_data",
             "channel_group_data", "blocked_channel_data"};
     /** The phone's own settings (SharedPreferences files). */
-    private static final String[] PREFS = {"meetube_app", "meetube_ui", "meetube_background",
-            "meetube_performance", "meetube_player", "meetube_player_ui", "meetube_nav_tabs", "meetube_loader",
-            "meetube_shorts", "mini_pip", "newtube_theme", "newtube_playback_sources"};
+    private static final String[] PREFS = {"orvitube_app", "orvitube_ui", "orvitube_background",
+            "orvitube_performance", "orvitube_player", "orvitube_player_ui", "orvitube_nav_tabs", "orvitube_loader",
+            "orvitube_shorts", "mini_pip", "newtube_theme", "newtube_playback_sources"};
     /** general_data's settings password and master password (GeneralData.restoreData). */
     private static final int[] PASSWORDS = {33, 41};
     /** OrviTune's settings and phone playlists (its "local_library" key). */
@@ -70,14 +70,14 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
     private static final String ORVITUNE_LIBRARY = "local_library";
     /** OrviTune keys that are this phone's or personal, not settings: they never travel. */
     private static final String[] ORVITUNE_KEEP = {"history", "skips", "resume", "local_hidden_folders"};
-    static final int SCOPE_MEETUBE = 0;
+    static final int SCOPE_ORVITUBE = 0;
     static final int SCOPE_ORVITUNE = 1;
     static final int SCOPE_BOTH = 2;
     private static final String SCOPE_KEY = "settings_transfer_scope";
 
     /** What Save and Share put in the file; kept in prefs that never travel themselves. */
     static int scope(Context context) {
-        return ownPrefs(context).getInt(SCOPE_KEY, SCOPE_MEETUBE);
+        return ownPrefs(context).getInt(SCOPE_KEY, SCOPE_ORVITUBE);
     }
 
     static void setScope(Context context, int scope) {
@@ -182,7 +182,7 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
         // Own the stream from here: JSON building throwing must not leak it.
         try (OutputStream o = out) {
             JSONObject root = new JSONObject().put("format", FORMAT).put("version", 1);
-            if (scope != SCOPE_MEETUBE) {
+            if (scope != SCOPE_ORVITUBE) {
                 JSONObject orvitune = new JSONObject();
                 for (Map.Entry<String, ?> entry : context.getSharedPreferences(ORVITUNE, Context.MODE_PRIVATE).getAll().entrySet()) {
                     if (travels(entry.getKey())) {

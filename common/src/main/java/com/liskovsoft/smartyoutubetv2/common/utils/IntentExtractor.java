@@ -283,7 +283,7 @@ public class IntentExtractor {
         return Helpers.runMultiMatcher(data.toString(), voiceQueryPattern);
     }
 
-    /** MEETUBE(shorts): https://youtube.com/shorts/ID, the link YouTube's Share gives for a Short. */
+    /** ORVITUBE(shorts): https://youtube.com/shorts/ID, the link YouTube's Share gives for a Short. */
     public static boolean isShortsUrl(Intent intent) {
         Uri uri = isEmptyIntent(intent) ? null : extractUri(intent);
         String path = uri != null ? uri.getPath() : null;

@@ -65,11 +65,11 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     private boolean mIsRemainingTimeEnabled;
     private int mBackgroundMode;
     private FormatItem mVideoFormat;
-    // MEETUBE(quality-network): the quality on mobile data; null = the same as on Wi-Fi (mVideoFormat).
+    // ORVITUBE(quality-network): the quality on mobile data; null = the same as on Wi-Fi (mVideoFormat).
     private FormatItem mCellularVideoFormat;
-    // MEETUBE(shorts-quality): the quality for Shorts, on any network; Auto (up to 1080p) at first.
+    // ORVITUBE(shorts-quality): the quality for Shorts, on any network; Auto (up to 1080p) at first.
     private FormatItem mShortsVideoFormat;
-    // MEETUBE(shorts-quality): a short is playing (set on every open): the video quality read and
+    // ORVITUBE(shorts-quality): a short is playing (set on every open): the video quality read and
     // written is then mShortsVideoFormat (issue #26).
     private boolean mShortsPlaying;
     private FormatItem mTempVideoFormat;
@@ -442,7 +442,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         persistState();
     }
 
-    /** MEETUBE(quality-network): the Wi-Fi quality, whatever network is active (Settings). */
+    /** ORVITUBE(quality-network): the Wi-Fi quality, whatever network is active (Settings). */
     public FormatItem getWifiVideoFormat() {
         return FormatItem.checkFormat(mVideoFormat, FormatItem.TYPE_VIDEO);
     }
@@ -464,7 +464,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         persistState();
     }
 
-    /** MEETUBE(shorts-quality): the Shorts quality (Settings). */
+    /** ORVITUBE(shorts-quality): the Shorts quality (Settings). */
     public FormatItem getShortsVideoFormat() {
         return FormatItem.checkFormat(mShortsVideoFormat, FormatItem.TYPE_VIDEO);
     }
@@ -476,7 +476,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         }
     }
 
-    /** MEETUBE(shorts-quality): what opens next is a short (or not); see {@link #mShortsPlaying}. */
+    /** ORVITUBE(shorts-quality): what opens next is a short (or not); see {@link #mShortsPlaying}. */
     public void setShortsPlaying(boolean shorts) {
         mShortsPlaying = shorts;
     }
@@ -520,7 +520,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
      * persisted: the next video starts on its own original track again, like YouTube.
      */
     /**
-     * MEETUBE(quality): a quality picked in the player's sheet, for {@code videoId} only - the next
+     * ORVITUBE(quality): a quality picked in the player's sheet, for {@code videoId} only - the next
      * video opens at the Settings quality again. Never persisted.
      */
     public void setVideoVideoFormat(String videoId, FormatItem format) {
@@ -959,7 +959,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         if (VERSION.SDK_INT >= 19) {
             mSubtitleStyles.add(new SubtitleStyle(R.string.subtitle_system));
         }
-        // MEETUBE: appended last, the list index is what's persisted
+        // ORVITUBE: appended last, the list index is what's persisted
         mSubtitleStyles.add(new SubtitleStyle(R.string.subtitle_white_glass, R.color.light_grey, R.color.subtitle_glass, EDGE_TYPE_DROP_SHADOW));
     }
 

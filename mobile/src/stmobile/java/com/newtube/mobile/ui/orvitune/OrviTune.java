@@ -33,7 +33,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * ORVITUNE: the music side of MeeTube. Its own settings (prefs "orvitune"), its worker, and the
+ * ORVITUNE: the music side of OrviTube. Its own settings (prefs "orvitune"), its worker, and the
  * music session the player reads: a song played from OrviTune carries a playlist id (the album's,
  * or YouTube Music's radio "RDAMVM" + id), and every video of that playlist - the radio's next
  * songs too - opens in the music player instead of the video one.
@@ -59,7 +59,7 @@ public final class OrviTune {
      * else opens OrviTune. False for any other link.
      */
     public static boolean openLink(Context context, @Nullable Intent intent) {
-        if (intent == null || off(context)) return false; // off: the link plays in MeeTube
+        if (intent == null || off(context)) return false; // off: the link plays in OrviTube
         android.net.Uri uri = intent.getData();
         if (uri == null && intent.getStringExtra(Intent.EXTRA_TEXT) != null) {
             java.util.regex.Matcher m = MUSIC_LINK.matcher(intent.getStringExtra(Intent.EXTRA_TEXT));
@@ -82,7 +82,7 @@ public final class OrviTune {
         return true;
     }
 
-    static { // a song never lands in MeeTube's (YouTube's) History, only in OrviTune's own
+    static { // a song never lands in OrviTube's (YouTube's) History, only in OrviTune's own
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.sOwnHistory = OrviTune::isMusic;
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.sStartOver =
                 video -> OrviTune.sApp != null && isMusic(video) && startOver(OrviTune.sApp); // issue #497
@@ -92,7 +92,7 @@ public final class OrviTune {
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoLoaderController.sPrefetchLeadMs =
                 (context, video) -> context != null && isMusic(video) && automix(context) ? 60_000 : 0;
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.SuggestionsController.sMusicNext = (playing, usual) -> {
-            if (!isMusic(playing)) return usual; // a MeeTube video: nothing changes
+            if (!isMusic(playing)) return usual; // a OrviTube video: nothing changes
             Context app = OrviTune.sApp;
             if (app != null) {
                 boolean offline = !com.liskovsoft.smartyoutubetv2.common.utils.LoadFailure.hasValidatedNetwork(app);
@@ -173,7 +173,7 @@ public final class OrviTune {
     private static final java.util.Set<String> QUEUED = new java.util.HashSet<>();
     /**
      * Every song OrviTune played this run. sVideoId alone forgot the last song the moment the next
-     * one started, so the last song was saved to MeeTube's History and set aside as MeeTube's video
+     * one started, so the last song was saved to OrviTube's History and set aside as OrviTube's video
      * in the mini player.
      */
     private static final java.util.Set<String> SONGS = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
@@ -199,7 +199,7 @@ public final class OrviTune {
         }
     }
 
-    /** OrviTune's home screen icon (issue #378): straight on top of Home, without the blur from MeeTube. */
+    /** OrviTune's home screen icon (issue #378): straight on top of Home, without the blur from OrviTube. */
     public static void openFromShortcut(Activity home) {
         if (off(home)) return;
         prefetch(home);
@@ -208,25 +208,25 @@ public final class OrviTune {
         home.overridePendingTransition(0, 0);
     }
 
-    /** MeeTube to OrviTune: MeeTube blurs and dims away, OrviTune comes in out of the blur. */
+    /** OrviTube to OrviTune: OrviTube blurs and dims away, OrviTune comes in out of the blur. */
     public static void open(Activity from) {
         if (off(from)) return;
         closeHomeHint(from); // switched once: the "tap the icon" hint has done its job
-        prefetch(from); // Home loads while MeeTube blurs away
-        pausePlaying(false); // a MeeTube video doesn't play on into OrviTune
+        prefetch(from); // Home loads while OrviTube blurs away
+        pausePlaying(false); // a OrviTube video doesn't play on into OrviTune
         blurAway(from, () -> {
             from.startActivity(new Intent(from, OrviTuneActivity.class));
             from.overridePendingTransition(R.anim.orvitune_switch_enter, R.anim.mobile_stay);
         });
     }
 
-    /** OrviTune back to MeeTube, the same way round: OrviTune blurs away, MeeTube comes back into focus. */
+    /** OrviTune back to OrviTube, the same way round: OrviTune blurs away, OrviTube comes back into focus. */
     static void leave(Activity orvitune) {
-        // a playing song plays on into MeeTube, in its pill there (OrviTubeSongPill, from MiniPlayerBridge.claim)
-        closeMeeTubeHint(orvitune); // switched back once: its hint has done its job
+        // a playing song plays on into OrviTube, in its pill there (OrviTubeSongPill, from MiniPlayerBridge.claim)
+        closeOrviTubeHint(orvitune); // switched back once: its hint has done its job
         blurAway(orvitune, () -> {
             // Like issue #171's way back to Browse: the player OrviTune expanded sits between Browse and
-            // OrviTune, and a bare finish() put the song's full player on screen over MeeTube.
+            // OrviTune, and a bare finish() put the song's full player on screen over OrviTube.
             orvitune.startActivity(new Intent(orvitune, com.newtube.mobile.ui.browse.MobileBrowseActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP));
             orvitune.finish();
@@ -234,7 +234,7 @@ public final class OrviTune {
         });
     }
 
-    /** Pauses the minimized player when it plays the other side's: a OrviTune song ({@code music}) or a MeeTube video. Its card stays, to resume. */
+    /** Pauses the minimized player when it plays the other side's: a OrviTune song ({@code music}) or a OrviTube video. Its card stays, to resume. */
     private static void pausePlaying(boolean music) {
         Video playing = com.newtube.mobile.ui.playback.MiniPlayerBridge.getVideo();
         androidx.media3.exoplayer.ExoPlayer player = com.newtube.mobile.ui.playback.MiniPlayerBridge.getPlayer();
@@ -264,7 +264,7 @@ public final class OrviTune {
                 then.run();
             }
         });
-        // Coming back (MeeTube after OrviTune), the blurred screen comes into focus again.
+        // Coming back (OrviTube after OrviTune), the blurred screen comes into focus again.
         ((LifecycleOwner) from).getLifecycle().addObserver(new DefaultLifecycleObserver() {
             private boolean mLeft;
 
@@ -287,7 +287,7 @@ public final class OrviTune {
     // ----------------------------------------------------------------------------- Home, ready before it opens
 
     /**
-     * Home, kept while the app runs: switching between MeeTube and OrviTune finds it as it was. Only a pull
+     * Home, kept while the app runs: switching between OrviTube and OrviTune finds it as it was. Only a pull
      * to refresh or another account asks YouTube Music for a new one.
      */
     @Nullable
@@ -307,7 +307,7 @@ public final class OrviTune {
         return com.newtube.mobile.ui.signin.WebSignInState.isSignedIn(context) && !noAccount(context);
     }
 
-    /** No account: OrviTune alone runs signed out, MeeTube keeps its account. */
+    /** No account: OrviTune alone runs signed out, OrviTube keeps its account. */
     static boolean noAccount(Context context) {
         return prefs(context).getBoolean("no_account", false);
     }
@@ -318,7 +318,7 @@ public final class OrviTune {
 
     /**
      * Starts loading Home unless this account's is here or already on its way: at the tap that opens
-     * OrviTune, so it loads while MeeTube blurs away. Main thread.
+     * OrviTune, so it loads while OrviTube blurs away. Main thread.
      */
     public static void prefetch(Context context) {
         Context app = context.getApplicationContext();
@@ -394,7 +394,7 @@ public final class OrviTune {
     }
 
     /**
-     * Home's rows for {@code then}: at once when MeeTube already has them for this account, else when
+     * Home's rows for {@code then}: at once when OrviTube already has them for this account, else when
      * the load in flight lands (null: it failed).
      * {@code force}: a retry or an account switch, never the copy.
      */
@@ -419,8 +419,8 @@ public final class OrviTune {
     }
 
     /**
-     * MeeTube's Home has its feed: OrviTune's Home loads behind it, so OrviTune opens on it at once. Never
-     * before MeeTube's own feed, which it would slow, and only for someone who has opened OrviTune.
+     * OrviTube's Home has its feed: OrviTune's Home loads behind it, so OrviTune opens on it at once. Never
+     * before OrviTube's own feed, which it would slow, and only for someone who has opened OrviTune.
      */
     public static void warmUp(Context context) {
         if (sHome == null && !off(context) && prefs(context).getBoolean("used", false)) prefetch(context);
@@ -578,7 +578,7 @@ public final class OrviTune {
         openAsVideo(context, video);
     }
 
-    /** MeeTube's Open in OrviTune (issue #417): its video, a song YouTube Music has, plays on as one from {@code positionMs}. */
+    /** OrviTube's Open in OrviTune (issue #417): its video, a song YouTube Music has, plays on as one from {@code positionMs}. */
     public static void continueAsSong(Context context, Video video, long positionMs) {
         Context app = context.getApplicationContext();
         WORKER.execute(() -> {
@@ -608,7 +608,7 @@ public final class OrviTune {
         });
     }
 
-    /** Plays {@code item} from {@code positionMs} (0: its start, or where MeeTube last left it). */
+    /** Plays {@code item} from {@code positionMs} (0: its start, or where OrviTube last left it). */
     static void play(Context context, MusicApi.Item item, long positionMs) {
         play(context, item, positionMs, null);
     }
@@ -648,7 +648,7 @@ public final class OrviTune {
 
     // ------------------------------------------------------------------ ORVITUNE(video song)
     // Play video song: the song's video plays as the song, its picture where the cover sits in OrviTune's
-    // player (Convert to video instead leaves OrviTune for MeeTube's player).
+    // player (Convert to video instead leaves OrviTune for OrviTube's player).
 
     /** Ids playing as video songs. */
     private static final java.util.Set<String> VIDEO_SONGS = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
@@ -829,7 +829,7 @@ public final class OrviTune {
         if (playing) learn(activity, video(item)); // the player asks only when the song changes
     }
 
-    /** The song's menu's Play next ({@code next}) or Add to queue: MeeTube's playback queue, in the music look. */
+    /** The song's menu's Play next ({@code next}) or Add to queue: OrviTube's playback queue, in the music look. */
     static void queue(Context context, MusicApi.Item item, boolean next) {
         if (item.videoId == null) return;
         ITEMS.put(item.videoId, item);
@@ -942,7 +942,7 @@ public final class OrviTune {
 
     /**
      * The YouTube Music radio's songs after {@code current} (its Up next, and what plays next), the
-     * video twin of a song left out; empty for a MeeTube video or before the radio is in. Songs
+     * video twin of a song left out; empty for a OrviTube video or before the radio is in. Songs
      * played lately or skipped are left out, unless that leaves nothing.
      */
     public static List<Video> upNext(@Nullable Video current) {
@@ -1067,7 +1067,7 @@ public final class OrviTune {
         });
     }
 
-    /** Convert to video: the song's video in MeeTube's player, picture on; it plays as a MeeTube video now. */
+    /** Convert to video: the song's video in OrviTube's player, picture on; it plays as a OrviTube video now. */
     static void watch(Context context, MusicApi.Item item) {
         if (item.videoId == null) return;
         Video playing = PlaybackPresenter.instance(context).getVideo();
@@ -1104,7 +1104,7 @@ public final class OrviTune {
         return com.newtube.mobile.player.Media3PlayerCache.remove(context, urls);
     }
 
-    /** A song as MeeTube's video: what plays it, and what its Add to playlist saves. */
+    /** A song as OrviTube's video: what plays it, and what its Add to playlist saves. */
     static Video video(MusicApi.Item item) {
         Video video = Video.from(item.videoId);
         video.title = item.title;
@@ -1389,7 +1389,7 @@ public final class OrviTune {
     @Nullable
     private static OrviTuneMiniPill pill() {
         OrviTuneMiniPill pill = sPill != null ? sPill.get() : null;
-        // only when the music player minimizes into OrviTune (not into a MeeTube screen over it)
+        // only when the music player minimizes into OrviTune (not into a OrviTube screen over it)
         return pill != null && com.newtube.mobile.ui.playback.MiniPlayerBridge.getMiniHost() instanceof OrviTuneActivity
                 ? pill : null;
     }
@@ -1454,7 +1454,7 @@ public final class OrviTune {
         if (on) shuffleQueue();
     }
 
-    /** The next mode in {@link #PLAY_MODES}, saved; MeeTube's own Autoplay setting stays as it is. */
+    /** The next mode in {@link #PLAY_MODES}, saved; OrviTube's own Autoplay setting stays as it is. */
     public static int nextPlayMode(Context context) {
         int current = playMode(context);
         int next = PLAY_MODES[0];
@@ -1504,7 +1504,7 @@ public final class OrviTune {
         prefs(context).edit().putBoolean("ambient", on).apply();
     }
 
-    /** MEETUBE(issue #265): songs' own playback speed, 1x unless picked; a video's speed never touches it. */
+    /** ORVITUBE(issue #265): songs' own playback speed, 1x unless picked; a video's speed never touches it. */
     public static float speed(Context context) {
         float speed = prefs(context).getFloat("speed", 1f);
         return speed > 0f ? speed : 1f;
@@ -1525,14 +1525,14 @@ public final class OrviTune {
     }
 
     /**
-     * Home's "tap the icon to switch to OrviTune" hint, and OrviTune Home's twin back to MeeTube: each
+     * Home's "tap the icon to switch to OrviTune" hint, and OrviTune Home's twin back to OrviTube: each
      * shows until its X closes it or the user first switches that way ({@link #open} / {@link #leave}).
      */
     public static boolean homeHint(Context context) {
         return !off(context) && !prefs(context).getBoolean("home_hint_closed", false);
     }
 
-    /** MEETUBE(orvitune off): Settings > Advanced - MeeTube shows no way into OrviTune at all. */
+    /** ORVITUBE(orvitune off): Settings > Advanced - OrviTube shows no way into OrviTune at all. */
     public static boolean off(Context context) {
         return prefs(context).getBoolean("off", false);
     }
@@ -1546,12 +1546,12 @@ public final class OrviTune {
         prefs(context).edit().putBoolean("home_hint_closed", true).apply();
     }
 
-    static boolean meeTubeHint(Context context) {
-        return !prefs(context).getBoolean("meetube_hint_closed", false);
+    static boolean orviTubeHint(Context context) {
+        return !prefs(context).getBoolean("orvitube_hint_closed", false);
     }
 
-    static void closeMeeTubeHint(Context context) {
-        prefs(context).edit().putBoolean("meetube_hint_closed", true).apply();
+    static void closeOrviTubeHint(Context context) {
+        prefs(context).edit().putBoolean("orvitube_hint_closed", true).apply();
     }
 
     /**
@@ -1605,7 +1605,7 @@ public final class OrviTune {
     }
 
     /**
-     * The glowing "OrviTune →" / "MeeTube →" link at the foot of either side's settings: centred bold
+     * The glowing "OrviTune →" / "OrviTube →" link at the foot of either side's settings: centred bold
      * text with a soft halo.
      */
     public static android.widget.TextView switchLink(Context context, CharSequence text,
@@ -1700,7 +1700,7 @@ public final class OrviTune {
         prefs(context).edit().putBoolean("smooth_switch", on).apply();
     }
 
-    /** Lyrics with word timing light word by word (OrviTune's page and MeeTube's sheet); off, line by line. */
+    /** Lyrics with word timing light word by word (OrviTune's page and OrviTube's sheet); off, line by line. */
     public static boolean wordLyrics(Context context) {
         return prefs(context).getBoolean("word_lyrics", true);
     }
@@ -1710,8 +1710,8 @@ public final class OrviTune {
     }
 
     /**
-     * MEETUBE(issue #587): lyrics of another script with the same words in Latin letters under each
-     * line, in OrviTune and in MeeTube's lyrics. Off by default: whoever reads the script needs none.
+     * ORVITUBE(issue #587): lyrics of another script with the same words in Latin letters under each
+     * line, in OrviTune and in OrviTube's lyrics. Off by default: whoever reads the script needs none.
      */
     public static boolean romanizedLyrics(Context context) {
         return prefs(context).getBoolean("romanized_lyrics", false);
@@ -1764,7 +1764,7 @@ public final class OrviTune {
     }
 
     /** The soft glow behind covers; off spares each frame the glow, for smoother scrolling. */
-    /** MEETUBE(issue #391): Comments in the player's More menu. */
+    /** ORVITUBE(issue #391): Comments in the player's More menu. */
     public static boolean playerComments(Context context) {
         return prefs(context).getBoolean("player_comments", true);
     }

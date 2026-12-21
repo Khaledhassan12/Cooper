@@ -54,7 +54,7 @@ public final class OrviTuneSpotify {
     private static final String SIGN_IN = "https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2F";
     private static final String QUERY = "https://api-partner.spotify.com/pathfinder/v2/query";
     // The web player's persisted query codes, built in (as of 2026-11). Spotify retires a code when it
-    // changes the query; then the new one goes in spotify/codes.json in MeeTube's repo, which every
+    // changes the query; then the new one goes in spotify/codes.json in OrviTube's repo, which every
     // phone reads at most every six hours ({@link #code}), so no app update is needed.
     private static final String CODES = "https://raw.githubusercontent.com/yashoncode/meetube/main/spotify/codes.json";
     private static final long CODES_EVERY_MS = 6 * 60 * 60_000L;

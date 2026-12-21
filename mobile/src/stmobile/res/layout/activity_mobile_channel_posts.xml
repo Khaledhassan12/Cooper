@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/mobile_color_background">
 
-    <!-- MEETUBE(glass): the posts run the whole page; the top bar frosts them, as Notifications'. -->
+    <!-- ORVITUBE(glass): the posts run the whole page; the top bar frosts them, as Notifications'. -->
     <com.newtube.mobile.ui.common.GlassSource
         android:id="@+id/mobile_posts_source"
         android:layout_width="match_parent"
@@ -38,7 +38,7 @@
         app:glassCornerRadius="0dp"
         app:glassFadeBottom="48dp"
         app:glassLiquid="false"
-        app:glassTint="@color/meetube_glass_tint">
+        app:glassTint="@color/orvitube_glass_tint">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -74,7 +74,7 @@
 
     <ProgressBar
         android:id="@+id/mobile_posts_progress"
-        style="@style/Widget.MeeTube.GlassSpinner"
+        style="@style/Widget.OrviTube.GlassSpinner"
         android:layout_gravity="center"
         android:visibility="gone" />
 

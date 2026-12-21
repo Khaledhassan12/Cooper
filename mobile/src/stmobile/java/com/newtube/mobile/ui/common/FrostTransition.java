@@ -14,9 +14,9 @@ import androidx.annotation.Nullable;
 import androidx.transition.TransitionValues;
 import androidx.transition.Visibility;
 
-/** MEETUBE(frost): settings pages fade through the same frost as Home's tabs. */
+/** ORVITUBE(frost): settings pages fade through the same frost as Home's tabs. */
 public final class FrostTransition extends Visibility {
-    /** MEETUBE(back peek): going back, in BackPeek's look, which a back swipe can move by hand. */
+    /** ORVITUBE(back peek): going back, in BackPeek's look, which a back swipe can move by hand. */
     private final boolean mBack;
 
     public FrostTransition(boolean back) {

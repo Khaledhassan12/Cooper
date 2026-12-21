@@ -188,7 +188,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private long mBootPrefetchStartMs;
     private final Runnable mDropBootPrefetch = () -> dropBootPrefetch("unclaimed");
 
-    /** MEETUBE(issue #545): Home shows no videos of its own (Settings > Feeds > Home feed); its chips still do. */
+    /** ORVITUBE(issue #545): Home shows no videos of its own (Settings > Feeds > Home feed); its chips still do. */
     private static volatile boolean sHomeFeedOff;
     private static boolean sHomeShortsAsked;
 
@@ -566,7 +566,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
 
-        // MEETUBE(issue #84): no TV multi-grid here - selecting (tapping) a channel in Channels used
+        // ORVITUBE(issue #84): no TV multi-grid here - selecting (tapping) a channel in Channels used
         // to swap the whole list for its uploads, which then stayed after Back from the channel.
         mCurrentVideo = item;
     }

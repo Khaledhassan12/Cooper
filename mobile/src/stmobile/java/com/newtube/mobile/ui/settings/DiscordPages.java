@@ -23,8 +23,8 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * MEETUBE(discord): Settings > Discord status. The add-on's download, the Discord sign in, and which
- * side shows: MeeTube videos as "Watching", OrviTune songs as "Listening to". OrviTune's Add-ons card
+ * ORVITUBE(discord): Settings > Discord status. The add-on's download, the Discord sign in, and which
+ * side shows: OrviTube videos as "Watching", OrviTune songs as "Listening to". OrviTune's Add-ons card
  * opens this same page.
  */
 final class DiscordPages {

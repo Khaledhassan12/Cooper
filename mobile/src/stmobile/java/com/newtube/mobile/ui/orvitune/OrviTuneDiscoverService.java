@@ -7,7 +7,7 @@ import androidx.media3.session.MediaSession;
 import androidx.media3.session.MediaSessionService;
 
 /**
- * MEETUBE(issue #432): keeps Discover's song playing with the app in the background. media3 posts the
+ * ORVITUBE(issue #432): keeps Discover's song playing with the app in the background. media3 posts the
  * media notification and holds the foreground while it plays; Discover owns the session and its player.
  */
 public final class OrviTuneDiscoverService extends MediaSessionService {

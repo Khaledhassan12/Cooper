@@ -38,8 +38,8 @@ import java.lang.reflect.Field;
 import java.util.Map;
 
 /**
- * MEETUBE(font): Settings > Customization > Font, for all of MeeTube and OrviTune. The pick is a
- * theme overlay (ThemeOverlay.MeeTube.Font.*) on every screen: text with no family of its own takes
+ * ORVITUBE(font): Settings > Customization > Font, for all of OrviTube and OrviTune. The pick is a
+ * theme overlay (ThemeOverlay.OrviTube.Font.*) on every screen: text with no family of its own takes
  * its android:fontFamily, and styles and layouts that want medium or black text name
  * ?attr/appFontMedium / ?attr/appFontBlack. Text set or drawn in code asks {@link #regular},
  * {@link #medium} or {@link #bold}. Android 7 keeps the system font: its TextView can't read a font
@@ -51,7 +51,7 @@ import java.util.Map;
  *
  * <p>Emoji (issue #486, Android 12+): an emoji font file the user picks, iPhone's for one. Each of
  * the text font's three families is rebuilt as that font, then the emoji file, then Android's own
- * fallbacks, registered as {@value #EMOJI_FAMILY}, and ThemeOverlay.MeeTube.Font.Emoji names them.
+ * fallbacks, registered as {@value #EMOJI_FAMILY}, and ThemeOverlay.OrviTube.Font.Emoji names them.
  * Text keeps its font because a family's first font wins every character it has.
  */
 public final class AppFont {
@@ -66,26 +66,26 @@ public final class AppFont {
     private static final int[] FONTS = {R.font.app_google_sans, R.font.app_minecraft, R.font.app_vazirmatn, R.font.app_atkinson,
             R.font.app_fraunces, R.font.app_geist_mono, R.font.app_manrope, R.font.app_nunito,
             R.font.app_opendyslexic, R.font.app_outfit, R.font.app_plus_jakarta_sans, R.font.app_urbanist};
-    private static final int[] OVERLAYS = {R.style.ThemeOverlay_MeeTube_Font_GoogleSans,
-            R.style.ThemeOverlay_MeeTube_Font_Minecraft, R.style.ThemeOverlay_MeeTube_Font_Vazirmatn,
-            R.style.ThemeOverlay_MeeTube_Font_Atkinson,
-            R.style.ThemeOverlay_MeeTube_Font_Fraunces,
-            R.style.ThemeOverlay_MeeTube_Font_GeistMono,
-            R.style.ThemeOverlay_MeeTube_Font_Manrope,
-            R.style.ThemeOverlay_MeeTube_Font_Nunito,
-            R.style.ThemeOverlay_MeeTube_Font_OpenDyslexic,
-            R.style.ThemeOverlay_MeeTube_Font_Outfit,
-            R.style.ThemeOverlay_MeeTube_Font_PlusJakartaSans,
-            R.style.ThemeOverlay_MeeTube_Font_Urbanist};
+    private static final int[] OVERLAYS = {R.style.ThemeOverlay_OrviTube_Font_GoogleSans,
+            R.style.ThemeOverlay_OrviTube_Font_Minecraft, R.style.ThemeOverlay_OrviTube_Font_Vazirmatn,
+            R.style.ThemeOverlay_OrviTube_Font_Atkinson,
+            R.style.ThemeOverlay_OrviTube_Font_Fraunces,
+            R.style.ThemeOverlay_OrviTube_Font_GeistMono,
+            R.style.ThemeOverlay_OrviTube_Font_Manrope,
+            R.style.ThemeOverlay_OrviTube_Font_Nunito,
+            R.style.ThemeOverlay_OrviTube_Font_OpenDyslexic,
+            R.style.ThemeOverlay_OrviTube_Font_Outfit,
+            R.style.ThemeOverlay_OrviTube_Font_PlusJakartaSans,
+            R.style.ThemeOverlay_OrviTube_Font_Urbanist};
 
     private static final String TAG = "AppFont";
-    private static final String PREFS = "meetube_font";
-    private static final String FAMILY = "meetube-custom";
+    private static final String PREFS = "orvitube_font";
+    private static final String FAMILY = "orvitube-custom";
     private static final long MAX_BYTES = 30L * 1024 * 1024; // CJK fonts run 15-20 MB
     /** iPhone emoji files made for Android run 20-50 MB. */
     private static final long MAX_EMOJI_BYTES = 80L * 1024 * 1024;
     public static final String EMOJI_FILE = "file";
-    private static final String EMOJI_FAMILY = "meetube-emoji";
+    private static final String EMOJI_FAMILY = "orvitube-emoji";
     private static final String EXTRA_EMOJI = "emoji";
     @Nullable private static Typeface sCustom;
     /** The names a Motorola lets through as they are ({@link #publish}); the Spare overlays name them. */
@@ -256,7 +256,7 @@ public final class AppFont {
         }
         // Two spare names for three fonts: medium is the one most text uses, so black does without.
         return sEmoji == null ? 0 : publish(EMOJI_FAMILY, sEmoji[0], sEmoji[1], sEmoji[2], sEmoji[1],
-                R.style.ThemeOverlay_MeeTube_Font_Emoji, R.style.ThemeOverlay_MeeTube_Font_Emoji_Spare);
+                R.style.ThemeOverlay_OrviTube_Font_Emoji, R.style.ThemeOverlay_OrviTube_Font_Emoji_Spare);
     }
 
     /**
@@ -289,7 +289,7 @@ public final class AppFont {
 
     /** True when asking for {@code family} gives what an unknown name gives. */
     private static boolean isSwapped(String family) {
-        return Typeface.create(family, Typeface.NORMAL).equals(Typeface.create("meetube-none", Typeface.NORMAL));
+        return Typeface.create(family, Typeface.NORMAL).equals(Typeface.create("orvitube-none", Typeface.NORMAL));
     }
 
     /** Android's own {@code family} (serif, cursive), also on a Motorola that swaps it ({@link #publish}). */
@@ -343,7 +343,7 @@ public final class AppFont {
         }
         Typeface black = Typeface.create(sCustom, Typeface.BOLD);
         return publish(FAMILY, sCustom, sCustom, black, black,
-                R.style.ThemeOverlay_MeeTube_Font_Custom, R.style.ThemeOverlay_MeeTube_Font_Custom_Spare);
+                R.style.ThemeOverlay_OrviTube_Font_Custom, R.style.ThemeOverlay_OrviTube_Font_Custom_Spare);
     }
 
     public static void applyTo(Context context, Resources.Theme theme) {
@@ -364,8 +364,8 @@ public final class AppFont {
             }
         }
         // The app's own theme was set before the phone swapped the names; views built on it need these too.
-        if (!sAppRenamed && (overlay == R.style.ThemeOverlay_MeeTube_Font_Custom_Spare
-                || overlay == R.style.ThemeOverlay_MeeTube_Font_Emoji_Spare)) {
+        if (!sAppRenamed && (overlay == R.style.ThemeOverlay_OrviTube_Font_Custom_Spare
+                || overlay == R.style.ThemeOverlay_OrviTube_Font_Emoji_Spare)) {
             sAppRenamed = true;
             context.getApplicationContext().getTheme().applyStyle(overlay, true);
         }

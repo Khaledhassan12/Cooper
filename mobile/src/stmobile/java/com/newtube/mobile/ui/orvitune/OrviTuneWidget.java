@@ -44,7 +44,7 @@ public class OrviTuneWidget extends AppWidgetProvider {
     private static final String ACTION_PLAY_PAUSE = "com.orvitube.guru.orvitune.widget.PLAY_PAUSE";
     private static final String ACTION_NEXT = "com.orvitube.guru.orvitune.widget.NEXT";
     private static final String ACTION_SHUFFLE = "com.orvitube.guru.orvitune.widget.SHUFFLE";
-    /** The look the widgets came with, as MeeTube's own. */
+    /** The look the widgets came with, as OrviTube's own. */
     static final int DEFAULT_GLASS = 63;
 
     private static boolean sPlaying;

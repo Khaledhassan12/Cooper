@@ -135,7 +135,7 @@ public class OrviTuneSpatialTest {
     }
 
     @Test
-    public void aMeeTubeVideoFollowsItsOwnSetting() throws Exception {
+    public void aOrviTubeVideoFollowsItsOwnSetting() throws Exception {
         OrviTuneEq.setPlaying(false);
         OrviTuneSpatial.setAmount(1f); // OrviTune's pick is not the video's
         OrviTuneSpatial.setVideoLevel(OrviTuneSpatial.OFF);

@@ -59,7 +59,7 @@ import dadb.AdbShellResponse;
 import dadb.Dadb;
 import dadb.InstallResult;
 
-// MEETUBE(tv install): a phone guide and background ADB installer, with no desktop needed.
+// ORVITUBE(tv install): a phone guide and background ADB installer, with no desktop needed.
 @RequiresApi(26)
 final class TvInstall {
     private static final String TAG = "TvInstall";
@@ -211,7 +211,7 @@ final class TvInstall {
                             : mContext.getString(R.string.mobile_settings_tv_found, String.valueOf(mFound.getChildCount())));
                 });
             }
-        }, "meetube-tv-scan");
+        }, "orvitube-tv-scan");
         mScanThread.start();
     }
 
@@ -245,11 +245,11 @@ final class TvInstall {
         }
         mInstall.setEnabled(false);
         showStatus(mContext.getString(R.string.mobile_settings_tv_connecting, ip), -1);
-        new Thread(() -> install(ip), "meetube-tv-install").start();
+        new Thread(() -> install(ip), "orvitube-tv-install").start();
     }
 
     private void install(String ip) {
-        File apk = new File(mContext.getCacheDir(), "meetube_tv.apk");
+        File apk = new File(mContext.getCacheDir(), "orvitube_tv.apk");
         int phase = 0;
         try {
             File privateKey = new File(mContext.getFilesDir(), "adb/adbkey");
@@ -362,7 +362,7 @@ final class TvInstall {
         connection.setConnectTimeout(15000);
         connection.setReadTimeout(30000);
         connection.setInstanceFollowRedirects(true);
-        connection.setRequestProperty("User-Agent", "MeeTube");
+        connection.setRequestProperty("User-Agent", "OrviTube");
         return connection;
     }
 

@@ -509,7 +509,7 @@
     <string name="mobile_settings_transfer_import_confirm">Ustawienia zostaną zastąpione ustawieniami z pliku, a OrviTube uruchomi się ponownie. Konta, historia oglądania, pobrane pliki i hasła pozostaną bez zmian. Playlisty OrviTune z pliku zostaną dodane do Twoich.</string>
     <string name="mobile_settings_transfer_import_button">Importuj</string>
     <string name="mobile_settings_transfer_include">Co uwzględnić</string>
-    <string name="mobile_settings_transfer_meetube">Ustawienia OrviTube</string>
+    <string name="mobile_settings_transfer_orvitube">Ustawienia OrviTube</string>
     <string name="mobile_settings_transfer_orvitune">Ustawienia i playlisty OrviTune</string>
     <string name="mobile_settings_transfer_both">Oba</string>
     <string name="mobile_settings_transfer_saved">Ustawienia zapisane</string>
@@ -708,7 +708,7 @@
     <string name="mobile_settings_font_file_failed">Nie można użyć tego pliku jako czcionki. Wybierz plik TTF lub OTF o rozmiarze do 30 MB</string>
     <string name="mobile_settings_nav_style">Styl paska nawigacji</string>
     <string name="mobile_settings_nav_style_summary">Ten styl obowiązuje też w OrviTune. Dotknij karty w podglądzie, aby zobaczyć animację przejścia.</string>
-    <string name="mobile_settings_nav_style_meetube">OrviTube</string>
+    <string name="mobile_settings_nav_style_orvitube">OrviTube</string>
     <string name="mobile_settings_nav_style_glassy">Błyszczące szkło</string>
     <string name="mobile_settings_nav_style_jelly">Prosta galaretka</string>
     <string name="mobile_settings_nav_size">Rozmiar</string>
@@ -870,7 +870,7 @@
     <string name="mobile_history_search_hint">Szukaj w historii</string>
     <string name="mobile_history_search_empty">Nic w historii nie pasuje do „%1$s”</string>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="mobile_settings_download_audio_format">Format pobieranego dźwięku</string>
     <string name="mobile_settings_download_audio_m4a">M4A (oryginał z YouTube)</string>
     <string name="mobile_settings_download_audio_m4a_desc">Zapisany tak, jak wysyła go YouTube, bez strat i od razu gotowy</string>

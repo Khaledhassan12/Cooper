@@ -94,7 +94,7 @@ public class SponsorBlockController extends BasePlayerController {
         if (getPlayer() != null) {
             getPlayer().setSeekBarSegments(null); // reset colors
         }
-        // MEETUBE(sponsorblock): asked for now, beside /player, not once the stream has loaded: a song
+        // ORVITUBE(sponsorblock): asked for now, beside /player, not once the stream has loaded: a song
         // then knows in time to open past its skipped intro (startAfterSkip). The same cached request.
         if (getSponsorBlockData().isSponsorBlockEnabled()) {
             segmentsFor(item);
@@ -230,7 +230,7 @@ public class SponsorBlockController extends BasePlayerController {
             }
             // NOTE: SponsorBlock (when happened java.net.SocketTimeoutException) could block whole application with Schedulers.io()
             // Because Schedulers.io() reuses blocked threads in RxJava 2: https://github.com/ReactiveX/RxJava/issues/6542
-            // MEETUBE(issue #366): a downloaded video uses the segments saved with it, no request.
+            // ORVITUBE(issue #366): a downloaded video uses the segments saved with it, no request.
             List<SponsorSegment> saved = SponsorBlockOffline.load(getContext(), item.videoId, getSponsorBlockData().getEnabledCategories());
             mCachedSegmentsAction = saved != null ? Observable.just(saved)
                     : mMediaItemService.getSponsorSegmentsObserve(item.videoId, getSponsorBlockData().getEnabledCategories())
@@ -342,7 +342,7 @@ public class SponsorBlockController extends BasePlayerController {
             return;
         }
 
-        // MEETUBE(sponsorblock): the phone offers it on a pill, the video playing on under it.
+        // ORVITUBE(sponsorblock): the phone offers it on a pill, the video playing on under it.
         long leftMs = (long) ((skipPosMs - getPlayer().getPositionMs()) / getPlayer().getEffectiveSpeed());
         if (getPlayer().showSkipSegment(category, () -> {
             getPlayer().hideSkipSegment();

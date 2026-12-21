@@ -73,7 +73,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         void onReplyClicked(Entry entry);
         void onMoreClicked(Entry entry, View anchor);
         void onDeleteClicked(Entry entry);
-        /** MEETUBE(issue #139): "Translate to …" / "See original" under the comment. */
+        /** ORVITUBE(issue #139): "Translate to …" / "See original" under the comment. */
         void onTranslateClicked(Entry entry);
         /** Find out, off the main thread, whether {@link Entry#foreign}; rebind with PAYLOAD_TRANSLATE if so. */
         void onDetectLanguage(Entry entry);
@@ -86,7 +86,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         private static long sNextId = 1;
 
         final long id = sNextId++;
-        /** MEETUBE(issue #483): swapped for the edited text after an edit ({@link #edited}). */
+        /** ORVITUBE(issue #483): swapped for the edited text after an edit ({@link #edited}). */
         CommentItem item;
         final boolean isReply;
         boolean liked;
@@ -98,7 +98,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
          * shares one list among every entry of the same comment (Top and Newest each have theirs).
          */
         List<Entry> postedReplies = new ArrayList<>();
-        /** MEETUBE(issue #139): the comment in the app's language, once fetched; shown while {@link #translated}. */
+        /** ORVITUBE(issue #139): the comment in the app's language, once fetched; shown while {@link #translated}. */
         @Nullable
         String translation;
         boolean translated;
@@ -136,7 +136,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             return !TextUtils.isEmpty(count) && !"0".equals(count.trim());
         }
 
-        /** MEETUBE(issue #483): the person edited it: its text from now on, the rest as it was. */
+        /** ORVITUBE(issue #483): the person edited it: its text from now on, the rest as it was. */
         void edited(CommentItem now) {
             item = now;
             mText = null;
@@ -162,7 +162,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private static final int TYPE_RETRY = 4;
 
     static final Object PAYLOAD_LIKE = new Object();
-    /** MEETUBE(issue #139): the text and its "Translate to …" line only. */
+    /** ORVITUBE(issue #139): the text and its "Translate to …" line only. */
     static final Object PAYLOAD_TRANSLATE = new Object();
     private static final int FOOTER_SKELETONS = 2;
     private static final long ID_LABEL = -2;
@@ -219,7 +219,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         setFooter(footer);
     }
 
-    /** MEETUBE(timed): the rows in a new order, a page merged in by time. Ids are stable. */
+    /** ORVITUBE(timed): the rows in a new order, a page merged in by time. Ids are stable. */
     void replaceAll(List<Entry> items, int footer) {
         mItems.clear();
         mItems.addAll(items);
@@ -460,12 +460,12 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
     }
 
-    /** MEETUBE(bidi): Unicode first-strong isolate and its end. */
+    /** ORVITUBE(bidi): Unicode first-strong isolate and its end. */
     private static final String FSI = "⁨";
     private static final String PDI = "⁩";
 
     /**
-     * MEETUBE(bidi): a comment reads in the direction of its first letter. Invisible direction marks
+     * ORVITUBE(bidi): a comment reads in the direction of its first letter. Invisible direction marks
      * (LRM/RLM/ALM) are skipped: an "RLM 0:16" reply right-aligned itself though it has no letters.
      * No letter at all: the app language's direction.
      */
@@ -613,7 +613,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 }
                 return false;
             });
-            // MEETUBE(issue #78): like YouTube - a tap opens the replies, a double tap likes.
+            // ORVITUBE(issue #78): like YouTube - a tap opens the replies, a double tap likes.
             android.view.GestureDetector rowGestures = new android.view.GestureDetector(context,
                     new android.view.GestureDetector.SimpleOnGestureListener() {
                         @Override
@@ -672,7 +672,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
 
         /**
-         * MEETUBE(issue #139): the comment, or its translation; under it YouTube's "Translate to
+         * ORVITUBE(issue #139): the comment, or its translation; under it YouTube's "Translate to
          * English" once the comment reads as another language, "See original" after.
          */
         void bindMessage() {
@@ -697,7 +697,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
 
         /**
-         * MEETUBE(issue #190): the GIF posted in the comment, at most 240 x 180dp at its own aspect
+         * ORVITUBE(issue #190): the GIF posted in the comment, at most 240 x 180dp at its own aspect
          * ratio; sized before it loads so the row doesn't jump.
          */
         private void bindImage(CommentItem item) {
@@ -873,7 +873,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         /**
          * "@handle • 2 days ago"; the video's creator gets their handle on a quiet pill.
-         * MEETUBE(bidi): the handle is a Unicode isolate (FSI...PDI), so a right-to-left name keeps to
+         * ORVITUBE(bidi): the handle is a Unicode isolate (FSI...PDI), so a right-to-left name keeps to
          * itself - it no longer drags the date's number across it ("days ago 4 •").
          */
         private CharSequence buildMeta(CommentItem item, @Nullable String creatorHandle) {
