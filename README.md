@@ -1,7 +1,7 @@
 # OrviTube
 
 [![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/guru-mandal/OrviTube-Pro.svg?logo=github&label=Release&cacheSeconds=3600)](https://github.com/guru-mandal/OrviTube-Pro/releases/latest)
-[![GitHub all releases](https://img.shields.io/github/downloads/guru-mandal/OrviTube-Pro/total?logo=github&label=Downloads&cacheSeconds=3600)](https://github.com/guru-mandal/OrviTube-Pro/releases/latest)
+[![GitHub all releases](https://img.shields.io/github/downloads/guru-mandal/OrviTube-Pro/total.svg?logo=github&label=Downloads&cacheSeconds=3600)](https://github.com/guru-mandal/OrviTube-Pro/releases/latest)
 
 [![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/app/?id=orvitube-pro)
 
