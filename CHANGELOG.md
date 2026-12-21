@@ -9,15 +9,21 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 ## 4.1.0
 
-### History fixes, Remote Notice, cleanup & full OrviTube/OrviTune rename
-- 🐛 **History progress & resume fixes:** Save/sync history on seek (`onSeekEnd` debounce), reduce active playback sync interval from ~4 minutes to 1 minute, save local position immediately on pause, flush and persist progress on background/minimize/engine release/destroy, guard `onMetadata()` from overwriting saved mid-video progress, and skip invalid `durationMs <= 0` saves.
-- 🐛 **Missing history videos fix:** Retry failed history updates once after 2s, deduplicate local fallback entries, and surface recent unsynced local entries in both the History tab and the You page row when remote history sync fails.
-- ✨ **Remote Notice + Report:** Fetch optional announcements from `notices/notice.json` (disabled by default, once per notice ID, version-bounded, safe `http`/`https` link support, optional **Report** button wired to existing `ReportForm`, manual check in Settings → About).
-- 🛠️ **Full rename & cleanup:** Renamed all `MeeTune` packages/classes/resources/files to `OrviTune` and internal `MeeTube` references to `OrviTube` (preserving historical changelogs, licenses, and original author attribution). Updated `README.md`, `TRANSLATING.md`, issue templates, and release helper.
-- 🛠️ **Removed unused modules:** Removed the TV install feature (`TvInstall`, About TV teaser, `dadb` dependency) and the optional Discord status add-on (`discord-addon/`).
-- 🛠️ **Self-hosted live URLs:** Pointed Spotify query codes (`spotify/codes.json`), About issue reporters, and AI Karaoke downloads (`karaoke-1` release) to `guru-mandal/OrviTube-Pro`.
+### What's New
+- **Faster feedback & bug reporting:** Report bugs or share feature ideas directly from **Settings → About**, with automatic device details included for faster troubleshooting.
+- **OrviTune AI Karaoke downloads:** Improved reliability for downloading AI Karaoke vocal-removal packs inside OrviTune.
+- **Spotify integration:** More reliable syncing for Spotify Canvas and playlist imports in OrviTune.
 
-> Note: Because internal `SharedPreferences` keys and widget action names were renamed to `orvitube`/`orvitune`, upgrading from an older install resets app preferences, widgets, and OrviTune's local library once.
+### Bug Fixes
+- **Watch history accuracy:** Fixed an issue where History showed an earlier timestamp than where you actually watched. Progress now saves on seek, syncs every minute during playback, saves immediately on pause, and flushes when minimizing or closing the player.
+- **Resume protection:** Prevented video metadata loading or unknown durations from overwriting saved progress or falsely marking videos as fully watched.
+- **Missing history entries:** Added automatic retry for temporary sync failures, prevented duplicate entries, and improved fallback display in both the History tab and the You section.
+
+### Improvements
+- **Lighter, cleaner app:** Removed unused add-ons and legacy components for a smaller APK and cleaner Settings experience.
+- **Consistent OrviTube & OrviTune experience:** Unified branding and labels across the app interface and translations.
+
+> **Upgrade note:** Due to internal cleanup in this release, updating from an older version may reset your saved preferences, home-screen widgets, and local OrviTune library once.
 
 ## 4.0.11
 
