@@ -403,7 +403,8 @@ public final class MeeTunePlayerSkin {
             Haptics.click(v);
             animatePlayMorph();
             mControls.playPause();
-            mPlay.postDelayed(this::update, 100);
+            mPlay.removeCallbacks(mDelayedUpdate);
+            mPlay.postDelayed(mDelayedUpdate, 100);
         });
         mRoot.findViewById(R.id.meetune_player_previous).setOnClickListener(v -> {
             Haptics.click(v);
@@ -3527,6 +3528,8 @@ public final class MeeTunePlayerSkin {
     @Nullable private android.animation.ValueAnimator mTransportAnimator;
     private boolean mMorphingPlay;
     private final java.util.LinkedHashMap<ViewGroup, boolean[]> mTransportClips = new java.util.LinkedHashMap<>();
+    private final Runnable mResetDir = () -> mDir = 1;
+    private final Runnable mDelayedUpdate = this::update;
 
     private View[] transportButtons() {
         return new View[] {mRoot.findViewById(R.id.meetune_player_previous), mPlay,
@@ -3566,7 +3569,9 @@ public final class MeeTunePlayerSkin {
 
     private void resetTransportViews() {
         mMorphingPlay = false;
-        for (View button : transportButtons()) transportFrame(button, 0f, 0f, 1f, 1f, 0f);
+        for (View button : transportButtons()) {
+            if (button != null) transportFrame(button, 0f, 0f, 1f, 1f, 0f);
+        }
         for (java.util.Map.Entry<ViewGroup, boolean[]> entry : mTransportClips.entrySet()) {
             entry.getKey().setClipChildren(entry.getValue()[0]);
             entry.getKey().setClipToPadding(entry.getValue()[1]);
@@ -3676,7 +3681,8 @@ public final class MeeTunePlayerSkin {
     private void playPrevious() {
         animateTransport(-1);
         mDir = -1; // the songs move back (Previous only restarting the song: forward again soon)
-        mRoot.postDelayed(() -> mDir = 1, 3000);
+        mRoot.removeCallbacks(mResetDir);
+        mRoot.postDelayed(mResetDir, 3000);
         mControls.previous();
     }
 
@@ -3912,6 +3918,8 @@ public final class MeeTunePlayerSkin {
 
     void hide() {
         stopTransportMotion();
+        mRoot.removeCallbacks(mResetDir);
+        mPlay.removeCallbacks(mDelayedUpdate);
         if (mMode == GAMES) setMode(NORMAL);
         mRoot.removeCallbacks(mTick);
         mPulse.setRunning(false);

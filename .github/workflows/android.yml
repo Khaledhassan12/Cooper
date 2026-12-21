@@ -31,7 +31,7 @@ jobs:
       - name: Test upstream regressions
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'com.newtube.mobile.PhoneSubsTest' --tests 'com.newtube.mobile.downloads.PartialPlayTest' --tests 'com.newtube.mobile.notify.NotifyHistoryTest' --tests 'com.newtube.mobile.ui.playback.CoveringScreensTest' --tests 'com.newtube.mobile.ui.playback.MiniCardSwipeTest' --tests 'com.newtube.mobile.ui.playback.SlowReportTest'
+          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'com.newtube.mobile.PhoneSubsTest' --tests 'com.newtube.mobile.downloads.PartialPlayTest' --tests 'com.newtube.mobile.notify.NotifyHistoryTest' --tests 'com.newtube.mobile.ui.playback.CoveringScreensTest' --tests 'com.newtube.mobile.ui.playback.MiniCardSwipeTest' --tests 'com.newtube.mobile.ui.playback.SlowReportTest' --tests 'com.newtube.mobile.ui.playback.NotificationArtworkTest'
       - name: Build and verify APKs
         id: apk
         run: |

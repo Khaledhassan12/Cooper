@@ -7,6 +7,16 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.10
+
+### Bug fixes & stability
+- Fixed recycled-bitmap crash paths in playback notifications, MediaSession metadata, Ambient Glow, and home-screen widgets (`NowPlayingWidget` and `MeeTuneWidget`), reloading artwork cleanly if a cached bitmap becomes invalid.
+- Fixed a native bitmap memory leak when embedding cover art into audio-only downloads (`DownloadJob`) and guarded against zero-dimension cover bitmaps.
+- Fixed OrviTune transport slide-direction reset races and cleaned up pending play/skip callbacks when hiding the player.
+- Added `NotificationArtworkTest` to both Android APK and Release CI test runs.
+
+Preserves the existing application ID (`com.orvitube.guru`), permanent signing identity, and styling.
+
 ## 4.0.9
 
 ### OrviTune

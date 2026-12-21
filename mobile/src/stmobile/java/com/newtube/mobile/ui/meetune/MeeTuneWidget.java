@@ -152,8 +152,11 @@ public class MeeTuneWidget extends AppWidgetProvider {
                 : context.getString(R.string.widget_nothing_playing));
         Bitmap art = any ? (Bitmap) state[2] : null;
         // Small copies: a widget's whole update goes through a 1 MB binder parcel.
-        if (art != null) views.setImageViewBitmap(R.id.mt_widget_art, square ? scaled(art, 360) : round(art, 160));
-        else views.setImageViewResource(R.id.mt_widget_art, square ? android.R.color.transparent : R.drawable.bg_meetune_widget_art);
+        if (art != null && !art.isRecycled() && art.getWidth() > 0 && art.getHeight() > 0) {
+            views.setImageViewBitmap(R.id.mt_widget_art, square ? scaled(art, 360) : round(art, 160));
+        } else {
+            views.setImageViewResource(R.id.mt_widget_art, square ? android.R.color.transparent : R.drawable.bg_meetune_widget_art);
+        }
         views.setImageViewResource(R.id.mt_widget_play, playing ? R.drawable.ic_meetune_pause : R.drawable.ic_meetune_play);
         views.setInt(R.id.mt_widget_shuffle, "setColorFilter", ContextCompat.getColor(context,
                 MeeTune.shuffle(context) ? R.color.mobile_color_link : R.color.mobile_color_on_surface));

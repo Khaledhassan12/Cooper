@@ -657,20 +657,32 @@ public class MobilePlaybackService extends Service {
                 || sessionState == PlaybackStateCompat.STATE_BUFFERING && mPlayer.getPlayWhenReady());
     }
 
+    /** Returns cached artwork only when still valid; clears stale recycled references so callers reload cleanly. */
+    @Nullable
+    private Bitmap usableArt(@Nullable String url) {
+        Bitmap art = mArtwork.get(url);
+        if (art != null && art.isRecycled()) {
+            mArtwork.clear();
+            return null;
+        }
+        return art;
+    }
+
     /** MEETUBE(widget): the home screen's Now playing follows the lock screen's. */
     private void syncWidget(boolean playing) {
         Video video = mPresenter != null ? mPresenter.getVideo() : null;
         if (video == null) {
             return;
         }
+        Bitmap art = usableArt(artworkUrl(video));
         NowPlayingWidget.show(getApplicationContext(), Helpers.toString(video.getTitleFull()), video.getAuthor(),
-                mArtwork.get(artworkUrl(video)), playing, mContentIntent);
+                art, playing, mContentIntent);
         // MEETUNE(resume, widgets): a MeeTune song is kept with where it is, for after the app closes.
         if (com.newtube.mobile.ui.meetune.MeeTune.isMusic(video)) {
             com.newtube.mobile.ui.meetune.MeeTune.saveResume(getApplicationContext(), video,
                     mPlayer.getCurrentPosition(), mPlayer.getDuration(), playing);
             com.newtube.mobile.ui.meetune.MeeTuneWidget.show(getApplicationContext(), Helpers.toString(video.getTitleFull()),
-                    video.getAuthor(), mArtwork.get(artworkUrl(video)), playing, mContentIntent);
+                    video.getAuthor(), art, playing, mContentIntent);
         } else {
             com.newtube.mobile.ui.meetune.MeeTuneWidget.idle(getApplicationContext());
         }
@@ -680,7 +692,7 @@ public class MobilePlaybackService extends Service {
         Video video = mPresenter != null ? mPresenter.getVideo() : null;
         return video == null ? "" : video.videoId + '|' + video.getTitleFull() + '|' + video.getAuthor() + '|'
                 + video.getSecondTitleFull() + '|' + video.getCardImageUrl() + '|'
-                + System.identityHashCode(mArtwork.get(artworkUrl(video))) + '|' + (mPlayer != null ? mPlayer.getDuration() : 0);
+                + System.identityHashCode(usableArt(artworkUrl(video))) + '|' + (mPlayer != null ? mPlayer.getDuration() : 0);
     }
 
     private MediaMetadataCompat buildMetadata() {
@@ -696,7 +708,7 @@ public class MobilePlaybackService extends Service {
         builder.putString(MediaMetadataCompat.METADATA_KEY_DISPLAY_SUBTITLE,
                 Helpers.toString(video.getSecondTitleFull()));
         builder.putString(MediaMetadataCompat.METADATA_KEY_ALBUM_ART_URI, video.getCardImageUrl());
-        Bitmap art = mArtwork.get(artworkUrl(video));
+        Bitmap art = usableArt(artworkUrl(video));
         if (art != null) {
             builder.putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, art);
         }
@@ -725,7 +737,7 @@ public class MobilePlaybackService extends Service {
         }
 
         // Serve the cached bitmap synchronously for the same video.
-        Bitmap art = mArtwork.get(url);
+        Bitmap art = usableArt(url);
         if (art != null) {
             return art;
         }
@@ -750,7 +762,17 @@ public class MobilePlaybackService extends Service {
                 // MEETUBE(issue #275): our own copy. Glide recycles `resource` once this target is
                 // cleared (the next video's load), while the notification and session still hold it:
                 // "Can't copy a recycled bitmap" in NotificationCompat.build, on every video.
-                Bitmap own = resource.copy(Bitmap.Config.ARGB_8888, false);
+                if (resource == null || resource.isRecycled()) {
+                    mArtwork.fail(request);
+                    return;
+                }
+                Bitmap own;
+                try {
+                    own = resource.copy(Bitmap.Config.ARGB_8888, false);
+                } catch (IllegalStateException | OutOfMemoryError e) {
+                    mArtwork.fail(request);
+                    return;
+                }
                 if (own == null) {
                     mArtwork.fail(request);
                     return;

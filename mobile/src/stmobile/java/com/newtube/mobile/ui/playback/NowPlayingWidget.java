@@ -88,9 +88,12 @@ public class NowPlayingWidget extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_title, title);
         views.setTextViewText(R.id.widget_author, author != null ? author : "");
         // A 56dp square: the session's 480px art (~900 KB) nears the binder's 1 MB parcel limit.
-        if (art != null) views.setImageViewBitmap(R.id.widget_art, Bitmap.createScaledBitmap(art,
-                192, Math.max(1, 192 * art.getHeight() / art.getWidth()), true));
-        else views.setImageViewResource(R.id.widget_art, com.newtube.mobile.ui.common.AppIcon.mark(context));
+        if (art != null && !art.isRecycled() && art.getWidth() > 0 && art.getHeight() > 0) {
+            views.setImageViewBitmap(R.id.widget_art, Bitmap.createScaledBitmap(art,
+                    192, Math.max(1, 192 * art.getHeight() / art.getWidth()), true));
+        } else {
+            views.setImageViewResource(R.id.widget_art, com.newtube.mobile.ui.common.AppIcon.mark(context));
+        }
         views.setImageViewResource(R.id.widget_play, playing ? R.drawable.ic_player_pause : R.drawable.ic_player_play);
         views.setOnClickPendingIntent(R.id.widget_root, open != null ? open : openApp(context));
         views.setOnClickPendingIntent(R.id.widget_previous, button(context, ACTION_PREVIOUS));

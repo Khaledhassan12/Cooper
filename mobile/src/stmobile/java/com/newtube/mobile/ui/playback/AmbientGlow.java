@@ -300,7 +300,12 @@ public final class AmbientGlow implements Runnable {
             if (id != null && !id.equals(mCoverId)) {
                 loadCover(id); // the glow holds until the new cover is in
             } else if (mStaticFrame != null) {
-                show(mStaticFrame.copy(Bitmap.Config.ARGB_8888, true)); // mutable: blur() writes into it; the same frame again is skipped
+                if (mStaticFrame.isRecycled()) {
+                    mStaticFrame = null;
+                    if (id != null) loadCover(id);
+                } else {
+                    show(mStaticFrame.copy(Bitmap.Config.ARGB_8888, true)); // mutable: blur() writes into it; the same frame again is skipped
+                }
             } else if (id != null && mCoverLoading) {
                 // the cover is still loading (no cover at all: the video's own colours below)
             } else if (mSurface != null) {
@@ -437,11 +442,15 @@ public final class AmbientGlow implements Runnable {
     }
 
     private void show(@Nullable Bitmap frame) {
-        // Paused, the same frame comes back every tick: fading it into itself blinked the glow.
-        if (frame != null && mLastFrame != null && frame.sameAs(mLastFrame)) {
+        if (frame != null && frame.isRecycled()) {
             return;
         }
-        mLastFrame = frame != null ? frame.copy(Bitmap.Config.ARGB_8888, false) : mLastFrame;
+        // Paused, the same frame comes back every tick: fading it into itself blinked the glow.
+        if (frame != null && mLastFrame != null && !mLastFrame.isRecycled() && frame.sameAs(mLastFrame)) {
+            return;
+        }
+        mLastFrame = frame != null ? frame.copy(Bitmap.Config.ARGB_8888, false)
+                : (mLastFrame != null && !mLastFrame.isRecycled() ? mLastFrame : null);
         if (frame != null) {
             blur(frame);
             mDrawable.push(frame);
