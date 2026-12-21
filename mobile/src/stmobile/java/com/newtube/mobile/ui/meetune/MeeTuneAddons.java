@@ -373,7 +373,7 @@ public final class MeeTuneAddons {
         for (int tries = 0; ; tries++) {
             long wait;
             try (Response response = CLIENT.newCall(new Request.Builder().url(url).header("Accept", "application/json")
-                    .header("User-Agent", "MeeTune").build()).execute()) {
+                    .header("User-Agent", "OrviTune").build()).execute()) {
                 if (response.code() == 429 && tries < 2) {
                     String after = response.header("Retry-After");
                     wait = Math.min(3_000, after != null && after.matches("\\d{1,4}") ? Long.parseLong(after) * 1000 : 500L << tries);
@@ -731,7 +731,7 @@ public final class MeeTuneAddons {
                     Stream stream = mFind.call();
                     if (stream != null) {
                         source = new DefaultMediaSourceFactory(new DefaultDataSource.Factory(mContext,
-                                new OkHttpDataSource.Factory(MEDIA).setUserAgent("MeeTune")))
+                                new OkHttpDataSource.Factory(MEDIA).setUserAgent("OrviTune")))
                                 .createMediaSource(new MediaItem.Builder().setUri(stream.url).setMimeType(stream.mime).build());
                     }
                 } catch (Exception e) {
@@ -1013,7 +1013,7 @@ public final class MeeTuneAddons {
         if (type == null) type = extension(stream.says);
         if (type == null) { // neither its link nor its answer says what it is: the file does
             try (Response response = MEDIA.newCall(new Request.Builder().url(stream.url).header("Range", "bytes=0-0")
-                    .header("User-Agent", "MeeTune").build()).execute()) {
+                    .header("User-Agent", "OrviTune").build()).execute()) {
                 type = extension(response.header("Content-Type", ""));
             }
         }
@@ -1024,9 +1024,9 @@ public final class MeeTuneAddons {
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(stream.url))
                 .setTitle(song.title)
                 .setMimeType("m4a".equals(type) ? "audio/mp4" : "mp3".equals(type) ? "audio/mpeg" : "audio/" + type)
-                .addRequestHeader("User-Agent", "MeeTune")
+                .addRequestHeader("User-Agent", "OrviTune")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "MeeTune/" + name + '.' + type);
+                .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "OrviTune/" + name + '.' + type);
         request.allowScanningByMediaScanner(); // Android 9 and older; newer ones list it by themselves
         ((DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(request);
     }
