@@ -16,6 +16,6 @@
         android:layout_gravity="center"
         android:contentDescription="@null"
         android:scaleType="fitCenter"
-        android:src="@drawable/ic_meetube_bell_off"
+        android:src="@drawable/ic_orvitube_bell_off"
         android:tint="@color/mobile_color_on_surface" />
 </com.newtube.mobile.ui.common.GlassView>

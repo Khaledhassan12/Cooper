@@ -430,7 +430,7 @@ public class MobileChannelActivity extends MobileActivity
     private void showOnPhone() {
         mOnPhone.setVisibility(isSigned() ? View.VISIBLE : View.GONE);
         boolean on = PhoneSubs.contains(mHeaderChannelId);
-        mOnPhone.setImageResource(on ? R.drawable.ic_meetube_on_phone_done : R.drawable.ic_meetube_on_phone_add);
+        mOnPhone.setImageResource(on ? R.drawable.ic_orvitube_on_phone_done : R.drawable.ic_orvitube_on_phone_add);
         mOnPhone.setContentDescription(getString(on ? R.string.unsubscribe_on_phone : R.string.subscribe_on_phone));
     }
 
@@ -485,7 +485,7 @@ public class MobileChannelActivity extends MobileActivity
             return;
         }
         boolean on = com.newtube.mobile.notify.NewUploadsWorker.isBellOn(this, id);
-        mBell.setImageResource(on ? R.drawable.ic_meetube_bell_on : R.drawable.ic_meetube_bell_off);
+        mBell.setImageResource(on ? R.drawable.ic_orvitube_bell_on : R.drawable.ic_orvitube_bell_off);
         mBell.setContentDescription(getString(on ? R.string.mobile_channel_bell_on : R.string.mobile_channel_bell_off));
         if (mBell.getVisibility() != View.VISIBLE) {
             mBell.setAlpha(0f);

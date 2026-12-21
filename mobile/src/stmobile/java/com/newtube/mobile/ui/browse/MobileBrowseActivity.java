@@ -2327,7 +2327,7 @@ public class MobileBrowseActivity extends MobileActivity
         android.animation.ValueAnimator veil = android.animation.ValueAnimator.ofFloat(mVeiled, to);
         veil.setDuration(away ? 380 : 340);
         veil.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this,
-                R.interpolator.meetube_emphasized_decelerate));
+                R.interpolator.orvitube_emphasized_decelerate));
         veil.addUpdateListener(a -> {
             mVeiled = (float) a.getAnimatedValue();
             float scale = 1f - 0.08f * mVeiled;
@@ -3990,7 +3990,7 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     private FeedStrip.Item phoneFeedItem() {
-        return new FeedStrip.Item(PHONE_FEED_ID, getString(R.string.mobile_subs_on_phone), null, R.drawable.ic_meetube_on_phone);
+        return new FeedStrip.Item(PHONE_FEED_ID, getString(R.string.mobile_subs_on_phone), null, R.drawable.ic_orvitube_on_phone);
     }
 
     /** Below {@link #PHONE_FEED_ID}, by channel: never an account channel's place or a chip's id. */

@@ -351,9 +351,9 @@
         android:minHeight="3dp"
         android:paddingStart="0dp"
         android:paddingEnd="0dp"
-        android:progressDrawable="@drawable/meetube_shorts_seek"
+        android:progressDrawable="@drawable/orvitube_shorts_seek"
         android:splitTrack="false"
-        android:thumb="@drawable/meetube_shorts_seek_thumb"
+        android:thumb="@drawable/orvitube_shorts_seek_thumb"
         android:thumbOffset="0dp" />
 
     <!-- MEETUBE(shorts nav): Browse's floating nav pill under the short, Shorts lit

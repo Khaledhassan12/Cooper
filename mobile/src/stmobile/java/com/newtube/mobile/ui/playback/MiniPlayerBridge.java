@@ -444,14 +444,14 @@ public final class MiniPlayerBridge {
 
     public static boolean claim(boolean music) {
         if (!isActive()) {
-            com.newtube.mobile.ui.meetune.MeeTubeSongPill.hide();
+            com.newtube.mobile.ui.meetune.OrviTubeSongPill.hide();
             return false;
         }
         MobilePlaybackActivity activity = sActivity.get();
         // MEETUNE(song pill): a song playing when MeeTube comes to the front plays on there in its own pill
         if (music) {
-            com.newtube.mobile.ui.meetune.MeeTubeSongPill.hide(); // back in MeeTune: its own pill has the song
-        } else if (com.newtube.mobile.ui.meetune.MeeTubeSongPill.show()) {
+            com.newtube.mobile.ui.meetune.OrviTubeSongPill.hide(); // back in MeeTune: its own pill has the song
+        } else if (com.newtube.mobile.ui.meetune.OrviTubeSongPill.show()) {
             return false;
         }
         if (com.newtube.mobile.ui.meetune.MeeTune.isMusic(activity.getVideo()) == music) {

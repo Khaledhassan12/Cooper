@@ -40,7 +40,7 @@
                     android:id="@+id/widget_logo"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_meetube_mark_default" />
+                    android:src="@drawable/ic_orvitube_mark_default" />
 
                 <TextView
                     android:layout_width="wrap_content"

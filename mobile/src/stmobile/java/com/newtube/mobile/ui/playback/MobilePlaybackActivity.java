@@ -889,7 +889,7 @@ public class MobilePlaybackActivity extends MobileActivity
         android.animation.ValueAnimator slide = android.animation.ValueAnimator.ofFloat(0f, 1f);
         slide.setDuration(in ? 380 : 280);
         slide.setInterpolator(android.view.animation.AnimationUtils.loadInterpolator(this, in
-                ? R.interpolator.meetube_emphasized_decelerate : R.interpolator.meetube_emphasized_accelerate));
+                ? R.interpolator.orvitube_emphasized_decelerate : R.interpolator.orvitube_emphasized_accelerate));
         slide.addUpdateListener(a -> {
             mVideoArea.setTranslationY(from + (to - from) * (float) a.getAnimatedValue());
             setBackdropAlpha(0); // a new backdrop mid-slide must not wall off the tab

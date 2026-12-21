@@ -186,7 +186,7 @@
                 android:paddingHorizontal="16dp"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textColorHint="@color/mobile_color_on_surface_secondary"
-                android:textCursorDrawable="@drawable/meetube_search_cursor"
+                android:textCursorDrawable="@drawable/orvitube_search_cursor"
                 android:textSize="16sp" />
 
             <ImageButton
@@ -316,7 +316,7 @@
                 android:paddingHorizontal="14dp"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textColorHint="@color/mobile_color_on_surface_secondary"
-                android:textCursorDrawable="@drawable/meetube_search_cursor"
+                android:textCursorDrawable="@drawable/orvitube_search_cursor"
                 android:textSize="15sp" />
 
         </com.newtube.mobile.ui.common.GlassView>
@@ -411,7 +411,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_meetube_mark_default" />
+                android:src="@drawable/ic_orvitube_mark_default" />
 
             <TextView
                 android:layout_width="wrap_content"

@@ -42,7 +42,7 @@ import java.util.Objects;
  * stays parked, paused, in MeeTune), and a feed preview turned up pauses it ({@link #quiet}).
  * Shown from {@link MiniPlayerBridge#claim}, which every MeeTube screen calls on resume.
  */
-public final class MeeTubeSongPill {
+public final class OrviTubeSongPill {
     /** The pill is up: it stays over the next MeeTube screen even after its pause. */
     private static boolean sOn;
     /** Where the user left it, kept across screens; NaN until first placed. */
@@ -51,7 +51,7 @@ public final class MeeTubeSongPill {
     @Nullable
     private static Overlay sOverlay;
 
-    private MeeTubeSongPill() {
+    private OrviTubeSongPill() {
     }
 
     /** A MeeTube screen came to the front with a song docked: true when the pill shows it (hide the card). */

@@ -42,7 +42,7 @@ public final class Loader {
     @DrawableRes
     public static int drawable(String loader) {
         return FROSTED.equals(loader) ? R.drawable.avd_frosted_ring
-                : COOKIE.equals(loader) ? R.drawable.meetube_loader
+                : COOKIE.equals(loader) ? R.drawable.orvitube_loader
                 : FROSTED_COOKIE.equals(loader) ? R.drawable.avd_frosted_cookie
                 : LIQUID_RING.equals(loader) ? R.drawable.avd_liquid_ring
                 : GLASS_ORB.equals(loader) ? R.drawable.avd_glass_orb

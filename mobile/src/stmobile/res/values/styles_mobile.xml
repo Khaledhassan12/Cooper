@@ -716,7 +716,7 @@
         <item name="meetubeLoader">@drawable/avd_frosted_ring</item>
     </style>
     <style name="ThemeOverlay.MeeTube.Loader.Cookie" parent="">
-        <item name="meetubeLoader">@drawable/meetube_loader</item>
+        <item name="meetubeLoader">@drawable/orvitube_loader</item>
     </style>
     <style name="ThemeOverlay.MeeTube.Loader.FrostedCookie" parent="">
         <item name="meetubeLoader">@drawable/avd_frosted_cookie</item>
@@ -746,8 +746,8 @@
 
     <style name="Widget.MeeTube.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch">
         <item name="useMaterialThemeColors">false</item>
-        <item name="android:thumb">@drawable/meetube_switch_thumb</item>
-        <item name="track">@drawable/meetube_switch_track</item>
+        <item name="android:thumb">@drawable/orvitube_switch_thumb</item>
+        <item name="track">@drawable/orvitube_switch_track</item>
         <item name="thumbTint">@null</item>
         <item name="trackTint">@null</item>
         <item name="android:background">@null</item>

@@ -20,7 +20,7 @@ def mark(size, ratio):
     d.polygon([(c-r*.20,c-r*.39),(c-r*.20,c+r*.39),(c+r*.43,c)],fill="#FFFFFF")
     return im.resize((size,size), Image.Resampling.LANCZOS)
 
-mark(192,.96).save(RES/"drawable-nodpi/ic_meetube_mark_default.png")
+mark(192,.96).save(RES/"drawable-nodpi/ic_orvitube_mark_default.png")
 mark(432,.54).save(RES/"drawable-nodpi/ic_launcher_default.webp",lossless=True)
 for p in RES.glob("mipmap-*/app_icon.png"):
     size=Image.open(p).size[0]
@@ -35,4 +35,4 @@ font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 font = ImageFont.truetype(font_path, 62)
 draw = ImageDraw.Draw(banner)
 draw.text((227,180),"OrviTube",font=font,anchor="lm",fill="#FFFFFF")
-banner.save(RES/"drawable-xhdpi/meetube_tv_banner.png")
+banner.save(RES/"drawable-xhdpi/orvitube_tv_banner.png")

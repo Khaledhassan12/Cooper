@@ -36,7 +36,7 @@ public final class CoffeeSheet {
             float dp = themed.getResources().getDisplayMetrics().density;
             selected.setCornerRadius(22 * dp);
             selected.setColor(ContextCompat.getColor(themed, R.color.meetube_glass_selected));
-            selected.setStroke(Math.round(2 * dp), ContextCompat.getColor(themed, R.color.meetube_accent));
+            selected.setStroke(Math.round(2 * dp), ContextCompat.getColor(themed, R.color.orvitube_accent));
             v.setBackground(selected);
             root.findViewById(R.id.coffee_india_panel).setVisibility(View.VISIBLE);
         });
