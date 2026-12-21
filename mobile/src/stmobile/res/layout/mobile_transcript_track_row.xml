@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(issue #495): one of the video's caption tracks in the transcript's language menu
+<!-- ORVITUBE(issue #495): one of the video's caption tracks in the transcript's language menu
      (TranscriptSheet.trackMenu), in the comments sort menu's look; the shown one carries the check. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/MobileCommentsSortRow">

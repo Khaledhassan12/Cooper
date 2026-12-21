@@ -16,13 +16,13 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.common.MobileSnackbar;
 
 /**
- * MEETUBE(download-folder): a folder the user picks through the system picker (internal storage,
+ * ORVITUBE(download-folder): a folder the user picks through the system picker (internal storage,
  * an SD card, anything the picker offers), one for videos and one for music. Unset means the default:
- * Movies/MeeTube for videos, Music/MeeTube for music.
+ * Movies/OrviTube for videos, Music/OrviTube for music.
  * Opened from Settings > General and by a long press on Download.
  */
 public final class DownloadFolder {
-    private static final String PREFS = "meetube_downloads";
+    private static final String PREFS = "orvitube_downloads";
     private static final String KEY_TREE = "folder_tree_uri"; // videos (and, before 3.4.3, music too)
     private static final String KEY_TREE_AUDIO = "folder_tree_uri_audio"; // "" = the default; absent = as videos
     public static final String EXTRA_AUDIO = "audio";
@@ -36,7 +36,7 @@ public final class DownloadFolder {
     }
 
     /**
-     * MEETUBE(#353): off keeps new downloads in MeeTube's own storage, out of the gallery and the
+     * ORVITUBE(#353): off keeps new downloads in OrviTube's own storage, out of the gallery and the
      * file managers (the official app's choice); on (the default) they go to the folders below.
      */
     public static boolean inGallery(Context context) {
@@ -47,7 +47,7 @@ public final class DownloadFolder {
         prefs(context).edit().putBoolean("in_gallery", on).apply();
     }
 
-    /** MEETUBE(issue #556): an audio file carries its cover, title and artist. On by default. */
+    /** ORVITUBE(issue #556): an audio file carries its cover, title and artist. On by default. */
     public static boolean embedsCover(Context context) {
         return prefs(context).getBoolean("embed_cover", true);
     }
@@ -56,7 +56,7 @@ public final class DownloadFolder {
         prefs(context).edit().putBoolean("embed_cover", on).apply();
     }
 
-    /** MEETUBE(issue #665): the MP3 bitrate audio downloads are saved in; 0 keeps YouTube's own M4A. */
+    /** ORVITUBE(issue #665): the MP3 bitrate audio downloads are saved in; 0 keeps YouTube's own M4A. */
     public static int mp3Kbps(Context context) {
         return prefs(context).getInt("mp3_kbps", 0);
     }
@@ -93,14 +93,14 @@ public final class DownloadFolder {
         prefs(context).edit().putString(audio ? KEY_TREE_AUDIO : KEY_TREE, tree != null ? tree.toString() : "").apply();
     }
 
-    /** "Download/MeeTube", or the default ("Movies/MeeTube", "Music/MeeTube"). */
+    /** "Download/OrviTube", or the default ("Movies/OrviTube", "Music/OrviTube"). */
     public static CharSequence label(Context context, boolean audio) {
         Uri tree = get(context, audio);
         if (tree == null) {
             return context.getString(audio ? R.string.mobile_download_folder_default_audio
                     : R.string.mobile_download_folder_default_video);
         }
-        String id = DocumentsContract.getTreeDocumentId(tree); // "primary:Download/MeeTube", "1A2B-3C4D:Videos"
+        String id = DocumentsContract.getTreeDocumentId(tree); // "primary:Download/OrviTube", "1A2B-3C4D:Videos"
         int colon = id.indexOf(':');
         String volume = colon >= 0 ? id.substring(0, colon) : "";
         String path = colon >= 0 ? id.substring(colon + 1) : id;

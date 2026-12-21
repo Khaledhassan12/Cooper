@@ -18,7 +18,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import java.util.Objects;
 
 /**
- * MEETUBE(widget): the home screen's Now playing, songs and videos alike. MobilePlaybackService
+ * ORVITUBE(widget): the home screen's Now playing, songs and videos alike. MobilePlaybackService
  * pushes its state ({@link #show}); the buttons drive its media session. With nothing playing,
  * the whole widget opens the app.
  */
@@ -37,7 +37,7 @@ public class NowPlayingWidget extends AppWidgetProvider {
     @Nullable
     private static Object[] sShown;
 
-    /** The playing session, or null (MeeTune's widgets drive it too). */
+    /** The playing session, or null (OrviTune's widgets drive it too). */
     @Nullable
     public static MediaSessionCompat session() {
         return sSession;

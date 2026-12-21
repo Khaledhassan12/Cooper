@@ -56,7 +56,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * MEETUBE(notifications): the bell's inbox, as YouTube's app shows it - All / Comments / Mentions,
+ * ORVITUBE(notifications): the bell's inbox, as YouTube's app shows it - All / Comments / Mentions,
  * grouped Today / This week / Older. The TV sign-in is refused the inbox (HANDOFF "Notifications"),
  * so it is read as the WEB client with the web sign-in (WebSession).
  */
@@ -73,13 +73,13 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
         /** That post, which the posts page scrolls to. */
         String postId;
         boolean unread, comment, mention;
-        /** A MeeTube new-upload notification (NotifyHistory): when it was posted, in ms. */
+        /** A OrviTube new-upload notification (NotifyHistory): when it was posted, in ms. */
         long at;
         /** An inbox row: about when, read from its age text as the page loaded; -1 when unread. */
         long when = -1;
     }
 
-    /** MeeTube's own new-upload notifications still to merge into All, newest first. */
+    /** OrviTube's own new-upload notifications still to merge into All, newest first. */
     private final List<Item> mUploads = new ArrayList<>();
     private static final Pattern AGO = Pattern.compile("(\\d+)\\s*(second|minute|hour|day|week|month|year)");
 
@@ -100,7 +100,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
             new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(), result -> load(true));
 
     private static final String EXTRA_HISTORY = "history";
-    /** The history page: MeeTube's own new-upload notifications of the last day (NotifyHistory). */
+    /** The history page: OrviTube's own new-upload notifications of the last day (NotifyHistory). */
     private boolean mHistory;
 
     public static void open(Context context) {
@@ -157,7 +157,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
             findViewById(R.id.mobile_notif_account).setOnClickListener(v -> pickAccount());
             showAccount();
         }
-        // MEETUBE(glass): the top bar frosts the list under it, as Settings'; edge to edge, the
+        // ORVITUBE(glass): the top bar frosts the list under it, as Settings'; edge to edge, the
         // frost runs up under the status bar and the list scrolls under the gesture bar.
         Glass.blur((com.newtube.mobile.ui.common.GlassView) findViewById(R.id.mobile_notif_bar),
                 findViewById(R.id.mobile_notif_source));
@@ -173,7 +173,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
 
     @Override
     protected boolean drawsUnderStatusBar() {
-        return true; // MEETUBE(edge to edge)
+        return true; // ORVITUBE(edge to edge)
     }
 
     /** The app's chips, as Search's: a glass segment or glass pills (Settings > Customization > Chips style). */
@@ -274,7 +274,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
         mAdapter.rebuild();
     }
 
-    /** MeeTube's new-upload notifications, newest first. */
+    /** OrviTube's new-upload notifications, newest first. */
     private List<Item> uploads() {
         List<Item> items = new ArrayList<>();
         for (NotifyHistory.Entry entry : NotifyHistory.all(this)) {
@@ -283,14 +283,14 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
             item.time = DateUtils.getRelativeTimeSpanString(entry.at, System.currentTimeMillis(),
                     DateUtils.MINUTE_IN_MILLIS).toString();
             item.thumb = "https://i.ytimg.com/vi/" + entry.videoId + "/mqdefault.jpg";
-            // MEETUBE(issue #531): the channel's avatar, kept when its notification was posted
+            // ORVITUBE(issue #531): the channel's avatar, kept when its notification was posted
             item.avatar = com.newtube.mobile.ui.common.ChannelAvatars.get(this, null, entry.channel);
             item.videoId = entry.videoId;
             item.at = entry.at;
             items.add(item);
         }
         items.sort((a, b) -> Long.compare(b.at, a.at));
-        NotifyHistory.markSeen(this); // MEETUBE(issue #541): the bell's badge starts over
+        NotifyHistory.markSeen(this); // ORVITUBE(issue #541): the bell's badge starts over
         return items;
     }
 
@@ -317,7 +317,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
 
     /**
      * "3 hours ago" -> about when, in ms; -1 when the text says no age it knows.
-     * MEETUBE(#552): another language's "3 giờ trước" is read with ICU's words for that language,
+     * ORVITUBE(#552): another language's "3 giờ trước" is read with ICU's words for that language,
      * which are the CLDR ones YouTube writes too.
      */
     static long ago(@Nullable String time, long now) { return ago(time, now, null); }
@@ -356,7 +356,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
     /**
      * The inbox page with the uploads newer than its last row put in by time; with no page after it,
      * the rest of them go at the end. Rows whose age can't be read keep the time of the row before.
-     * MEETUBE(#552): a page with no age it can read at all gets the uploads on top, where new
+     * ORVITUBE(#552): a page with no age it can read at all gets the uploads on top, where new
      * videos belong, instead of at the very bottom of the list.
      */
     private List<Item> withUploads(List<Item> page, boolean last) {
@@ -421,7 +421,7 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
         if (!WebSignInState.isSignedIn(this)) {
             mLoading = false;
             mSwipe.setRefreshing(false);
-            if (!NotifyHistory.all(this).isEmpty()) { // no inbox, but MeeTube's own upload alerts still show
+            if (!NotifyHistory.all(this).isEmpty()) { // no inbox, but OrviTube's own upload alerts still show
                 mNext = null;
                 mItems.clear();
                 mItems.addAll(uploads());
@@ -741,6 +741,6 @@ public class MobileNotificationsActivity extends MobileActivity implements MiniP
     @Override public int getMiniCardBottomOffsetPx() { return 0; }
     @Override
     protected boolean shouldInsetContentForNavigationBar() {
-        return false; // MEETUBE(edge to edge): the list scrolls under the gesture bar
+        return false; // ORVITUBE(edge to edge): the list scrolls under the gesture bar
     }
 }

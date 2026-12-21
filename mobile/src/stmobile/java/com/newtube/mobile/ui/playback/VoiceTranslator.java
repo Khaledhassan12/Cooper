@@ -24,7 +24,7 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 /**
- * MEETUBE(voice-over): a client for Yandex's video voice translation, the API Yandex Browser uses
+ * ORVITUBE(voice-over): a client for Yandex's video voice translation, the API Yandex Browser uses
  * to dub a video into another language. It has no public documentation: the messages, the signing
  * and the constants below follow the open-source vot.js (github.com/FOSWLY/vot.js, MIT, (c) 2024
  * FOSWLY) and the Voice Over Translation extension (github.com/ilyhalight/voice-over-translation, MIT).

@@ -40,7 +40,7 @@ import java.io.FileOutputStream;
 import java.util.Calendar;
 
 /**
- * MEETUBE(recap, #487): YouTube's own year Recap, opened straight into its story, full screen. YouTube
+ * ORVITUBE(recap, #487): YouTube's own year Recap, opened straight into its story, full screen. YouTube
  * makes the Recap from the account's history and deletes it when the year ends, so the button only
  * shows in December, signed in. The page uses the web session the sign-in left.
  *
@@ -54,7 +54,7 @@ public class MobileRecapActivity extends MobileActivity {
     private static final String DESKTOP_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
             + " (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36";
     /** The page tells this screen what the story did by going to these (never loaded). */
-    private static final String SIGNAL = "meetube-recap";
+    private static final String SIGNAL = "orvitube-recap";
     private static final String STORY_JS = "(() => {\n"
             + "if (window.mtRecap) return; window.mtRecap = 1;\n"
             + "const s = document.createElement('style');\n"
@@ -83,7 +83,7 @@ public class MobileRecapActivity extends MobileActivity {
             + "  const blob = URL.createObjectURL, click = HTMLAnchorElement.prototype.click;\n"
             + "  URL.createObjectURL = function (o) { const u = blob.apply(this, arguments);\n"
             + "    if (o && /^image\\//.test(o.type)) { URL.createObjectURL = blob; const r = new FileReader();\n"
-            + "      r.onload = () => MeeTubeRecap.share(r.result); r.readAsDataURL(o); }\n"
+            + "      r.onload = () => OrviTubeRecap.share(r.result); r.readAsDataURL(o); }\n"
             + "    return u; };\n"
             + "  HTMLAnchorElement.prototype.click = function () { if (!/^blob:/.test(this.href)) click.apply(this, arguments); };\n"
             + "  setTimeout(() => { URL.createObjectURL = blob; HTMLAnchorElement.prototype.click = click; }, 5000);\n"
@@ -264,7 +264,7 @@ public class MobileRecapActivity extends MobileActivity {
             public void share(String dataUrl) {
                 if (SystemClock.elapsedRealtime() - mShareAsked < 10_000) shareImage(dataUrl);
             }
-        }, "MeeTubeRecap");
+        }, "OrviTubeRecap");
         CookieManager.getInstance().setAcceptThirdPartyCookies(mWeb, true);
         root.addView(mWeb, new FrameLayout.LayoutParams(-1, -1));
         mShare = shareButton();
@@ -523,7 +523,7 @@ public class MobileRecapActivity extends MobileActivity {
         mShare.animate().alpha(1f).translationY(0f).setStartDelay(320).setDuration(520).setInterpolator(ease).start();
     }
 
-    /** A frosted glass pill, like MeeTube's own, on the story's black. */
+    /** A frosted glass pill, like OrviTube's own, on the story's black. */
     private View shareButton() {
         com.newtube.mobile.ui.common.GlassView glass = new com.newtube.mobile.ui.common.GlassView(this);
         glass.setTint(0x2EFFFFFF);

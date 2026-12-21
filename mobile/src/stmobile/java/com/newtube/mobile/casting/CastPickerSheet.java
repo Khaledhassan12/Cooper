@@ -28,7 +28,7 @@ import androidx.media3.exoplayer.ExoPlayer;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.newtube.mobile.car.CarMediaService;
 import com.newtube.mobile.ui.common.Haptics;
-import com.newtube.mobile.ui.meetune.MeeTune;
+import com.newtube.mobile.ui.orvitune.OrviTune;
 import com.newtube.mobile.ui.playback.MiniPlayerBridge;
 import com.newtube.mobile.ui.playback.MobilePlaybackActivity;
 import com.newtube.mobile.casting.castv2.CastV2Discovery;
@@ -242,8 +242,8 @@ public class CastPickerSheet {
     }
 
     /**
-     * MEETUBE(issue #253): a connected car (Android Auto, or the car's own screen) is offered for a
-     * MeeTune song, and only a tap sends it there: the song from where it is, then its Up next.
+     * ORVITUBE(issue #253): a connected car (Android Auto, or the car's own screen) is offered for a
+     * OrviTune song, and only a tap sends it there: the song from where it is, then its Up next.
      */
     private boolean addCarRow() {
         Video video;
@@ -255,7 +255,7 @@ public class CastPickerSheet {
             video = MiniPlayerBridge.getVideo();
             player = MiniPlayerBridge.getPlayer();
         }
-        if (!CarMediaService.carConnected() || player == null || !MeeTune.isMusic(video)) {
+        if (!CarMediaService.carConnected() || player == null || !OrviTune.isMusic(video)) {
             return false;
         }
         View row = inflateRow(mTargetsContainer, mActivity.getString(R.string.mobile_cast_car),

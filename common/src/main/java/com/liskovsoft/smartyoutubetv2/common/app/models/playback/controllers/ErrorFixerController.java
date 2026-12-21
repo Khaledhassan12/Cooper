@@ -87,7 +87,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     // again (upstream eb3713bd, #6326).
     private String mVideoDecoderFallbackVideoId;
     /**
-     * MEETUBE(issue #602): a hardware decoder that fails even on FHD AVC (c2.mtk.avc and c2.mtk.vp9 on a
+     * ORVITUBE(issue #602): a hardware decoder that fails even on FHD AVC (c2.mtk.avc and c2.mtk.vp9 on a
      * Galaxy A15 died on their first frame, every video). The phone's player then asks for software
      * decoders first, until the app restarts.
      */
@@ -459,7 +459,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             // circuit-break (switchNextFormat) would also reset the PO-token cache and begin the
             // recovery walk on a slower web client. The FIRST such failure therefore only mints
             // fresh URLs from the same client; a repeat escalates through the normal ring below.
-            // MEETUBE: the phone itself was offline (Wi-Fi off, no signal) is no verdict on the client
+            // ORVITUBE: the phone itself was offline (Wi-Fi off, no signal) is no verdict on the client
             // either. Blamed, the reload went to a web client's single-language HLS and the video's
             // audio language was lost on every reconnect.
             boolean transportOnly = !gvsForbidden && (isOffline(error) || mConsecutiveAutoFixCount <= 1

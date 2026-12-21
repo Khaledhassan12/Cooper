@@ -26,14 +26,14 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 
 /**
- * MEETUBE(card avatars, issue #6): channel avatar URLs for the feed cards. The feeds come from the
+ * ORVITUBE(card avatars, issue #6): channel avatar URLs for the feed cards. The feeds come from the
  * TV client, whose tiles carry no avatar, so cards look avatars up here: filled from the
  * subscribed-channels list, the watch page and channel search results, and kept across launches.
  * Keyed by channel id and by channel name (TV tiles often have no id until opened).
  * ponytail: one prefs entry per channel, never pruned; a few hundred short strings at most.
  */
 public final class ChannelAvatars {
-    private static final String PREFS = "meetube_channel_avatars";
+    private static final String PREFS = "orvitube_channel_avatars";
     private static SharedPreferences sPrefs;
 
     public interface Callback {
@@ -442,7 +442,7 @@ public final class ChannelAvatars {
     }
 
     /**
-     * MEETUBE(issue #531): the kept avatar, or one looked up now (blocking) and kept; null when none
+     * ORVITUBE(issue #531): the kept avatar, or one looked up now (blocking) and kept; null when none
      * was found. For background work (the new-upload notifications), never the main thread.
      */
     @Nullable

@@ -37,7 +37,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import java.util.Random;
 
 /**
- * MEETUBE(glass): iOS-style liquid glass over a {@link GlassSource}: a floating bar
+ * ORVITUBE(glass): iOS-style liquid glass over a {@link GlassSource}: a floating bar
  * drawn with plain RenderNodes, with these numbers:
  *
  * <ol>
@@ -168,9 +168,9 @@ public class GlassView extends FrameLayout {
     private int mTint;
     /** Liquid: lens and specular rim (floating pills). Off: a flat frosted bar (top bar). */
     private boolean mLiquid;
-    /** MEETUBE(nav style): false drops the edge highlight (Glassy glass has no outline). */
+    /** ORVITUBE(nav style): false drops the edge highlight (Glassy glass has no outline). */
     private boolean mRimOn = true;
-    /** MEETUBE(search fab): false draws no glass and casts no shadow; the children still draw. */
+    /** ORVITUBE(search fab): false draws no glass and casts no shadow; the children still draw. */
     private boolean mGlassShown = true;
     private final float mDensity;
     private final Paint mTintPaint = new Paint();
@@ -215,7 +215,7 @@ public class GlassView extends FrameLayout {
     };
 
     /**
-     * MEETUBE(nav style): the blur's layer is only redrawn when this node is dirty, so a page that
+     * ORVITUBE(nav style): the blur's layer is only redrawn when this node is dirty, so a page that
      * scrolled under a still bar showed a frost a few frames old (plain on the clear Glassy tint, as
      * a smear trailing the page). Any scroll in the window re-records it.
      */
@@ -282,7 +282,7 @@ public class GlassView extends FrameLayout {
     }
 
     /**
-     * MEETUBE(live chat, issue #32): this glass's specular rim alone, as a foreground for a rounded
+     * ORVITUBE(live chat, issue #32): this glass's specular rim alone, as a foreground for a rounded
      * card that is not a GlassView (the landscape chat and comments cards).
      */
     public static Drawable rim(float cornerPx, float density) {
@@ -327,7 +327,7 @@ public class GlassView extends FrameLayout {
      * page's top bar and pinned tabs) met in a line; reaching into each other they blur alike.
      */
     /**
-     * MEETUBE(youtube mode): no glass of its own - its content alone, on whatever is under it (the
+     * ORVITUBE(youtube mode): no glass of its own - its content alone, on whatever is under it (the
      * top bar's brand and buttons sit straight on the bar's frost). Call before {@link #setSource}.
      */
     /** The colour laid over the frost (its alpha is how strong), e.g. a song cover's accent. */
@@ -341,7 +341,7 @@ public class GlassView extends FrameLayout {
     }
 
     /**
-     * MEETUBE(nav style): a new corner ({@code cornerPx}, NaN: the layout's) and lens and rim on or
+     * ORVITUBE(nav style): a new corner ({@code cornerPx}, NaN: the layout's) and lens and rim on or
      * off ({@code liquid} false: a flat frost; true: as the layout and Liquid glass say).
      */
     public void setShape(float cornerPx, boolean liquid) {
@@ -360,7 +360,7 @@ public class GlassView extends FrameLayout {
         invalidate();
     }
 
-    /** MEETUBE(nav style): the edge highlight on or off; the frost and lens stay. */
+    /** ORVITUBE(nav style): the edge highlight on or off; the frost and lens stay. */
     public void setRim(boolean on) {
         if (mRimOn != on) {
             mRimOn = on;
@@ -369,7 +369,7 @@ public class GlassView extends FrameLayout {
     }
 
     /**
-     * MEETUBE(search fab): the glass itself (frost, tint, rim, shadow) on or off, the children kept, so
+     * ORVITUBE(search fab): the glass itself (frost, tint, rim, shadow) on or off, the children kept, so
      * another glass can stand in for it (the Search bubble morphing into the bar) with one outline.
      */
     public void setGlassShown(boolean shown) {
@@ -390,7 +390,7 @@ public class GlassView extends FrameLayout {
     }
 
     /**
-     * MEETUBE(shorts nav): the tint as given over what is behind it, never a live blur. The Shorts
+     * ORVITUBE(shorts nav): the tint as given over what is behind it, never a live blur. The Shorts
      * bar on a mid-range phone: re-blurring the moving short under it cost frames on every swipe.
      */
     public void setSeeThrough() {
@@ -410,7 +410,7 @@ public class GlassView extends FrameLayout {
         invalidate();
     }
 
-    /** MEETUBE(shorts): the frost fades in down the whole view, clear at its top (a gradient blur). */
+    /** ORVITUBE(shorts): the frost fades in down the whole view, clear at its top (a gradient blur). */
     public void setFadeUp() {
         mFadeUp = true;
         mEffectW = -1;
@@ -429,7 +429,7 @@ public class GlassView extends FrameLayout {
     }
 
     /**
-     * MEETUBE(shorts jank): blurs the backdrop at 1/{@code scale} size and draws it back up. A wide
+     * ORVITUBE(shorts jank): blurs the backdrop at 1/{@code scale} size and draws it back up. A wide
      * blur over moving video (the Shorts foot) re-blurs every frame; at full size it was half of
      * a swipe's janky frames. A plain frost only: the lens refracts by the pixel.
      */
@@ -439,7 +439,7 @@ public class GlassView extends FrameLayout {
         invalidate();
     }
 
-    /** MEETUBE(stats): a heavier frost than the default, for a card that sits on glass already. */
+    /** ORVITUBE(stats): a heavier frost than the default, for a card that sits on glass already. */
     public void setBlur(float dp) {
         if (dp == mBlurDp) return;
         mBlurDp = dp;
@@ -460,7 +460,7 @@ public class GlassView extends FrameLayout {
     public void setSource(@Nullable GlassSource source) {
         mSource = source;
         if (source != null && source.node != null && mNode == null) {
-            mNode = new RenderNode("MeeTube glass");
+            mNode = new RenderNode("OrviTube glass");
         }
         mRecordedX = Integer.MIN_VALUE;
         invalidate();
@@ -492,7 +492,7 @@ public class GlassView extends FrameLayout {
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
         mRimRect.set(0, 0, w, h);
-        // MEETUNE(fold): the mini pill and its two circles resize every frame while the bar folds;
+        // ORVITUNE(fold): the mini pill and its two circles resize every frame while the bar folds;
         // compiling a fresh AGSL shader per frame (rim and lens) stuttered. One each, new uniforms.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (mHighlight == null) mHighlight = highlight(w, h, radius(w, h));
@@ -518,7 +518,7 @@ public class GlassView extends FrameLayout {
         }
         int veiled = frostAlpha < 255 ? canvas.saveLayerAlpha(0, 0, getWidth(), getHeight(), frostAlpha) : -1;
         boolean live = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && mNode != null && mSource != null
-                && !BatterySaver.lite() && !mTintOnly && !mNavTintOnly // MEETUBE(issue #93): the tint alone
+                && !BatterySaver.lite() && !mTintOnly && !mNavTintOnly // ORVITUBE(issue #93): the tint alone
                 && mSource.node != null && canvas.isHardwareAccelerated() && getWidth() > 0 && getHeight() > 0;
         // The frost (not the bar's children) in a layer, so its bottom can be faded out below.
         int faded = mFadeBottom > 0 && !(live && fadesInNode()) ? canvas.saveLayer(0, 0, getWidth(), getHeight(), null) : -1;
@@ -532,7 +532,7 @@ public class GlassView extends FrameLayout {
         }
         canvas.drawRect(0, 0, getWidth(), getHeight(), mTintPaint);
         if (mLiquid) {
-            // MEETUBE(amoled): only the floating glass is grainy - the flat top bar stays true black.
+            // ORVITUBE(amoled): only the floating glass is grainy - the flat top bar stays true black.
             canvas.drawRect(0, 0, getWidth(), getHeight(), mNoisePaint);
             if (mRimOn) {
                 float r = radius(getWidth(), getHeight());
@@ -601,7 +601,7 @@ public class GlassView extends FrameLayout {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !mLiquid) {
             return frost;
         }
-        if (mLens == null) mLens = new RuntimeShader(REFRACTION_AGSL); // MEETUNE(fold): compiled once
+        if (mLens == null) mLens = new RuntimeShader(REFRACTION_AGSL); // ORVITUNE(fold): compiled once
         RuntimeShader lens = (RuntimeShader) mLens;
         lens.setFloatUniform("size", w, h);
         lens.setFloatUniform("radius", radius(w, h));
@@ -633,7 +633,7 @@ public class GlassView extends FrameLayout {
     }
 
     /**
-     * MEETUBE(nav style): the page this glass frosts, sharp, in this view's coordinates; NavLens
+     * ORVITUBE(nav style): the page this glass frosts, sharp, in this view's coordinates; NavLens
      * draws it where its lens swells past the bar's ends. False before the first live frame.
      */
     @RequiresApi(api = Build.VERSION_CODES.Q)
@@ -652,7 +652,7 @@ public class GlassView extends FrameLayout {
         return true;
     }
 
-    /** MEETUBE(nav style): how much of the frost a re-draw shows, 0..255; NavLens sets it around its copy of the bar. */
+    /** ORVITUBE(nav style): how much of the frost a re-draw shows, 0..255; NavLens sets it around its copy of the bar. */
     int frostAlpha = 255;
 
     /** The corner as drawn, at the current size (NavLens clips the bar it re-draws to it). */

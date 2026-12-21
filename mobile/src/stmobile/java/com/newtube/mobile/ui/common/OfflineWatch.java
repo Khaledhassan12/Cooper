@@ -10,7 +10,7 @@ import android.os.Looper;
 import com.liskovsoft.smartyoutubetv2.common.utils.LoadFailure;
 
 /**
- * MEETUBE(issue #301): runs {@code onChange} on the main thread when the phone may have gone
+ * ORVITUBE(issue #301): runs {@code onChange} on the main thread when the phone may have gone
  * offline or come back (Wi-Fi and data off, airplane mode), a second after the change, since a
  * Wi-Fi to data handover is "lost" for a moment. Start it in onResume, stop it in onPause.
  */

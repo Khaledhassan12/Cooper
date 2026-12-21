@@ -79,7 +79,7 @@ public final class AppPages {
                 context.getString(R.string.mobile_settings_voice_search_summary),
                 searchData::isInstantVoiceSearchEnabled, searchData::setInstantVoiceSearchEnabled));
 
-        // MEETUBE(issue #637): the music note in Search; off, MeeTube never opens the mic.
+        // ORVITUBE(issue #637): the music note in Search; off, OrviTube never opens the mic.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_hum_search),
                 context.getString(R.string.mobile_settings_hum_search_summary),
                 () -> com.newtube.mobile.ui.search.HumSearch.isEnabled(context),
@@ -89,18 +89,18 @@ public final class AppPages {
                 context.getString(R.string.mobile_settings_24_hour_summary),
                 generalData::is24HourLocaleEnabled, generalData::set24HourLocaleEnabled).needsRestart());
 
-        // MEETUBE(counts): K and M by default; lakh and crore, as YouTube writes them for India, here.
+        // ORVITUBE(counts): K and M by default; lakh and crore, as YouTube writes them for India, here.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_indian_counts),
                 context.getString(R.string.mobile_settings_indian_counts_summary),
                 () -> CountStyle.isIndian(context), on -> CountStyle.setIndian(context, on)).needsRestart());
 
-        // MEETUBE(issue #426): the pill that confirms a like, a save, a download.
+        // ORVITUBE(issue #426): the pill that confirms a like, a save, a download.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_message_pills),
                 context.getString(R.string.mobile_settings_message_pills_summary),
                 () -> com.newtube.mobile.ui.common.MobileSnackbar.isEnabled(context),
                 on -> com.newtube.mobile.ui.common.MobileSnackbar.setEnabled(context, on)));
 
-        // MEETUBE(performance): every screen at the display's top refresh rate.
+        // ORVITUBE(performance): every screen at the display's top refresh rate.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_performance)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_high_refresh),
                 context.getString(R.string.mobile_settings_high_refresh_summary,
@@ -120,7 +120,7 @@ public final class AppPages {
     // ---------------------------------------------------------------------------------------------
 
     /**
-     * MEETUBE(customize): five pages by topic, so a setting is where its name says (it was one
+     * ORVITUBE(customize): five pages by topic, so a setting is where its name says (it was one
      * page of 40 rows). The pickers are tiles, a picture per option, and every switch has a
      * picture of what it turns on (Tiles).
      */
@@ -146,7 +146,7 @@ public final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         MainUIData mainUIData = MainUIData.instance(context);
 
-        // MEETUBE(youtube mode): square video cards and the bottom bar docked flat, frosted.
+        // ORVITUBE(youtube mode): square video cards and the bottom bar docked flat, frosted.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_youtube_mode),
                 context.getString(R.string.mobile_settings_youtube_mode_summary),
                 () -> com.newtube.mobile.ui.common.YouTubeMode.isOn(context),
@@ -159,11 +159,11 @@ public final class AppPages {
                 .bind(ThemeMode::get, mode -> ThemeMode.set(context, mode)),
                 132, Tiles.THEME_SYSTEM, Tiles.THEME_LIGHT, Tiles.THEME_DARK));
 
-        // MEETUBE(accent): the accent colour palette, and the Player and Shorts progress lines, in one sheet.
+        // ORVITUBE(accent): the accent colour palette, and the Player and Shorts progress lines, in one sheet.
         rows.add(SettingsRow.action(0, context.getString(R.string.mobile_settings_progress_color),
                 () -> ProgressColorSheet.summary(context), ProgressColorSheet::show));
 
-        // MEETUBE(app icon): the launcher may take a few seconds to redraw it.
+        // ORVITUBE(app icon): the launcher may take a few seconds to redraw it.
         rows.add(Tiles.ofFirst(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_app_icon))
                 .option(context.getString(R.string.mobile_app_icon_default), R.drawable.ic_orvitube_mark_default,
                         com.newtube.mobile.ui.common.AppIcon.DEFAULT)
@@ -188,7 +188,7 @@ public final class AppPages {
                 Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON,
                 Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON, Tiles.ICON));
 
-        // MEETUBE(app icon): the plate behind the floating icons (some launchers fill a missing one with black).
+        // ORVITUBE(app icon): the plate behind the floating icons (some launchers fill a missing one with black).
         // Hidden for the full-picture icons, which have no plate.
         if (AppIcon.hasBackground(context)) rows.add(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_icon_background))
                 .option(context.getString(R.string.mobile_icon_background_black), R.mipmap.app_icon, AppIcon.BACKGROUNDS[0])
@@ -197,7 +197,7 @@ public final class AppPages {
                 .option(context.getString(R.string.mobile_icon_background_glass), R.mipmap.app_icon_glass, AppIcon.BACKGROUNDS[3])
                 .bind(() -> AppIcon.background(context), bg -> AppIcon.setBackground(context, bg)));
 
-        // MEETUBE(loader): every spinner in the app, from this list; each tile spins its own.
+        // ORVITUBE(loader): every spinner in the app, from this list; each tile spins its own.
         rows.add(Tiles.of(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_loader))
                 .option(context.getString(R.string.mobile_loader_neon), Loader.drawable(Loader.NEON), Loader.NEON)
                 .option(context.getString(R.string.mobile_loader_frosted), Loader.drawable(Loader.FROSTED), Loader.FROSTED)
@@ -215,7 +215,7 @@ public final class AppPages {
                 80, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
                 Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER));
 
-        // MEETUBE(font): every screen's text, MeeTube's and MeeTune's (AppFont; Android 8+).
+        // ORVITUBE(font): every screen's text, OrviTube's and OrviTune's (AppFont; Android 8+).
         if (com.newtube.mobile.ui.common.AppFont.isSupported()) {
             SettingsRow.Choice<String> fonts = SettingsRow.<String>choice(context.getString(R.string.mobile_settings_font))
                     .option(AppFont.preview(context, AppFont.SYSTEM, context.getString(R.string.mobile_theme_system)), AppFont.SYSTEM);
@@ -228,7 +228,7 @@ public final class AppPages {
                             font -> com.newtube.mobile.ui.common.AppFont.set(context, font))
                     .needsRestart());
         }
-        // MEETUBE(emoji, #486): an emoji font file under every font (AppFont; Android 12+).
+        // ORVITUBE(emoji, #486): an emoji font file under every font (AppFont; Android 12+).
         if (com.newtube.mobile.ui.common.AppFont.isEmojiSupported()) {
             String emojiName = com.newtube.mobile.ui.common.AppFont.emojiName(context);
             rows.add(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_emoji))
@@ -243,7 +243,7 @@ public final class AppPages {
 
         rows.add(Tiles.slider(interfaceSize(context, mainUIData), mainUIData));
 
-        // MEETUBE(card style): the glass cards Settings' groups and the You page's tiles sit on.
+        // ORVITUBE(card style): the glass cards Settings' groups and the You page's tiles sit on.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_card_style))
                 .option(context.getString(R.string.mobile_card_style_plain), context.getString(R.string.mobile_card_style_plain_desc), com.newtube.mobile.ui.common.AccentCard.PLAIN)
                 .option(context.getString(R.string.mobile_card_style_minimal),context.getString(R.string.mobile_card_style_minimal_desc), com.newtube.mobile.ui.common.AccentCard.MINIMAL)
@@ -259,7 +259,7 @@ public final class AppPages {
 
         rows.add(widgetGlass(context));
 
-        // MEETUBE(launch): the animation played as the app opens.
+        // ORVITUBE(launch): the animation played as the app opens.
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_launch_animation))
                 .option(context.getString(R.string.mobile_launch_glass_tile), context.getString(R.string.mobile_launch_glass_tile_desc), R.drawable.avd_splash_glass, com.newtube.mobile.ui.common.LaunchSplash.GLASS_TILE)
                 .option(context.getString(R.string.mobile_launch_glass_shadow), context.getString(R.string.mobile_launch_glass_shadow_desc), R.drawable.avd_splash_shadow, com.newtube.mobile.ui.common.LaunchSplash.GLASS_SHADOW)
@@ -271,7 +271,7 @@ public final class AppPages {
                         style -> com.newtube.mobile.ui.common.LaunchSplash.setStyle(context, style)),
                 96, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH, Tiles.SPLASH));
 
-        // MEETUBE(rgb glow): the light in the You page's top left, the accent's by default.
+        // ORVITUBE(rgb glow): the light in the You page's top left, the accent's by default.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_you_glow))
                 .option(context.getString(R.string.mobile_settings_tab_glow_accent),
                         context.getString(R.string.mobile_settings_you_glow_accent_desc), false)
@@ -284,7 +284,7 @@ public final class AppPages {
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_customize_theme), rows);
     }
 
-    /** MEETUBE(widget): how see-through the home screen widgets are, 0% clear to 100% solid. */
+    /** ORVITUBE(widget): how see-through the home screen widgets are, 0% clear to 100% solid. */
     private static SettingsRow widgetGlass(Context context) {
         String title = context.getString(R.string.mobile_settings_widget_glass);
         return SettingsRow.custom(title, (parent, page) -> {
@@ -348,8 +348,8 @@ public final class AppPages {
     }
 
     /**
-     * MEETUBE(nav style): the bar's style, size and spacing over a live preview of it; a tap on the
-     * preview's tabs plays the style's switch. MeeTune's bar takes the same settings.
+     * ORVITUBE(nav style): the bar's style, size and spacing over a live preview of it; a tap on the
+     * preview's tabs plays the style's switch. OrviTune's bar takes the same settings.
      */
     private static SettingsRow navStyle(Context context) {
         String title = context.getString(R.string.mobile_settings_nav_style);
@@ -371,9 +371,9 @@ public final class AppPages {
             android.widget.LinearLayout styles = new android.widget.LinearLayout(ui);
             android.widget.LinearLayout lensSection = new android.widget.LinearLayout(ui);
             lensSection.setOrientation(android.widget.LinearLayout.VERTICAL);
-            int[] names = {R.string.mobile_settings_nav_style_meetube, R.string.mobile_settings_nav_style_glassy,
+            int[] names = {R.string.mobile_settings_nav_style_orvitube, R.string.mobile_settings_nav_style_glassy,
                     R.string.mobile_settings_nav_style_jelly};
-            int[] values = {NavStyle.MEETUBE, NavStyle.GLASSY, NavStyle.JELLY};
+            int[] values = {NavStyle.ORVITUBE, NavStyle.GLASSY, NavStyle.JELLY};
             android.widget.TextView[] pills = new android.widget.TextView[names.length];
             int accent = ContextCompat.getColor(ui, R.color.mobile_color_primary);
             int onSurface = ContextCompat.getColor(ui, R.color.mobile_color_on_surface);
@@ -474,7 +474,7 @@ public final class AppPages {
     }
 
     /**
-     * MEETUBE(issue #528): the Default mini player's look: a page of the feed with the card in its
+     * ORVITUBE(issue #528): the Default mini player's look: a page of the feed with the card in its
      * corner, drawn at the screen's proportions, following the Corners and Size sliders as they move.
      */
     private static SettingsRow miniLookRow(Context context) {
@@ -573,7 +573,7 @@ public final class AppPages {
         });
     }
 
-    /** MEETUBE(issue #477): how round video cards and Shorts are, each its own slider. */
+    /** ORVITUBE(issue #477): how round video cards and Shorts are, each its own slider. */
     private static SettingsRow cornersRow(Context context) {
         String title = context.getString(R.string.mobile_settings_corners);
         return SettingsRow.custom(title, (parent, page) -> {
@@ -584,7 +584,7 @@ public final class AppPages {
             summary.setVisibility(android.view.View.VISIBLE);
             // Before one is picked, the slider shows the theme's card corner (20 dp, 0 in OG Mode).
             android.util.TypedValue themed = new android.util.TypedValue();
-            ui.getTheme().resolveAttribute(R.attr.meetubeCardCorner, themed, true);
+            ui.getTheme().resolveAttribute(R.attr.orvitubeCardCorner, themed, true);
             int themeDp = Math.round(themed.getDimension(ui.getResources().getDisplayMetrics())
                     / ui.getResources().getDisplayMetrics().density);
             // A video card and a Short side by side, their corners following the sliders.
@@ -679,7 +679,7 @@ public final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         MainUIData mainUIData = MainUIData.instance(context);
 
-        // MEETUBE(home-rows, issue #4): Home as one feed, or as SmartTube's rows of shelves.
+        // ORVITUBE(home-rows, issue #4): Home as one feed, or as SmartTube's rows of shelves.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_home_layout))
                 .option(context.getString(R.string.mobile_settings_home_layout_feed),
                         context.getString(R.string.mobile_settings_home_layout_feed_desc), false)
@@ -689,7 +689,7 @@ public final class AppPages {
                         rowsOn -> com.newtube.mobile.ui.browse.HomeLayout.setRows(context, rowsOn)),
                 132, Tiles.FEED, Tiles.SHELVES));
 
-        // MEETUBE(issue #43): Home's Shorts rows as a sideways shelf, or left out as before.
+        // ORVITUBE(issue #43): Home's Shorts rows as a sideways shelf, or left out as before.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_home_shorts),
                 context.getString(R.string.mobile_settings_home_shorts_summary),
                 () -> com.newtube.mobile.ui.browse.HomeLayout.isShortsShelf(context),
@@ -718,7 +718,7 @@ public final class AppPages {
                 }),
                 132, Tiles.GRID, Tiles.LIST));
 
-        // MEETUBE(list layout, issue #82): feeds, channels, playlists and search as cards or as rows;
+        // ORVITUBE(list layout, issue #82): feeds, channels, playlists and search as cards or as rows;
         // issue #92: then a page at a time, each following this one until set.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_video_layout_all))
                 .option(context.getString(R.string.mobile_settings_video_layout_cards),
@@ -757,7 +757,7 @@ public final class AppPages {
     static SettingsPages.Page customizePlayer(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE(watch-look): the watch page compact (default) or as it was, and the player's buttons.
+        // ORVITUBE(watch-look): the watch page compact (default) or as it was, and the player's buttons.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_watch_style))
                 .option(context.getString(R.string.mobile_settings_watch_style_compact),
                         context.getString(R.string.mobile_settings_watch_style_compact_desc), false)
@@ -769,14 +769,14 @@ public final class AppPages {
                 () -> context.getString(R.string.mobile_settings_player_buttons_summary), SettingsPages.PLAYER_BUTTONS));
 
 
-        // MEETUBE(issue #303): the landscape controls at the screen corners, over the black bars.
+        // ORVITUBE(issue #303): the landscape controls at the screen corners, over the black bars.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_controls_corners),
                 context.getString(R.string.mobile_settings_controls_corners_summary),
                 () -> com.newtube.mobile.ui.playback.MobilePlaybackActivity.cornerControls(context),
                 on -> com.newtube.mobile.ui.playback.MobilePlaybackActivity.setCornerControls(context, on)),
                 Tiles.BUTTONS_SEE_THROUGH));
 
-        // MEETUBE(seek thumb): the player seek bar's dot, or a picture the user picks.
+        // ORVITUBE(seek thumb): the player seek bar's dot, or a picture the user picks.
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_seek_thumb))
                 .option(context.getString(R.string.mobile_settings_seek_thumb_dot), null,
                         com.newtube.mobile.ui.playback.SeekThumb.DOT)
@@ -787,7 +787,7 @@ public final class AppPages {
                         v -> com.newtube.mobile.ui.playback.SeekThumb.setType(context, v)),
                 72, Tiles.SEEK_DOT, Tiles.SEEK_PICTURE));
 
-        // MEETUBE(issue #200): the seek bar's line on the video's bottom edge while the controls hide.
+        // ORVITUBE(issue #200): the seek bar's line on the video's bottom edge while the controls hide.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_seek_line),
                 context.getString(R.string.mobile_settings_seek_line_summary),
                 () -> com.newtube.mobile.ui.playback.PlayerTimeBar.isLineOn(context),
@@ -797,19 +797,19 @@ public final class AppPages {
                 () -> com.newtube.mobile.ui.playback.PlayerTimeBar.isTapSeekOn(context),
                 on -> com.newtube.mobile.ui.playback.PlayerTimeBar.setTapSeekOn(context, on)), Tiles.FX_SEEK_TAP));
 
-        // MEETUBE(most replayed): YouTube's graph of the most watched parts, over the dragged seek bar.
+        // ORVITUBE(most replayed): YouTube's graph of the most watched parts, over the dragged seek bar.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_most_replayed),
                 context.getString(R.string.mobile_settings_most_replayed_summary),
                 () -> com.newtube.mobile.ui.playback.MostReplayed.isOn(context),
                 on -> com.newtube.mobile.ui.playback.MostReplayed.setOn(context, on)), Tiles.FX_HEATMAP));
 
-        // MEETUBE(seek pill): off brings back the original double-tap ripple.
+        // ORVITUBE(seek pill): off brings back the original double-tap ripple.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_seek_pill),
                 context.getString(R.string.mobile_settings_seek_pill_summary),
                 () -> com.newtube.mobile.ui.common.SeekStyle.isPill(context),
                 on -> com.newtube.mobile.ui.common.SeekStyle.setPill(context, on)), Tiles.FX_SEEK_PILL));
 
-        // MEETUBE(issue #188): the floating mini player's type (a pinch on the Default card sizes it).
+        // ORVITUBE(issue #188): the floating mini player's type (a pinch on the Default card sizes it).
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_mini_type))
                 .option(context.getString(R.string.mobile_settings_mini_type_default),
                         context.getString(R.string.mobile_settings_mini_type_default_desc),
@@ -825,7 +825,7 @@ public final class AppPages {
                         v -> com.newtube.mobile.ui.playback.MiniSize.setType(context, v)),
                 72, Tiles.MINI_DEFAULT, Tiles.MINI_MINIMAL, Tiles.MINI_MINIMAL2, Tiles.MINI_OFF));
 
-        // MEETUBE(issue #528): the Default card's corners, size and shadow; the other types are
+        // ORVITUBE(issue #528): the Default card's corners, size and shadow; the other types are
         // bars with a fixed shape, so these show only for Default.
         if (com.newtube.mobile.ui.playback.MiniSize.type(context) == com.newtube.mobile.ui.playback.MiniSize.DEFAULT) {
             rows.add(miniLookRow(context));
@@ -847,20 +847,20 @@ public final class AppPages {
     static SettingsPages.Page customizeBars(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE(home bar): the topic chips under Home's top bar. Its Cast and Notifications
+        // ORVITUBE(home bar): the topic chips under Home's top bar. Its Cast and Notifications
         // buttons are in Tabs' top bar section (BarEditor, issue #326).
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_home_chips),
                 context.getString(R.string.mobile_settings_home_chips_summary),
                 () -> com.newtube.mobile.ui.common.HomeBar.chipsShown(context),
                 on -> com.newtube.mobile.ui.common.HomeBar.setChipsShown(context, on)), Tiles.FX_TOP_BAR));
 
-        // MEETUBE(fixed bars): the top bar and the nav bar stay put while a list scrolls.
+        // ORVITUBE(fixed bars): the top bar and the nav bar stay put while a list scrolls.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_fixed_top),
                 context.getString(R.string.mobile_settings_fixed_top_summary),
                 () -> com.newtube.mobile.ui.common.NavHider.isFixed(context, true),
                 on -> com.newtube.mobile.ui.common.NavHider.setFixed(context, true, on)), Tiles.FX_TOP_BAR));
 
-        // MEETUBE(glass segmented): Home's topic chips and the search filters.
+        // ORVITUBE(glass segmented): Home's topic chips and the search filters.
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_chip_style))
                 .option(context.getString(R.string.mobile_settings_chip_style_segment),
                         context.getString(R.string.mobile_settings_chip_style_segment_desc),
@@ -876,7 +876,7 @@ public final class AppPages {
                 context.getString(R.string.mobile_settings_brand_name_summary),
                 () -> NavTabs.showBrandName(context), on -> NavTabs.setShowBrandName(context, on)), Tiles.FX_BRAND_NAME));
 
-        // MEETUBE(app label): the brand pill's name, up to 10 characters.
+        // ORVITUBE(app label): the brand pill's name, up to 10 characters.
         rows.add(SettingsRow.action(R.drawable.ic_menu_edit, context.getString(R.string.mobile_settings_brand_label),
                 () -> com.newtube.mobile.ui.common.BrandLabel.summary(context, NavTabs.brandLabel(context)),
                 page -> page.showDialog(com.newtube.mobile.ui.common.BrandLabel.ask(page.requireContext(),
@@ -885,18 +885,18 @@ public final class AppPages {
                             page.rebuild();
                         }))));
         rows.add(SettingsRow.custom(context.getString(R.string.mobile_settings_brand_font), (parent, page) ->
-                com.newtube.mobile.ui.common.BrandLabel.preview(parent.getContext(), "meetube",
+                com.newtube.mobile.ui.common.BrandLabel.preview(parent.getContext(), "orvitube",
                         NavTabs.brandLabel(context), R.drawable.ic_orvitube_mark_default)));
         rows.add(SettingsRow.action(R.drawable.ic_settings_font, context.getString(R.string.mobile_settings_brand_font),
-                () -> com.newtube.mobile.ui.common.BrandLabel.fontName(context, "meetube"),
+                () -> com.newtube.mobile.ui.common.BrandLabel.fontName(context, "orvitube"),
                 page -> page.showDialog(com.newtube.mobile.ui.common.BrandLabel.askFont(page.requireContext(),
-                        "meetube", page::rebuild))));
+                        "orvitube", page::rebuild))));
         rows.add(SettingsRow.action(R.drawable.ic_settings_font, context.getString(R.string.mobile_settings_brand_opacity),
-                () -> com.newtube.mobile.ui.common.BrandLabel.opacityName(context, "meetube"),
+                () -> com.newtube.mobile.ui.common.BrandLabel.opacityName(context, "orvitube"),
                 page -> page.showDialog(com.newtube.mobile.ui.common.BrandLabel.askOpacity(page.requireContext(),
-                        "meetube", page::rebuild))));
+                        "orvitube", page::rebuild))));
 
-        // MEETUBE(issue #181): off by default - the top pills slide away with the bottom bar.
+        // ORVITUBE(issue #181): off by default - the top pills slide away with the bottom bar.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_top_bar),
                 context.getString(R.string.mobile_settings_top_bar_summary),
                 () -> NavTabs.topBarAlwaysShown(context), on -> NavTabs.setTopBarAlwaysShown(context, on)), Tiles.FX_TOP_BAR));
@@ -905,12 +905,12 @@ public final class AppPages {
     }
 
     /**
-     * MEETUBE(nav style): Customize > Nav bar styling: everything about the bottom bar in one place,
+     * ORVITUBE(nav style): Customize > Nav bar styling: everything about the bottom bar in one place,
      * its style, size, glass, tab switch, glow and labels, and how it hides on a scroll.
      */
     static SettingsPages.Page customizeNav(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
-        // MEETUBE(youtube mode): its docked bar ignores the style, the lens and the Search bubble (it has
+        // ORVITUBE(youtube mode): its docked bar ignores the style, the lens and the Search bubble (it has
         // no Search tab to fold into); the glow, names and hiding still apply. A switch restarts the app.
         java.util.function.BooleanSupplier notOg = () -> !com.newtube.mobile.ui.common.YouTubeMode.isOn(context);
         if (!notOg.getAsBoolean()) { // a note's look, in sight (a note row waits behind its i)
@@ -923,16 +923,16 @@ public final class AppPages {
             }));
         }
 
-        // MEETUBE(nav style): MeeTube, Glassy glass or Minimal jelly, its size and its side gap.
+        // ORVITUBE(nav style): OrviTube, Glassy glass or Minimal jelly, its size and its side gap.
         rows.add(navStyle(context).enabledWhen(notOg));
 
-        // MEETUBE(nav lens): the tab switch's lens and wiggle; off by default on a low-end phone.
+        // ORVITUBE(nav lens): the tab switch's lens and wiggle; off by default on a low-end phone.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_tab_motion),
                 context.getString(R.string.mobile_settings_tab_motion_summary),
                 () -> com.newtube.mobile.ui.common.NavLens.enabled(context),
                 on -> com.newtube.mobile.ui.common.NavLens.setEnabled(context, on)), Tiles.FX_MOTION).enabledWhen(notOg));
 
-        // MEETUBE(stretch, #489): pulled past its ends or up and down, the bar stretches (Android 10+).
+        // ORVITUBE(stretch, #489): pulled past its ends or up and down, the bar stretches (Android 10+).
         if (android.os.Build.VERSION.SDK_INT >= 29) {
             rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_bar_stretch),
                     context.getString(R.string.mobile_settings_bar_stretch_summary),
@@ -940,7 +940,7 @@ public final class AppPages {
                     on -> com.newtube.mobile.ui.common.Stretch.setBarOn(context, on)).enabledWhen(notOg));
         }
 
-        // MEETUBE(nav bloom, issue #47): a glow behind the lit tab, with or without Liquid glass.
+        // ORVITUBE(nav bloom, issue #47): a glow behind the lit tab, with or without Liquid glass.
         // The plain glow is grey on a light page: named for what it shows there.
         boolean light = com.newtube.mobile.ui.common.ThemeMode.isLight(context);
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_tab_glow))
@@ -964,12 +964,12 @@ public final class AppPages {
                 () -> com.newtube.mobile.ui.common.NavHider.isFixed(context, false),
                 on -> com.newtube.mobile.ui.common.NavHider.setFixed(context, false, on)), Tiles.FX_MOTION));
 
-        // MEETUBE(shorts nav): off, a short fills the whole screen and the bar slides away, as before.
+        // ORVITUBE(shorts nav): off, a short fills the whole screen and the bar slides away, as before.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_shorts_nav),
                 context.getString(R.string.mobile_settings_shorts_nav_summary),
                 () -> NavTabs.shortsNav(context), on -> NavTabs.setShortsNav(context, on)), Tiles.FX_MOTION));
 
-        // MEETUBE(issue #511): what a scroll down folds the bar into: Search, the open tab and Search, or the tab.
+        // ORVITUBE(issue #511): what a scroll down folds the bar into: Search, the open tab and Search, or the tab.
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_scroll_circles))
                 .option(context.getString(R.string.mobile_settings_scroll_circles_search),
                         context.getString(R.string.mobile_settings_scroll_circles_search_desc), NavTabs.CIRCLES_SEARCH)
@@ -980,7 +980,7 @@ public final class AppPages {
                 .bind(() -> NavTabs.scrollCircles(context), circles -> NavTabs.setScrollCircles(context, circles))
                 .enabledWhen(notOg));
 
-        // MEETUBE(search fab): the corner Search floats to while a scroll has the bar slid away.
+        // ORVITUBE(search fab): the corner Search floats to while a scroll has the bar slid away.
         rows.add(Tiles.of(SettingsRow.<Boolean>choice(context.getString(R.string.mobile_settings_search_fab))
                 .option(context.getString(R.string.mobile_settings_search_fab_right), false)
                 .option(context.getString(R.string.mobile_settings_search_fab_left), true)
@@ -990,7 +990,7 @@ public final class AppPages {
         rows.add(SettingsRow.page(context.getString(R.string.mobile_settings_tabs),
                 () -> context.getString(R.string.mobile_settings_tabs_summary), SettingsPages.FEEDS_TABS));
 
-        // MEETUBE(nav reset): the bar as older versions had it, every size at its default.
+        // ORVITUBE(nav reset): the bar as older versions had it, every size at its default.
         rows.add(SettingsRow.action(context.getString(R.string.mobile_settings_nav_reset),
                 context.getString(R.string.mobile_settings_nav_reset_summary), page -> {
                     NavStyle.reset(context);
@@ -1004,19 +1004,19 @@ public final class AppPages {
     static SettingsPages.Page customizeEffects(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE(glass): the lens shader runs every frame something scrolls under the glass.
+        // ORVITUBE(glass): the lens shader runs every frame something scrolls under the glass.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_liquid_glass),
                 context.getString(R.string.mobile_settings_liquid_glass_summary),
                 () -> com.newtube.mobile.ui.common.Glass.isLiquid(context),
                 on -> com.newtube.mobile.ui.common.Glass.setLiquid(context, on)).needsRestart(), Tiles.FX_GLASS));
 
-        // MEETUBE(progress glow): the light at the head of the seek bar and the cards' watched line.
+        // ORVITUBE(progress glow): the light at the head of the seek bar and the cards' watched line.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_progress_glow),
                 context.getString(R.string.mobile_settings_progress_glow_summary),
                 () -> com.newtube.mobile.ui.common.GlowProgressBar.enabled(context),
                 on -> com.newtube.mobile.ui.common.GlowProgressBar.setEnabled(context, on)), Tiles.FX_PROGRESS));
 
-        // MEETUBE(search glow): the screen's edges when Search opens, and the query while typing.
+        // ORVITUBE(search glow): the screen's edges when Search opens, and the query while typing.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_search_glow),
                 context.getString(R.string.mobile_settings_search_glow_summary),
                 () -> com.newtube.mobile.ui.search.SiriGlow.enabled(context),
@@ -1026,25 +1026,25 @@ public final class AppPages {
                 () -> com.newtube.mobile.ui.search.GlowEditText.enabled(context),
                 on -> com.newtube.mobile.ui.search.GlowEditText.setEnabled(context, on)), Tiles.FX_TYPING));
 
-        // MEETUBE(issue #132): the red watched line on thumbnails, which YouTube keeps sending even
+        // ORVITUBE(issue #132): the red watched line on thumbnails, which YouTube keeps sending even
         // with watch history paused.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_watched_bar),
                 context.getString(R.string.mobile_settings_watched_bar_summary),
                 () -> WatchedBar.isShown(context), on -> WatchedBar.setShown(context, on)).needsRestart(), Tiles.FX_WATCHED));
 
-        // MEETUBE(badge icons): the waves before "Mix" and the note before a music video's time.
+        // ORVITUBE(badge icons): the waves before "Mix" and the note before a music video's time.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_badge_icons),
                 context.getString(R.string.mobile_settings_badge_icons_summary),
                 () -> com.newtube.mobile.ui.common.BadgeIcons.isShown(context),
                 on -> com.newtube.mobile.ui.common.BadgeIcons.setShown(context, on)).needsRestart(), Tiles.FX_BADGES));
 
         rows.add(SettingsRow.divider());
-        // MEETUBE(issue #120): the pop when a pull-to-refresh lets go; off by default.
+        // ORVITUBE(issue #120): the pop when a pull-to-refresh lets go; off by default.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_refresh_sound),
                 context.getString(R.string.mobile_settings_refresh_sound_summary),
                 () -> RefreshFeedback.isSoundOn(context), on -> RefreshFeedback.setSoundOn(context, on)), Tiles.FX_REFRESH));
 
-        // MEETUBE(issue #409): the app's vibration has a page of its own - on/off and how strong.
+        // ORVITUBE(issue #409): the app's vibration has a page of its own - on/off and how strong.
         rows.add(Tiles.link(SettingsRow.page(context.getString(R.string.mobile_settings_haptics),
                 () -> com.newtube.mobile.ui.common.Haptics.isOn(context)
                         ? strengthLabel(context, com.newtube.mobile.ui.common.Haptics.strength(context))
@@ -1065,7 +1065,7 @@ public final class AppPages {
                 72, Tiles.SHEET_GLASS, Tiles.SHEET_AMOLED, Tiles.SHEET_MIST));
 
         rows.add(SettingsRow.divider());
-        // MEETUBE(issue #471): snow, sakura or stars behind Home's cards, MeeTube's and MeeTune's.
+        // ORVITUBE(issue #471): snow, sakura or stars behind Home's cards, OrviTube's and OrviTune's.
         rows.add(Tiles.homeEffect(context));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_home_effect_home_only),
                 context.getString(R.string.mobile_settings_home_effect_home_only_summary),
@@ -1076,10 +1076,10 @@ public final class AppPages {
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_customize_effects), rows);
     }
 
-    /** MEETUBE(issue #409): Haptics - the switch, and a strength that buzzes once as it is picked. */
+    /** ORVITUBE(issue #409): Haptics - the switch, and a strength that buzzes once as it is picked. */
     static SettingsPages.Page haptics(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
-        // MEETUBE(haptics): the app's vibration on taps, drags and holds; on by default.
+        // ORVITUBE(haptics): the app's vibration on taps, drags and holds; on by default.
         rows.add(Tiles.toggle(SettingsRow.toggle(context.getString(R.string.mobile_settings_haptics),
                 context.getString(R.string.mobile_settings_haptics_summary),
                 () -> com.newtube.mobile.ui.common.Haptics.isOn(context),
@@ -1106,11 +1106,11 @@ public final class AppPages {
                 : R.string.mobile_settings_haptics_strong);
     }
 
-    /** MEETUBE(watch-look): which buttons the player shows (PlayerButton hides the rest). */
+    /** ORVITUBE(watch-look): which buttons the player shows (PlayerButton hides the rest). */
     static SettingsPages.Page playerButtons(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
         rows.add(ButtonsPreview.row(context)); // the player, edited in place
-        // MEETUBE(glass, minimal buttons): the discs under the player's, Shorts' and the mini player's
+        // ORVITUBE(glass, minimal buttons): the discs under the player's, Shorts' and the mini player's
         // buttons - see-through (default) or a frost of the video; none is each page's Glass circles switch.
         rows.add(Tiles.of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_player_buttons_look))
                 .option(context.getString(R.string.mobile_settings_player_buttons_see_through),
@@ -1150,7 +1150,7 @@ public final class AppPages {
     private static SettingsRow startScreen(Context context) {
         SidebarService sidebar = SidebarService.instance(context);
         SettingsRow.Choice<Integer> choice = SettingsRow.choice(context.getString(R.string.mobile_settings_start_screen));
-        // MEETUBE(issue #213): a removed Home is not offered; a start screen still set to it opens
+        // ORVITUBE(issue #213): a removed Home is not offered; a start screen still set to it opens
         // the tab that took Home's place (MobileBrowseActivity), so that is what the row shows.
         boolean home = NavTabs.showHome(context);
         int landing = NavTabs.landingSectionId(context);
@@ -1181,7 +1181,7 @@ public final class AppPages {
      * UI scale. The TV list ran from 0.4x; on a phone the useful range is a step or two either way
      * of 1x (a value stored from the old list stays listed so the row still shows it).
      */
-    /** MEETUBE(font): the loaded file's name, or how to load one; picking the option always opens the picker. */
+    /** ORVITUBE(font): the loaded file's name, or how to load one; picking the option always opens the picker. */
     private static CharSequence customFontHint(Context context) {
         String name = com.newtube.mobile.ui.common.AppFont.customName(context);
         return name != null ? name : context.getString(R.string.mobile_settings_font_file_hint);
@@ -1266,7 +1266,7 @@ public final class AppPages {
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_feeds), rows);
     }
 
-    /** MEETUBE(issue #545): off, Home opens empty, with its chips. On by default. */
+    /** ORVITUBE(issue #545): off, Home opens empty, with its chips. On by default. */
     @SuppressWarnings("deprecation")
     public static boolean homeFeed(Context context) {
         return android.preference.PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext())
@@ -1288,15 +1288,15 @@ public final class AppPages {
         List<SettingsRow> rows = new ArrayList<>();
         SidebarService sidebar = SidebarService.instance(context);
 
-        rows.add(BarEditor.row(context)); // MEETUBE(bar editor): the bars as a stack to drag
+        rows.add(BarEditor.row(context)); // ORVITUBE(bar editor): the bars as a stack to drag
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_tabs_bar_note)));
-        // MEETUBE(bar reset): Home, Shorts, Search, Subs, You - Search in the bar, not on top.
+        // ORVITUBE(bar reset): Home, Shorts, Search, Subs, You - Search in the bar, not on top.
         rows.add(SettingsRow.action(context.getString(R.string.mobile_settings_tabs_reset),
                 context.getString(R.string.mobile_settings_tabs_reset_summary), page -> {
                     NavTabs.setLayout(context, MediaGroup.TYPE_SHORTS, MediaGroup.TYPE_SUBSCRIPTIONS, 1, false);
                     page.rebuild();
                 }));
-        rows.add(startScreen(context)); // MEETUBE(start screen): next to the bar it opens on
+        rows.add(startScreen(context)); // ORVITUBE(start screen): next to the bar it opens on
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_tabs_you)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_you_hide_email),
                 context.getString(R.string.mobile_settings_you_hide_email_summary),
@@ -1310,7 +1310,7 @@ public final class AppPages {
                 () -> sidebar.isSectionPinned(MediaGroup.TYPE_HISTORY),
                 on -> BrowsePresenter.instance(context).enableSection(MediaGroup.TYPE_HISTORY, on)));
         rows.add(SettingsRow.header(context.getString(R.string.mobile_you_library)));
-        rows.add(YouSectionEditor.row(context, true)); // MEETUBE(you order): save each group's order on drop
+        rows.add(YouSectionEditor.row(context, true)); // ORVITUBE(you order): save each group's order on drop
         rows.add(SettingsRow.header(context.getString(R.string.mobile_you_explore)));
         rows.add(YouSectionEditor.row(context, false));
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_tabs_note)));
@@ -1618,11 +1618,11 @@ public final class AppPages {
 
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_backup_note)));
 
-        // MEETUBE(settings-transfer): settings only, as a file to keep, send a friend, or load.
+        // ORVITUBE(settings-transfer): settings only, as a file to keep, send a friend, or load.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_transfer)));
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_transfer_include))
-                .option(context.getString(R.string.mobile_settings_transfer_meetube), SettingsTransferActivity.SCOPE_MEETUBE)
-                .option(context.getString(R.string.mobile_settings_transfer_meetune), SettingsTransferActivity.SCOPE_MEETUNE)
+                .option(context.getString(R.string.mobile_settings_transfer_orvitube), SettingsTransferActivity.SCOPE_ORVITUBE)
+                .option(context.getString(R.string.mobile_settings_transfer_orvitune), SettingsTransferActivity.SCOPE_ORVITUNE)
                 .option(context.getString(R.string.mobile_settings_transfer_both), SettingsTransferActivity.SCOPE_BOTH)
                 .bind(() -> SettingsTransferActivity.scope(context), scope -> SettingsTransferActivity.setScope(context, scope)));
         rows.add(SettingsRow.action(context.getString(R.string.mobile_settings_transfer_export),

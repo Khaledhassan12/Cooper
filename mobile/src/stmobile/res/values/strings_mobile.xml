@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- MeeTube branding: override SmartTube's app_name for the mobile flavor only -->
+    <!-- OrviTube branding: override SmartTube's app_name for the mobile flavor only -->
     <string name="app_name" translatable="false">OrviTube</string>
     <string name="mobile_player_back">Back</string>
     <string name="mobile_player_minimize">Minimize</string>
     <string name="mobile_player_audio_only">Audio only</string>
-    <string name="mobile_player_open_meetune">Open in OrviTune</string>
+    <string name="mobile_player_open_orvitune">Open in OrviTune</string>
     <string name="mobile_player_audio_off">Video on</string>
     <string name="mobile_player_play">Play</string>
     <string name="mobile_player_pause">Pause</string>
@@ -18,7 +18,7 @@
     <string name="mobile_player_quality">Quality</string>
     <!-- Gear-sheet row and sheet title for choosing the audio language (dubbed videos only). -->
     <string name="mobile_player_audio_track">Audio track</string>
-    <!-- MEETUBE(voice-over): Yandex voice translation (VoiceOver) -->
+    <!-- ORVITUBE(voice-over): Yandex voice translation (VoiceOver) -->
     <string name="mobile_player_voice">Voice translation</string>
     <string name="mobile_voice_translate">Translate the voice</string>
     <string name="mobile_voice_stop">Stop the translation</string>
@@ -45,12 +45,12 @@
     <string name="mobile_voice_error_network">Couldn\'t reach Yandex. Tap Translate to try again</string>
     <string name="mobile_player_subtitles">Subtitles</string>
     <string name="mobile_player_speed">Playback speed</string>
-    <!-- MEETUBE(sleep-timer): gear-sheet row + sheet title, and its states. -->
+    <!-- ORVITUBE(sleep-timer): gear-sheet row + sheet title, and its states. -->
     <string name="mobile_player_sleep_timer">Sleep timer</string>
-    <!-- MEETUBE(feed-strip): the first chip on Home and the first avatar on Subscriptions. -->
+    <!-- ORVITUBE(feed-strip): the first chip on Home and the first avatar on Subscriptions. -->
     <string name="mobile_feed_all">All</string>
     <string name="mobile_feed_show_filters">Show filters</string>
-    <!-- MEETUBE(autoplay): gear-sheet switch over Settings > When a video ends (on = next, off = pause). -->
+    <!-- ORVITUBE(autoplay): gear-sheet switch over Settings > When a video ends (on = next, off = pause). -->
     <string name="mobile_player_autoplay">Autoplay</string>
     <string name="mobile_sleep_end_of_video">End of video</string>
     <string name="mobile_sleep_left">%1$d min left</string>
@@ -111,7 +111,7 @@
     <string name="mobile_lyrics">Lyrics</string>
     <string name="mobile_lyrics_none">Lyrics aren\'t available for this song</string>
     <string name="mobile_lyrics_source">Source: %1$s</string>
-    <!-- MEETUBE(lyrics): the lyrics provider chooser (LyricsSheet) -->
+    <!-- ORVITUBE(lyrics): the lyrics provider chooser (LyricsSheet) -->
     <string name="mobile_lyrics_provider_description">Lyrics provider: %1$s</string>
     <string name="mobile_lyrics_provider_choose">Choose lyrics provider</string>
     <string name="mobile_lyrics_provider_current">Current provider</string>
@@ -365,7 +365,7 @@
 
     <!-- Bottom-nav "You" tab (account + extra sections + settings) -->
     <string name="mobile_nav_you">You</string>
-    <!-- MEETUBE(issue #130): a held tab's hint over the bottom bar, and its confirmation. -->
+    <!-- ORVITUBE(issue #130): a held tab's hint over the bottom bar, and its confirmation. -->
     <string name="mobile_nav_hint_tabs">Tabs customization  ›</string>
     <string name="mobile_nav_hint_change">Change</string>
     <string name="mobile_nav_hint_confirm_title">Customize tabs?</string>
@@ -751,7 +751,7 @@
         <item quantity="one">%d new video today</item>
         <item quantity="other">%d new videos today</item>
     </plurals>
-    <!-- MEETUBE(issue #239): the bell beside Subscribed on a channel page -->
+    <!-- ORVITUBE(issue #239): the bell beside Subscribed on a channel page -->
     <string name="mobile_subs_on_phone">On phone</string>
     <string name="mobile_channel_bell">Notifications for this channel</string>
     <string name="mobile_channel_bell_on">Notifications on for this channel</string>
@@ -779,7 +779,7 @@
     <string name="mobile_about_share_desc">Send the link to someone who\'d like it</string>
     <string name="mobile_about_share_text">OrviTube — a YouTube client for phones, built on SmartTube: %1$s</string>
     <string name="mobile_about_repo_url" translatable="false">https://github.com/guru-mandal/OrviTube-Pro</string>
-    <!-- MEETUBE(about): the card at the top of About. -->
+    <!-- ORVITUBE(about): the card at the top of About. -->
     <string name="mobile_about_dev_name" translatable="false">Yashwanth</string>
     <string name="mobile_about_dev_handle" translatable="false">github.com/yashoncode</string>
     <string name="mobile_about_dev_url" translatable="false">https://github.com/yashoncode</string>
@@ -825,13 +825,6 @@
         <item quantity="one">%d day kept on this phone</item>
         <item quantity="other">%d days kept on this phone</item>
     </plurals>
-    <string name="mobile_about_tv_badge">NEW</string>
-    <string name="mobile_about_tv_title">OrviTube TV is here 📺</string>
-    <string name="mobile_about_tv_text">Everything you love here, now on the big screen. A glass sidebar, Shorts that glow in their own cards, and sign in with a code. Your couch is calling.</string>
-    <string name="mobile_about_tv_button">Install on my TV</string>
-    <string name="mobile_about_tv_repo">⭐ Star it on GitHub, or download the APK yourself</string>
-    <string name="mobile_about_tv_repo_url" translatable="false">github.com/yashoncode/meetube-tv</string>
-    <string name="mobile_about_tv_shot">OrviTube TV’s Home on a TV</string>
     <string name="mobile_about_reporters">Issue reporters</string>
     <string name="mobile_about_reporters_summary">Thanks to all issue reporters</string>
     <string name="mobile_about_reporters_note">Thank you to everyone who opened an issue. Every report and idea made OrviTube better.</string>
@@ -859,18 +852,18 @@
     <!-- Experimental SABR playback (was strings_sabr.xml) -->
     <string name="sabr_vod_option">Prefer SABR even when links work (experimental; next VOD)</string>
     <string name="sabr_vod_stopped">Experimental SABR playback stopped. Tap play to retry, or disable SABR in Settings.</string>
-    <!-- MEETUBE(up-next): the countdown card over an ended video. %1$d = seconds left. -->
+    <!-- ORVITUBE(up-next): the countdown card over an ended video. %1$d = seconds left. -->
     <string name="mobile_next_in">Up next in %1$d</string>
     <string name="mobile_next_play">Play now</string>
     <string name="mobile_next_cancel">Cancel</string>
     <string name="mobile_shorts_mute">Mute</string>
     <string name="mobile_shorts_unmute">Unmute</string>
-    <!-- MEETUBE(greeting): the held brand pill's greeting, by the time of day. -->
+    <!-- ORVITUBE(greeting): the held brand pill's greeting, by the time of day. -->
     <string name="mobile_greet_morning">Good morning</string>
     <string name="mobile_greet_afternoon">Good afternoon</string>
     <string name="mobile_greet_evening">Good evening</string>
     <string name="mobile_greet_night">Good night</string>
-    <!-- MEETUBE(greeting): a classic quote under the greeting, a different one on every open. -->
+    <!-- ORVITUBE(greeting): a classic quote under the greeting, a different one on every open. -->
     <string-array name="mobile_greet_quotes">
         <item>“The secret of getting ahead is getting started.”\nMark Twain</item>
         <item>“Well done is better than well said.”\nBenjamin Franklin</item>
@@ -925,7 +918,7 @@
     <string name="mobile_download_subtitles">Subtitles</string>
     <string name="mobile_download_subtitles_off">Off</string>
     <string name="mobile_download_subtitles_current">Chosen</string>
-    <!-- MEETUBE(widget): the home screen's Now playing. -->
+    <!-- ORVITUBE(widget): the home screen's Now playing. -->
     <string name="mobile_widget_now_playing">Now playing</string>
     <string name="widget_now_playing_desc">What is playing, with its controls</string>
     <string name="widget_nothing_playing">Nothing playing. Tap to open</string>
@@ -940,7 +933,7 @@
     <string name="mobile_settings_you_nav_avatar_summary">The bottom bar shows your account picture in place of the You icon</string>
     <string name="mobile_settings_you_hide_email">Hide email</string>
     <string name="mobile_settings_you_hide_email_summary">Only your name shows at the top of You</string>
-    <!-- MEETUBE(ask): Ask about this video (AskSheet), answered by Gemini with the person's own key. -->
+    <!-- ORVITUBE(ask): Ask about this video (AskSheet), answered by Gemini with the person's own key. -->
     <string name="mobile_ask">Ask</string>
     <string name="mobile_ask_title">Ask about this video</string>
     <string name="mobile_ask_note">AI can make mistakes, so double check it.</string>
@@ -981,4 +974,11 @@
     <string name="mobile_mini_needs_keep_activities">The mini player needs Don\'t keep activities turned off in Developer options</string>
     <string name="mobile_feed_new_uploads">%1$d new uploads in the loaded feed</string>
     <string name="mobile_search_no_voice">No voice input app on this phone. Install Google or another voice typing app to search by voice.</string>
+    <string name="mobile_notice_title">Notice</string>
+    <string name="mobile_notice_row">Remote notice</string>
+    <string name="mobile_notice_row_summary">Check for announcements from OrviTube</string>
+    <string name="mobile_notice_got_it">Got it</string>
+    <string name="mobile_notice_report">Report</string>
+    <string name="mobile_notice_none">No active notice right now</string>
+    <string name="mobile_notice_failed">Could not check notices right now</string>
 </resources>

@@ -92,13 +92,13 @@ public class MobilePlaybackService extends Service {
     private static final long DEMOTE_GRACE_MS = 10_000;
     private final android.os.Handler mDemoteHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable mDemote = () -> {
-        // MEETUBE(issue #398): 0, not DETACH: the paused notification stays tied to the service, so
+        // ORVITUBE(issue #398): 0, not DETACH: the paused notification stays tied to the service, so
         // Android removes it when the app is closed. A detached one outlived the killed process.
         ServiceCompat.stopForeground(this, 0);
         mIsForeground = false;
     };
     /**
-     * MEETUBE(shorts swipe): a short's open fires a burst of player events, and each one rebuilt the
+     * ORVITUBE(shorts swipe): a short's open fires a burst of player events, and each one rebuilt the
      * lock screen's session (state, metadata with its picture, the widgets: binder calls and a bitmap
      * parcel), once more when the picture came. ~30 ms of the main thread per swipe, mid-slide. Now
      * one sync per burst, this long after its first event.
@@ -111,7 +111,7 @@ public class MobilePlaybackService extends Service {
     };
     /** What the session's metadata last said: unchanged, it is not sent again. */
     @Nullable private String mMetadataKey;
-    /** MEETUBE(issue #235): the last pause came from a media key and nothing has played since. */
+    /** ORVITUBE(issue #235): the last pause came from a media key and nothing has played since. */
     private boolean mKeyPaused;
     private long mPauseKeyAtMs = -10_000;
     /**
@@ -120,7 +120,7 @@ public class MobilePlaybackService extends Service {
      * startForeground from the background (API 31+ crash).
      */
     private boolean mReattaching;
-    /** MEETUBE(issue #121): told of a play from outside the screen (see {@link #notifyPlayClicked}). */
+    /** ORVITUBE(issue #121): told of a play from outside the screen (see {@link #notifyPlayClicked}). */
     @Nullable private Runnable mOnExternalPlay;
 
     private final NotificationArtwork<Bitmap> mArtwork = new NotificationArtwork<>();
@@ -251,7 +251,7 @@ public class MobilePlaybackService extends Service {
         }
     }
 
-    /** MEETUBE(issue #121): the activity shows its controls on a headset, lock screen or notification play. */
+    /** ORVITUBE(issue #121): the activity shows its controls on a headset, lock screen or notification play. */
     public void setOnExternalPlay(@Nullable Runnable onExternalPlay) {
         mOnExternalPlay = onExternalPlay;
     }
@@ -314,7 +314,7 @@ public class MobilePlaybackService extends Service {
         mMetadataKey = null;
         mMediaSession.setCallback(new MediaSessionCompat.Callback() {
             /**
-             * MEETUBE(issue #235): some Bluetooth headsets keep their own idea of the play state
+             * ORVITUBE(issue #235): some Bluetooth headsets keep their own idea of the play state
              * and send PAUSE, not a toggle, when their one button is pressed. Believing the video
              * still plays, they paused it, then sent PAUSE again to resume - a no-op. A PAUSE on a
              * video a media key paused now plays it. Only then: a car sending PAUSE as it
@@ -397,7 +397,7 @@ public class MobilePlaybackService extends Service {
         }
         mMediaSession.setActive(true);
         mContentIntent = contentIntent;
-        NowPlayingWidget.sSession = mMediaSession; // MEETUBE(widget)
+        NowPlayingWidget.sSession = mMediaSession; // ORVITUBE(widget)
         sLive = this;
 
         // Media3 batches callbacks into one event set. Sync once for that set, rather than rebuilding
@@ -438,8 +438,8 @@ public class MobilePlaybackService extends Service {
                     @Nullable
                     @Override
                     public PendingIntent createCurrentContentIntent(Player player) {
-                        // MEETUBE(issue #432): while Discover's reel plays, this (paused) song's tap opens the reel
-                        PendingIntent reel = com.newtube.mobile.ui.meetune.MeeTuneDiscoverService.reelActivity();
+                        // ORVITUBE(issue #432): while Discover's reel plays, this (paused) song's tap opens the reel
+                        PendingIntent reel = com.newtube.mobile.ui.orvitune.OrviTuneDiscoverService.reelActivity();
                         return reel != null ? reel : contentIntent;
                     }
 
@@ -477,7 +477,7 @@ public class MobilePlaybackService extends Service {
                             }
                         } else if (mIsForeground) {
                             // Paused: keep the notification but drop foreground state (dismissible), after a
-                            // grace. MEETUBE(issue #285): a song change stops the player for a moment, and a
+                            // grace. ORVITUBE(issue #285): a song change stops the player for a moment, and a
                             // service promoted again from the background has no while-in-use grant, so
                             // Android 17 silenced the next song until the app was opened.
                             mDemoteHandler.postDelayed(mDemote, DEMOTE_GRACE_MS);
@@ -494,7 +494,7 @@ public class MobilePlaybackService extends Service {
                         }
                         if (!dismissedByUser && mPlayer != null && mPlayer.getPlayWhenReady()
                                 && mPlayer.getPlaybackState() == Player.STATE_IDLE) {
-                            // MEETUBE(issue #285): a song change empties the player for a moment and media3
+                            // ORVITUBE(issue #285): a song change empties the player for a moment and media3
                             // cancels the notification. Dropping foreground here lost the while-in-use grant,
                             // the next song's startForeground was refused, and Android 17 silenced it. Keep
                             // the grant; the next song's notification arrives within the grace.
@@ -525,7 +525,7 @@ public class MobilePlaybackService extends Service {
     /** Detach + tear down media session and notification. Called before the player is released. */
     @Nullable private static MobilePlaybackService sLive;
 
-    /** MEETUBE(issue #432): the notification asks again where its tap goes (Discover's reel came or went). */
+    /** ORVITUBE(issue #432): the notification asks again where its tap goes (Discover's reel came or went). */
     public static void refreshNotification() {
         MobilePlaybackService service = sLive;
         if (service != null && service.mNotificationManager != null) service.mNotificationManager.invalidate();
@@ -556,9 +556,9 @@ public class MobilePlaybackService extends Service {
         }
         mSessionSyncListener = null;
         if (mMediaSession != null) {
-            NowPlayingWidget.sSession = null; // MEETUBE(widget)
+            NowPlayingWidget.sSession = null; // ORVITUBE(widget)
             NowPlayingWidget.idle(getApplicationContext());
-            com.newtube.mobile.ui.meetune.MeeTuneWidget.idle(getApplicationContext()); // the last song, paused
+            com.newtube.mobile.ui.orvitune.OrviTuneWidget.idle(getApplicationContext()); // the last song, paused
             mMediaSession.setActive(false);
             mMediaSession.release();
             mMediaSession = null;
@@ -584,14 +584,14 @@ public class MobilePlaybackService extends Service {
     }
 
     /**
-     * MEETUBE(issue #398): the app swiped away from Recents. Playing, the sound (and its notification)
+     * ORVITUBE(issue #398): the app swiped away from Recents. Playing, the sound (and its notification)
      * goes on in the background; paused or stopped, nothing is left to control, so the notification goes.
      */
     @Override
     public void onTaskRemoved(Intent rootIntent) {
-        // Background play off (issue #469): a video stops with the app too; MeeTune's songs play on.
+        // Background play off (issue #469): a video stops with the app too; OrviTune's songs play on.
         boolean playOn = com.newtube.mobile.ui.settings.PlayerPages.backgroundPlay(this)
-                || com.newtube.mobile.ui.meetune.MeeTune.isMusic(mPresenter != null ? mPresenter.getVideo() : null);
+                || com.newtube.mobile.ui.orvitune.OrviTune.isMusic(mPresenter != null ? mPresenter.getVideo() : null);
         if (mPlayer == null || !mPlayer.getPlayWhenReady() || !playOn
                 || mPlayer.getPlaybackState() == Player.STATE_ENDED) {
             mDemoteHandler.removeCallbacks(mDemote);
@@ -668,7 +668,7 @@ public class MobilePlaybackService extends Service {
         return art;
     }
 
-    /** MEETUBE(widget): the home screen's Now playing follows the lock screen's. */
+    /** ORVITUBE(widget): the home screen's Now playing follows the lock screen's. */
     private void syncWidget(boolean playing) {
         Video video = mPresenter != null ? mPresenter.getVideo() : null;
         if (video == null) {
@@ -677,14 +677,14 @@ public class MobilePlaybackService extends Service {
         Bitmap art = usableArt(artworkUrl(video));
         NowPlayingWidget.show(getApplicationContext(), Helpers.toString(video.getTitleFull()), video.getAuthor(),
                 art, playing, mContentIntent);
-        // MEETUNE(resume, widgets): a MeeTune song is kept with where it is, for after the app closes.
-        if (com.newtube.mobile.ui.meetune.MeeTune.isMusic(video)) {
-            com.newtube.mobile.ui.meetune.MeeTune.saveResume(getApplicationContext(), video,
+        // ORVITUNE(resume, widgets): a OrviTune song is kept with where it is, for after the app closes.
+        if (com.newtube.mobile.ui.orvitune.OrviTune.isMusic(video)) {
+            com.newtube.mobile.ui.orvitune.OrviTune.saveResume(getApplicationContext(), video,
                     mPlayer.getCurrentPosition(), mPlayer.getDuration(), playing);
-            com.newtube.mobile.ui.meetune.MeeTuneWidget.show(getApplicationContext(), Helpers.toString(video.getTitleFull()),
+            com.newtube.mobile.ui.orvitune.OrviTuneWidget.show(getApplicationContext(), Helpers.toString(video.getTitleFull()),
                     video.getAuthor(), art, playing, mContentIntent);
         } else {
-            com.newtube.mobile.ui.meetune.MeeTuneWidget.idle(getApplicationContext());
+            com.newtube.mobile.ui.orvitune.OrviTuneWidget.idle(getApplicationContext());
         }
     }
 
@@ -744,7 +744,7 @@ public class MobilePlaybackService extends Service {
 
         // Each notification update supplies a new callback (older ones can be ignored by Media3).
         // Keep the latest callback while the same URL is loading instead of restarting its request.
-        // MEETUBE(issue #660): not callback.onBitmap. Media3 builds from that bitmap later, in a posted
+        // ORVITUBE(issue #660): not callback.onBitmap. Media3 builds from that bitmap later, in a posted
         // message, and some phones crashed there on a recycled one ("Can't copy a recycled bitmap").
         // A rebuild asks getCurrentLargeIcon again, and art() checks the cover at that very moment.
         final long request = mArtwork.request(url, bitmap -> {
@@ -764,7 +764,7 @@ public class MobilePlaybackService extends Service {
         mArtTarget = new CustomTarget<Bitmap>(ART_SIZE_PX, ART_SIZE_PX) {
             @Override
             public void onResourceReady(Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                // MEETUBE(issue #275): our own copy. Glide recycles `resource` once this target is
+                // ORVITUBE(issue #275): our own copy. Glide recycles `resource` once this target is
                 // cleared (the next video's load), while the notification and session still hold it:
                 // "Can't copy a recycled bitmap" in NotificationCompat.build, on every video.
                 if (resource == null || resource.isRecycled()) {
@@ -807,7 +807,7 @@ public class MobilePlaybackService extends Service {
                 .asBitmap()
                 .load(url)
                 .override(ART_SIZE_PX, ART_SIZE_PX)
-                // MEETUBE: a hardware bitmap's copy below is a GPU readback, ~250 ms of the main thread.
+                // ORVITUBE: a hardware bitmap's copy below is a GPU readback, ~250 ms of the main thread.
                 .disallowHardwareConfig()
                 .into(mArtTarget);
 

@@ -20,7 +20,7 @@ import com.newtube.mobile.ui.common.ChannelLinks;
 import com.newtube.mobile.ui.common.Haptics;
 
 /**
- * MEETUBE(issue #430): a tap on a channel's description - YouTube's About panel: the whole description,
+ * ORVITUBE(issue #430): a tap on a channel's description - YouTube's About panel: the whole description,
  * the creator's links and the info rows (url, subscribers, videos, views, joined, country). The
  * labels are YouTube's own, in the feeds' language.
  */

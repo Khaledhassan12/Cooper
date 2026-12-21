@@ -36,7 +36,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import java.lang.ref.WeakReference;
 
 /**
- * MEETUBE(glass): frosted sheets. A sheet lives in its own window, so it cannot sample the page live
+ * ORVITUBE(glass): frosted sheets. A sheet lives in its own window, so it cannot sample the page live
  * the way {@link GlassView} does; instead the page's window is copied once as the sheet opens
  * (PixelCopy, video frame included), blurred small, and painted only inside the sheet - lined up
  * with the screen, so it stays put under the sheet while it is dragged. The page itself stays sharp.
@@ -67,14 +67,14 @@ public final class SheetGlass {
 
     public static int style(Context context) {
         if (sStyle == -1) {
-            sStyle = context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).getInt("sheet_style", STYLE_GLASS);
+            sStyle = context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getInt("sheet_style", STYLE_GLASS);
         }
         return sStyle;
     }
 
     public static void setStyle(Context context, int style) {
         sStyle = style;
-        context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).edit().putInt("sheet_style", style).apply();
+        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putInt("sheet_style", style).apply();
     }
 
     /** A small menu's surface (filters dropdown, comment menus, transcript menu). With the AMOLED
@@ -107,7 +107,7 @@ public final class SheetGlass {
     private static Class<? extends Activity> sLivePage;
 
     /**
-     * MEETUBE(glass): sheets over {@code page} (the player) keep copying it while they show, so the
+     * ORVITUBE(glass): sheets over {@code page} (the player) keep copying it while they show, so the
      * video plays on under the frost instead of freezing on the frame it had when the sheet opened.
      * A live copy is not blurred on the CPU (16 ms a copy on a 2024 phone): the GPU blurs it as the
      * sheet draws (RenderEffect, API 31), so the main thread only asks for a 1/8 copy each frame.
@@ -188,7 +188,7 @@ public final class SheetGlass {
     }
 
     /**
-     * MEETUBE(glass): an alert dialog on the sheets' glass instead of its flat surface: the window
+     * ORVITUBE(glass): an alert dialog on the sheets' glass instead of its flat surface: the window
      * keeps the Material background's insets (where the card sits) but paints nothing, and the
      * card itself (parentPanel) takes the blurred page, rounded like the Material shape (28dp).
      */
@@ -222,12 +222,12 @@ public final class SheetGlass {
                 outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), corner);
             }
         });
-        int tint = sAlwaysGlass.containsKey(dialog) ? ContextCompat.getColor(panel.getContext(), R.color.meetube_sheet_glass) : 0;
+        int tint = sAlwaysGlass.containsKey(dialog) ? ContextCompat.getColor(panel.getContext(), R.color.orvitube_sheet_glass) : 0;
         panel.post(() -> frost(panel, activity.getWindow(), panel, corner, false, tint));
     }
 
     /**
-     * MEETUBE(glass): {@link #frost(View, Window)} for a sheet resting on the page's bottom edge (the
+     * ORVITUBE(glass): {@link #frost(View, Window)} for a sheet resting on the page's bottom edge (the
      * player's comments and side panels, which stop above the navigation bar): rounded on top only.
      * Its bottom corners and rim would otherwise show over the last row, the page peeking through.
      */
@@ -247,7 +247,7 @@ public final class SheetGlass {
     }
 
     /**
-     * MEETUBE(glass): a sheet in its own activity over {@code page} (the picker screen) - live over
+     * ORVITUBE(glass): a sheet in its own activity over {@code page} (the picker screen) - live over
      * the player like the player's own sheets: a copy of another window never holds the sheet.
      */
     public static void frost(@NonNull View target, @Nullable Activity page) {
@@ -290,7 +290,7 @@ public final class SheetGlass {
         }
         if (style == STYLE_MIST) {
             // A milky veil with a fine grain over the page, blurred like the glass.
-            tint = ContextCompat.getColor(target.getContext(), R.color.meetube_sheet_mist);
+            tint = ContextCompat.getColor(target.getContext(), R.color.orvitube_sheet_mist);
         }
         View decor = page != null ? page.peekDecorView() : null;
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || decor == null) {
@@ -312,12 +312,12 @@ public final class SheetGlass {
         float density = context.getResources().getDisplayMetrics().density;
         android.graphics.drawable.GradientDrawable sheen = new android.graphics.drawable.GradientDrawable(
                 android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[] {ContextCompat.getColor(context, R.color.meetube_glass_sheen), 0});
+                new int[] {ContextCompat.getColor(context, R.color.orvitube_glass_sheen), 0});
         sheen.setCornerRadii(new float[] {cornerPx, cornerPx, cornerPx, cornerPx, 0, 0, 0, 0});
         android.graphics.drawable.GradientDrawable line = new android.graphics.drawable.GradientDrawable();
         line.setCornerRadius(cornerPx);
         // the message pill: the player pills' white hairline (GlassDrawable), dark in both themes
-        int lineColor = ContextCompat.getColor(context, sheenToo ? R.color.meetube_glass_rim : R.color.meetube_toast_rim);
+        int lineColor = ContextCompat.getColor(context, sheenToo ? R.color.orvitube_glass_rim : R.color.orvitube_toast_rim);
         line.setStroke(Math.max(1, Math.round(density)), lineColor);
         android.graphics.drawable.LayerDrawable rim = new android.graphics.drawable.LayerDrawable(
                 sheenToo ? new Drawable[] {sheen, line} : new Drawable[] {line});
@@ -553,7 +553,7 @@ public final class SheetGlass {
             }
             mCover = cover;
             if (live && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                mBlurNode = new android.graphics.RenderNode("MeeTube sheet glass");
+                mBlurNode = new android.graphics.RenderNode("OrviTube sheet glass");
                 mBlurNode.setRenderEffect(android.graphics.RenderEffect.createBlurEffect(
                         LIVE_BLUR_PX / SCALE, LIVE_BLUR_PX / SCALE, Shader.TileMode.CLAMP));
             } else {
@@ -562,7 +562,7 @@ public final class SheetGlass {
             ColorMatrix saturate = new ColorMatrix();
             saturate.setSaturation(1.4f);
             mPage.setColorFilter(new ColorMatrixColorFilter(saturate));
-            mTint.setColor(tint != 0 ? tint : ContextCompat.getColor(target.getContext(), R.color.meetube_sheet_glass));
+            mTint.setColor(tint != 0 ? tint : ContextCompat.getColor(target.getContext(), R.color.orvitube_sheet_glass));
             mCorner = corner;
             // A drag moves the sheet without redrawing it: redraw so the page stays put underneath.
             target.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {

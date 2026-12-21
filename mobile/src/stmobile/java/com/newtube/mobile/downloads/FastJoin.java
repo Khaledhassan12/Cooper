@@ -72,7 +72,7 @@ final class FastJoin {
     }
 
     /**
-     * MEETUBE(issue #556): the header box other music apps read a song's title, artist and cover from
+     * ORVITUBE(issue #556): the header box other music apps read a song's title, artist and cover from
      * (udta/meta/ilst, as iTunes writes it).
      */
     static byte[] tags(@Nullable String title, @Nullable String artist, @Nullable byte[] jpeg) {

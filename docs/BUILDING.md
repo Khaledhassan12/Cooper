@@ -7,7 +7,7 @@ Point `local.properties` at your SDK (`sdk.dir=...`), and clone with submodules:
 git clone --recurse-submodules https://github.com/guru-mandal/OrviTube-Pro.git
 ```
 
-`MediaServiceCore` and `SharedModules` are upstream MeeTube's forks of SmartTube's modules
+`MediaServiceCore` and `SharedModules` are upstream OrviTube's forks of SmartTube's modules
 (`upstream` = yuliskov/<name>).
 
 ```bash

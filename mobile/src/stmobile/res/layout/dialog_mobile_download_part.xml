@@ -67,7 +67,7 @@
         app:thumbColor="@color/orvitube_accent"
         app:tickVisible="false"
         app:trackColorActive="@color/orvitube_accent"
-        app:trackColorInactive="@color/meetube_switch_off" />
+        app:trackColorInactive="@color/orvitube_switch_off" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/download_part_start_layout"

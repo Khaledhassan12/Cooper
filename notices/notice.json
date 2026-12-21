@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "id": "orvitube-notice-template",
+  "title": "OrviTube Notice",
+  "message": "",
+  "buttonText": "",
+  "buttonUrl": "",
+  "showReportButton": false,
+  "minVersionCode": 0,
+  "maxVersionCode": 0,
+  "dismissible": true
+}

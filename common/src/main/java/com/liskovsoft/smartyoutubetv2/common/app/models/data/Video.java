@@ -87,7 +87,7 @@ public final class Video {
     public String channelGroupId;
     public long startTimeMs;
     public long pendingPosMs;
-    /** MEETUBE(issue #320): pendingPosMs is a resume (a Home preview's spot): land on its keyframe, not exact. */
+    /** ORVITUBE(issue #320): pendingPosMs is a resume (a Home preview's spot): land on its keyframe, not exact. */
     public boolean pendingPosResume;
     public boolean fromQueue;
     public boolean fromCrashRestorer;
@@ -127,9 +127,9 @@ public final class Video {
     private long durationMs = -1;
     private WeakReference<VideoGroup> group; // Memory leak fix. Used to get next page when scrolling.
     public List<NotificationState> notificationStates;
-    /** MEETUBE(issue #43): Home's Shorts row folded into one card - the shorts it holds; null on any other card. */
+    /** ORVITUBE(issue #43): Home's Shorts row folded into one card - the shorts it holds; null on any other card. */
     public List<Video> shortsShelf;
-    /** MEETUBE(downloads): a shelf three tiles across the row; {@code shelfGridRow}: untitled, one row of a grid. */
+    /** ORVITUBE(downloads): a shelf three tiles across the row; {@code shelfGridRow}: untitled, one row of a grid. */
     public boolean shelfOfThree;
     public boolean shelfGridRow;
 
@@ -391,7 +391,7 @@ public final class Video {
                 // Two cases to detect label: 1) Description is long (4 items); 2) First item of info is too short (2 letters)
                 //result = split.length < 4 && split[0].trim().length() > 2 ? split[0] : split[1];
                 result = split.length < 4 ? split[0] : split[1];
-                // MEETUBE: unless the label trails ("Author • 19M views • 2 months ago • Members only"):
+                // ORVITUBE: unless the label trails ("Author • 19M views • 2 months ago • Members only"):
                 // then the second part is the view count, not the author.
                 if (split.length >= 4 && !split[1].trim().isEmpty() && Character.isDigit(split[1].trim().charAt(0))) {
                     result = split[0];
@@ -724,7 +724,7 @@ public final class Video {
     }
 
     /**
-     * MEETUBE(shorts): latched - the group is held weakly, and a Shorts feed refetch lets the queued
+     * ORVITUBE(shorts): latched - the group is held weakly, and a Shorts feed refetch lets the queued
      * shorts' old group be collected; they then played as normal videos at random (after a GC).
      */
     private transient boolean mInShortsTab;
@@ -733,7 +733,7 @@ public final class Video {
         return mInShortsTab || (mInShortsTab = belongsToGroup(MediaGroup.TYPE_SHORTS));
     }
 
-    /** MEETUBE(shorts): a short listed outside the Shorts tab (search results) that plays as one. */
+    /** ORVITUBE(shorts): a short listed outside the Shorts tab (search results) that plays as one. */
     public void markShorts() {
         mInShortsTab = true;
     }

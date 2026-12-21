@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 
 /**
- * MEETUBE(back peek): stands between the system and the screen's back callbacks. vivo's own back
+ * ORVITUBE(back peek): stands between the system and the screen's back callbacks. vivo's own back
  * gesture (Android 16, V2404) reports where a swipe starts and how it ends but a progress of 0 all
  * the way, so nothing moved. For a phone like that the swipe is played here: the page behind comes
  * {@link #HOLD} of the way while the finger is down, and goes back when it is let go. A phone that

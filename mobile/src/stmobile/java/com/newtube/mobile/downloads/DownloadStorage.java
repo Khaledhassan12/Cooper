@@ -56,7 +56,7 @@ final class DownloadStorage {
     }
 
     Target create(String fileName, boolean audioOnly, String mime) throws IOException {
-        if (!DownloadFolder.inGallery(mContext)) { // MEETUBE(#353): OrviTube's own storage, no folder
+        if (!DownloadFolder.inGallery(mContext)) { // ORVITUBE(#353): OrviTube's own storage, no folder
             File dir = privateDir(audioOnly);
             if (dir == null) {
                 throw new IOException("no app storage");
@@ -65,7 +65,7 @@ final class DownloadStorage {
             return new Target(Uri.fromFile(file), file, null);
         }
 
-        // MEETUBE(download-folder): the user's own folder first; if it is gone or no longer
+        // ORVITUBE(download-folder): the user's own folder first; if it is gone or no longer
         // writable, the download still lands in the default place instead of failing.
         Uri tree = DownloadFolder.get(mContext, audioOnly);
         if (tree != null) {
@@ -209,7 +209,7 @@ final class DownloadStorage {
     }
 
     /**
-     * MEETUBE(#551): true only when the file is certainly not there any more (the user deleted
+     * ORVITUBE(#551): true only when the file is certainly not there any more (the user deleted
      * it), never when it is just unreadable for now: an unmounted card or a revoked folder
      * permission is not a deleted file.
      */

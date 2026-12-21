@@ -93,7 +93,7 @@ public class MobileSearchActivity extends MobileActivity
 
     private EditText mSearchInput;
     /**
-     * MEETUBE(playlist page): the playlist page's + opens search to add videos (YouTube's Watch later
+     * ORVITUBE(playlist page): the playlist page's + opens search to add videos (YouTube's Watch later
      * +). While set, a tapped video goes into that playlist instead of playing. Ends with the screen.
      */
     @Nullable private static String sAddPlaylistId;
@@ -119,7 +119,7 @@ public class MobileSearchActivity extends MobileActivity
     private RecyclerView mSuggestions;
     private SearchTagAdapter mTagAdapter;
     private RecyclerView mGrid;
-    /** MEETUBE(feed autoplay): the centred result plays muted, by Settings > Playback > Autoplay elsewhere. */
+    /** ORVITUBE(feed autoplay): the centred result plays muted, by Settings > Playback > Autoplay elsewhere. */
     private com.newtube.mobile.ui.browse.HomePreview mPreview;
     private GridLayoutManager mLayoutManager;
     private VideoCardAdapter mAdapter;
@@ -134,9 +134,9 @@ public class MobileSearchActivity extends MobileActivity
     private MediaServiceSearchTagProvider mTagsProvider;
 
     private final List<Video> mVideos = new ArrayList<>();
-    /** MEETUBE(shorts): every short this search has received, by id, in arrival order. */
+    /** ORVITUBE(shorts): every short this search has received, by id, in arrival order. */
     private final java.util.LinkedHashMap<String, Video> mSearchShorts = new java.util.LinkedHashMap<>();
-    /** MEETUBE(shorts): shorts shown per result group - two rows of two, like YouTube's app. */
+    /** ORVITUBE(shorts): shorts shown per result group - two rows of two, like YouTube's app. */
     private static final int SHORTS_PER_BLOCK = 4;
     private int mLastPaginationTriggerCount = -1;
     /**
@@ -183,7 +183,7 @@ public class MobileSearchActivity extends MobileActivity
         mBackButton.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         mMicButton.setOnClickListener(v -> startVoiceRecognition());
         setupHumButton();
-        // MEETUBE(search filters, #11): YouTube's own filter dialog.
+        // ORVITUBE(search filters, #11): YouTube's own filter dialog.
         findViewById(R.id.mobile_search_filters).setOnClickListener(v -> SearchFiltersDialog.show(this,
                 mPresenter.getSearchOptions(), options -> {
                     mPresenter.setSearchOptions(options);
@@ -191,7 +191,7 @@ public class MobileSearchActivity extends MobileActivity
                 }));
         setupChips();
         if (savedInstanceState == null) {
-            getWindow().getDecorView().post(() -> SiriGlow.play(this)); // MEETUBE(search glow)
+            getWindow().getDecorView().post(() -> SiriGlow.play(this)); // ORVITUBE(search glow)
         }
         // Clear the query, keep editing: focus stays, history rows replace the suggestions.
         mClearButton.setOnClickListener(v -> {
@@ -227,7 +227,7 @@ public class MobileSearchActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(search nav): Browse's floating tab bar over the results (Search lit), sliding away as
+     * ORVITUBE(search nav): Browse's floating tab bar over the results (Search lit), sliding away as
      * they scroll down like Browse's. None when no Browse is open to copy the tabs from.
      */
     private void setupNavPill() {
@@ -242,12 +242,12 @@ public class MobileSearchActivity extends MobileActivity
         com.newtube.mobile.ui.common.Glass.blur(pill, findViewById(R.id.mobile_search_glass_source));
         // The pill floats above the system bar already: the bar must not pad itself by it too.
         ViewCompat.setOnApplyWindowInsetsListener(bar, (v, insets) -> insets);
-        int clearance = getResources().getDimensionPixelSize(R.dimen.meetube_nav_clearance);
+        int clearance = getResources().getDimensionPixelSize(R.dimen.orvitube_nav_clearance);
         mGrid.setPadding(mGrid.getPaddingLeft(), mGrid.getPaddingTop(), mGrid.getPaddingRight(), clearance);
         ((android.view.ViewGroup.MarginLayoutParams) findViewById(R.id.mobile_mini_player).getLayoutParams())
                 .bottomMargin = clearance;
         if (com.newtube.mobile.ui.common.YouTubeMode.isOn(this)) {
-            // MEETUBE(youtube mode): docked to the bottom edge; the results end above it.
+            // ORVITUBE(youtube mode): docked to the bottom edge; the results end above it.
             mNavDocked = true;
             refreshContentInsets();
             int gap = Math.round(10 * getResources().getDisplayMetrics().density);
@@ -257,7 +257,7 @@ public class MobileSearchActivity extends MobileActivity
             });
         }
         com.newtube.mobile.ui.common.NavHider navHider = new com.newtube.mobile.ui.common.NavHider(pill);
-        // MEETUBE(issue #511): it folds into Home's and Search's bubbles, as Browse's.
+        // ORVITUBE(issue #511): it folds into Home's and Search's bubbles, as Browse's.
         View searchFab = findViewById(R.id.mobile_search_fab);
         View tabFab = findViewById(R.id.mobile_tab_fab);
         com.newtube.mobile.ui.common.Glass.blur(searchFab, findViewById(R.id.mobile_search_glass_source));
@@ -268,7 +268,7 @@ public class MobileSearchActivity extends MobileActivity
                 (com.newtube.mobile.ui.common.GlassView) pill, tabs, searchFab, tabFab,
                 () -> tabs.setSelectedItemId(com.newtube.mobile.ui.browse.MobileBrowseActivity.SEARCH_ITEM_ID),
                 navHider::show, () -> pill.getVisibility() != View.VISIBLE, () -> { });
-        navHider.setOnSlide(navY -> { // MEETUBE(issue #125): the mini card rides the nav bar, as on Home
+        navHider.setOnSlide(navY -> { // ORVITUBE(issue #125): the mini card rides the nav bar, as on Home
             if (mMiniPlayer != null) { // made after this pill on Search
                 mMiniPlayer.followNav(mNavFold, navY);
             }
@@ -289,12 +289,12 @@ public class MobileSearchActivity extends MobileActivity
 
     private View mNavPill;
     @Nullable
-    private com.newtube.mobile.ui.browse.NavFold mNavFold; // MEETUBE(issue #511)
-    /** MEETUBE(youtube mode): the docked tab bar, there only when Search came from Browse. */
+    private com.newtube.mobile.ui.browse.NavFold mNavFold; // ORVITUBE(issue #511)
+    /** ORVITUBE(youtube mode): the docked tab bar, there only when Search came from Browse. */
     private boolean mNavDocked;
 
     /**
-     * MEETUBE(glass): the top frost starts at the status bar, the results scrolling under both. The
+     * ORVITUBE(glass): the top frost starts at the status bar, the results scrolling under both. The
      * content keeps no top inset; the screen moves its own top views down by it instead.
      */
     @Override
@@ -334,10 +334,10 @@ public class MobileSearchActivity extends MobileActivity
     @Override
     protected void onDrawUnderNavigationBar(int px) {
         if (mNavDocked) {
-            return; // MEETUBE(youtube mode): the docked bar pads for it itself
+            return; // ORVITUBE(youtube mode): the docked bar pads for it itself
         }
         liftBottom(findViewById(R.id.mobile_nav_glass), px, true);
-        liftBottom(findViewById(R.id.mobile_search_fab), px, true); // MEETUBE(issue #511): the bubbles with it
+        liftBottom(findViewById(R.id.mobile_search_fab), px, true); // ORVITUBE(issue #511): the bubbles with it
         liftBottom(findViewById(R.id.mobile_tab_fab), px, true);
         liftBottom(findViewById(R.id.mobile_mini_player), px, true);
         liftBottom(mGrid, px, false);
@@ -403,7 +403,7 @@ public class MobileSearchActivity extends MobileActivity
         }
     }
 
-    /** MEETUBE(search chips): {label, filter flag}; All is no flag. */
+    /** ORVITUBE(search chips): {label, filter flag}; All is no flag. */
     private static final int[][] CHIPS = {
             {R.string.mobile_search_filter_all, 0},
             {R.string.mobile_search_filter_videos, SearchOptions.TYPE_VIDEO},
@@ -433,14 +433,14 @@ public class MobileSearchActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(search chips): YouTube's chip row over the results. A chip is a one-tap filter: it
+     * ORVITUBE(search chips): YouTube's chip row over the results. A chip is a one-tap filter: it
      * searches again with its flag in place of the other chips' (Duration, Prioritize and Features
      * from the dialog stay). Picked in the dialog, a mix no chip names leaves none picked.
      */
     private void setupChips() {
         mChips = findViewById(R.id.mobile_search_chips);
         com.newtube.mobile.ui.common.GlassSource results = findViewById(R.id.mobile_search_chips_source);
-        // MEETUBE(glass segmented): the same filters as one glass segment (Settings > Customization > Chips style).
+        // ORVITUBE(glass segmented): the same filters as one glass segment (Settings > Customization > Chips style).
         mChipTrack = findViewById(R.id.mobile_search_chip_track);
         mChipTrack.setGlassSource(results);
         com.newtube.mobile.ui.common.GlassView frost = findViewById(R.id.mobile_search_frost);
@@ -471,7 +471,7 @@ public class MobileSearchActivity extends MobileActivity
         for (int[] entry : mChipSet) {
             TextView chip = (TextView) getLayoutInflater().inflate(R.layout.mobile_search_chip, mChips, false);
             chip.setText(entry[0]);
-            // MEETUBE(glass): frosted results under each chip, as the Home feed strip's pills.
+            // ORVITUBE(glass): frosted results under each chip, as the Home feed strip's pills.
             com.newtube.mobile.ui.common.GlassDrawable.applyPage(chip, results, 0);
             chip.setTag(R.id.mobile_search_chips, chip.getBackground());
             int flag = entry[1];
@@ -523,7 +523,7 @@ public class MobileSearchActivity extends MobileActivity
                 .setListRows(com.newtube.mobile.ui.browse.HomeLayout.isVideoList(this, com.newtube.mobile.ui.browse.HomeLayout.PAGE_SEARCH));
 
         // Channel results render as full-width rows even when landscape/tablet uses 2+ columns.
-        // MEETUBE(shorts): every column is two spans wide, so Shorts sit two to a column.
+        // ORVITUBE(shorts): every column is two spans wide, so Shorts sit two to a column.
         mLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
@@ -717,7 +717,7 @@ public class MobileSearchActivity extends MobileActivity
             return;
         }
 
-        // MEETUBE(issue #425): a pasted YouTube link opens what it points to, the way a shared link does
+        // ORVITUBE(issue #425): a pasted YouTube link opens what it points to, the way a shared link does
         android.net.Uri link = youTubeLink(normalized);
         if (link != null) {
             NetPath.log("search-submit link source=" + source);
@@ -786,14 +786,14 @@ public class MobileSearchActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(shorts): a short opens the vertical player with every short this search has
+     * ORVITUBE(shorts): a short opens the vertical player with every short this search has
      * received as its queue - the grid shows only a few - so a swipe walks on through them.
      */
     private void queueShorts(Video tapped) {
         ShortsFilter.queueAround(new ArrayList<>(mSearchShorts.values()), tapped);
     }
 
-    /** MEETUBE(shorts): new results' shorts join the end of this search's Shorts queue, if it plays. */
+    /** ORVITUBE(shorts): new results' shorts join the end of this search's Shorts queue, if it plays. */
     private void extendShortsQueue(List<Video> added) {
         List<Video> queue = Playlist.instance().getAll();
         if (added.isEmpty() || queue.isEmpty() || !mSearchShorts.containsValue(queue.get(queue.size() - 1))) {
@@ -805,7 +805,7 @@ public class MobileSearchActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(shorts, #11): Shorts in search results, the way YouTube's app lays them out: a group's
+     * ORVITUBE(shorts, #11): Shorts in search results, the way YouTube's app lays them out: a group's
      * shorts gather into one block of two-column tall cards where its first short was, at most
      * {@link #SHORTS_PER_BLOCK} of them (all of them when the Shorts type filter is on). Every
      * short is kept for the player's queue. A tile that only opens a Shorts tab is still dropped.
@@ -822,10 +822,10 @@ public class MobileSearchActivity extends MobileActivity
         int blockAt = -1;
         for (Video video : videos) {
             if (ShortsFilter.off(this) && ShortsFilter.isShort(video)) {
-                continue; // MEETUBE(shorts off)
+                continue; // ORVITUBE(shorts off)
             }
             if (video.isMusic && com.newtube.mobile.PhoneOnlyPrefs.hidesMusic(this)) {
-                continue; // MEETUBE(issue #482): Music videos off
+                continue; // ORVITUBE(issue #482): Music videos off
             }
             if (video.isShorts && video.hasVideo()) {
                 video.markShorts();
@@ -969,7 +969,7 @@ public class MobileSearchActivity extends MobileActivity
     @Override
     protected void onResume() {
         super.onResume();
-        // MEETUBE(issue #471): the background effect behind the results, unless it's on Home only.
+        // ORVITUBE(issue #471): the background effect behind the results, unless it's on Home only.
         boolean effect = !com.newtube.mobile.ui.common.HomeEffect.homeOnly(this)
                 && com.newtube.mobile.ui.common.HomeEffect.running(this);
         ((com.newtube.mobile.ui.common.GlassSource) findViewById(R.id.mobile_search_chips_source)).setSeeThrough(effect);
@@ -978,7 +978,7 @@ public class MobileSearchActivity extends MobileActivity
         if (mPresenter != null) {
             mPresenter.onViewResumed();
         }
-        if (mSearchInput != null) { // MEETUBE(playlist page): say which playlist a tap adds to
+        if (mSearchInput != null) { // ORVITUBE(playlist page): say which playlist a tap adds to
             mSearchInput.setHint(sAddPlaylistId != null
                     ? getString(R.string.mobile_playlist_add_hint, sAddPlaylistTitle) : getString(R.string.mobile_search_hint));
         }
@@ -1075,7 +1075,7 @@ public class MobileSearchActivity extends MobileActivity
         // jumped up on landing.
         View card = findViewById(R.id.mobile_mini_player);
         int margin = ((android.view.ViewGroup.MarginLayoutParams) card.getLayoutParams()).bottomMargin;
-        // MEETUBE(issue #125): lower by the card's home offset while a scroll has the nav away.
+        // ORVITUBE(issue #125): lower by the card's home offset while a scroll has the nav away.
         float homeY = mMiniPlayer != null ? mMiniPlayer.homeY() : 0f;
         return Math.max(0, margin - Math.round(12 * getResources().getDisplayMetrics().density + homeY));
     }
@@ -1120,7 +1120,7 @@ public class MobileSearchActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(search kept): the last search, until it is closed by hand (Back, or the clear
+     * ORVITUBE(search kept): the last search, until it is closed by hand (Back, or the clear
      * button) or the app's process ends. Leaving Search through the nav bar keeps it, and Search
      * opened again without a query of its own runs it again.
      */
@@ -1144,7 +1144,7 @@ public class MobileSearchActivity extends MobileActivity
     }
 
     /**
-     * MEETUBE(issue #265): what the grid shows. In one column a block of shorts sits two to a row;
+     * ORVITUBE(issue #265): what the grid shows. In one column a block of shorts sits two to a row;
      * in a wider grid (sideways, tablets) the half-column tiles fell in beside videos, one video and
      * two shorts to a row, so there each run of shorts becomes one full-width Shorts row (Home's
      * shelf). With the Shorts filter on, everything is a short: the plain grid stays.
@@ -1207,7 +1207,7 @@ public class MobileSearchActivity extends MobileActivity
                 mFrostOut.end(); // results came before the old ones finished leaving: they go now
             }
             int incoming = group.getVideos() != null ? group.getVideos().size() : 0;
-            List<Video> shown = withShortsBlock(group.getVideos()); // MEETUBE(shorts)
+            List<Video> shown = withShortsBlock(group.getVideos()); // ORVITUBE(shorts)
             int shortsHidden = incoming - (shown != null ? shown.size() : 0);
             if (group.getAction() != VideoGroup.ACTION_REMOVE && group.getAction() != VideoGroup.ACTION_SYNC) {
                 if (!mGenerations.accept(group)) {

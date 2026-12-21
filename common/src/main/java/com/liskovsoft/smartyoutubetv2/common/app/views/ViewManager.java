@@ -36,7 +36,7 @@ import java.util.Map;
 import java.util.Stack;
 
 public class ViewManager {
-    /** MEETUBE: started over a player reordered in its task (see startActivity); null when not needed. */
+    /** ORVITUBE: started over a player reordered in its task (see startActivity); null when not needed. */
     public static Class<?> sTaskRootFix;
     private static final String TAG = ViewManager.class.getSimpleName();
     @SuppressLint("StaticFieldLeak")
@@ -107,7 +107,7 @@ public class ViewManager {
     }
 
     /**
-     * MEETUBE(link-while-playing): the external-intent router is routing (its onCreate). Its task
+     * ORVITUBE(link-while-playing): the external-intent router is routing (its onCreate). Its task
      * switch put the playing player on its way into PiP, and a start during that entry left the
      * player unfocusable for good (Android 16: mWaitForEnteringPinnedMode never cleared), behind
      * Home. The player then takes the open itself (PlaybackView.takeRoutedOpen).
@@ -232,7 +232,7 @@ public class ViewManager {
         if (mDefaultTop != null && PlaybackPresenter.instance(mContext).isRunningInBackground()) {
             lastActivity = mDefaultTop;
         } else {
-            // MEETUBE(issue #148): Home, as YouTube does. The TV app reopened the screen on top of
+            // ORVITUBE(issue #148): Home, as YouTube does. The TV app reopened the screen on top of
             // this stack, which outlives the task: swiped out of recents while the process lived on
             // (a service, or a vendor keeping it warm), the next launch came back on that channel
             // or playlist. A live task never gets here: the launcher just brings it forward.
@@ -257,7 +257,7 @@ public class ViewManager {
         // an in-task launch only reuses instances within the caller's own task.
         Activity foreground = sForegroundActivity.get();
         boolean playerTarget = activityClass == mViewMapping.get(PlaybackView.class);
-        // MEETUBE(issue #34): a live player in the caller's own task (the in-app mini player) is
+        // ORVITUBE(issue #34): a live player in the caller's own task (the in-app mini player) is
         // reordered in-task too. Android 8 ignores REORDER_TO_FRONT on the NEW_TASK launch below
         // and stacked a second player that restarted the video.
         Object player = PlaybackPresenter.instance(mContext).getView();
@@ -266,7 +266,7 @@ public class ViewManager {
                 && ((Activity) player).getTaskId() == foreground.getTaskId();
 
         if (sRouting && playerTarget && player instanceof PlaybackView && ((PlaybackView) player).takeRoutedOpen()) {
-            return; // MEETUBE(link-while-playing): see sRouting
+            return; // ORVITUBE(link-while-playing): see sRouting
         }
 
         if (foreground != null && !foreground.isFinishing() && (!playerTarget || playerInTask)) {
@@ -278,7 +278,7 @@ public class ViewManager {
 
             safeStartActivity(foreground, intent);
             if (playerInTask && foreground != player && sTaskRootFix != null) {
-                // MEETUBE: Android 7 (and 8, same quirk as #591) make the activity REORDER_TO_FRONT moved up the task's
+                // ORVITUBE: Android 7 (and 8, same quirk as #591) make the activity REORDER_TO_FRONT moved up the task's
                 // root. A see-through root hides every screen under it and shows the launcher, which
                 // flashed behind the growing video. An activity added on top puts the root back.
                 safeStartActivity(foreground, new Intent(foreground, sTaskRootFix));

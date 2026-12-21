@@ -41,7 +41,7 @@ public final class SettingsPages {
     public static final String CUSTOMIZE_BARS = "customize_bars";
     public static final String CUSTOMIZE_NAV = "customize_nav";
     public static final String CUSTOMIZE_EFFECTS = "customize_effects";
-    public static final String HAPTICS = "haptics"; // MEETUBE(issue #409)
+    public static final String HAPTICS = "haptics"; // ORVITUBE(issue #409)
     public static final String FEEDS = "feeds";
     public static final String FEEDS_TABS = "feeds_tabs";
     public static final String FEEDS_HIDDEN = "feeds_hidden";
@@ -56,15 +56,13 @@ public final class SettingsPages {
     public static final String SPONSORBLOCK = "sponsorblock";
     public static final String DEARROW = "dearrow";
     public static final String DOWNLOADS = "downloads";
-    public static final String SMART_OFFLINE = "smart_offline"; // MEETUBE(issue #301)
+    public static final String SMART_OFFLINE = "smart_offline"; // ORVITUBE(issue #301)
     public static final String NOTIFICATIONS = "notifications";
-    public static final String DISCORD = "discord"; // MEETUBE(discord)
     public static final String BACKUP = "backup";
     public static final String STORAGE = "storage";
     public static final String BATTERY = "battery";
     public static final String ADVANCED = "advanced";
     public static final String ABOUT = "about";
-    public static final String TV_INSTALL = "tv_install";
     public static final String LEGAL = "legal";
 
     /** A built page: its title and rows. */
@@ -134,8 +132,6 @@ public final class SettingsPages {
                 return DownloadPages.smartOffline(context);
             case NOTIFICATIONS:
                 return NotificationPages.notifications(context);
-            case DISCORD:
-                return DiscordPages.discord(context);
             case BACKUP:
                 return AppPages.backup(context);
             case STORAGE:
@@ -146,8 +142,6 @@ public final class SettingsPages {
                 return PlayerPages.advanced(context);
             case ABOUT:
                 return about(context);
-            case TV_INSTALL:
-                return Build.VERSION.SDK_INT >= 26 ? TvInstall.page(context) : root(context);
             case LEGAL:
                 return legal(context);
             case ROOT:
@@ -159,7 +153,7 @@ public final class SettingsPages {
     private static Page root(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE: no account or coffee rows here - the You tab switches accounts, About thanks.
+        // ORVITUBE: no account or coffee rows here - the You tab switches accounts, About thanks.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_app)));
         rows.add(SettingsRow.page(R.drawable.ic_settings_general, context.getString(R.string.mobile_settings_general),
                 context.getString(R.string.mobile_settings_general_summary), GENERAL));
@@ -174,7 +168,6 @@ public final class SettingsPages {
                 context.getString(R.string.mobile_settings_downloads_summary), DOWNLOADS));
         rows.add(SettingsRow.page(R.drawable.ic_about_notifications, context.getString(R.string.mobile_settings_notifications),
                 null, NOTIFICATIONS).summary(() -> NotificationPages.summary(context)));
-        rows.add(SettingsRow.page(R.drawable.ic_meetune_addon, context.getString(R.string.discord_status), null, DISCORD));
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_video)));
         rows.add(SettingsRow.page(R.drawable.ic_settings_playback, context.getString(R.string.mobile_settings_playback),
@@ -207,19 +200,19 @@ public final class SettingsPages {
                 versionLine(context), ABOUT));
         rows.add(SettingsRow.page(R.drawable.ic_about_gavel, context.getString(R.string.mobile_settings_legal),
                 null, LEGAL));
-        // Install on TV lives in About. MEETUNE: the foot of the page switches to MeeTune.
+        // Install on TV lives in About. ORVITUNE: the foot of the page switches to OrviTune.
         for (SettingsRow row : rows) { // the top list stays minimal: names only, what is inside shows on the page
             row.summary = null;
         }
-        if (!com.newtube.mobile.ui.meetune.MeeTune.off(context)) rows.add(SettingsRow.custom(context.getString(R.string.meetune_link_meetune), (parent, page) -> {
+        if (!com.newtube.mobile.ui.orvitune.OrviTune.off(context)) rows.add(SettingsRow.custom(context.getString(R.string.orvitune_link_orvitune), (parent, page) -> {
             Context c = parent.getContext();
             while (!(c instanceof android.app.Activity) && c instanceof android.content.ContextWrapper) {
                 c = ((android.content.ContextWrapper) c).getBaseContext();
             }
             android.app.Activity activity = (android.app.Activity) c;
-            return com.newtube.mobile.ui.meetune.MeeTune.switchLink(activity,
-                    activity.getString(R.string.meetune_link_meetune),
-                    v -> com.newtube.mobile.ui.meetune.MeeTune.open(activity));
+            return com.newtube.mobile.ui.orvitune.OrviTune.switchLink(activity,
+                    activity.getString(R.string.orvitune_link_orvitune),
+                    v -> com.newtube.mobile.ui.orvitune.OrviTune.open(activity));
         }));
 
         return new Page(context.getString(R.string.header_settings), rows);
@@ -273,48 +266,32 @@ public final class SettingsPages {
                     context.getString(R.string.mobile_settings_update_notify_summary),
                     checker::isUpdateCheckEnabled, on -> {
                         checker.setUpdateCheckEnabled(on);
-                        // MEETUBE(update notify): the background check follows this switch
+                        // ORVITUBE(update notify): the background check follows this switch
                         com.newtube.mobile.update.UpdateNotifyWorker.schedule(context);
                     })));
-            // MEETUBE(update pop-up): "Don't ask again" on the pop-up turns this off.
+            // ORVITUBE(update pop-up): "Don't ask again" on the pop-up turns this off.
             com.newtube.mobile.update.AppUpdates updates = com.newtube.mobile.update.AppUpdates.instance(context);
             rows.add(icon(R.drawable.ic_about_campaign, SettingsRow.toggle(context.getString(R.string.mobile_settings_update_prompt),
                     context.getString(R.string.mobile_settings_update_prompt_summary),
                     () -> !updates.isPromptOff(), on -> updates.setPromptOff(!on))));
         }
 
+        rows.add(icon(R.drawable.ic_about_notifications, SettingsRow.action(
+                context.getString(R.string.mobile_notice_row),
+                context.getString(R.string.mobile_notice_row_summary),
+                page -> com.newtube.mobile.ui.common.RemoteNotice.checkNow(page.requireContext()))));
+
         return new Page(context.getString(R.string.about_app, context.getString(R.string.app_name)), rows);
     }
 
-    /**
-     * MEETUBE(about): a look at MeeTube TV at the bottom of About. The card leans with the phone and the
-     * screenshot, a little zoomed, pans inside its rounded window. The button opens Install on TV.
-     */
-    private static android.view.View tvTeaser(@NonNull android.view.ViewGroup parent, @NonNull SettingsAdapter.Listener page) {
-        Context context = parent.getContext();
-        android.view.View card = android.view.LayoutInflater.from(context).inflate(R.layout.item_mobile_about_tv, parent, false);
-        card.findViewById(R.id.about_tv_window).setClipToOutline(true);
-        card.findViewById(R.id.about_tv_install).setOnClickListener(v -> {
-            if (Build.VERSION.SDK_INT >= 26 && page instanceof SettingsPageFragment) {
-                ((SettingsPageFragment) page).openPage(TV_INSTALL);
-            } else {
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv");
-            }
-        });
-        card.findViewById(R.id.about_tv_repo).setOnClickListener(v ->
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv"));
-        TiltParallax.attach((android.view.ViewGroup) card, 0.6f, card.findViewById(R.id.about_tv_shot));
-        return card;
-    }
-
-    /** MEETUBE(about): an About row's icon, in the same glass bead as the top level's. */
+    /** ORVITUBE(about): an About row's icon, in the same glass bead as the top level's. */
     private static SettingsRow icon(@androidx.annotation.DrawableRes int icon, SettingsRow row) {
         row.icon = icon;
         return row;
     }
 
     /**
-     * MEETUBE(about): who makes MeeTube - the GitHub photo, name and handle (each opens the profile),
+     * ORVITUBE(about): who makes OrviTube - the GitHub photo, name and handle (each opens the profile),
      * the coffee pill, and Star, Share and Send log as glass buttons.
      */
     private static android.view.View aboutCard(@NonNull android.view.ViewGroup parent, @NonNull SettingsAdapter.Listener page) {

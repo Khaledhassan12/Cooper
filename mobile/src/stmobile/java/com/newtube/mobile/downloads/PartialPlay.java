@@ -21,13 +21,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * MEETUBE(issue #619): plays what an unfinished download already has. Its parts are the video and
+ * ORVITUBE(issue #619): plays what an unfinished download already has. Its parts are the video and
  * audio streams as YouTube serves them (fragmented MP4 or WebM), filled chunk by chunk; the player
  * reads each from its start up to the last whole fragment (MP4 box, WebM cluster) before the first
  * missing chunk, so it plays to there and stops cleanly instead of reading a half fragment.
  */
 public final class PartialPlay {
-    private static final String SCHEME = "meetube-part:";
+    private static final String SCHEME = "orvitube-part:";
     /** Less than this has no fragment worth playing yet. */
     private static final long MIN_BYTES = 256 * 1024;
 

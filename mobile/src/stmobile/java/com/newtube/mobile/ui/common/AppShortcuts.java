@@ -20,7 +20,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import java.util.concurrent.Executors;
 
 /**
- * MEETUBE(issue #378): the app icon's menu (hold the icon): Shorts, Search, Subscriptions and MeeTune,
+ * ORVITUBE(issue #378): the app icon's menu (hold the icon): Shorts, Search, Subscriptions and OrviTune,
  * each one draggable onto the home screen. Every one goes through Splash, so a cold start runs its
  * set-up (prefs, master password) as the icon does; Home then hands over ({@link #take}).
  */
@@ -28,9 +28,9 @@ public final class AppShortcuts {
     public static final String SHORTS = "shorts";
     public static final String SEARCH = "search";
     public static final String SUBSCRIPTIONS = "subscriptions";
-    public static final String MEETUNE = "meetune";
-    /** MeeTune's widgets: MeeTune, and its last song goes on where it was. */
-    public static final String MEETUNE_RESUME = "meetune_resume";
+    public static final String ORVITUNE = "orvitune";
+    /** OrviTune's widgets: OrviTune, and its last song goes on where it was. */
+    public static final String ORVITUNE_RESUME = "orvitune_resume";
     /** Quick actions widget only. */
     public static final String HOME = "home";
     public static final String VOICE = "voice";
@@ -52,14 +52,14 @@ public final class AppShortcuts {
         Executors.newSingleThreadExecutor().execute(() -> {
             try {
                 java.util.List<ShortcutInfoCompat> list = new java.util.ArrayList<>();
-                if (!ShortsFilter.off(app)) { // MEETUBE: Settings > Advanced can turn Shorts and MeeTune off
+                if (!ShortsFilter.off(app)) { // ORVITUBE: Settings > Advanced can turn Shorts and OrviTune off
                     list.add(build(app, SHORTS, R.string.header_shorts, glyph(app, R.drawable.ic_nav_shorts_fill), 0));
                 }
                 list.add(build(app, SEARCH, R.string.title_search, glyph(app, R.drawable.ic_mobile_search), 1));
                 list.add(build(app, SUBSCRIPTIONS, R.string.header_subscriptions,
                         glyph(app, R.drawable.ic_nav_subscriptions_fill), 2));
-                if (!com.newtube.mobile.ui.meetune.MeeTune.off(app)) {
-                    list.add(meetune(app));
+                if (!com.newtube.mobile.ui.orvitune.OrviTune.off(app)) {
+                    list.add(orvitune(app));
                 }
                 ShortcutManagerCompat.setDynamicShortcuts(app, list);
             } catch (RuntimeException ignored) { // a rate limit or a vendor quirk: the menu is optional
@@ -67,10 +67,10 @@ public final class AppShortcuts {
         });
     }
 
-    /** MeeTune settings' Add to Home screen: the launcher asks where to place it. */
-    public static boolean pinMeeTune(Activity activity) {
+    /** OrviTune settings' Add to Home screen: the launcher asks where to place it. */
+    public static boolean pinOrviTune(Activity activity) {
         return ShortcutManagerCompat.isRequestPinShortcutSupported(activity)
-                && ShortcutManagerCompat.requestPinShortcut(activity, meetune(activity), null);
+                && ShortcutManagerCompat.requestPinShortcut(activity, orvitune(activity), null);
     }
 
     /** Splash got an intent: one of ours waits for Home. */
@@ -86,15 +86,15 @@ public final class AppShortcuts {
         return target;
     }
 
-    private static ShortcutInfoCompat meetune(Context context) {
-        return build(context, MEETUNE, R.string.meetune_name, IconCompat.createWithResource(context,
-                Build.VERSION.SDK_INT >= 26 ? R.mipmap.ic_meetune_shortcut : R.drawable.ic_meetune), 3);
+    private static ShortcutInfoCompat orvitune(Context context) {
+        return build(context, ORVITUNE, R.string.orvitune_name, IconCompat.createWithResource(context,
+                Build.VERSION.SDK_INT >= 26 ? R.mipmap.ic_orvitune_shortcut : R.drawable.ic_orvitune), 3);
     }
 
     private static Intent intent(Context context, String target) {
         // CLEAR_TOP: when an earlier shortcut or widget tap started the app's task, the same intent
         // is the task's base intent and Android only brought the task forward (whatever screen was
-        // last open, MeeTube's), never delivering the target. With it, Splash is added on top.
+        // last open, OrviTube's), never delivering the target. With it, Splash is added on top.
         return new Intent(ACTION).setClassName(context, SPLASH).putExtra(EXTRA_TARGET, target)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
     }

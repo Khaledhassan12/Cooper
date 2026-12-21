@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="orvitune_slowed">Yavaş + yankı</string>
+    <string name="orvitune_slowed_speed">Hız</string>
+    <string name="orvitune_slowed_reverb">Yankı</string>
+    <string name="orvitune_slowed_bass">Bas</string>
+    <string name="orvitune_slowed_keep_pitch">Orijinal perdeyi koru</string>
+    <string name="orvitune_slowed_preset">Yavaş</string>
+    <string name="orvitune_slowed_nightcore">Nightcore</string>
+</resources>

@@ -30,7 +30,9 @@ public class VideoStateController extends BasePlayerController {
     private static final long SHORT_LIVE_BUFFER_MS = 0; // Note, on buffer lower than the 60sec you'll notice segment skip
     private static final long BEGIN_THRESHOLD_MS = PreviousRestartGate.THRESHOLD_MS;
     private static final long EMBED_THRESHOLD_MS = 30_000;
-    private static final int HISTORY_UPDATE_INTERVAL_MINUTES = 3; // Sync history every x minutes
+    private static final int HISTORY_UPDATE_INTERVAL_MINUTES = 1; // Sync history every x minutes
+    private static final long HISTORY_SYNC_DELAY_MS = 1_500; // Debounce rapid seeks/toggles before syncing history
+    private static final long MIN_SAVED_POSITION_MS = 1_000;
     private boolean mIsPlayEnabled;
     private boolean mIsPlayBlocked;
     private int mTickleLeft;
@@ -93,7 +95,7 @@ public class VideoStateController extends BasePlayerController {
             return false;
         }
 
-        // MEETUBE(shorts): a swipe down in the Shorts player always means the previous short.
+        // ORVITUBE(shorts): a swipe down in the Shorts player always means the previous short.
         boolean shorts = getVideo() != null && getVideo().belongsToShorts();
         // NEWTUBE(prev-restart): seek to the start on prev, but only once the user has watched
         // this video for a while since it (re)started - see PreviousRestartGate. The raw position
@@ -174,7 +176,21 @@ public class VideoStateController extends BasePlayerController {
         if (getPlayer().containsMedia()) {
             setPlayEnabled(getPlayer().getPlayWhenReady());
             saveState();
+            persistStateNow();
         }
+    }
+
+    @Override
+    public void onViewPaused() {
+        if (getPlayer() == null || !getPlayer().containsMedia()) {
+            return;
+        }
+
+        // Flush progress when leaving the player screen (Home, app switch, or mini-player minimize),
+        // because onEngineReleased() does not run while the player stays alive in background/mini mode.
+        Utils.removeCallbacks(mUpdateHistory);
+        saveState();
+        persistStateNow();
     }
 
     @Override
@@ -183,7 +199,7 @@ public class VideoStateController extends BasePlayerController {
             return;
         }
 
-        if (++mTickleLeft > HISTORY_UPDATE_INTERVAL_MINUTES && getPlayer().isPlaying()) {
+        if (++mTickleLeft >= HISTORY_UPDATE_INTERVAL_MINUTES && getPlayer().isPlaying()) {
             mTickleLeft = 0;
             saveState();
         }
@@ -200,7 +216,17 @@ public class VideoStateController extends BasePlayerController {
         restoreSpeedAndPositionIfNeeded();
 
         // NOTE: needed for the restore after oom crash?
-        saveState(); // start watching?
+        // Avoid overwriting a saved resume position while playback is still at 0 before onVideoLoaded().
+        if (shouldSaveOnMetadata()) {
+            saveState(); // start watching?
+        }
+    }
+
+    @Override
+    public void onSeekEnd() {
+        // Media3PlayerController emits onSeekEnd() rather than onSeekPositionChanged().
+        Utils.removeCallbacks(mUpdateHistory);
+        Utils.postDelayed(mUpdateHistory, HISTORY_SYNC_DELAY_MS);
     }
 
     @Override
@@ -252,8 +278,13 @@ public class VideoStateController extends BasePlayerController {
         mPrevGate.onStopped(nowMs());
         setPlayEnabled(false);
         showHideScreensaver(true);
-        // throttle seeking calls
-        Utils.postDelayed(mUpdateHistory, 10_000);
+        // Save local progress right away so leaving soon after pause keeps the exact spot.
+        if (!isMutedEmbed()) {
+            savePosition();
+        }
+        // Short debounce before syncing remote history in case the user quickly toggles play/pause.
+        Utils.removeCallbacks(mUpdateHistory);
+        Utils.postDelayed(mUpdateHistory, HISTORY_SYNC_DELAY_MS);
     }
 
     @Override
@@ -282,6 +313,7 @@ public class VideoStateController extends BasePlayerController {
     public void onPlayEnd() {
         mPrevGate.onStopped(nowMs());
         saveState();
+        persistStateNow();
 
         // Don't enable screensaver here or you'll broke 'screen off' logic.
         showHideScreensaver(true);
@@ -299,7 +331,7 @@ public class VideoStateController extends BasePlayerController {
 
     @Override
     public void onSourceChanged(Video item) {
-        // MEETUBE(shorts-quality): a short opens in the Shorts quality, if one is set (issue #26).
+        // ORVITUBE(shorts-quality): a short opens in the Shorts quality, if one is set (issue #26).
         getPlayerData().setShortsPlaying(item != null && item.belongsToShorts());
         // At this stage video isn't loaded yet. So format switch isn't take any resources.
         restoreFormats();
@@ -411,7 +443,7 @@ public class VideoStateController extends BasePlayerController {
         if (sameVideo) {
             isShort = false;
         }
-        // MEETUNE(issue #497): a song opened again starts over, when the listener asked for that.
+        // ORVITUNE(issue #497): a song opened again starts over, when the listener asked for that.
         // Not on a reload of the playing one (sameVideo), and a set position (pendingPosMs) still wins.
         boolean startOver = !sameVideo && sStartOver != null && sStartOver.test(item);
 
@@ -462,7 +494,7 @@ public class VideoStateController extends BasePlayerController {
         }
 
         // The error fixer's rescue first (a failing pick must not come back on its reload), then
-        // MEETUBE(quality): a pick in the player's sheet, which holds for its own video (and its
+        // ORVITUBE(quality): a pick in the player's sheet, which holds for its own video (and its
         // reloads) only - every other video follows the Settings quality.
         FormatItem videoPick = getPlayerData().getVideoVideoFormat(
                 getVideo() != null ? getVideo().videoId : null);
@@ -560,6 +592,9 @@ public class VideoStateController extends BasePlayerController {
         // 2) Pause on end enabled
         // 3) Watching live stream in real time
         long durationMs = getPlayer().getDurationMs();
+        if (durationMs <= 0) {
+            return;
+        }
         long positionMs = getPlayer().getHistoryPositionMs(); // NEWTUBE(resume-seek): see PlayerEngine
         long remainsMs = durationMs - positionMs;
         boolean isPositionActual = remainsMs > 1_000;
@@ -625,11 +660,11 @@ public class VideoStateController extends BasePlayerController {
         }
     }
 
-    /** MEETUNE(issue #497): videos that always start from the beginning when opened again. */
+    /** ORVITUNE(issue #497): videos that always start from the beginning when opened again. */
     @androidx.annotation.Nullable
     public static java.util.function.Predicate<Video> sStartOver;
 
-    /** MEETUNE: songs MeeTune plays keep their own history (on the phone), never YouTube's. */
+    /** ORVITUNE: songs OrviTune plays keep their own history (on the phone), never YouTube's. */
     @androidx.annotation.Nullable
     public static java.util.function.Predicate<Video> sOwnHistory;
 
@@ -643,6 +678,28 @@ public class VideoStateController extends BasePlayerController {
         }
 
         MediaServiceManager.instance().updateHistory(video, Math.max(getPlayer().getHistoryPositionMs(), 3_000)); // 0 == fully watched
+    }
+
+    private boolean shouldSaveOnMetadata() {
+        Video video = getVideo();
+        if (video == null || getPlayer() == null) {
+            return false;
+        }
+
+        State state = getStateService() != null ? getStateService().getByVideoId(video.videoId) : null;
+        if (state == null || state.durationMs <= 0) {
+            return true;
+        }
+
+        boolean hasMidVideoProgress = state.positionMs > MIN_SAVED_POSITION_MS
+                && state.positionMs < state.durationMs - 3_000;
+        return !(hasMidVideoProgress && getPlayer().getHistoryPositionMs() <= MIN_SAVED_POSITION_MS);
+    }
+
+    private void persistStateNow() {
+        if (getStateService() != null) {
+            getStateService().persistNow();
+        }
     }
 
     /**
@@ -675,7 +732,7 @@ public class VideoStateController extends BasePlayerController {
 
         boolean liveEnd = isLiveEnd();
 
-        // Position. MEETUBE(issue #292): with no live buffer the jump lands on the end again, and a
+        // Position. ORVITUBE(issue #292): with no live buffer the jump lands on the end again, and a
         // seek while buffering re-fires onBuffering (Media3PlayerController.onPositionDiscontinuity):
         // an endless seek loop that froze the app. Jump only when it moves off the end.
         if (liveEnd && getLiveBuffer() > 1_000) {
@@ -717,28 +774,28 @@ public class VideoStateController extends BasePlayerController {
         // normalization now, applied by the engine on top of this so it can follow audio track
         // switches (Media3PlayerController). The inherited formula halved every track, and the
         // Shorts halving on top had no YouTube counterpart (issue #15).
-        // MEETUBE(issue #653): always the full boost. The volume settings are gone, and a level one of
+        // ORVITUBE(issue #653): always the full boost. The volume settings are gone, and a level one of
         // them saved is ignored: nothing could bring it back up.
         Float own = sOwnVolume != null ? sOwnVolume.apply(getContext(), getVideo()) : null;
         getPlayer().setVolume(own != null ? own : fullVolume(getContext()));
     }
 
     /**
-     * MEETUBE(issue #653): how loud everything plays, what Player volume's 200% was: +16 dB. 1 is the
+     * ORVITUBE(issue #653): how loud everything plays, what Player volume's 200% was: +16 dB. 1 is the
      * untouched sound; the phone player applies the rest through its audio effect (AudioEffects).
      */
     public static final float FULL_VOLUME = 3f;
 
     /**
-     * MEETUBE: Settings > Audio > Volume boost (off by default). Off, everything plays as recorded,
+     * ORVITUBE: Settings > Audio > Volume boost (off by default). Off, everything plays as recorded,
      * so the phone's lowest volume steps stay quiet. Key shared with the phone's AudioPreferences.
      */
     public static float fullVolume(android.content.Context context) {
-        return context.getSharedPreferences("meetube_audio", android.content.Context.MODE_PRIVATE)
+        return context.getSharedPreferences("orvitube_audio", android.content.Context.MODE_PRIVATE)
                 .getBoolean("volume_boost", false) ? FULL_VOLUME : 1f;
     }
 
-    /** MEETUNE: a song's own volume (null: {@link #FULL_VOLUME}, like everything else). */
+    /** ORVITUNE: a song's own volume (null: {@link #FULL_VOLUME}, like everything else). */
     @androidx.annotation.Nullable
     public static java.util.function.BiFunction<android.content.Context, Video, Float> sOwnVolume;
 

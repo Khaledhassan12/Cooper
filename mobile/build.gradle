@@ -274,14 +274,14 @@ android {
     }
 
     packagingOptions {
-        // MEETUBE(size): native libs go into the APK compressed (extracted at install), not stored
+        // ORVITUBE(size): native libs go into the APK compressed (extracted at install), not stored
         // raw: J2V8 alone is 32 MB raw and 9 MB compressed, so the arm64 APK drops from 62 MB to ~33.
         jniLibs {
             useLegacyPackaging = true
         }
     }
 
-    // MEETUBE(size): only the languages MeeTube itself is translated into. The libraries (Material,
+    // ORVITUBE(size): only the languages OrviTube itself is translated into. The libraries (Material,
     // AppCompat, media3) carry ~80 more, whose strings would sit next to English app text anyway.
     // A new translation adds its locale here.
     androidResources {
@@ -328,12 +328,12 @@ android {
             // fork-point 31.97/2387). versionCode starts at 10000 - above upstream's code so
             // existing test installs upgrade in place - and encodes the version:
             // 1.0.0 -> 10000, 1.0.1 -> 10001, 1.1.0 -> 10100, 2.0.0 -> 20000.
-            // MEETUBE: every release has a code name after its number (Settings > About, App info);
+            // ORVITUBE: every release has a code name after its number (Settings > About, App info);
             // APK files and the update manifest use the number alone.
-            versionCode 40011
+            versionCode 40100
             // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion=3.6.5.N: same versionCode,
             // so a beta installs over the release and the next release updates it.
-            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "4.0.11"
+            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "4.1.0"
         }
     }
 }
@@ -380,7 +380,7 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
     implementation 'androidx.annotation:annotation:' + annotationXVersion
-    implementation 'androidx.work:work-runtime:' + workVersion // MEETUBE(auto download): already common's, compiled against here
+    implementation 'androidx.work:work-runtime:' + workVersion // ORVITUBE(auto download): already common's, compiled against here
     implementation 'androidx.activity:activity:' + activityXVersion
     implementation 'androidx.lifecycle:lifecycle-runtime:' + liveDataVersion
     implementation 'androidx.recyclerview:recyclerview:' + recyclerviewXVersion // exoplayer 2.12.1 fix
@@ -404,7 +404,7 @@ dependencies {
     // Touch UI (stmobile flavor): spring physics for the magnetic drags (ui/common/MagneticDrag).
     // Material already brings this exact version in; named here because we call it directly.
     implementation 'androidx.dynamicanimation:dynamicanimation:1.1.0'
-    // MEETUBE(back peek): Material brings 1.5.0, where a settings page swiped back too quickly stayed
+    // ORVITUBE(back peek): Material brings 1.5.0, where a settings page swiped back too quickly stayed
     // on screen for good: its slide ended before it was ready to start. Fixed in 1.5.1.
     implementation 'androidx.transition:transition:1.5.1'
 
@@ -431,9 +431,9 @@ dependencies {
     // (EXTENSION_RENDERER_MODE_ON), so it only plays what the phone can't. Built against media3
     // 1.9.0; its renderer implements every abstract method 1.10.1 has. Bump with media3.
     stmobileImplementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.9.0+1'
-    // MEETUBE(issue #665): MP3 audio downloads. LAME ported to Java (LGPL), no native code; Android has no MP3 encoder.
+    // ORVITUBE(issue #665): MP3 audio downloads. LAME ported to Java (LGPL), no native code; Android has no MP3 encoder.
     stmobileImplementation 'de.sciss:jump3r:1.0.5'
-    // MEETUBE(android auto, issue #253): CarMediaService's library session for the car.
+    // ORVITUBE(android auto, issue #253): CarMediaService's library session for the car.
     stmobileImplementation 'androidx.media3:media3-session:' + media3Version
     // Cronet leaf transport for the media path (H2/QUIC, like the legacy engine had): our copy of
     // media3's CronetDataSource (player/cronet) on the embedded Cronet engine that :sharedutils
@@ -477,9 +477,6 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:' + okhttpVersion
     implementation 'com.google.protobuf:protobuf-javalite:3.22.3'
 
-    // MEETUBE(tv install): ADB over Wi-Fi to install MeeTube TV from the phone
-    implementation 'dev.mobile:dadb:2.0.0'
-
     // debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
 
     // ByeByeDPI fix
@@ -492,7 +489,7 @@ configurations {
     sabrProofProtoc
 }
 dependencies {
-    // MEETUBE: the compiler for the machine running the build (it was pinned to Linux only).
+    // ORVITUBE: the compiler for the machine running the build (it was pinned to Linux only).
     def os = System.getProperty('os.name').toLowerCase()
     def arch = System.getProperty('os.arch') in ['aarch64', 'arm64'] ? 'aarch_64' : 'x86_64'
     def protocTarget = os.contains('win') ? 'windows-x86_64' : (os.contains('mac') ? 'osx-' + arch : 'linux-' + arch)

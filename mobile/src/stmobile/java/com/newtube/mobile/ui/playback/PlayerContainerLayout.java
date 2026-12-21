@@ -65,7 +65,7 @@ public class PlayerContainerLayout extends FrameLayout {
         void onSwipeCancelled(int swipe);
 
         /**
-         * MEETUBE(shorts): the bound view is sliding away under a swipe. A touch anywhere in its place
+         * ORVITUBE(shorts): the bound view is sliding away under a swipe. A touch anywhere in its place
          * then starts the next one; by the view's own spot, fast flicks landed below it and were lost.
          */
         default boolean isBoundViewSliding() {

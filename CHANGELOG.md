@@ -7,6 +7,18 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.1.0
+
+### History fixes, Remote Notice, cleanup & full OrviTube/OrviTune rename
+- 🐛 **History progress & resume fixes:** Save/sync history on seek (`onSeekEnd` debounce), reduce active playback sync interval from ~4 minutes to 1 minute, save local position immediately on pause, flush and persist progress on background/minimize/engine release/destroy, guard `onMetadata()` from overwriting saved mid-video progress, and skip invalid `durationMs <= 0` saves.
+- 🐛 **Missing history videos fix:** Retry failed history updates once after 2s, deduplicate local fallback entries, and surface recent unsynced local entries in both the History tab and the You page row when remote history sync fails.
+- ✨ **Remote Notice + Report:** Fetch optional announcements from `notices/notice.json` (disabled by default, once per notice ID, version-bounded, safe `http`/`https` link support, optional **Report** button wired to existing `ReportForm`, manual check in Settings → About).
+- 🛠️ **Full rename & cleanup:** Renamed all `MeeTune` packages/classes/resources/files to `OrviTune` and internal `MeeTube` references to `OrviTube` (preserving historical changelogs, licenses, and original author attribution). Updated `README.md`, `TRANSLATING.md`, issue templates, and release helper.
+- 🛠️ **Removed unused modules:** Removed the TV install feature (`TvInstall`, About TV teaser, `dadb` dependency) and the optional Discord status add-on (`discord-addon/`).
+- 🛠️ **Self-hosted live URLs:** Pointed Spotify query codes (`spotify/codes.json`), About issue reporters, and AI Karaoke downloads (`karaoke-1` release) to `guru-mandal/OrviTube-Pro`.
+
+> Note: Because internal `SharedPreferences` keys and widget action names were renamed to `orvitube`/`orvitune`, upgrading from an older install resets app preferences, widgets, and OrviTune's local library once.
+
 ## 4.0.11
 
 ### Features & upstream compatibility update

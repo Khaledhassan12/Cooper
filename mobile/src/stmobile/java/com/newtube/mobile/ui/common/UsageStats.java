@@ -14,8 +14,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
-import com.newtube.mobile.ui.meetune.MeeTune;
-import com.newtube.mobile.ui.meetune.MeeTuneActivity;
+import com.newtube.mobile.ui.orvitune.OrviTune;
+import com.newtube.mobile.ui.orvitune.OrviTuneActivity;
 import com.newtube.mobile.ui.playback.MobilePlaybackActivity;
 
 import java.text.SimpleDateFormat;
@@ -28,18 +28,18 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * MEETUBE(stats): daily on-screen time, playback time and opens for MeeTube and MeeTune.
- * Kept on this phone only (prefs "meetube_usage", the last 60 days); each greeting shows its side.
+ * ORVITUBE(stats): daily on-screen time, playback time and opens for OrviTube and OrviTune.
+ * Kept on this phone only (prefs "orvitube_usage", the last 60 days); each greeting shows its side.
  */
 public final class UsageStats {
-    private static final String PREFS = "meetube_usage";
+    private static final String PREFS = "orvitube_usage";
     private static final String APP = "a";
     private static final String WATCH = "w";
     private static final String VIDEOS = "v";
-    private static final String MEETUNE = "m";
+    private static final String ORVITUNE = "m";
     private static final String LISTEN = "l";
     private static final String SONGS = "s";
-    /** Battery percent the phone lost while playing on battery (screen and all, not MeeTube alone). */
+    /** Battery percent the phone lost while playing on battery (screen and all, not OrviTube alone). */
     private static final String BATTERY = "b";
     /** Playback ms on battery, the time BATTERY was lost over. */
     private static final String UNPLUGGED = "u";
@@ -108,16 +108,16 @@ public final class UsageStats {
         });
     }
 
-    /** MEETUNE(stats): the same player activity can switch sides without a lifecycle callback. */
+    /** ORVITUNE(stats): the same player activity can switch sides without a lifecycle callback. */
     public static void updateScreen() {
         if (sStarted.isEmpty()) {
             sScreen.setKind(null);
             return;
         }
         Activity activity = sStarted.get(sStarted.size() - 1);
-        boolean music = activity instanceof MeeTuneActivity || (activity instanceof MobilePlaybackActivity
-                && MeeTune.isMusic(((MobilePlaybackActivity) activity).getVideo()));
-        sScreen.setKind(music ? MEETUNE : APP);
+        boolean music = activity instanceof OrviTuneActivity || (activity instanceof MobilePlaybackActivity
+                && OrviTune.isMusic(((MobilePlaybackActivity) activity).getVideo()));
+        sScreen.setKind(music ? ORVITUNE : APP);
     }
 
     /** The player started or stopped playing (background and PiP included). */
@@ -126,7 +126,7 @@ public final class UsageStats {
     }
 
     public static void videoOpened(boolean song) {
-        updateScreen(); // The player may have learned this is a MeeTune song since setVideo.
+        updateScreen(); // The player may have learned this is a OrviTune song since setVideo.
         checkpoint();
         // A source change can leave isPlaying true. The checkpoint booked the previous item.
         if (sPlayback.kind != null) sPlayback.kind = song ? LISTEN : WATCH;
@@ -144,7 +144,7 @@ public final class UsageStats {
     }
 
     /**
-     * MEETUBE(battery stats): books the percent lost since the last checkpoint when it was all played on
+     * ORVITUBE(battery stats): books the percent lost since the last checkpoint when it was all played on
      * battery. Android tells an app only the whole phone's level, so screen, radio and anything else
      * running count too. ponytail: whole percents, so each stretch can be up to 1% off; the phone's
      * charge counter (uAh) is finer but missing or wrong on many phones.
@@ -176,8 +176,8 @@ public final class UsageStats {
         return sScreen.ms(APP, daysAgo);
     }
 
-    public static long meeTuneMs(int daysAgo) {
-        return sScreen.ms(MEETUNE, daysAgo);
+    public static long orviTuneMs(int daysAgo) {
+        return sScreen.ms(ORVITUNE, daysAgo);
     }
 
     public static long watchMs(int daysAgo) {

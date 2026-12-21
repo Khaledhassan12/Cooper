@@ -39,7 +39,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * MEETUBE(shorts): the TikTok/YouTube-style vertical player, layered on the ordinary one. A video
+ * ORVITUBE(shorts): the TikTok/YouTube-style vertical player, layered on the ordinary one. A video
  * from the Shorts tab ({@link Video#belongsToShorts()}) switches the watch screen into shorts mode:
  * the video fills the screen (the host resizes it), this overlay shows the channel row, title and
  * actions like YouTube's Shorts, and a vertical drag pages to the next / previous short. Tap
@@ -121,11 +121,11 @@ final class ShortsOverlay {
     /** No neighbour to page to: the drag gives a quarter of the finger's travel. */
     private static final float RUBBER_BAND = 0.25f;
     /**
-     * MEETUBE(shorts): at once - a swipe inside the old 1.2 s found no neighbour warmed. The
+     * ORVITUBE(shorts): at once - a swipe inside the old 1.2 s found no neighbour warmed. The
      * thumbnails are small next to the short's first media chunks.
      */
     private static final long NEIGHBOUR_PRELOAD_DELAY_MS = 0;
-    /** MEETUBE(shorts-rest): this long in Shorts without a break, and the next swipe gets a nudge. */
+    /** ORVITUBE(shorts-rest): this long in Shorts without a break, and the next swipe gets a nudge. */
     private static final long REST_NUDGE_MS = 30 * 60 * 1000;
     /** The peek stays over a paged-to short until it is bound, or this long at most. */
     private static final long PEEK_COVER_MAX_MS = 2500;
@@ -153,7 +153,7 @@ final class ShortsOverlay {
     private final View mHeartGlow;
     private final View mHeartRing;
     private final ImageView mPeek;
-    /** MEETUBE(shorts peek): the next short's real first frame, over its thumbnail (ShortsPeekPlayer). */
+    /** ORVITUBE(shorts peek): the next short's real first frame, over its thumbnail (ShortsPeekPlayer). */
     private final TextureView mPeekFrame;
     private final ShortsPeekPlayer mPeekPlayer;
     /** The paged-to short whose first frame the peek still shows, until the player's own lands. */
@@ -182,7 +182,7 @@ final class ShortsOverlay {
     private Video mPeekVideo;
     private int mPeekDir;
     private boolean mActive;
-    /** MEETUBE(shorts-rest): when this run of Shorts began (or the last nudge). */
+    /** ORVITUBE(shorts-rest): when this run of Shorts began (or the last nudge). */
     private long mShortsSince;
     private boolean mCommentsOpen;
     private boolean mScrubbing;
@@ -240,7 +240,7 @@ final class ShortsOverlay {
         mOverlay.findViewById(R.id.mobile_shorts_back).setOnClickListener(v -> mHost.exitShorts());
         mOverlay.findViewById(R.id.mobile_shorts_search).setOnClickListener(v -> mHost.openShortsSearch());
         mOverlay.findViewById(R.id.mobile_shorts_mute).setOnClickListener(v -> showMuted(mHost.toggleShortsMute()));
-        // MEETUBE(glass): as on the player, the buttons over the short (and the play / pause flash)
+        // ORVITUBE(glass): as on the player, the buttons over the short (and the play / pause flash)
         // sit on see-through tinted discs (frosted ones of the short with Frosted player buttons on);
         // the actions keep their 48dp discs, the labels their shadows.
         mGlass = com.newtube.mobile.ui.common.Glass.isPlayerFrost(
@@ -248,7 +248,7 @@ final class ShortsOverlay {
         GlassDrawable.applyButton(mOverlay.findViewById(R.id.mobile_shorts_flash), mGlass, 0, true, false); // always a disc, as YouTube's paused short
         fitActionsBelowTopRow(root.getResources().getDisplayMetrics().density);
         arrangeButtons();
-        // MEETUBE(shorts description, issue #33): the title opens the Description panel, as YouTube's.
+        // ORVITUBE(shorts description, issue #33): the title opens the Description panel, as YouTube's.
         mTitle.setOnClickListener(v -> mHost.openShortsDescription());
 
         round(mAvatar);
@@ -337,9 +337,9 @@ final class ShortsOverlay {
         }
     }
 
-    /** MEETUBE(shorts peek): decode the next short's first frame into the peek, ahead of the swipe. */
+    /** ORVITUBE(shorts peek): decode the next short's first frame into the peek, ahead of the swipe. */
     void preparePeek(@NonNull MediaItemFormatInfo formatInfo, @NonNull Media3PlayerController controller) {
-        // MEETUBE(issue #459): not on low-end phones. A second decoder next to the main player's
+        // ORVITUBE(issue #459): not on low-end phones. A second decoder next to the main player's
         // left old chips (vivo 1816, Android 8.1) unable to open the next short: black. The swipe
         // shows the thumbnail instead.
         if (mActive && !com.newtube.mobile.ui.common.NavLens.lowEnd(mOverlay.getContext())) {
@@ -383,7 +383,7 @@ final class ShortsOverlay {
         return mActive;
     }
 
-    /** MEETUBE(tv): one of the short's buttons has the remote's focus (Up and Down then move between them). */
+    /** ORVITUBE(tv): one of the short's buttons has the remote's focus (Up and Down then move between them). */
     boolean holdsFocus() {
         View focus = mOverlay.findFocus();
         return focus != null && focus != mOverlay;
@@ -406,7 +406,7 @@ final class ShortsOverlay {
         mOverlay.setVisibility(mActive && !open && !mInPip ? View.VISIBLE : View.GONE);
     }
 
-    /** MEETUBE(shorts-pip): the PiP window shows only the short; the buttons come back on expand. */
+    /** ORVITUBE(shorts-pip): the PiP window shows only the short; the buttons come back on expand. */
     void setInPip(boolean pip) {
         mInPip = pip;
         uncover();
@@ -496,14 +496,14 @@ final class ShortsOverlay {
     }
 
     void setLiked(boolean liked) {
-        mLikeIcon.setImageResource(liked ? R.drawable.ic_meetune_heart_filled : R.drawable.ic_meetune_heart);
+        mLikeIcon.setImageResource(liked ? R.drawable.ic_orvitune_heart_filled : R.drawable.ic_orvitune_heart);
     }
 
     void setSubscribed(boolean subscribed) {
         mSubscribe.setSelected(subscribed);
     }
 
-    /** MEETUBE(burst): where a like or a subscribe made in Shorts splashes. */
+    /** ORVITUBE(burst): where a like or a subscribe made in Shorts splashes. */
     View likeIcon() {
         return mLikeIcon;
     }
@@ -542,7 +542,7 @@ final class ShortsOverlay {
     }
 
     /**
-     * MEETUBE(shorts pause): YouTube's paused short - the "Shorts" heading and the mute button
+     * ORVITUBE(shorts pause): YouTube's paused short - the "Shorts" heading and the mute button
      * fade in up top, and the seek line thickens with its dot showing. Playing hides them again.
      */
     private void showPaused(boolean paused) {
@@ -735,7 +735,7 @@ final class ShortsOverlay {
     }
 
     /**
-     * MEETUBE(issue #134): the short ended with Loop shorts off - the next one slides up as if
+     * ORVITUBE(issue #134): the short ended with Loop shorts off - the next one slides up as if
      * swiped (it opens from the slide). False with no next short queued: the caller opens it.
      */
     boolean pageNext() {
@@ -764,7 +764,7 @@ final class ShortsOverlay {
         }
     }
 
-    /** MEETUBE(progress colour): the scrub line and its thumb in the Shorts colour, white by default. */
+    /** ORVITUBE(progress colour): the scrub line and its thumb in the Shorts colour, white by default. */
     private void applyProgressColor() {
         android.content.res.ColorStateList tint = com.newtube.mobile.ui.common.ProgressColor.shorts(mProgress.getContext()) == com.newtube.mobile.ui.common.ProgressColor.DEFAULT
                 ? null : android.content.res.ColorStateList.valueOf(com.newtube.mobile.ui.common.ProgressColor.shortsColors(mProgress.getContext())[0]);
@@ -786,7 +786,7 @@ final class ShortsOverlay {
         // until the new one is bound (bind hides it) - by now usually already playing under it.
         mPeekDir = 0;
         mPeek.setTranslationY(0f);
-        // MEETUBE(shorts peek): a real frame that came in with the swipe stays over the paged-to
+        // ORVITUBE(shorts peek): a real frame that came in with the swipe stays over the paged-to
         // short until the player's own first frame of it (onPictureVisible). A frame still standing
         // in for the LAST paged-to short (a swipe inside its open) is not this one: park it.
         boolean frame = mPeekCoverId == null && mPeekVideo != null && mPeekFrame.getTranslationY() != PARKED
@@ -818,7 +818,7 @@ final class ShortsOverlay {
     }
 
     /**
-     * MEETUBE(issue #265): sideways the window is too short for the like column, which grew up over
+     * ORVITUBE(issue #265): sideways the window is too short for the like column, which grew up over
      * the download / mute / search row. It shrinks from its bottom-right corner just enough to stay
      * below that row; upright it fits and stays full size.
      */
@@ -904,7 +904,7 @@ final class ShortsOverlay {
         row.requestLayout();
     }
 
-    /** MEETUBE(shorts): a held short shows only itself - every button and line fades until the finger lifts. */
+    /** ORVITUBE(shorts): a held short shows only itself - every button and line fades until the finger lifts. */
     void setClean(boolean clean) {
         mChrome.animate().cancel();
         mChrome.animate().alpha(clean ? 0f : 1f).setDuration(150).start();
@@ -989,7 +989,7 @@ final class ShortsOverlay {
     }
 
     /**
-     * MEETUBE(shorts feed): this close to the queue's end, the Shorts tab fetches its next page, which
+     * ORVITUBE(shorts feed): this close to the queue's end, the Shorts tab fetches its next page, which
      * joins the queue (MobileBrowseActivity.extendShortsQueue) well before the swipe gets there.
      * Before, the queue only grew while the hidden grid behind the player was short of cards.
      */
@@ -999,7 +999,7 @@ final class ShortsOverlay {
         if (last == null || !last.belongsToShorts() || neighbour(QUEUE_LOW) != null) {
             return;
         }
-        // MEETUBE(issue #227): a Home shelf's queue grows from the Shorts feed; Home itself has no page for it.
+        // ORVITUBE(issue #227): a Home shelf's queue grows from the Shorts feed; Home itself has no page for it.
         if (queue.size() == 1) {
             com.newtube.mobile.ui.common.ShortsFeedTail.arm(); // a lone short (a /shorts/ link): the feed follows it
         }
@@ -1022,7 +1022,7 @@ final class ShortsOverlay {
         }
     }
 
-    /** MEETUBE(card avatars): the channel's avatar at once, from ChannelAvatars, not the watch page. */
+    /** ORVITUBE(card avatars): the channel's avatar at once, from ChannelAvatars, not the watch page. */
     private void showKnownAvatar(Video item) {
         android.content.Context context = mAvatar.getContext();
         String url = com.newtube.mobile.ui.common.ChannelAvatars.get(context, item.channelId, item.getAuthor());
@@ -1031,7 +1031,7 @@ final class ShortsOverlay {
         } else {
             com.newtube.mobile.ui.common.ChannelAvatars.fetch(context, item.channelId, item.getAuthor(), item.videoId,
                     () -> item.equals(mCurrent), found -> {
-                // MEETUBE(issue #172): the lookup can return after the player is destroyed.
+                // ORVITUBE(issue #172): the lookup can return after the player is destroyed.
                 if (item.equals(mCurrent) && mAvatar.isAttachedToWindow()) {
                     loadAvatar(found);
                 }
@@ -1092,7 +1092,7 @@ final class ShortsOverlay {
     }
 
     /**
-     * MEETUBE(shorts counts): a short's count runs up from 0 to itself (fast, easing out) the first
+     * ORVITUBE(shorts counts): a short's count runs up from 0 to itself (fast, easing out) the first
      * time it shows for that short, "2.7K" as 0.0K..2.7K; later changes (a like) just change.
      */
     private static final class CountUp {
@@ -1143,7 +1143,7 @@ final class ShortsOverlay {
             String format = (num.indexOf(group) >= 0 ? "%,." : "%.") + decimals + "f";
             CharSequence before = text.subSequence(0, m.start());
             CharSequence after = text.subSequence(m.end(), text.length());
-            // MEETUBE(shorts swipe): a wrap_content line (the views line) held at its final width
+            // ORVITUBE(shorts swipe): a wrap_content line (the views line) held at its final width
             // while it counts, or every frame's setText laid out the whole screen (~9 ms) right
             // as the paged-to short slides in. A little spare for a wider digit on the way.
             boolean hold = mView.getLayoutParams() != null
@@ -1189,7 +1189,7 @@ final class ShortsOverlay {
                     mView.setText(text); // exactly the source's text at the end
                     return;
                 }
-                // MEETUBE(shorts swipe): every new text is measured from scratch (no layout cache hit),
+                // ORVITUBE(shorts swipe): every new text is measured from scratch (no layout cache hit),
                 // three counts a frame was ~10% of a fast swipe's main thread: ~30 steps a second
                 // read the same and halve it.
                 long now = android.os.SystemClock.uptimeMillis();

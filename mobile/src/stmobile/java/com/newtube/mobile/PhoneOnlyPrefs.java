@@ -120,7 +120,7 @@ public final class PhoneOnlyPrefs implements AppPrefs.ProfileChangeListener {
         if (data.isContentHidden(com.liskovsoft.youtubeapi.service.internal.MediaServiceData.CONTENT_SHORTS_HISTORY) != hideHistoryShorts) {
             data.setContentHidden(com.liskovsoft.youtubeapi.service.internal.MediaServiceData.CONTENT_SHORTS_HISTORY, hideHistoryShorts);
         }
-        // MEETUBE(issue #328): the same TV default dropped every Short from Subscriptions, so its Shorts
+        // ORVITUBE(issue #328): the same TV default dropped every Short from Subscriptions, so its Shorts
         // pill showed a blank page. The All | Videos | Shorts pill is the phone's way to hide them.
         if (data.isContentHidden(com.liskovsoft.youtubeapi.service.internal.MediaServiceData.CONTENT_SHORTS_SUBSCRIPTIONS)) {
             data.setContentHidden(com.liskovsoft.youtubeapi.service.internal.MediaServiceData.CONTENT_SHORTS_SUBSCRIPTIONS, false);
@@ -131,7 +131,7 @@ public final class PhoneOnlyPrefs implements AppPrefs.ProfileChangeListener {
     private static final String HIDE_HISTORY_SHORTS = "hide_history_shorts";
 
     /** Settings > History and privacy > Hide Shorts: the Shorts you watched stay out of History. Off by default. */
-    /** MEETUBE(issue #482): no music videos on Home or in search, and no Music chip. */
+    /** ORVITUBE(issue #482): no music videos on Home or in search, and no Music chip. */
     public static boolean hidesMusic(Context context) {
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .getBoolean("hide_music", false);

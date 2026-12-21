@@ -53,11 +53,11 @@ public abstract class MobileActivity extends MotherActivity {
      */
     private int mThemedNight;
 
-    /** MEETUBE(loader): the loader this screen's theme was given (see {@link #onResume}). */
+    /** ORVITUBE(loader): the loader this screen's theme was given (see {@link #onResume}). */
     private String mLoader;
-    /** MEETUBE(accent): the accent palette this screen's theme was given. */
+    /** ORVITUBE(accent): the accent palette this screen's theme was given. */
     private int mAccent = -1;
-    /** MEETUBE(card style): the card style this screen's You and Settings cards were drawn in. */
+    /** ORVITUBE(card style): the card style this screen's You and Settings cards were drawn in. */
     private int mCardStyle = -1;
 
     @Override
@@ -81,21 +81,21 @@ public abstract class MobileActivity extends MotherActivity {
     @Override
     protected void onPostCreate(@Nullable Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
-        FocusRing.install(getWindow()); // MEETUBE(tv): the remote's highlight, on every screen
-        BounceOverscroll.install(getWindow()); // MEETUBE(bounce): lists bounce at their ends
+        FocusRing.install(getWindow()); // ORVITUBE(tv): the remote's highlight, on every screen
+        BounceOverscroll.install(getWindow()); // ORVITUBE(bounce): lists bounce at their ends
     }
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent event) {
         if (mScreenPeek != null && (mScreenPeek.isLeaving() || isFinishing())) {
-            return true; // MEETUBE(back peek): not for the page sliding off
+            return true; // ORVITUBE(back peek): not for the page sliding off
         }
-        Haptics.onTouch(getWindow().peekDecorView(), event); // MEETUBE(haptics): every tap clicks
+        Haptics.onTouch(getWindow().peekDecorView(), event); // ORVITUBE(haptics): every tap clicks
         return super.dispatchTouchEvent(event);
     }
 
     /**
-     * MEETUBE(issue #143): opening one of our own screens is not the user leaving the app. Without
+     * ORVITUBE(issue #143): opening one of our own screens is not the user leaving the app. Without
      * this flag Android sends this screen onUserLeaveHint, which before Android 12 is the PiP entry
      * (MiniPip, the player) - Home with a docked card opening Search went to PiP on Android 8 and the
      * card was gone, audio playing. ViewManager.isNewViewPending() guarded it only by a 1 s window.
@@ -120,7 +120,7 @@ public abstract class MobileActivity extends MotherActivity {
         super.onConfigurationChanged(newConfig);
         checkTheme();
         if (findViewById(R.id.mobile_mini_player) != null) {
-            // MEETUBE(issue #616): the mini bar's width and centring follow a rotation
+            // ORVITUBE(issue #616): the mini bar's width and centring follow a rotation
             com.newtube.mobile.ui.playback.MiniSize.apply(this);
         }
     }
@@ -250,7 +250,7 @@ public abstract class MobileActivity extends MotherActivity {
     @Nullable private View mNavScrim;
 
     /**
-     * MEETUBE(3-button navigation): a page that runs under the bar keeps the system's back, home
+     * ORVITUBE(3-button navigation): a page that runs under the bar keeps the system's back, home
      * and recents buttons on a page-coloured strip instead of straight over the feed. Many OEMs
      * skip the platform's own contrast scrim, so it is a view, not setNavigationBarContrastEnforced.
      */
@@ -279,7 +279,7 @@ public abstract class MobileActivity extends MotherActivity {
     }
 
     /**
-     * MEETUBE(edge to edge): the page runs up under the status bar; the screen moves its top bar
+     * ORVITUBE(edge to edge): the page runs up under the status bar; the screen moves its top bar
      * and lists down itself ({@link #underBars}).
      */
     protected boolean drawsUnderStatusBar() {
@@ -295,7 +295,7 @@ public abstract class MobileActivity extends MotherActivity {
     protected static final int GROW = 3;
 
     /**
-     * MEETUBE(edge to edge): {@code view} keeps clear of the status bar ({@code top}) and the
+     * ORVITUBE(edge to edge): {@code view} keeps clear of the status bar ({@code top}) and the
      * gesture bar ({@code bottom}) on a screen that runs under them, each side by KEEP, PAD,
      * MARGIN or GROW (top only).
      */
@@ -354,7 +354,7 @@ public abstract class MobileActivity extends MotherActivity {
     }
 
     /**
-     * MEETUBE(gesture bar): the page runs under the gesture area ({@code px} tall); a screen with a
+     * ORVITUBE(gesture bar): the page runs under the gesture area ({@code px} tall); a screen with a
      * floating bar lifts the bar and pads its lists by that much, or the strip there stays black.
      */
     protected void onDrawUnderNavigationBar(int px) {
@@ -404,7 +404,7 @@ public abstract class MobileActivity extends MotherActivity {
     }
 
     /**
-     * MEETUBE(back peek): the same, for a screen Back closes: the screen it goes back to shows while
+     * ORVITUBE(back peek): the same, for a screen Back closes: the screen it goes back to shows while
      * the finger is still swiping. {@code leaves}: whether Back would close it now (not put away a
      * selection first).
      */
@@ -460,7 +460,7 @@ public abstract class MobileActivity extends MotherActivity {
 
     private BackPeek mScreenPeek;
 
-    /** MEETUBE(back peek): the same, for a screen that shows its own page behind. */
+    /** ORVITUBE(back peek): the same, for a screen that shows its own page behind. */
     protected final void registerBackHandler(BackPeek peek) {
         getOnBackPressedDispatcher().addCallback(this, peek);
         if (Build.VERSION.SDK_INT >= 34) {
@@ -570,7 +570,7 @@ public abstract class MobileActivity extends MotherActivity {
         super.onResume();
         mFrontOrder = ++sFronts;
         feedBack(true);
-        HighRefresh.apply(this); // MEETUBE(performance): back from Settings with it changed
+        HighRefresh.apply(this); // ORVITUBE(performance): back from Settings with it changed
 
         // Mandatory: keeps the ViewManager back-stack/parent lookup correct.
         if (isBackStackScreen()) {
@@ -586,7 +586,7 @@ public abstract class MobileActivity extends MotherActivity {
         // theme changed.
         mResumed = true;
         checkTheme();
-        // MEETUBE(loader): Settings picked another loader while this screen was open. Not the
+        // ORVITUBE(loader): Settings picked another loader while this screen was open. Not the
         // player: it keeps playing, and its spinner changes the next time it opens.
         if (mLoader != null && (!mLoader.equals(Loader.current(this)) || mAccent != Accent.key(this)
                 || mCardStyle != AccentCard.style(this)) && !mRecreating
@@ -640,7 +640,7 @@ public abstract class MobileActivity extends MotherActivity {
         finishReally(true);
     }
 
-    // MEETUBE(issue #171): a tab already launched Browse; close without routing Back through the player.
+    // ORVITUBE(issue #171): a tab already launched Browse; close without routing Back through the player.
     public void finishReally(boolean startParent) {
         // Mandatory line. Fix un-proper view order (especially for playback view).
         //
@@ -712,8 +712,8 @@ public abstract class MobileActivity extends MotherActivity {
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
 
-        // MEETUBE(issue #402): edge to edge from Android 11, as Android 16 forces it. Fitted, Android
-        // 11-15 kept two solid bands where OG Mode's docked bar and the MeeTune player run under the
+        // ORVITUBE(issue #402): edge to edge from Android 11, as Android 16 forces it. Fitted, Android
+        // 11-15 kept two solid bands where OG Mode's docked bar and the OrviTune player run under the
         // bars; installContentInsets already keeps every other screen off them.
         boolean edgeToEdge = Build.VERSION.SDK_INT >= 30;
         window.setStatusBarColor(edgeToEdge ? android.graphics.Color.TRANSPARENT

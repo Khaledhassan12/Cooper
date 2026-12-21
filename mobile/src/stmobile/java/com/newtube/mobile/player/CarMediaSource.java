@@ -31,7 +31,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * MEETUBE(android auto, issue #253): what the car's own player plays. A media id ending in a video
+ * ORVITUBE(android auto, issue #253): what the car's own player plays. A media id ending in a video
  * id resolves that video's /player answer only when the player prepares it, then plays the same
  * DASH source the Home preview builds (Media3SourceFactory, its transports and media cache); a
  * {@link MediaItem} with a local URI (a download) plays the file. The phone's player never sees it.
@@ -90,8 +90,8 @@ public final class CarMediaSource extends CompositeMediaSource<Void> {
                     }
                     return mCached.createMediaSource(item);
                 }
-                if ("addon".equals(scheme)) { // MEETUNE(add-ons): a song only an add-on has
-                    return com.newtube.mobile.ui.meetune.MeeTuneAddons.source(mContext, item.localConfiguration.uri.toString());
+                if ("addon".equals(scheme)) { // ORVITUNE(add-ons): a song only an add-on has
+                    return com.newtube.mobile.ui.orvitune.OrviTuneAddons.source(mContext, item.localConfiguration.uri.toString());
                 }
                 return mFiles.createMediaSource(item); // a download on the phone
             }

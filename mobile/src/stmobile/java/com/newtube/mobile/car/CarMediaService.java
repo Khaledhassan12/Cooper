@@ -36,7 +36,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.downloads.DownloadItem;
 import com.newtube.mobile.downloads.DownloadRegistry;
 import com.newtube.mobile.player.CarMediaSource;
-import com.newtube.mobile.ui.meetune.CarMusic;
+import com.newtube.mobile.ui.orvitune.CarMusic;
 import com.newtube.mobile.ui.playback.CarLyrics;
 
 import java.util.ArrayList;
@@ -51,15 +51,15 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 
 /**
- * MEETUBE(android auto, issue #253): MeeTune in the car, as sound only. Android Auto browses
- * MeeTune's Home, Library, Liked music and the songs downloaded from MeeTune, and plays them on
+ * ORVITUBE(android auto, issue #253): OrviTune in the car, as sound only. Android Auto browses
+ * OrviTune's Home, Library, Liked music and the songs downloaded from OrviTune, and plays them on
  * this service's own player: the phone's player, screens and media session never take part (when
  * the car starts a song, the phone's video pauses on its own, losing audio focus). No video ever
  * shows on the car's screen.
  *
  * <p>Media ids: {@code b|<browseId>|<params>} is a YouTube Music page, {@code <parentId>#<videoId>}
  * a song in that page (so a tap queues the page's songs from there), {@code dl} the downloads,
- * {@code mix} Made for you, {@code rec} Recents (MeeTune's History), {@code r|<videoId>} a song's radio.
+ * {@code mix} Made for you, {@code rec} Recents (OrviTune's History), {@code r|<videoId>} a song's radio.
  */
 public class CarMediaService extends MediaLibraryService {
     private static final String ROOT = "root";
@@ -67,7 +67,7 @@ public class CarMediaService extends MediaLibraryService {
     private static final String DOWNLOADS = "dl";
     private static final String MIXES = "mix";
     private static final String RECENTS = "rec";
-    /** The queue carried over from the phone's MeeTune. */
+    /** The queue carried over from the phone's OrviTune. */
     private static final String PHONE = "phone";
     /** The service while a car (Android Auto, or the car's own screen) is connected to it. */
     @Nullable private static volatile CarMediaService sConnected;
@@ -80,15 +80,15 @@ public class CarMediaService extends MediaLibraryService {
     /** Songs left in the queue when the radio after the last one is fetched. */
     private static final int RADIO_AHEAD = 1;
 
-    private static final String LIKE = "meetune.car.LIKE";
-    private static final String SHUFFLE_MODE = "meetune.car.SHUFFLE";
-    private static final String REPEAT = "meetune.car.REPEAT";
-    private static final String LYRICS = "meetune.car.LYRICS";
-    private static final String START_RADIO = "meetune.car.RADIO";
-    private static final String CLOSE = "meetune.car.CLOSE";
-    /** Words a spoken request wraps around what to play ("play my liked songs on MeeTune"). */
+    private static final String LIKE = "orvitune.car.LIKE";
+    private static final String SHUFFLE_MODE = "orvitune.car.SHUFFLE";
+    private static final String REPEAT = "orvitune.car.REPEAT";
+    private static final String LYRICS = "orvitune.car.LYRICS";
+    private static final String START_RADIO = "orvitune.car.RADIO";
+    private static final String CLOSE = "orvitune.car.CLOSE";
+    /** Words a spoken request wraps around what to play ("play my liked songs on OrviTune"). */
     private static final Set<String> FILLER = new HashSet<>(Arrays.asList(
-            "play", "shuffle", "my", "some", "the", "on", "in", "from", "meetune", "mee", "orvitune", "orvixtune", "orvix", "orvi", "tune", "please",
+            "play", "shuffle", "my", "some", "the", "on", "in", "from", "orvitune", "mee", "orvixtune", "orvix", "orvi", "tune", "please",
             "songs", "song", "music", "tracks", "playlist"));
 
     private final ListeningExecutorService mWork = MoreExecutors.listeningDecorator(Executors.newSingleThreadExecutor());
@@ -165,7 +165,7 @@ public class CarMediaService extends MediaLibraryService {
             }
         });
         mShown = new CarPlayer(mPlayer);
-        mSession = new MediaLibrarySession.Builder(this, mShown, new Callback()).setId("meetune-car").build();
+        mSession = new MediaLibrarySession.Builder(this, mShown, new Callback()).setId("orvitune-car").build();
         updateButtons();
     }
 
@@ -301,7 +301,7 @@ public class CarMediaService extends MediaLibraryService {
         public ListenableFuture<LibraryResult<MediaItem>> onGetLibraryRoot(@NonNull MediaLibrarySession session,
                 @NonNull MediaSession.ControllerInfo browser, @Nullable LibraryParams params) {
             if (params != null && params.isRecent) {
-                // The phone's media controls ask this to offer a "resume" card: MeeTube has none.
+                // The phone's media controls ask this to offer a "resume" card: OrviTube has none.
                 return Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_NOT_SUPPORTED));
             }
             // The look the car allows: albums and playlists as big cover tiles, songs as a list.
@@ -309,7 +309,7 @@ public class CarMediaService extends MediaLibraryService {
             style.putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true);
             style.putInt("android.media.browse.CONTENT_STYLE_BROWSABLE_HINT", 2); // grid
             style.putInt("android.media.browse.CONTENT_STYLE_PLAYABLE_HINT", 1); // list
-            return Futures.immediateFuture(LibraryResult.ofItem(folder(ROOT, getString(R.string.meetune_name)),
+            return Futures.immediateFuture(LibraryResult.ofItem(folder(ROOT, getString(R.string.orvitune_name)),
                     new LibraryParams.Builder().setExtras(style).build()));
         }
 
@@ -392,7 +392,7 @@ public class CarMediaService extends MediaLibraryService {
         public ListenableFuture<MediaSession.MediaItemsWithStartPosition> onSetMediaItems(@NonNull MediaSession session,
                 @NonNull MediaSession.ControllerInfo controller, @NonNull List<MediaItem> items, int startIndex,
                 long startPositionMs) {
-            // "Play <song> on MeeTube": the Assistant sends only the words; play the songs they find.
+            // "Play <song> on OrviTube": the Assistant sends only the words; play the songs they find.
             String spoken = items.size() == 1 && items.get(0).mediaId.isEmpty()
                     ? (String) items.get(0).requestMetadata.searchQuery : null;
             if (spoken != null) {
@@ -436,7 +436,7 @@ public class CarMediaService extends MediaLibraryService {
     }
 
     /**
-     * "Hey Google, play ... on MeeTune": my liked songs, my downloads, my recents, my mix, a song's or
+     * "Hey Google, play ... on OrviTune": my liked songs, my downloads, my recents, my mix, a song's or
      * an artist's radio, or else what a search finds. "Shuffle ..." shuffles it. Blocking.
      */
     private MediaSession.MediaItemsWithStartPosition voice(String spoken) throws Exception {
@@ -471,7 +471,7 @@ public class CarMediaService extends MediaLibraryService {
         } else {
             List<String> query = new ArrayList<>();
             for (String word : words) {
-                if (!word.isEmpty() && !word.equals("shuffle") && !word.equals("play") && !word.equals("meetune") && !word.equals("orvitune") && !word.equals("orvixtune")) {
+                if (!word.isEmpty() && !word.equals("shuffle") && !word.equals("play") && !word.equals("orvitune") && !word.equals("orvixtune")) {
                     query.add(word);
                 }
             }
@@ -519,30 +519,30 @@ public class CarMediaService extends MediaLibraryService {
     private List<MediaItem> children(String parentId) throws Exception {
         List<MediaItem> rows = new ArrayList<>();
         if (ROOT.equals(parentId)) { // the car's tabs (it shows four at most)
-            rows.add(folder(page(CarMusic.HOME, null), getString(R.string.meetune_home), null, icon("ic_nav_home_fill"), null));
-            rows.add(folder(MIXES, getString(R.string.meetune_car_made_for_you), null, icon("ic_meetune_star_filled"), null));
-            rows.add(folder(RECENTS, getString(R.string.meetune_car_recents), null, icon("ic_meetune_history"), null));
-            rows.add(folder(LIBRARY, getString(R.string.meetune_library), null, icon("ic_meetune_library"), null));
+            rows.add(folder(page(CarMusic.HOME, null), getString(R.string.orvitune_home), null, icon("ic_nav_home_fill"), null));
+            rows.add(folder(MIXES, getString(R.string.orvitune_car_made_for_you), null, icon("ic_orvitune_star_filled"), null));
+            rows.add(folder(RECENTS, getString(R.string.orvitune_car_recents), null, icon("ic_orvitune_history"), null));
+            rows.add(folder(LIBRARY, getString(R.string.orvitune_library), null, icon("ic_orvitune_library"), null));
         } else if (LIBRARY.equals(parentId)) {
             boolean account = CarMusic.signedIn(this);
             String likedPage = CarMusic.likedPage(this); // signed out, the phone playlist the heart fills
             if (likedPage != null) {
-                rows.add(folder(page(likedPage, null), getString(R.string.meetune_liked), null,
-                        CarArtProvider.tile(this, "ic_meetune_heart_filled", 0xFFFF2D55, 0xFF9E0F35), null));
+                rows.add(folder(page(likedPage, null), getString(R.string.orvitune_liked), null,
+                        CarArtProvider.tile(this, "ic_orvitune_heart_filled", 0xFFFF2D55, 0xFF9E0F35), null));
             }
-            rows.add(folder(DOWNLOADS, getString(R.string.meetune_downloads), null,
-                    CarArtProvider.tile(this, "ic_meetune_download", 0xFF2D9CFF, 0xFF1446A8), null));
-            rows.add(folder(page(CarMusic.CACHED, null), getString(R.string.meetune_cached),
-                    getString(R.string.meetune_cached_summary),
+            rows.add(folder(DOWNLOADS, getString(R.string.orvitune_downloads), null,
+                    CarArtProvider.tile(this, "ic_orvitune_download", 0xFF2D9CFF, 0xFF1446A8), null));
+            rows.add(folder(page(CarMusic.CACHED, null), getString(R.string.orvitune_cached),
+                    getString(R.string.orvitune_cached_summary),
                     CarArtProvider.tile(this, "ic_settings_storage", 0xFF1FC98E, 0xFF0B6E5A), null));
             if (CarMusic.phoneMusicAllowed(this)) {
-                rows.add(folder(page(CarMusic.LOCAL, null), getString(R.string.meetune_local),
-                        getString(R.string.meetune_local_summary),
+                rows.add(folder(page(CarMusic.LOCAL, null), getString(R.string.orvitune_local),
+                        getString(R.string.orvitune_local_summary),
                         CarArtProvider.tile(this, "ic_menu_folder", 0xFFFF9F2D, 0xFFB0480F), null));
             }
             if (account) {
-                rows.add(folder(page(CarMusic.HISTORY, null), getString(R.string.meetune_history), null,
-                        CarArtProvider.tile(this, "ic_meetune_history", 0xFF9B5CFF, 0xFF4316A0), null));
+                rows.add(folder(page(CarMusic.HISTORY, null), getString(R.string.orvitune_history), null,
+                        CarArtProvider.tile(this, "ic_orvitune_history", 0xFF9B5CFF, 0xFF4316A0), null));
             }
             // The library on this phone (no account needed), then the account's.
             for (CarMusic.Row row : CarMusic.phoneLibrary(this)) {
@@ -570,7 +570,7 @@ public class CarMediaService extends MediaLibraryService {
             }
             // A mix per artist played lately (nothing played yet: per artist on Home), each a song's radio.
             List<CarMusic.Row> seeds = CarMusic.recents(this);
-            String group = getString(R.string.meetune_car_your_mixes);
+            String group = getString(R.string.orvitune_car_your_mixes);
             if (seeds.isEmpty()) {
                 seeds = CarMusic.page(this, CarMusic.HOME, null);
                 group = null;
@@ -583,8 +583,8 @@ public class CarMediaService extends MediaLibraryService {
                     continue;
                 }
                 mSeeds.put(row.videoId, row);
-                MediaItem mix = folder(RADIO + row.videoId, getString(R.string.meetune_car_artist_mix, artist),
-                        getString(R.string.meetune_car_mix_based, row.title), art(row.art), group);
+                MediaItem mix = folder(RADIO + row.videoId, getString(R.string.orvitune_car_artist_mix, artist),
+                        getString(R.string.orvitune_car_mix_based, row.title), art(row.art), group);
                 rows.add(mix);
                 mixes.add(mix);
                 if (mixes.size() >= MIXES_MAX) {
@@ -628,9 +628,9 @@ public class CarMediaService extends MediaLibraryService {
             MediaItem shuffle = new MediaItem.Builder()
                     .setMediaId(parentId + SHUFFLE)
                     .setMediaMetadata(new MediaMetadata.Builder()
-                            .setTitle(getString(R.string.meetune_car_shuffle_play))
-                            .setSubtitle(getString(R.string.meetune_car_songs, songs.size()))
-                            .setArtworkUri(icon("ic_meetune_shuffle"))
+                            .setTitle(getString(R.string.orvitune_car_shuffle_play))
+                            .setSubtitle(getString(R.string.orvitune_car_songs, songs.size()))
+                            .setArtworkUri(icon("ic_orvitune_shuffle"))
                             .setIsBrowsable(false)
                             .setIsPlayable(true)
                             .build())
@@ -664,7 +664,7 @@ public class CarMediaService extends MediaLibraryService {
             return;
         }
         MediaItem item = player.getCurrentMediaItem();
-        if (item != null) { // into MeeTune's History, so Recents (and the phone's History) has it
+        if (item != null) { // into OrviTune's History, so Recents (and the phone's History) has it
             CharSequence title = item.mediaMetadata.title;
             CharSequence artist = item.mediaMetadata.artist;
             CarMusic.remember(this, videoId, title != null ? title.toString() : null,
@@ -741,13 +741,13 @@ public class CarMediaService extends MediaLibraryService {
         });
     }
 
-    /** Whether a car is connected: the phone's cast sheet then offers it for MeeTune's song. */
+    /** Whether a car is connected: the phone's cast sheet then offers it for OrviTune's song. */
     public static boolean carConnected() {
         return sConnected != null;
     }
 
     /**
-     * Main thread, the user's pick in the cast sheet: the car carries on with what MeeTune plays on
+     * Main thread, the user's pick in the cast sheet: the car carries on with what OrviTune plays on
      * the phone, the same song from the same moment, then its Up next, and the phone's player pauses.
      * False when no car is connected or the phone plays no song.
      */
@@ -861,22 +861,22 @@ public class CarMediaService extends MediaLibraryService {
         // is new, so a heart that kept its action stayed empty after a like until Now Playing reopened.
         boolean liked = Boolean.TRUE.equals(mLiked); // always there, signed in or not (an empty heart until known)
         list.add(button(liked ? CommandButton.ICON_HEART_FILLED : CommandButton.ICON_HEART_UNFILLED,
-                liked ? R.string.meetune_car_unlike : R.string.meetune_like, liked ? LIKE + "/1" : LIKE));
+                liked ? R.string.orvitune_car_unlike : R.string.orvitune_like, liked ? LIKE + "/1" : LIKE));
         boolean shuffled = player.getShuffleModeEnabled();
         list.add(button(shuffled ? CommandButton.ICON_SHUFFLE_ON : CommandButton.ICON_SHUFFLE_OFF,
-                shuffled ? R.string.meetune_car_shuffle_off : R.string.meetune_shuffle,
+                shuffled ? R.string.orvitune_car_shuffle_off : R.string.orvitune_shuffle,
                 shuffled ? SHUFFLE_MODE + "/1" : SHUFFLE_MODE));
         int repeat = player.getRepeatMode();
         list.add(button(repeat == Player.REPEAT_MODE_ALL ? CommandButton.ICON_REPEAT_ALL
                         : repeat == Player.REPEAT_MODE_ONE ? CommandButton.ICON_REPEAT_ONE : CommandButton.ICON_REPEAT_OFF,
-                repeat == Player.REPEAT_MODE_ONE ? R.string.meetune_car_repeat_off : R.string.meetune_car_repeat,
+                repeat == Player.REPEAT_MODE_ONE ? R.string.orvitune_car_repeat_off : R.string.orvitune_car_repeat,
                 repeat == Player.REPEAT_MODE_OFF ? REPEAT : REPEAT + "/" + repeat));
         boolean lyrics = lyricsOn();
         list.add(button(lyrics ? CommandButton.ICON_SUBTITLES : CommandButton.ICON_SUBTITLES_OFF,
-                lyrics ? R.string.meetune_car_lyrics_hide : R.string.meetune_car_lyrics_show, lyrics ? LYRICS + "/1" : LYRICS));
+                lyrics ? R.string.orvitune_car_lyrics_hide : R.string.orvitune_car_lyrics_show, lyrics ? LYRICS + "/1" : LYRICS));
 
-        list.add(button(CommandButton.ICON_RADIO, R.string.meetune_start_radio, START_RADIO));
-        list.add(button(CommandButton.ICON_STOP, R.string.meetune_car_close, CLOSE));
+        list.add(button(CommandButton.ICON_RADIO, R.string.orvitune_start_radio, START_RADIO));
+        list.add(button(CommandButton.ICON_STOP, R.string.orvitune_car_close, CLOSE));
         return list;
     }
 
@@ -922,7 +922,7 @@ public class CarMediaService extends MediaLibraryService {
                 ? CarArtProvider.uri(this, url) : null;
     }
 
-    /** The web link a row's art was made from (see {@link #art}), for MeeTune's History. */
+    /** The web link a row's art was made from (see {@link #art}), for OrviTune's History. */
     @Nullable
     private static String webArt(@Nullable Uri art) {
         return art != null && "content".equals(art.getScheme()) && art.getPathSegments().size() == 1
@@ -932,7 +932,7 @@ public class CarMediaService extends MediaLibraryService {
     /** A folder's cover, or (a playlist with no songs yet) a tile. */
     private Uri artOrTile(@Nullable String url) {
         Uri art = art(url);
-        return art != null ? art : CarArtProvider.tile(this, "ic_meetune_library", 0xFF5A5F6E, 0xFF23262F);
+        return art != null ? art : CarArtProvider.tile(this, "ic_orvitune_library", 0xFF5A5F6E, 0xFF23262F);
     }
 
     /** One of this app's white icons, by name: a car host reads android.resource://<package>/<type>/<name>. */
@@ -998,7 +998,7 @@ public class CarMediaService extends MediaLibraryService {
     /*
      * The car shows this service's manifest icon, which can't change at run time. So each app icon
      * but the default has a copy of the service with that icon, and AppIcon enables the one that
-     * matches the pick (the default keeps MeeTune's own icon).
+     * matches the pick (the default keeps OrviTune's own icon).
      */
     public static final class Classic extends CarMediaService {
     }

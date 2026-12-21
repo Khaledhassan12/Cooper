@@ -156,12 +156,12 @@ public class MobileMainApplication extends MainApplication {
         if (isPhoenixProcess()) {
             return;
         }
-        com.newtube.mobile.ui.settings.StoragePage.autoClear(this); // MEETUBE(issue #474)
-        // MEETUNE(play mode): songs play by MeeTune's own mode; MeeTube's Autoplay is for videos.
+        com.newtube.mobile.ui.settings.StoragePage.autoClear(this); // ORVITUBE(issue #474)
+        // ORVITUNE(play mode): songs play by OrviTune's own mode; OrviTube's Autoplay is for videos.
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.QueuePlaybackMode.setOwnMode(video ->
-                com.newtube.mobile.ui.meetune.MeeTune.isMusic(video)
-                        ? com.newtube.mobile.ui.meetune.MeeTune.playMode(this) : -1);
-        // MEETUBE(glass): the text dialogs (Create playlist, Rename...) as the app's frosted, rounded card.
+                com.newtube.mobile.ui.orvitune.OrviTune.isMusic(video)
+                        ? com.newtube.mobile.ui.orvitune.OrviTune.playMode(this) : -1);
+        // ORVITUBE(glass): the text dialogs (Create playlist, Rename...) as the app's frosted, rounded card.
         com.liskovsoft.smartyoutubetv2.common.utils.SimpleEditDialog.sStyle =
                 new com.liskovsoft.smartyoutubetv2.common.utils.SimpleEditDialog.Style() {
                     @Override
@@ -228,23 +228,23 @@ public class MobileMainApplication extends MainApplication {
         // Keep ALL existing TV init: Conscrypt, GlobalPreferences, multidex, the
         // global exception handler and every other View->Activity mapping.
         super.onCreate();
-        com.newtube.mobile.player.Media3PlayerController.watchHdrDisplay(this); // MEETUBE(issues #35, #618)
-        // MEETUBE(glass): which screen a sheet in its own activity frosts.
+        com.newtube.mobile.player.Media3PlayerController.watchHdrDisplay(this); // ORVITUBE(issues #35, #618)
+        // ORVITUBE(glass): which screen a sheet in its own activity frosts.
         com.newtube.mobile.ui.common.SheetGlass.track(this, com.newtube.mobile.ui.dialog.MobileAppDialogActivity.class);
         com.newtube.mobile.ui.common.SheetGlass.liveOver(com.newtube.mobile.ui.playback.MobilePlaybackActivity.class);
-        com.newtube.mobile.ui.common.CountStyle.install(this); // MEETUBE(counts): K/M or lakh/crore
+        com.newtube.mobile.ui.common.CountStyle.install(this); // ORVITUBE(counts): K/M or lakh/crore
 
         // Release-visible launch milestones + the "first frame drawn" hook used below.
         LaunchMilestones.install(this);
         com.newtube.mobile.ui.common.AppLaunchLock.install(this);
-        com.newtube.mobile.ui.common.UsageStats.install(this); // MEETUBE(stats): time spent, for the greeting
-        com.newtube.mobile.ui.common.BatterySaver.install(this); // MEETUBE(issue #93)
-        com.newtube.mobile.ui.common.FocusTimer.install(this); // MEETUBE(focus): the greeting's Focus pill
+        com.newtube.mobile.ui.common.UsageStats.install(this); // ORVITUBE(stats): time spent, for the greeting
+        com.newtube.mobile.ui.common.BatterySaver.install(this); // ORVITUBE(issue #93)
+        com.newtube.mobile.ui.common.FocusTimer.install(this); // ORVITUBE(focus): the greeting's Focus pill
 
         // Counts our started screens from the first one on, so a PiP the user opened from the
         // player menu is not "restored" by Home gaining focus under it (SystemPipBridge).
         SystemPipBridge.install(this);
-        com.newtube.mobile.ui.playback.CoveringScreens.install(this); // MEETUBE(issue #591)
+        com.newtube.mobile.ui.playback.CoveringScreens.install(this); // ORVITUBE(issue #591)
         com.newtube.mobile.ui.playback.TaskRootFix.install();
         // A card tap on the video already playing in PiP or the mini player expands that player
         // instead of opening (and re-preparing) the same video again.
@@ -265,7 +265,7 @@ public class MobileMainApplication extends MainApplication {
         // About > "Send diagnostic log" still holds a failure minutes later. Its own thread, and
         // the logcat spawn waits past launch; nothing is shared unless the user sends it.
         com.liskovsoft.smartyoutubetv2.common.misc.DiagnosticLog.start(this);
-        // MEETUBE(shake report): a quick shake on any screen offers to send that log.
+        // ORVITUBE(shake report): a quick shake on any screen offers to send that log.
         com.newtube.mobile.ui.common.ShakeReport.install(this);
 
         // CAPTION DEFAULT MIGRATION (mobile-only, one-shot): the default caption look changed
@@ -283,7 +283,7 @@ public class MobileMainApplication extends MainApplication {
         // migrations file BEFORE the one-shot migrations below write to it: every version since
         // 2026-07 leaves an entry on its first launch (ThemeMode.isExistingInstall).
         ThemeMode.init(this, ThemeMode.isExistingInstall(this, migrations));
-        com.newtube.mobile.ui.common.AppFont.applyTo(this, getTheme()); // MEETUBE(font): views built on the app context
+        com.newtube.mobile.ui.common.AppFont.applyTo(this, getTheme()); // ORVITUBE(font): views built on the app context
         com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.MainUISettingsPresenter.setPhoneTopRows(
                 (context, presenter) -> {
                     java.util.List<com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionItem> options =
@@ -790,7 +790,7 @@ public class MobileMainApplication extends MainApplication {
         // NO NOTIFICATIONS (mobile-only): YouTube refuses the notification inbox to the TV sign-in
         // (HTTP 400 signed in and out, 2026-09-30), so the phone shows no Notifications section: not
         // in the You panel, Set-up sections or Boot to section (SidebarService). Prefs untouched.
-        // Re-checked 2026-10-18 (MeeTube issue #6) on a signed-in phone: every client - TV,
+        // Re-checked 2026-10-18 (OrviTube issue #6) on a signed-in phone: every client - TV,
         // TVLegacy, TV_UA, Kids ("Precondition check failed"), Android, MWeb, Web ("invalid
         // argument") - gets 400 with the TV OAuth token. The inbox wants a web cookie sign-in.
         com.liskovsoft.smartyoutubetv2.common.app.presenters.service.SidebarService.setNotificationsSectionHidden(true);
@@ -814,9 +814,9 @@ public class MobileMainApplication extends MainApplication {
                                 context != null ? context : MobileMainApplication.this);
                     }
                 });
-        // MEETUBE(update notify): a new version shows up in the notification shade, app closed or not
+        // ORVITUBE(update notify): a new version shows up in the notification shade, app closed or not
         com.newtube.mobile.update.UpdateNotifyWorker.schedule(this);
-        // MEETUBE(issue #220): new uploads from subscriptions in the notification shade
+        // ORVITUBE(issue #220): new uploads from subscriptions in the notification shade
         com.newtube.mobile.notify.NewUploadsWorker.schedule(this);
 
         // FEED FIRST-PAINT (mobile-only, round 2): Home's eager row-pad continuations exist to
@@ -1042,9 +1042,9 @@ public class MobileMainApplication extends MainApplication {
         // Feeds are per-account, so an account switch must drop every snapshot (memory + disk)
         // or the next repaint shows the previous user's feed.
         FeedCache.init(this);
-        // MEETUBE: music.youtube.com links (opened or shared) go to MeeTune.
+        // ORVITUBE: music.youtube.com links (opened or shared) go to OrviTune.
         com.liskovsoft.smartyoutubetv2.common.app.presenters.SplashPresenter.sMusicLink =
-                com.newtube.mobile.ui.meetune.MeeTune::openLink;
+                com.newtube.mobile.ui.orvitune.OrviTune::openLink;
         MediaServiceManager.instance().addAccountListener(account -> {
             FeedCache.clear();
             getSharedPreferences(HOME_PREFS, MODE_PRIVATE).edit().clear().apply(); // issue #678: the old account's Home page
@@ -1180,7 +1180,7 @@ public class MobileMainApplication extends MainApplication {
      * purely as a cache, so hand it back the moment the system asks for memory. It is rebuilt lazily
      * on the next video open (costing that one open what every open used to cost).
      */
-    private static final String HOME_PREFS = "meetube_home_resume";
+    private static final String HOME_PREFS = "orvitube_home_resume";
     /** ponytail: a fixed 6 h, after which YouTube's own first page has changed anyway. */
     private static final long HOME_RESUME_MS = 6 * 60 * 60 * 1000L;
 
@@ -1188,7 +1188,7 @@ public class MobileMainApplication extends MainApplication {
     public void onTrimMemory(int level) {
         super.onTrimMemory(level);
 
-        // MEETUBE(app icon): a new launcher icon is applied once nothing of the app is on screen;
+        // ORVITUBE(app icon): a new launcher icon is applied once nothing of the app is on screen;
         // not while a player plays on in the background (the alias switch closes its task).
         if (level == TRIM_MEMORY_UI_HIDDEN
                 && com.liskovsoft.smartyoutubetv2.common.app.presenters.PlaybackPresenter.instance(this).getView() == null) {

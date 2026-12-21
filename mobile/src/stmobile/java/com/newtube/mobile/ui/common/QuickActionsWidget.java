@@ -7,7 +7,7 @@ import android.widget.RemoteViews;
 
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
-/** MEETUBE(widget): Quick actions: Search, Voice search, Home, Shorts, Subscriptions and MeeTune. */
+/** ORVITUBE(widget): Quick actions: Search, Voice search, Home, Shorts, Subscriptions and OrviTune. */
 public class QuickActionsWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
@@ -19,7 +19,7 @@ public class QuickActionsWidget extends AppWidgetProvider {
         views.setOnClickPendingIntent(R.id.widget_home, AppShortcuts.open(context, AppShortcuts.HOME));
         views.setOnClickPendingIntent(R.id.widget_shorts, AppShortcuts.open(context, AppShortcuts.SHORTS));
         views.setOnClickPendingIntent(R.id.widget_subscriptions, AppShortcuts.open(context, AppShortcuts.SUBSCRIPTIONS));
-        views.setOnClickPendingIntent(R.id.widget_meetune, AppShortcuts.open(context, AppShortcuts.MEETUNE));
+        views.setOnClickPendingIntent(R.id.widget_orvitune, AppShortcuts.open(context, AppShortcuts.ORVITUNE));
         manager.updateAppWidget(ids, views);
     }
 }

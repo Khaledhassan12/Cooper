@@ -2,9 +2,9 @@ package com.newtube.mobile.ui.common;
 
 import android.view.View;
 
-/** MEETUBE(glass): wires a {@link GlassView} to the {@link GlassSource} it frosts. */
+/** ORVITUBE(glass): wires a {@link GlassView} to the {@link GlassSource} it frosts. */
 public final class Glass {
-    private static final String PREFS = "meetube_app";
+    private static final String PREFS = "orvitube_app";
     private static final String KEY_LIQUID = "liquid_glass";
     private static final String KEY_PLAYER_FROST = "player_frost"; // before Player buttons: read once, as its default
     private static final String KEY_PLAYER_BUTTONS = "player_buttons";
@@ -14,7 +14,7 @@ public final class Glass {
 
     /** The Liquid glass setting: off, every glass is a plain frosted blur (no lens, light or grain). */
     public static boolean isLiquid(android.content.Context context) {
-        return !BatterySaver.lite() // MEETUBE(issue #93)
+        return !BatterySaver.lite() // ORVITUBE(issue #93)
                 && context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getBoolean(KEY_LIQUID, true);
     }
 
@@ -37,7 +37,7 @@ public final class Glass {
         if (style == OLD_MINIMAL) {
             return BUTTONS_SEE_THROUGH;
         }
-        return style == BUTTONS_FROSTED && BatterySaver.lite() ? BUTTONS_SEE_THROUGH : style; // MEETUBE(issue #93)
+        return style == BUTTONS_FROSTED && BatterySaver.lite() ? BUTTONS_SEE_THROUGH : style; // ORVITUBE(issue #93)
     }
 
     public static void setPlayerButtons(android.content.Context context, int style) {
@@ -92,7 +92,7 @@ public final class Glass {
         edit.apply();
     }
 
-    /** MEETUBE(smooth shorts): the Shorts buttons' glass as set now (the all-buttons switch, then each button's own). */
+    /** ORVITUBE(smooth shorts): the Shorts buttons' glass as set now (the all-buttons switch, then each button's own). */
     public static java.util.Map<String, Boolean> shortsGlass(android.content.Context context) {
         java.util.Map<String, Boolean> state = new java.util.HashMap<>();
         state.put("shorts_bubbles", shortsBubbles(context));
@@ -122,12 +122,12 @@ public final class Glass {
         context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putBoolean("shorts_bubbles", on).apply();
     }
 
-    /** MEETUBE(glass segmented): Home's topic chips and the search filters, as separate pills or one glass segment. */
+    /** ORVITUBE(glass segmented): Home's topic chips and the search filters, as separate pills or one glass segment. */
     public static final int CHIPS_PILLS = 0;
     public static final int CHIPS_SEGMENT = 1;
 
     public static int chipStyle(android.content.Context context) {
-        // MEETUBE(youtube mode): the track, drawn as YouTube's text tabs, until the user picks a style
+        // ORVITUBE(youtube mode): the track, drawn as YouTube's text tabs, until the user picks a style
         // (issue #287: the pick used to snap back to Segment bubble while YouTube mode was on).
         return context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getInt("chip_style", CHIPS_SEGMENT);
     }

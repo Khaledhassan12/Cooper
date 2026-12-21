@@ -24,15 +24,15 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.NavBloom;
 
 /**
- * MEETUBE(nav style): Settings > Customization > Nav bar style, for MeeTube's bar and MeeTune's
- * alike. MeeTube is the bar as it always was; Glassy glass is a clearer pill whose lit tab is a
+ * ORVITUBE(nav style): Settings > Customization > Nav bar style, for OrviTube's bar and OrviTune's
+ * alike. OrviTube is the bar as it always was; Glassy glass is a clearer pill whose lit tab is a
  * glass capsule and whose lens swells big over the bar; Minimal jelly is a solid dark pill with a
  * soft spotlight under the lit tab that slides and squishes, the bar wobbling (no lens). Size scales
  * the bar's height and icons, Spacing is its gap from the screen's sides. OG Mode's docked bar
  * ignores all three.
  */
 public final class NavStyle {
-    public static final int MEETUBE = 0;
+    public static final int ORVITUBE = 0;
     public static final int GLASSY = 1;
     public static final int JELLY = 2;
     public static final int SIZE_MIN = 80;
@@ -40,7 +40,7 @@ public final class NavStyle {
     public static final int SPACING_MAX = 40;
     private static final int SIZE_DEFAULT = 100;
     private static final int SPACING_DEFAULT = 16;
-    private static final String PREFS = "meetube_app";
+    private static final String PREFS = "orvitube_app";
     private static final String KEY_STYLE = "nav_style";
     private static final String KEY_SIZE = "nav_size";
     private static final String KEY_SPACING = "nav_spacing";
@@ -74,22 +74,22 @@ public final class NavStyle {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    /** MeeTube under OG Mode whatever was picked: its bar is YouTube's. */
+    /** OrviTube under OG Mode whatever was picked: its bar is YouTube's. */
     public static int style(Context context) {
-        return YouTubeMode.isOn(context) ? MEETUBE : prefs(context).getInt(KEY_STYLE, MEETUBE);
+        return YouTubeMode.isOn(context) ? ORVITUBE : prefs(context).getInt(KEY_STYLE, ORVITUBE);
     }
 
     /** The default floating style is Frosted Aurora; OG mode keeps its docked bar. */
     public static boolean isAurora(Context context) {
-        return !YouTubeMode.isOn(context) && style(context) == MEETUBE;
+        return !YouTubeMode.isOn(context) && style(context) == ORVITUBE;
     }
 
     public static int pickedStyle(Context context) {
-        return prefs(context).getInt(KEY_STYLE, MEETUBE);
+        return prefs(context).getInt(KEY_STYLE, ORVITUBE);
     }
 
     /**
-     * MEETUBE(nav reset): the bottom bar as MeeTube ships it - the MeeTube style at its usual size,
+     * ORVITUBE(nav reset): the bottom bar as OrviTube ships it - the OrviTube style at its usual size,
      * spacing, glass and lens, the tab switch motion, the tab glow, tab names, hiding on a scroll
      * and the Search bubble's corner. The tabs' order has its own reset (Tabs page).
      */
@@ -97,7 +97,7 @@ public final class NavStyle {
         android.content.SharedPreferences.Editor edit = prefs(context).edit().remove(KEY_STYLE).remove(KEY_SIZE)
                 .remove(KEY_SPACING).remove(KEY_CLEAR).remove(KEY_BLUR)
                 .remove("tab_switch_motion"); // NavLens's key, same file
-        for (int style : new int[] {MEETUBE, GLASSY, JELLY}) { // the lens is kept per style
+        for (int style : new int[] {ORVITUBE, GLASSY, JELLY}) { // the lens is kept per style
             edit.remove(KEY_LENS_SIZE + "_" + style).remove(KEY_LENS_REFRACTION + "_" + style)
                     .remove(KEY_LENS_FROST + "_" + style).remove(KEY_LENS_CLEAR + "_" + style)
                     .putInt(KEY_LENS_ZOOM + "_" + style, LENS_ZOOM_MIN); // 100%: no zoom in the lens
@@ -141,7 +141,7 @@ public final class NavStyle {
     private static int clear(Context context, int style) {
         String key = KEY_CLEAR + "_" + style;
         if (!prefs(context).contains(key)) {
-            int design = styleTint(context, style, ContextCompat.getColor(context, R.color.meetube_glass_tint)) >>> 24;
+            int design = styleTint(context, style, ContextCompat.getColor(context, R.color.orvitube_glass_tint)) >>> 24;
             return CLEAR_MAX - Math.round(design * CLEAR_MAX / 255f);
         }
         return Math.max(0, Math.min(CLEAR_MAX, prefs(context).getInt(key, 0)));
@@ -222,7 +222,7 @@ public final class NavStyle {
 
     private static int styleTint(Context context, int style, int base) {
         switch (style) {
-            case MEETUBE:
+            case ORVITUBE:
                 return ThemeMode.isLight(context) ? 0xD9F0EFF8 : 0xD91B1B2B;
             case GLASSY: // YTXTube's liquid bar: near-black (or near-white) at 40%, the page through it
                 return ThemeMode.isLight(context) ? 0x66FAFAFA : 0x66121212;
@@ -360,7 +360,7 @@ public final class NavStyle {
     }
 
     /**
-     * The bar's tint, blur and glass on a piece of glass that goes with it (MeeTune's mini player and
+     * The bar's tint, blur and glass on a piece of glass that goes with it (OrviTune's mini player and
      * the tab and Search circles its bar folds into on a scroll), its own shape and size kept.
      */
     public static void applyGlass(GlassView glass) {
@@ -410,7 +410,7 @@ public final class NavStyle {
     public static final class Preview extends View {
         private static final int[] ICONS = {R.drawable.ic_nav_home, R.drawable.ic_nav_shorts,
                 R.drawable.ic_nav_subscriptions, R.drawable.ic_nav_you};
-        private static final int[] LABELS = {R.string.meetune_home, R.string.mobile_settings_buttons_tab_shorts,
+        private static final int[] LABELS = {R.string.orvitune_home, R.string.mobile_settings_buttons_tab_shorts,
                 R.string.mobile_settings_video_layout_subscriptions, R.string.mobile_nav_you};
         private final float mDp;
         private final boolean mLight;
@@ -482,7 +482,7 @@ public final class NavStyle {
         /** Re-reads the settings and holds the lens swollen over the lit tab, still, so a lens change shows; it fades after a pause. */
         public void showLens() {
             sync();
-            if (mStyle == JELLY || mStyle == MEETUBE) {
+            if (mStyle == JELLY || mStyle == ORVITUBE) {
                 return;
             }
             if (mAnimator != null) {
@@ -586,14 +586,14 @@ public final class NavStyle {
             bar(mRect);
             RectF bar = new RectF(mRect);
             if (mStyle == JELLY) {
-                // MEETUBE(nav style): Only the capsule and its contents stretch over the preview page.
+                // ORVITUBE(nav style): Only the capsule and its contents stretch over the preview page.
                 canvas.save();
                 canvas.translate(mDirection * NavLens.JELLY_LEAN_DP * mDp * mJellyWobble, 0f);
                 canvas.scale(1f + NavLens.JELLY_STRETCH * mJellyWobble, 1f - NavLens.JELLY_SQUASH * mJellyWobble,
                         mDirection > 0 ? bar.left : bar.right, bar.centerY());
             }
             float corner = bar.height() / 2f;
-            int baseTint = ContextCompat.getColor(getContext(), R.color.meetube_glass_tint);
+            int baseTint = ContextCompat.getColor(getContext(), R.color.orvitube_glass_tint);
             int fill = tint(getContext(), mStyle, baseTint);
             // The frost the real bar blurs the page into, then its tint.
             mPaint.setColor(mLight ? 0x8CFFFFFF : 0x59000000);
@@ -617,7 +617,7 @@ public final class NavStyle {
             float tabH = bar.height() - 2 * pad;
             float litX = bar.left + pad + tabW * (mAt + 0.5f);
             float cy = bar.centerY();
-            int plain = ContextCompat.getColor(getContext(), R.color.meetube_nav_bloom_plain);
+            int plain = ContextCompat.getColor(getContext(), R.color.orvitube_nav_bloom_plain);
 
             // The lit tab's marker.
             if (mStyle == JELLY) {
@@ -625,7 +625,7 @@ public final class NavStyle {
                 canvas.clipRect(bar);
                 NavBloom.drawSpotlight(canvas, mPaint, litX, cy, tabW, tabH, mMotion, plain);
                 canvas.restore();
-            } else if (mStyle == MEETUBE) {
+            } else if (mStyle == ORVITUBE) {
                 NavBloom.drawAurora(canvas, mPaint, litX, cy, tabW, tabH, mDp, mLight, true);
             } else {
                 // The capsule; on Glassy glass it swells into a clear lens over the bar mid-switch.
@@ -634,7 +634,7 @@ public final class NavStyle {
                 float halfH = tabH / 2f + grow * (mStyle == GLASSY ? 10 : 3) * mDp;
                 RectF pill = new RectF(litX - half, cy - halfH, litX + half, cy + halfH);
                 mPaint.setColor(mStyle == GLASSY ? (mLight ? 0x1F000000 : 0x1FFFFFFF)
-                        : ContextCompat.getColor(getContext(), R.color.meetube_glass_selected));
+                        : ContextCompat.getColor(getContext(), R.color.orvitube_glass_selected));
                 canvas.drawRoundRect(pill, halfH, halfH, mPaint);
                 if (mMotion > 0f && mLensFrost > 0) { // the lens's frost, as on the real bar
                     mPaint.setColor(Math.round(255f * mLensFrost / 100f * Math.min(1f, mMotion)) << 24 | (mLight ? 0 : 0xFFFFFF));
@@ -646,7 +646,7 @@ public final class NavStyle {
                     mPaint.setColor(Math.round(0x99 * Math.min(1f, mMotion)) << 24 | 0xFFFFFF);
                     canvas.drawRoundRect(pill, halfH, halfH, mPaint);
                     mPaint.setStyle(Paint.Style.FILL);
-                } else { // MeeTube's glow
+                } else { // OrviTube's glow
                     int glow = ContextCompat.getColor(getContext(), R.color.mobile_color_primary);
                     mPaint.setShader(new RadialGradient(litX, cy, 30 * mDp * scale,
                             new int[] {(glow & 0x00FFFFFF) | 0x8C000000, glow & 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
@@ -673,7 +673,7 @@ public final class NavStyle {
                 d.setBounds(Math.round(x - icon / 2f), Math.round(iconTop), Math.round(x + icon / 2f), Math.round(iconTop + icon));
                 d.draw(canvas);
                 mText.setColor(ink);
-                mText.setFakeBoldText(on && mStyle != MEETUBE);
+                mText.setFakeBoldText(on && mStyle != ORVITUBE);
                 if (names) {
                     canvas.drawText(mLabels[i], x, iconTop + icon + 12 * scale * mDp, mText);
                 }

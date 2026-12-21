@@ -535,9 +535,9 @@ public final class DownloadJob {
             throw new IOException("ENOSPC: " + needed + " bytes needed");
         }
 
-        // MEETUBE(4k-download): VP9 + Opus parts (1440p and up) can only go into WebM.
+        // ORVITUBE(4k-download): VP9 + Opus parts (1440p and up) can only go into WebM.
         boolean webm = DownloadOptions.isWebmFile(videoPart);
-        // MEETUBE(issue #665): MeeTube's audio downloads in MP3 when Settings ask for it; MeeTune's songs stay M4A.
+        // ORVITUBE(issue #665): OrviTube's audio downloads in MP3 when Settings ask for it; OrviTune's songs stay M4A.
         int mp3Kbps = mItem.isAudioOnly() && !mItem.song && audioPart != null ? DownloadFolder.mp3Kbps(mContext) : 0;
         String fileName = DownloadOptions.fileNameFor(mItem.isClip() ? mItem.title + " ("
                         + DownloadOptions.clipLabel(mItem.clipStartMs, mItem.clipEndMs).replace(':', '.') + ")"
@@ -579,7 +579,7 @@ public final class DownloadJob {
         }
     }
 
-    /** MEETUBE(issue #556): the title, artist and cover an audio file carries; null when switched off or a video. */
+    /** ORVITUBE(issue #556): the title, artist and cover an audio file carries; null when switched off or a video. */
     @Nullable
     private byte[] tags() {
         if (!mItem.isAudioOnly() || !DownloadFolder.embedsCover(mContext)) {

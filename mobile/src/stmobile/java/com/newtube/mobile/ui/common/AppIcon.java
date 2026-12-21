@@ -17,7 +17,7 @@ import androidx.annotation.DrawableRes;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * MEETUBE(app icon): the launcher icon picked in Settings > Customization. Each icon is an
+ * ORVITUBE(app icon): the launcher icon picked in Settings > Customization. Each icon is an
  * {@code activity-alias} of SplashActivity (stmobile AndroidManifest, com.newtube.mobile.icon.*) and
  * exactly one is enabled. The in-app marks (Home's brand pill, the update sheet) follow the pick too;
  * the launch animation is the same for every icon (LaunchSplash). Only icons built into the APK can
@@ -79,7 +79,7 @@ public final class AppIcon {
         }
     }
     private static final String PREFIX = "com.newtube.mobile.icon.";
-    private static final String PREFS = "meetube_app_icon";
+    private static final String PREFS = "orvitube_app_icon";
     private static final String KEY_PENDING = "pending";
     private static final String KEY_BACKGROUND = "background";
     /** Long enough for the relaunch to replace the old task's root before its alias goes. */
@@ -225,7 +225,7 @@ public final class AppIcon {
     /**
      * Android Auto shows the car service's own icon (stmobile AndroidManifest, CarMediaService.*), so
      * the service copy with the picked icon is enabled and the rest disabled. The default icon keeps
-     * MeeTune's; the car shows a full-colour icon without the picked background.
+     * OrviTune's; the car shows a full-colour icon without the picked background.
      */
     private static void syncCar(Context context, String alias) {
         int pick = index(base(alias));
@@ -294,7 +294,7 @@ public final class AppIcon {
     }
 
     /**
-     * MEETUBE: the enabled alias, asked once per process. Each ask was a binder call per alias, ~200 ms
+     * ORVITUBE: the enabled alias, asked once per process. Each ask was a binder call per alias, ~200 ms
      * of the main thread in every activity's onCreate (the player's too, as a song opened).
      */
     private static volatile String sEnabled;

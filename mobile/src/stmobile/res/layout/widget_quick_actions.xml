@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MEETUBE(widget): Quick actions (QuickActionsWidget): Search and Voice, then four places to open. -->
+<!-- ORVITUBE(widget): Quick actions (QuickActionsWidget): Search and Voice, then four places to open. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -113,18 +113,18 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/widget_meetune"
+                android:id="@+id/widget_orvitune"
                 style="@style/WidgetTile"
                 android:layout_marginStart="6dp">
 
                 <ImageView
                     style="@style/WidgetTileIcon"
-                    android:src="@drawable/ic_meetune"
+                    android:src="@drawable/ic_orvitune"
                     android:tint="@null" />
 
                 <TextView
                     style="@style/WidgetTileLabel"
-                    android:text="@string/meetune_name" />
+                    android:text="@string/orvitune_name" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

@@ -21,7 +21,7 @@ import com.newtube.mobile.ui.common.GlassView;
 import com.newtube.mobile.ui.common.GlassSource;
 
 /**
- * MEETUBE(issue #188): the floating mini player's type and size (Settings > Customization), and
+ * ORVITUBE(issue #188): the floating mini player's type and size (Settings > Customization), and
  * its compact corner buttons, small and set in from the corners so a tap on the picture to expand
  * does not land on Close or Audio.
  *
@@ -30,7 +30,7 @@ import com.newtube.mobile.ui.common.GlassSource;
  * is a frosted pill with the whole video in a 16:9 window, then the title. Disabled has no card:
  * minimizing closes.
  *
- * <p>MEETUBE(issue #543): Pill is MeeTune's mini player for videos: the video as a
+ * <p>ORVITUBE(issue #543): Pill is OrviTune's mini player for videos: the video as a
  * rounded square cover, title and channel, pause in a progress ring. As a scroll folds the bar into
  * bubbles it goes down into the row between them (NavFold.cardHomeY).
  */
@@ -60,7 +60,7 @@ public final class MiniSize {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_TYPE, type).apply();
     }
 
-    /** MEETUBE(issue #528): how round the Default card is, 0 for square corners. */
+    /** ORVITUBE(issue #528): how round the Default card is, 0 for square corners. */
     public static int cornerDp(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_CORNER, CORNER_DEFAULT);
     }
@@ -69,7 +69,7 @@ public final class MiniSize {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_CORNER, dp).apply();
     }
 
-    /** MEETUBE(issue #528): the Default card's drop shadow. */
+    /** ORVITUBE(issue #528): the Default card's drop shadow. */
     public static boolean shadow(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_SHADOW, true);
     }
@@ -128,7 +128,7 @@ public final class MiniSize {
 
     public static int width(Context context) {
         if (type(context) == MINIMAL) {
-            return cardWidth(context); // MEETUBE(issue #226): the whole bar
+            return cardWidth(context); // ORVITUBE(issue #226): the whole bar
         }
         if (isBar(context)) {
             return Math.round(height(context) * 16f / 9f);
@@ -143,9 +143,9 @@ public final class MiniSize {
             return width(context);
         }
         float dp = dp(context);
-        // MEETUBE(issue #616): no wider than the nav bar, which it sits over (endMargin centres it)
+        // ORVITUBE(issue #616): no wider than the nav bar, which it sits over (endMargin centres it)
         return Math.round(Math.min(context.getResources().getDisplayMetrics().widthPixels - 24 * dp,
-                context.getResources().getDimension(R.dimen.meetube_nav_max_width)));
+                context.getResources().getDimension(R.dimen.orvitube_nav_max_width)));
     }
 
     /** Where the picture starts inside the card: always its left edge. */
@@ -154,10 +154,10 @@ public final class MiniSize {
     }
 
     private static float baseWidth(Context context) {
-        return context.getResources().getDimension(R.dimen.meetube_mini_width);
+        return context.getResources().getDimension(R.dimen.orvitube_mini_width);
     }
 
-    /** MEETUBE(issue #233): the Default card can grow almost edge to edge in its actual parent. */
+    /** ORVITUBE(issue #233): the Default card can grow almost edge to edge in its actual parent. */
     static float maxWidth(View card) {
         Context context = card.getContext();
         View parent = (View) card.getParent();
@@ -170,7 +170,7 @@ public final class MiniSize {
         return Math.min(baseWidth(card.getContext()) * MIN_PERCENT / 100f, maxWidth(card));
     }
 
-    /** MEETUBE(issue #233): persist and relayout once, after the transform-only pinch ends. */
+    /** ORVITUBE(issue #233): persist and relayout once, after the transform-only pinch ends. */
     static void commitWidth(View card, float width) {
         setPercent(card.getContext(), Math.round(width * 100f / baseWidth(card.getContext())));
         ViewGroup.LayoutParams params = card.getLayoutParams();
@@ -184,7 +184,7 @@ public final class MiniSize {
         if (!isBar(context)) {
             return Math.round(8 * dp(context));
         }
-        // MEETUBE(issue #616): a bar is centred like the nav bar under it; on a tablet or a phone on its
+        // ORVITUBE(issue #616): a bar is centred like the nav bar under it; on a tablet or a phone on its
         // side the bar is capped and centred while the card hugged the right edge, half over it
         return Math.max(Math.round(12 * dp(context)),
                 (context.getResources().getDisplayMetrics().widthPixels - cardWidth(context)) / 2);
@@ -207,7 +207,7 @@ public final class MiniSize {
             card.setCardElevation(frosted || (!bar && !shadow(activity)) ? 0 : 8 * dp);
             card.setRadius(frosted ? height(activity) / 2f : (bar ? CORNER_DEFAULT : cornerDp(activity)) * dp);
             card.setStrokeWidth(bar ? Math.round(dp) : 0);
-            card.setPreventCornerOverlap(bar); // MEETUBE(issue #233): the picture reaches the rounded edge
+            card.setPreventCornerOverlap(bar); // ORVITUBE(issue #233): the picture reaches the rounded edge
             frost((ViewGroup) card.getChildAt(0), frosted, activity);
             scrim((ViewGroup) card.getChildAt(0), type(activity) == MINIMAL);
         }
@@ -220,7 +220,7 @@ public final class MiniSize {
             params.setMarginStart(bar ? pictureOffset(activity) : 0);
             frame.setLayoutParams(params);
             if (frame instanceof AspectRatioFrameLayout) {
-                // MEETUBE(issue #226): Minimal's video fills the bar, cropped; elsewhere it is
+                // ORVITUBE(issue #226): Minimal's video fills the bar, cropped; elsewhere it is
                 // whole, letterboxed in its window (issue #9, #225).
                 ((AspectRatioFrameLayout) frame).setResizeMode(type(activity) == MINIMAL
                         ? AspectRatioFrameLayout.RESIZE_MODE_ZOOM : AspectRatioFrameLayout.RESIZE_MODE_FIT);
@@ -245,7 +245,7 @@ public final class MiniSize {
             FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) audio.getLayoutParams();
             params.width = bar ? 0 : box; // a bar has no audio button
             params.height = bar ? 0 : box;
-            // MEETUBE(issue #233): bottom-left, YouTube's place for it; pause keeps top-left.
+            // ORVITUBE(issue #233): bottom-left, YouTube's place for it; pause keeps top-left.
             params.gravity = Gravity.BOTTOM | Gravity.LEFT;
             params.setMargins(margin, margin, margin, margin);
             audio.setLayoutParams(params);
@@ -260,7 +260,7 @@ public final class MiniSize {
             params.width = box;
             params.height = params.width;
             params.gravity = bar ? Gravity.END | Gravity.CENTER_VERTICAL : Gravity.TOP | Gravity.START;
-            // MEETUBE(issue #233): small corner controls; the bars keep their original placement.
+            // ORVITUBE(issue #233): small corner controls; the bars keep their original placement.
             params.setMargins(bar ? 0 : margin, bar ? 0 : margin, bar ? Math.round(48 * dp) : margin, bar ? 0 : margin);
             pause.setLayoutParams(params);
         }
@@ -316,7 +316,7 @@ public final class MiniSize {
     }
 
     /**
-     * MEETUBE(issue #226): Minimal's shade over the video, dark under the title on the left and the
+     * ORVITUBE(issue #226): Minimal's shade over the video, dark under the title on the left and the
      * buttons on the right, lighter between, so both read over any frame.
      */
     private static void scrim(ViewGroup inner, boolean on) {

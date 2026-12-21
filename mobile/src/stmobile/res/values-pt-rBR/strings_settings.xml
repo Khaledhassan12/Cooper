@@ -504,8 +504,8 @@
     <string name="mobile_settings_transfer_import_confirm">Suas configurações serão substituídas pelas do arquivo, e o OrviTube vai reiniciar. Suas contas, histórico de exibição, downloads e senhas continuam como estão. As playlists do OrviTune do arquivo são adicionadas às suas.</string>
     <string name="mobile_settings_transfer_import_button">Importar</string>
     <string name="mobile_settings_transfer_include">O que incluir</string>
-    <string name="mobile_settings_transfer_meetube">Configurações do OrviTube</string>
-    <string name="mobile_settings_transfer_meetune">Configurações e playlists do OrviTune</string>
+    <string name="mobile_settings_transfer_orvitube">Configurações do OrviTube</string>
+    <string name="mobile_settings_transfer_orvitune">Configurações e playlists do OrviTune</string>
     <string name="mobile_settings_transfer_both">Ambos</string>
     <string name="mobile_settings_transfer_saved">Configurações salvas</string>
     <string name="mobile_settings_transfer_imported">Configurações importadas. O OrviTube está reiniciando</string>
@@ -565,45 +565,6 @@
     <string name="mobile_settings_coffee_scan">Ou escaneie com outro celular</string>
     <string name="mobile_settings_coffee_footer">Totalmente opcional. Uma ⭐ no GitHub ajuda tanto quanto ❤️</string>
 
-    <string name="mobile_settings_tv_title">Instalar na TV</string>
-    <string name="mobile_settings_tv_summary">Instale o OrviTube TV na sua Android TV a partir deste celular</string>
-    <string name="mobile_settings_tv_android">Google TV / Android TV</string>
-    <string name="mobile_settings_tv_fire">Fire TV</string>
-    <string name="mobile_settings_tv_step_one">1</string>
-    <string name="mobile_settings_tv_step_two">2</string>
-    <string name="mobile_settings_tv_step_three">3</string>
-    <string name="mobile_settings_tv_step_four">4</string>
-    <string name="mobile_settings_tv_developer">Ative o modo desenvolvedor</string>
-    <string name="mobile_settings_tv_developer_android">Na TV: Configurações › Sistema › Sobre, depois clique 7 vezes em Versão do Android TV OS até aparecer que você é um desenvolvedor.</string>
-    <string name="mobile_settings_tv_developer_fire">Na TV: Configurações › Sobre a Fire TV › Sobre, depois clique 7 vezes no nome da sua TV.</string>
-    <string name="mobile_settings_tv_debugging">Ative a depuração</string>
-    <string name="mobile_settings_tv_debugging_android">Configurações › Sistema › Opções do desenvolvedor › ative a depuração USB (algumas TVs chamam de depuração ADB ou de rede).</string>
-    <string name="mobile_settings_tv_debugging_fire">Configurações › Sobre a Fire TV › Opções do desenvolvedor › ative a depuração ADB.</string>
-    <string name="mobile_settings_tv_find">Encontre sua TV</string>
-    <string name="mobile_settings_tv_same_wifi">Deixe este celular e a TV na mesma rede Wi-Fi.</string>
-    <string name="mobile_settings_tv_search">Procurar na minha rede Wi-Fi</string>
-    <string name="mobile_settings_tv_searching">Procurando…</string>
-    <string name="mobile_settings_tv_none_found">Nenhuma TV respondeu. Confira o passo 2 ou digite o IP da TV (Configurações › Rede na TV).</string>
-    <string name="mobile_settings_tv_found">Encontrada %1$s. Toque em um endereço abaixo.</string>
-    <string name="mobile_settings_tv_ip">Endereço IP da TV</string>
-    <string name="mobile_settings_tv_ip_invalid">Digite o endereço IPv4 da TV, como %1$s</string>
-    <string name="mobile_settings_tv_install">Instalar</string>
-    <string name="mobile_settings_tv_install_button">Instalar o OrviTube TV</string>
-    <string name="mobile_settings_tv_connecting">Conectando a %1$s…  Olhe para a TV e escolha Permitir (marque Sempre permitir).</string>
-    <string name="mobile_settings_tv_finding_release">Procurando a versão mais recente do OrviTube TV…</string>
-    <string name="mobile_settings_tv_downloading">Baixando o OrviTube TV %1$s… %2$s%%</string>
-    <string name="mobile_settings_tv_downloading_unknown">Baixando o OrviTube TV %1$s…</string>
-    <string name="mobile_settings_tv_installing">Instalando na sua TV…</string>
-    <string name="mobile_settings_tv_done">Pronto! O OrviTube TV está aberto na sua TV 🎉</string>
-    <string name="mobile_settings_tv_unreachable">Não foi possível acessar a TV. A depuração está ativada (passo 2) e o IP está certo?</string>
-    <string name="mobile_settings_tv_auth_failed">A TV não permitiu este celular. Tente de novo e escolha Permitir na TV.</string>
-    <string name="mobile_settings_tv_download_failed">Não foi possível baixar o OrviTube TV. Verifique sua internet.</string>
-    <string name="mobile_settings_tv_install_failed">A TV recusou a instalação: %1$s</string>
-    <string name="mobile_settings_tv_unknown_error">Erro desconhecido</string>
-    <string name="mobile_settings_tv_launch_failed">O OrviTube TV está instalado. Abra-o pelos apps da sua TV.</string>
-    <string name="mobile_settings_tv_busy">Já existe uma instalação em andamento. Aguarde um instante.</string>
-    <string name="mobile_settings_tv_permission">Permita o acesso à rede local para encontrar e conectar à sua TV.</string>
-    <string name="mobile_settings_tv_footer">Depois, você pode desligar a depuração na TV.</string>
     <string name="mobile_settings_seek_line">Linha de progresso sob o vídeo</string>
     <string name="mobile_settings_most_replayed">Gráfico de mais reproduzidos</string>
     <string name="mobile_settings_most_replayed_summary">Enquanto você arrasta a barra de progresso, uma onda acima dela mostra as partes que as pessoas mais assistem</string>
@@ -699,7 +660,7 @@
     <string name="mobile_settings_home_effect_home_only_summary">Mostrar só no Início do OrviTube e do OrviTune, não em outras páginas</string>
     <string name="mobile_effects_hint">Experimente os efeitos de fundo</string>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="mobile_settings_download_audio_format">Formato do áudio baixado</string>
     <string name="mobile_settings_download_audio_m4a">M4A (original do YouTube)</string>
     <string name="mobile_settings_download_audio_m4a_desc">Salvo como o YouTube envia, sem perdas e pronto na hora</string>
@@ -720,15 +681,6 @@
     <string name="mobile_settings_volume_boost">Amplificar volume</string>
     <string name="mobile_settings_volume_boost_summary">Reproduz tudo mais alto que o original. Desative se até os níveis de volume mais baixos estiverem altos demais</string>
     <string name="mobile_settings_stable_volume_summary_none">Requer Android 9 ou mais recente, este celular não consegue equilibrar o volume</string>
-    <string name="mobile_settings_tv_code_title">Com um código</string>
-    <string name="mobile_settings_tv_code_steps">1. Na TV, instale o Downloader da AFTVnews pela Play Store (Fire TV: Appstore).\n2. Abra o Downloader, digite o código acima e pressione Go. Ele sempre baixa o OrviTube TV mais recente.\n3. Pressione Instalar. Na primeira vez, a TV pede para permitir instalações do Downloader: ative, volte e pressione Instalar de novo.\n4. Abra o OrviTube TV. Entre com um código ou pule essa etapa.</string>
-    <string name="mobile_settings_tv_phone_title">Por este celular</string>
-    <string name="mobile_settings_tv_code_hint">Toque no código para copiar</string>
-    <string name="mobile_settings_tv_code_copied">Copiado! Agora digite no Downloader</string>
-    <string name="mobile_settings_tv_code_progress">Marque cada etapa: %1$d de %2$d feitas</string>
-    <string name="mobile_settings_tv_code_all_done">Tudo pronto! Aproveite o OrviTube TV na tela grande 🎉</string>
-    <string name="mobile_settings_tv_step_done">Feito</string>
-    <string name="mobile_settings_tv_step_todo">Ainda não</string>
     <string name="mobile_settings_fullscreen_info">Informações em tela cheia</string>
     <string name="mobile_settings_fullscreen_info_summary">Tempo restante, bateria e relógio no topo do vídeo em tela cheia</string>
     <string name="mobile_settings_smart_when">Quando baixar</string>

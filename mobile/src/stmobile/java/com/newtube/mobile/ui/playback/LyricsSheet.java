@@ -33,7 +33,7 @@ import java.util.function.LongSupplier;
 import java.util.function.Predicate;
 
 /**
- * MEETUBE(lyrics): the playing song's lyrics (found by {@link Lyrics}) in a panel under the video, like
+ * ORVITUBE(lyrics): the playing song's lyrics (found by {@link Lyrics}) in a panel under the video, like
  * YouTube Music's Lyrics tab. Timed lyrics light up line by line and keep the sung line in view;
  * plain ones are one selectable text, so any of it can be copied. Same frosted sheet and sizing as
  * the Description panel (DescriptionSheet), shown by the player (showPlayerSheet). The header names
@@ -80,7 +80,7 @@ final class LyricsSheet {
         return dialog;
     }
 
-    // MEETUBE(lyrics-panel): fresh content resets the scroll and releases the previous follow loop.
+    // ORVITUBE(lyrics-panel): fresh content resets the scroll and releases the previous follow loop.
     static Runnable bindPanel(@NonNull Activity activity, @NonNull CommentsPanelLayout panel, @NonNull String videoId,
                               String title, String channel, @NonNull LongSupplier position,
                               @NonNull Consumer<BottomSheetDialog> showSheet, @Nullable Predicate<Boolean> transcript) {
@@ -122,7 +122,7 @@ final class LyricsSheet {
         });
         Lyrics.fetch(videoId, title != null ? title : "", channel != null ? channel : "", song -> {
             if (!bound[0]) {
-                return; // MEETUBE(lyrics-panel): an answer for a closed or rebound panel
+                return; // ORVITUBE(lyrics-panel): an answer for a closed or rebound panel
             }
             content.findViewById(R.id.lyrics_sheet_loading).setVisibility(View.GONE);
             if (song == null) {
@@ -155,7 +155,7 @@ final class LyricsSheet {
         return release;
     }
 
-    // MEETUBE(lyrics-panel): dialogs detach on dismiss; panels also release explicitly on close.
+    // ORVITUBE(lyrics-panel): dialogs detach on dismiss; panels also release explicitly on close.
     static Runnable releaseOnDetach(View body, Runnable release) {
         View.OnAttachStateChangeListener listener = new View.OnAttachStateChangeListener() {
             @Override
@@ -176,7 +176,7 @@ final class LyricsSheet {
     }
 
     /**
-     * MEETUBE(lyrics): the minimize drag fades the lyrics out with the watch page, and back in if it is
+     * ORVITUBE(lyrics): the minimize drag fades the lyrics out with the watch page, and back in if it is
      * let go, as it does the comments panel (MobilePlaybackActivity.applyMorph / resetMorph).
      */
     static void setMorphAlpha(@Nullable BottomSheetDialog sheet, float alpha) {
@@ -239,7 +239,7 @@ final class LyricsSheet {
         LinearLayout lines = content.findViewById(R.id.lyrics_sheet_lines);
         lines.removeAllViews();
         lines.setTag(lyrics.times); // the follow() of lyrics shown before stops
-        boolean romanized = com.newtube.mobile.ui.meetune.MeeTune.romanizedLyrics(content.getContext());
+        boolean romanized = com.newtube.mobile.ui.orvitune.OrviTune.romanizedLyrics(content.getContext());
         if (lyrics.times == null) {
             TextView text = line(lines, lyrics.text(romanized), 16, R.color.mobile_color_on_surface);
             text.setLineSpacing(0, 1.3f);
@@ -263,7 +263,7 @@ final class LyricsSheet {
     private static Runnable follow(NestedScrollView scroll, LinearLayout lines, Lyrics lyrics, boolean romanized,
                                    LongSupplier position, BooleanSupplier showing) {
         long[] times = lyrics.times;
-        boolean words = com.newtube.mobile.ui.meetune.MeeTune.wordLyrics(scroll.getContext()); // the setting, line by line when off
+        boolean words = com.newtube.mobile.ui.orvitune.OrviTune.wordLyrics(scroll.getContext()); // the setting, line by line when off
         int dim = ContextCompat.getColor(scroll.getContext(), R.color.mobile_color_on_surface_secondary);
         int lit = ContextCompat.getColor(scroll.getContext(), R.color.mobile_color_on_surface);
         long[] touchedAt = {-HANDS_OFF_MS};
@@ -330,7 +330,7 @@ final class LyricsSheet {
     }
 
     /**
-     * MEETUBE(lyrics): the lyrics provider chooser, in the player's single-choice
+     * ORVITUBE(lyrics): the lyrics provider chooser, in the player's single-choice
      * sheet: every provider with what it has for this song - the current one, lyrics found (tap to
      * use), none, being fetched, or not asked yet (tap to fetch). A pick with lyrics in hand switches
      * at once and closes the list; one not asked yet is fetched, and switched to when it answers with
@@ -384,7 +384,7 @@ final class LyricsSheet {
             mShowSheet.accept(list);
         }
 
-        // MEETUBE(lyrics-panel): the chooser belongs to this binding, including late provider answers.
+        // ORVITUBE(lyrics-panel): the chooser belongs to this binding, including late provider answers.
         void close() {
             mWanted = -1;
             if (mList != null) {

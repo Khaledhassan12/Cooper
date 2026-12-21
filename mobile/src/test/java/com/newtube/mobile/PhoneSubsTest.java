@@ -22,7 +22,7 @@ import org.robolectric.annotation.ConscryptMode;
 
 import java.lang.reflect.Proxy;
 
-/** MEETUBE(phone subs): one list for the phone, the signed-out one, whichever account is picked. */
+/** ORVITUBE(phone subs): one list for the phone, the signed-out one, whichever account is picked. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28, manifest = Config.NONE, application = Application.class)
 @ConscryptMode(ConscryptMode.Mode.OFF)

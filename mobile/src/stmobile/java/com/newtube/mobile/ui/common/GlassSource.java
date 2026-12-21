@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * MEETUBE(glass): the page a {@link GlassView} frosts. On API 31+ its children are recorded into a
+ * ORVITUBE(glass): the page a {@link GlassView} frosts. On API 31+ its children are recorded into a
  * RenderNode that the glass re-draws through its effect chain; because the glass holds a reference
  * to this node (not a copy), whatever scrolls here shows up under the glass on the RenderThread
  * with no extra invalidation. A GlassView must not sit inside the source it samples.
@@ -21,7 +21,7 @@ public class GlassSource extends FrameLayout {
     static final boolean HARDWARE = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
 
     @Nullable
-    final RenderNode node = HARDWARE ? new RenderNode("MeeTube glass source") : null;
+    final RenderNode node = HARDWARE ? new RenderNode("OrviTube glass source") : null;
     /**
      * Off, the children draw straight to the window and every glass on this source shows its tint
      * alone. For a SurfaceView child (the player's HDR output, #35): its hole was punched only where
@@ -45,7 +45,7 @@ public class GlassSource extends FrameLayout {
     }
 
     /**
-     * MEETUBE(issue #471): Home's snow, drawn to the window under the page but never into the node
+     * ORVITUBE(issue #471): Home's snow, drawn to the window under the page but never into the node
      * the glass frosts, so a frame of it leaves the glass's blurred layer as it was.
      */
     @Nullable
@@ -64,7 +64,7 @@ public class GlassSource extends FrameLayout {
     }
 
     /**
-     * MEETUBE(issue #471): paint no background, so a background effect drawn behind this source
+     * ORVITUBE(issue #471): paint no background, so a background effect drawn behind this source
      * shows through it, while the glass over it still frosts the opaque one (or it would show the
      * sharp page through).
      */

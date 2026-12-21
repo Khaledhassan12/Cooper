@@ -17,7 +17,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * MEETUBE(shake report): a couple of shakes of the phone, on any screen of the app, offers to send
+ * ORVITUBE(shake report): a couple of shakes of the phone, on any screen of the app, offers to send
  * the diagnostic log (About's "Send log") in the app's frosted dialog, to report a bug right
  * where it happened. The accelerometer listens only while a screen of ours is in front.
  */
@@ -42,11 +42,11 @@ public final class ShakeReport implements SensorEventListener, Application.Activ
 
     /** Settings > Advanced > Shake to report a bug: on unless turned off. */
     public static boolean isOn(Context context) {
-        return context.getSharedPreferences("meetube_shake", Context.MODE_PRIVATE).getBoolean("on", true);
+        return context.getSharedPreferences("orvitube_shake", Context.MODE_PRIVATE).getBoolean("on", true);
     }
 
     public static void setOn(Context context, boolean on) {
-        context.getSharedPreferences("meetube_shake", Context.MODE_PRIVATE).edit().putBoolean("on", on).apply();
+        context.getSharedPreferences("orvitube_shake", Context.MODE_PRIVATE).edit().putBoolean("on", on).apply();
     }
 
     public static void install(Application app) {
@@ -54,7 +54,7 @@ public final class ShakeReport implements SensorEventListener, Application.Activ
     }
 
     /**
-     * MEETUBE: the accelerometer stays on from one screen of ours to the next. Turning it off as one
+     * ORVITUBE: the accelerometer stays on from one screen of ours to the next. Turning it off as one
      * paused and on as the next resumed took ~110 ms of the main thread on a vivo, as a song opened.
      */
     private final android.os.Handler mHandler = new android.os.Handler(android.os.Looper.getMainLooper());

@@ -35,13 +35,13 @@ import com.newtube.mobile.ui.common.MobileSnackbar;
 import java.util.Calendar;
 
 /**
- * MEETUBE(recap): the You page's "Recap 2026" pill beside the name. Held, it lifts off the page
+ * ORVITUBE(recap): the You page's "Recap 2026" pill beside the name. Held, it lifts off the page
  * (drawn over the whole window, so nothing on the page covers it) and a little dustbin pops up at
  * the bottom; dropped on the bin, or thrown off a side like the mini player (MiniCardSwipe), it
  * stays hidden for the year. Three quick taps on the name bring it back.
  */
 final class RecapPill implements View.OnTouchListener {
-    private static final String PREFS = "meetube_app";
+    private static final String PREFS = "orvitube_app";
     private static final String KEY_HIDDEN_YEAR = "you_recap_hidden_year";
     /** MiniCardSwipe's: a sideways throw this fast (and mostly sideways) throws it away. */
     private static final float CLOSE_VELOCITY_DP = 1800f;

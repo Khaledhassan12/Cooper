@@ -38,7 +38,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * MEETUBE(player buttons editor): Settings > Player buttons is the player you edit in place. The
+ * ORVITUBE(player buttons editor): Settings > Player buttons is the player you edit in place. The
  * app's segmented chips pick the normal player, full screen or Shorts; the picture under them is that
  * screen drawn at its real layout (the dp positions of activity_mobile_playback and
  * mobile_shorts_overlay, scaled to fit). Tap a button to hide or show it (a hidden one stays as a
@@ -103,7 +103,7 @@ final class ButtonsPreview extends View {
         mLine.setStrokeCap(Paint.Cap.ROUND);
         mLine.setStrokeJoin(Paint.Join.ROUND);
         TypedValue accent = new TypedValue();
-        if (!context.getTheme().resolveAttribute(R.attr.meetubeAccent, accent, true)) {
+        if (!context.getTheme().resolveAttribute(R.attr.orvitubeAccent, accent, true)) {
             mAccent = 0xFFFFC107;
         } else if (accent.type >= TypedValue.TYPE_FIRST_COLOR_INT && accent.type <= TypedValue.TYPE_LAST_COLOR_INT) {
             mAccent = accent.data;
@@ -185,14 +185,14 @@ final class ButtonsPreview extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        prefs("meetube_ui").registerOnSharedPreferenceChangeListener(mListener);
-        prefs("meetube_app").registerOnSharedPreferenceChangeListener(mListener);
+        prefs("orvitube_ui").registerOnSharedPreferenceChangeListener(mListener);
+        prefs("orvitube_app").registerOnSharedPreferenceChangeListener(mListener);
     }
 
     @Override
     protected void onDetachedFromWindow() {
-        prefs("meetube_ui").unregisterOnSharedPreferenceChangeListener(mListener);
-        prefs("meetube_app").unregisterOnSharedPreferenceChangeListener(mListener);
+        prefs("orvitube_ui").unregisterOnSharedPreferenceChangeListener(mListener);
+        prefs("orvitube_app").unregisterOnSharedPreferenceChangeListener(mListener);
         removeCallbacks(mHold);
         super.onDetachedFromWindow();
     }
@@ -311,9 +311,9 @@ final class ButtonsPreview extends View {
         int ink = color(R.color.mobile_color_on_surface);
         mRect.set(x, cy - 17.5f * mDp, x + w, cy + 17.5f * mDp);
         if (shown) {
-            mFill.setColor(color(R.color.meetube_glass_fill));
+            mFill.setColor(color(R.color.orvitube_glass_fill));
             canvas.drawRoundRect(mRect, 17.5f * mDp, 17.5f * mDp, mFill);
-            mLine.setColor(color(R.color.meetube_glass_stroke));
+            mLine.setColor(color(R.color.orvitube_glass_stroke));
             mLine.setStrokeWidth(0.5f * mDp);
             canvas.drawRoundRect(mRect, 17.5f * mDp, 17.5f * mDp, mLine);
         } else {
@@ -500,9 +500,9 @@ final class ButtonsPreview extends View {
                 "mobile_player_subtitles");
         button(canvas, speedIcon(R.drawable.ic_mobile_cast, "mobile_player_cast"), right - 2 * step, y, 24, 20,
                 "mobile_player_cast", speedLabel(R.string.mobile_cast_button, "mobile_player_cast"), "mobile_player_cast");
-        if (!com.newtube.mobile.ui.meetune.MeeTune.off(getContext())) { // MeeTune off: no button to set
-            button(canvas, R.drawable.ic_meetune_mark, right - 3 * step, y, 24, 20, "mobile_player_meetune",
-                    R.string.mobile_player_open_meetune, "mobile_player_meetune"); // songs only (#417)
+        if (!com.newtube.mobile.ui.orvitune.OrviTune.off(getContext())) { // OrviTune off: no button to set
+            button(canvas, R.drawable.ic_orvitune_mark, right - 3 * step, y, 24, 20, "mobile_player_orvitune",
+                    R.string.mobile_player_open_orvitune, "mobile_player_orvitune"); // songs only (#417)
         }
     }
 
@@ -615,8 +615,8 @@ final class ButtonsPreview extends View {
 
     private static int shortsIcon(String key) {
         switch (key) {
-            case "mobile_shorts_like": return R.drawable.ic_meetune_heart;
-            case "mobile_shorts_dislike": return R.drawable.ic_meetune_heart_broken;
+            case "mobile_shorts_like": return R.drawable.ic_orvitune_heart;
+            case "mobile_shorts_dislike": return R.drawable.ic_orvitune_heart_broken;
             case "mobile_shorts_comments": return R.drawable.ic_shorts_comment;
             case "mobile_shorts_share": return R.drawable.ic_watch_share;
             case "mobile_shorts_save": return R.drawable.ic_shorts_save;

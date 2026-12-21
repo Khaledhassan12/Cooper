@@ -27,8 +27,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorMan
 import com.liskovsoft.smartyoutubetv2.common.misc.NetPath;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerTweaksData;
 import com.newtube.mobile.ui.common.UsageStats;
-import com.newtube.mobile.discord.DiscordPresence;
-import com.newtube.mobile.ui.meetune.MeeTune;
+import com.newtube.mobile.ui.orvitune.OrviTune;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -117,7 +116,7 @@ public class Media3PlayerController implements Player.Listener {
     /** Whether the active SABR source is the automatic fallback rather than the opt-in preference. */
     private boolean mSabrWasFallback;
     /**
-     * MEETUBE(issue #109): the video whose preferred SABR source failed; its reloads play DASH.
+     * ORVITUBE(issue #109): the video whose preferred SABR source failed; its reloads play DASH.
      * One slot: only another SABR failure overwrites it, and that video is then the one to spare.
      */
     @Nullable private String mSabrDeclinedVideoId;
@@ -155,14 +154,14 @@ public class Media3PlayerController implements Player.Listener {
      */
     private float mUserVolume = AudioEffects.FULL_VOLUME;
     private float mLoudnessGain = 1f;
-    /** MEETUBE(voice-over): the original sound's level under a Yandex voice translation (1 = untouched). */
+    /** ORVITUBE(voice-over): the original sound's level under a Yandex voice translation (1 = untouched). */
     private float mOriginalGain = 1f;
-    /** MEETUNE(crossfade): 0..1 over the user's volume while a song fades in; 1 otherwise. */
+    /** ORVITUNE(crossfade): 0..1 over the user's volume while a song fades in; 1 otherwise. */
     private float mFadeGain = 1f;
     /** The crossfade drives {@link #mFadeGain} (it set it below 1): song-change fades stay out of its way. */
     private boolean mExternalFade;
     /**
-     * MEETUNE(smooth switch): a song changed by hand (next, previous, a tap in the queue) eases out over
+     * ORVITUNE(smooth switch): a song changed by hand (next, previous, a tap in the queue) eases out over
      * {@link #SWITCH_OUT_MS} before it stops, and the next one rises over {@link #SWITCH_IN_MS}. An open
      * that arrives during the fade-out waits for it ({@link #mPendingOpen}).
      */
@@ -198,7 +197,7 @@ public class Media3PlayerController implements Player.Listener {
                 public void onAudioTrackInitialized(EventTime eventTime,
                         androidx.media3.exoplayer.audio.AudioSink.AudioTrackConfig audioTrackConfig) {
                     if (mAudioEffects != null) {
-                        mAudioEffects.onSoundStarted(); // MEETUBE(issue #655)
+                        mAudioEffects.onSoundStarted(); // ORVITUBE(issue #655)
                     }
                 }
 
@@ -438,7 +437,7 @@ public class Media3PlayerController implements Player.Listener {
                         () -> mSourceStash.offerIfAbsent(stashKey, formatInfo, result));
                 // Manager/player interactions belong to main. Recorded live/OTF keeps only the
                 // existing XML prebuild; its normalized manifest must not start speculative loads.
-                // MEETUBE(shorts): media itself only for a swiped-to short (or with the debug prop);
+                // ORVITUBE(shorts): media itself only for a swiped-to short (or with the debug prop);
                 // ordinary autoplay keeps NewTube's source-only stash.
                 if ((preloadMedia || Media3PlayerInitializer.preloadEveryNextMedia())
                         && !formatInfo.isLiveContent() && !formatInfo.isUnplayable()) {
@@ -463,14 +462,14 @@ public class Media3PlayerController implements Player.Listener {
         }));
     }
 
-    /** MEETUBE(shorts peek): the main player's track settings (quality preset, viewport), or null before it is built. */
+    /** ORVITUBE(shorts peek): the main player's track settings (quality preset, viewport), or null before it is built. */
     @Nullable
     public DefaultTrackSelector.Parameters trackParameters() {
         return mTrackSelector != null ? mTrackSelector.getParameters() : null;
     }
 
     /**
-     * MEETUBE(shorts peek): a fresh DASH source for {@code formatInfo}, built on the prebuild
+     * ORVITUBE(shorts peek): a fresh DASH source for {@code formatInfo}, built on the prebuild
      * executor like {@link #prebuildNextSource}, handed to {@code onMain} on main (null when SABR
      * would play it instead, or the build failed). Not stashed: the caller owns it.
      */
@@ -526,7 +525,7 @@ public class Media3PlayerController implements Player.Listener {
         mSourceStash.clear();
     }
 
-    /** MEETUBE(issue #177): a preload made under the old audio setting cannot serve the next open. */
+    /** ORVITUBE(issue #177): a preload made under the old audio setting cannot serve the next open. */
     private static String sourceStashKey(@Nullable String videoId, boolean stableVolume) {
         return videoId != null ? videoId + ":stable=" + stableVolume : null;
     }
@@ -565,16 +564,16 @@ public class Media3PlayerController implements Player.Listener {
     public void openUrlList(List<String> urlList) {
         mReadinessAnswer = null;
         if (urlList != null && urlList.size() == 1 && com.newtube.mobile.downloads.PartialPlay.is(urlList.get(0))) {
-            // MEETUBE(issue #619): what an unfinished download already has
+            // ORVITUBE(issue #619): what an unfinished download already has
             openMediaSource(com.newtube.mobile.downloads.PartialPlay.source(mContext, urlList.get(0)), "progressive");
             return;
         }
-        if (urlList != null && urlList.size() == 1 && com.newtube.mobile.ui.meetune.MeeTuneAddons.is(urlList.get(0))) {
-            // MEETUNE(add-ons): a song only an add-on has
-            openMediaSource(com.newtube.mobile.ui.meetune.MeeTuneAddons.source(mContext, urlList.get(0)), "progressive");
+        if (urlList != null && urlList.size() == 1 && com.newtube.mobile.ui.orvitune.OrviTuneAddons.is(urlList.get(0))) {
+            // ORVITUNE(add-ons): a song only an add-on has
+            openMediaSource(com.newtube.mobile.ui.orvitune.OrviTuneAddons.source(mContext, urlList.get(0)), "progressive");
             return;
         }
-        // MEETUBE(subtitles): a downloaded video's saved track rides along, shown from the start.
+        // ORVITUBE(subtitles): a downloaded video's saved track rides along, shown from the start.
         java.io.File subtitle = urlList != null && urlList.size() == 1 && !urlList.get(0).startsWith("http")
                 ? com.newtube.mobile.downloads.DownloadSubtitles.find(mContext, getVideoId()) : null;
         if (subtitle != null) {
@@ -658,21 +657,21 @@ public class Media3PlayerController implements Player.Listener {
         }));
     }
 
-    /** MEETUNE: where the song openMediaSource starts begins, else 0. Cleared by the resume it replaces. */
+    /** ORVITUNE: where the song openMediaSource starts begins, else 0. Cleared by the resume it replaces. */
     private long mSongStartMs;
-    /** MEETUNE(add-ons): YouTube Music's sound of the song that is open through MeeTuneAddons, else null. */
+    /** ORVITUNE(add-ons): YouTube Music's sound of the song that is open through OrviTuneAddons, else null. */
     @Nullable private MediaSource mSongSource;
-    /** MEETUNE: the saved position VideoStateController's resume will seek the song to (0: none). */
+    /** ORVITUNE: the saved position VideoStateController's resume will seek the song to (0: none). */
     private long mSongSavedMs;
 
     /**
-     * MEETUNE: where a MeeTune song opens, else 0: its saved position, past a skipped SponsorBlock
+     * ORVITUNE: where a OrviTune song opens, else 0: its saved position, past a skipped SponsorBlock
      * segment it would open in (a music video's non-music intro).
      */
     private long songStartMs() {
         mSongSavedMs = 0;
         Video video = getVideo();
-        if (video == null || video.isLive || video.pendingPosMs > 0 || !MeeTune.isMusic(video)) return 0;
+        if (video == null || video.isLive || video.pendingPosMs > 0 || !OrviTune.isMusic(video)) return 0;
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService.State state =
                 com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService
                         .instance(mContext).getByVideoId(video.videoId);
@@ -709,7 +708,7 @@ public class Media3PlayerController implements Player.Listener {
 
         if (mTrackAdapter != null) {
             mTrackAdapter.onSourceChanged();
-            // MEETUBE(issue #256): read per video, so a Settings change applies to the next one.
+            // ORVITUBE(issue #256): read per video, so a Settings change applies to the next one.
             mTrackAdapter.setPreferredAudioLanguages(AudioPreferences.preferredAudioLanguages(mContext),
                     AudioPreferences.isAutoDubAllowed(mContext));
         }
@@ -725,15 +724,15 @@ public class Media3PlayerController implements Player.Listener {
         mLastVideoLoadStartMs = -1;
         armRepoint(netPathType);
         PlayerInfrastructureWarmup.onPlaybackPreparing();
-        // MEETUBE(issue #435): the answer's track loudness before the first sample. The format's own
+        // ORVITUBE(issue #435): the answer's track loudness before the first sample. The format's own
         // value only lands once the renderer reads it (posted to main), so a loud video used to start
         // at full volume for a moment, or at the previous video's gain.
         updateLoudnessGain(null);
-        // MEETUNE: a song opens at its saved spot. The resume seek waits for the tracks to reach the
+        // ORVITUNE: a song opens at its saved spot. The resume seek waits for the tracks to reach the
         // main thread, by then the song had played its first second from 0:00, so it started, cut and jumped.
         mSongStartMs = songStartMs();
-        // MEETUNE(add-ons): a MeeTune song plays from the listener's add-on when one has it; anything else is mediaSource itself.
-        MediaSource playing = com.newtube.mobile.ui.meetune.MeeTuneAddons.over(mContext, getVideo(), mediaSource);
+        // ORVITUNE(add-ons): a OrviTune song plays from the listener's add-on when one has it; anything else is mediaSource itself.
+        MediaSource playing = com.newtube.mobile.ui.orvitune.OrviTuneAddons.over(mContext, getVideo(), mediaSource);
         mSongSource = playing != mediaSource ? mediaSource : null;
         if (mSongStartMs > 0) mPlayer.setMediaSource(playing, mSongStartMs);
         else mPlayer.setMediaSource(playing);
@@ -804,7 +803,7 @@ public class Media3PlayerController implements Player.Listener {
                 || !session.videoId.equals(formatInfo.getVideoId())) {
             return false;
         }
-        // MEETUBE(issue #177): recovery keeps this open's audio policy even if Settings changed.
+        // ORVITUBE(issue #177): recovery keeps this open's audio policy even if Settings changed.
         boolean stableVolume = mReadinessAnswer instanceof PlaybackAudioFormats
                 && ((PlaybackAudioFormats) mReadinessAnswer).stableVolume;
         MediaItemFormatInfo playbackInfo = PlaybackAudioFormats.select(formatInfo, stableVolume);
@@ -934,7 +933,7 @@ public class Media3PlayerController implements Player.Listener {
         if (mPlayer == null || positionMs < 0) {
             return;
         }
-        if (mSongStartMs > 0 && positionMs == mSongSavedMs) { // MEETUNE: the song already opened there (or past its intro)
+        if (mSongStartMs > 0 && positionMs == mSongSavedMs) { // ORVITUNE: the song already opened there (or past its intro)
             mSongStartMs = 0;
             return;
         }
@@ -1075,7 +1074,7 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * MEETUBE(live seek bar): where a live stream's playing target is right now, in the window's own
+     * ORVITUBE(live seek bar): where a live stream's playing target is right now, in the window's own
      * time, or -1. The window's duration grows only at each manifest refresh (5 s), so a seek bar
      * measured against it crept forward and snapped back every refresh; the clock moves on between.
      */
@@ -1096,8 +1095,8 @@ public class Media3PlayerController implements Player.Listener {
             return;
         }
         if (!play) mPauseBy = pauseCaller();
-        // MEETUNE(smooth switch): with smooth song changes on, a pause eases out and a play eases in.
-        boolean smooth = !mExternalFade && !mFadingOut && MeeTune.isMusic(getVideo()) && MeeTune.smoothSwitch(mContext);
+        // ORVITUNE(smooth switch): with smooth song changes on, a pause eases out and a play eases in.
+        boolean smooth = !mExternalFade && !mFadingOut && OrviTune.isMusic(getVideo()) && OrviTune.smoothSwitch(mContext);
         if (play && mFadingPause) {
             mFadingPause = false; // changed its mind mid-fade: rise again from where it is
             ramp(true, PLAY_IN_MS, null);
@@ -1132,7 +1131,7 @@ public class Media3PlayerController implements Player.Listener {
         return mPlayer != null && mPlayer.getPlayWhenReady() && !mFadingPause;
     }
 
-    /** MEETUNE: the audio track playing now, for the music player's format line. */
+    /** ORVITUNE: the audio track playing now, for the music player's format line. */
     @androidx.annotation.Nullable
     public androidx.media3.common.Format getPlayingAudioFormat() {
         return mPlayer != null ? mPlayer.getAudioFormat() : null;
@@ -1171,7 +1170,7 @@ public class Media3PlayerController implements Player.Listener {
         disarmRepoint();
         mPendingOpen = null;
 
-        boolean smooth = !mExternalFade && MeeTune.isMusic(getVideo()) && MeeTune.smoothSwitch(mContext);
+        boolean smooth = !mExternalFade && OrviTune.isMusic(getVideo()) && OrviTune.smoothSwitch(mContext);
         if (mFadingOut) {
             return; // already easing out; it stops the player when done
         }
@@ -1201,7 +1200,7 @@ public class Media3PlayerController implements Player.Listener {
                 mPlayer.clearMediaItems();
             }
             armFadeIn(SWITCH_IN_MS);
-            MeeTune.smoothSwitchHint(mContext);
+            OrviTune.smoothSwitchHint(mContext);
             Runnable open = mPendingOpen;
             mPendingOpen = null;
             if (open != null) open.run();
@@ -1266,7 +1265,7 @@ public class Media3PlayerController implements Player.Listener {
         player.addAnalyticsListener(mResumeListener);
         player.addAnalyticsListener(mFirstFrameListener);
         player.addAnalyticsListener(mLoudnessListener);
-        // MEETUBE(issue #177): the main session owns its effects; preloading has no effects owner.
+        // ORVITUBE(issue #177): the main session owns its effects; preloading has no effects owner.
         if (mAudioEffects != null) {
             mAudioEffects.release();
         }
@@ -1329,7 +1328,7 @@ public class Media3PlayerController implements Player.Listener {
         mPendingOpen = null;
         if (mPlayer != null) {
             if (mPlayer.isPlaying()) {
-                UsageStats.playing(false, MeeTune.isMusic(getVideo())); // MEETUBE(stats): listener is removed before stop
+                UsageStats.playing(false, OrviTune.isMusic(getVideo())); // ORVITUBE(stats): listener is removed before stop
             }
             mPlayer.removeListener(this);
             mPlayer.removeAnalyticsListener(mOpenPhaseLog);
@@ -1347,7 +1346,6 @@ public class Media3PlayerController implements Player.Listener {
             mPlayer = null;
             if (sCurrent == this) sCurrent = null;
         }
-        DiscordPresence.update(mContext, this); // MEETUBE(discord): released, the card goes
         mHoldBase = null;
         mTempoTrim = 1f;
     }
@@ -1416,7 +1414,7 @@ public class Media3PlayerController implements Player.Listener {
 
     public void setVideo(Video video) {
         mVideo = new WeakReference<>(video);
-        UsageStats.updateScreen(); // MEETUNE(stats): count the player on the new side even while it loads
+        UsageStats.updateScreen(); // ORVITUNE(stats): count the player on the new side even while it loads
     }
 
     public Video getVideo() {
@@ -1440,12 +1438,12 @@ public class Media3PlayerController implements Player.Listener {
         return mTrackAdapter != null ? mTrackAdapter.getFormats(TrackSelectorManager.RENDERER_INDEX_VIDEO) : null;
     }
 
-    /** MEETUBE(issue #85): the video rungs the decoder reports beyond it (Media3TrackAdapter). */
+    /** ORVITUBE(issue #85): the video rungs the decoder reports beyond it (Media3TrackAdapter). */
     public List<FormatItem> getVideoFormatsBeyondDecoder() {
         return mTrackAdapter != null ? mTrackAdapter.getVideoFormatsBeyondDecoder() : null;
     }
 
-    /** MEETUBE(issue #85): lets the next {@link #selectFormat} of {@code item} pin a rung beyond the decoder. */
+    /** ORVITUBE(issue #85): lets the next {@link #selectFormat} of {@code item} pin a rung beyond the decoder. */
     public void allowBeyondDecoder(FormatItem item) {
         Media3TrackAdapter.allowBeyondDecoder(item);
     }
@@ -1458,7 +1456,7 @@ public class Media3PlayerController implements Player.Listener {
         return mTrackAdapter != null ? mTrackAdapter.getFormats(TrackSelectorManager.RENDERER_INDEX_SUBTITLE) : null;
     }
 
-    /** MEETUBE(issue #388): Wi-Fi <-> mobile data mid-video; on main, from MeteredNetworkMonitor. */
+    /** ORVITUBE(issue #388): Wi-Fi <-> mobile data mid-video; on main, from MeteredNetworkMonitor. */
     static void onNetworkKindChanged() {
         Media3PlayerController current = sCurrent;
         if (current == null || current.mPlayer == null) {
@@ -1494,14 +1492,14 @@ public class Media3PlayerController implements Player.Listener {
      * playback (see {@link Media3TrackAdapter#setVideoTrackDisabled}). Routed through the adapter
      * so the track selector has a single owner for its parameters.
      */
-    /** MEETUNE: MeeTune's Streaming quality on a song; a MeeTube video plays with no cap. */
+    /** ORVITUNE: OrviTune's Streaming quality on a song; a OrviTube video plays with no cap. */
     public void setMaxAudioBitrate(int bitsPerSecond) {
         if (mTrackAdapter != null) {
             mTrackAdapter.setMaxAudioBitrate(bitsPerSecond);
         }
     }
 
-    /** MEETUBE(issue #491): the seek bar drag loads at most this height; 0 puts the video's own pick back. */
+    /** ORVITUBE(issue #491): the seek bar drag loads at most this height; 0 puts the video's own pick back. */
     public void holdVideoQuality(int height) {
         if (mTrackAdapter != null) {
             mTrackAdapter.holdVideoQuality(height);
@@ -1554,7 +1552,7 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * MEETUBE(issue #35): the HDR setting, on a screen that can show HDR, puts YouTube's HDR streams
+     * ORVITUBE(issue #35): the HDR setting, on a screen that can show HDR, puts YouTube's HDR streams
      * in the manifest (YouTubeMPDBuilder). Applies from the next video opened.
      */
     public static void applyHdrSetting(android.content.Context context) {
@@ -1564,7 +1562,7 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * MEETUBE(issue #618): a TV box's screen is HDR only while its TV is on and in an HDR mode, so one check at
+     * ORVITUBE(issue #618): a TV box's screen is HDR only while its TV is on and in an HDR mode, so one check at
      * start left HDR out for the whole run when the app started before the TV. Checked again on every display change.
      */
     public static void watchHdrDisplay(android.content.Context context) {
@@ -1622,7 +1620,7 @@ public class Media3PlayerController implements Player.Listener {
      */
     @Nullable
     private PlaybackParameters mHoldBase;
-    /** MEETUNE(automix): {@link #setTempoTrim}, 1 when off. */
+    /** ORVITUNE(automix): {@link #setTempoTrim}, 1 when off. */
     private float mTempoTrim = 1f;
 
     /** The chosen speed - during a press-and-hold boost, the speed it returns to. */
@@ -1634,7 +1632,7 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * MEETUNE(automix): plays at the chosen speed times {@code trim}, pitch kept, to lock an incoming song's beat
+     * ORVITUNE(automix): plays at the chosen speed times {@code trim}, pitch kept, to lock an incoming song's beat
      * to the outgoing one's. Like a press-and-hold boost nothing saves or shows it ({@link #getSpeed} keeps the
      * chosen speed); 1 ends it.
      */
@@ -1668,7 +1666,7 @@ public class Media3PlayerController implements Player.Listener {
 
     /**
      * {@code remember} false: no speed-changed event, so the speed memory (global, per channel, per
-     * video) keeps the video speed while a MeeTune song plays at its own (issue #265).
+     * video) keeps the video speed while a OrviTune song plays at its own (issue #265).
      */
     public void setSpeed(float speed, boolean remember) {
         if (mPlayer != null && speed > 0) {
@@ -1742,7 +1740,7 @@ public class Media3PlayerController implements Player.Listener {
     public void setVolume(float volume) {
         if (mPlayer != null && volume >= 0 && !Float.isInfinite(volume)) {
             mUserVolume = volume;
-            // MEETUBE(issue #177): media3 stays at <= 1; the session effect supplies the boost.
+            // ORVITUBE(issue #177): media3 stays at <= 1; the session effect supplies the boost.
             mPlayer.setVolume(playerVolume());
             if (mAudioEffects != null) {
                 mAudioEffects.setVolume(volume);
@@ -1750,8 +1748,8 @@ public class Media3PlayerController implements Player.Listener {
         }
     }
 
-    /** MEETUNE(crossfade): a fade over the user's volume, which stays as set ({@link #getVolume}). */
-    /** MEETUNE(crossfade): the volume before any fade (the user's, times loudness), for the tail to match. */
+    /** ORVITUNE(crossfade): a fade over the user's volume, which stays as set ({@link #getVolume}). */
+    /** ORVITUNE(crossfade): the volume before any fade (the user's, times loudness), for the tail to match. */
     public float getBaseVolume() {
         return Math.min(mUserVolume, 1f) * mLoudnessGain;
     }
@@ -1777,14 +1775,14 @@ public class Media3PlayerController implements Player.Listener {
 
     /**
      * media3's volume: the user's (at most 1, the session effect boosts past it) times loudness.
-     * MEETUNE(crossfade, issue #444): a fade comes off the boost first ({@link AudioEffects#setFade}),
+     * ORVITUNE(crossfade, issue #444): a fade comes off the boost first ({@link AudioEffects#setFade}),
      * then this - the first two thirds of a fade only take the boost down.
      */
     private float playerVolume() {
         return Math.min(mUserVolume * mFadeGain, 1f) * mLoudnessGain * mOriginalGain;
     }
 
-    /** MEETUBE(voice-over): turns the original sound down under the translated voice; 1 restores it. */
+    /** ORVITUBE(voice-over): turns the original sound down under the translated voice; 1 restores it. */
     public void setOriginalGain(float gain) {
         gain = Math.max(0f, Math.min(1f, gain));
         if (gain != mOriginalGain) {
@@ -1795,7 +1793,7 @@ public class Media3PlayerController implements Player.Listener {
         }
     }
 
-    /** MEETUNE(crossfade): the player itself, for the position and speed a crossfade follows. */
+    /** ORVITUNE(crossfade): the player itself, for the position and speed a crossfade follows. */
     @Nullable
     public ExoPlayer getExoPlayer() {
         return mPlayer;
@@ -1819,7 +1817,7 @@ public class Media3PlayerController implements Player.Listener {
         Float db = null;
         float gain = 1f;
         if (loudness != null && PlayerTweaksData.instance(mContext).isPlayerAutoVolumeEnabled()
-                && (!MeeTune.isMusic(video) || MeeTune.loudness(mContext))) {
+                && (!OrviTune.isMusic(video) || OrviTune.loudness(mContext))) {
             db = audio != null ? loudness.dbFor(audio.id, audio.label, audio.language) : loudness.getTrackDb();
             gain = AudioLoudness.gain(db);
         }
@@ -1853,8 +1851,7 @@ public class Media3PlayerController implements Player.Listener {
             mOnSourceChanged = false;
 
             mEventListener.onVideoLoaded(getVideo());
-            UsageStats.videoOpened(MeeTune.isMusic(getVideo())); // MEETUBE(stats)
-            DiscordPresence.update(mContext, this); // MEETUBE(discord): next song or video
+            UsageStats.videoOpened(OrviTune.isMusic(getVideo())); // ORVITUBE(stats)
 
             if (mOnVideoLoaded != null) {
                 mOnVideoLoaded.run();
@@ -1892,13 +1889,11 @@ public class Media3PlayerController implements Player.Listener {
             mFadeInArmed = false;
             ramp(true, mFadeInMs, null);
         }
-        UsageStats.playing(isPlaying, MeeTune.isMusic(getVideo())); // MEETUBE(stats): watch or listen time
-        DiscordPresence.update(mContext, this); // MEETUBE(discord): play shows the card, pause takes it down
+        UsageStats.playing(isPlaying, OrviTune.isMusic(getVideo())); // ORVITUBE(stats): watch or listen time
     }
 
     @Override
     public void onPlaybackParametersChanged(androidx.media3.common.PlaybackParameters parameters) {
-        DiscordPresence.update(mContext, this); // MEETUBE(discord): speed is divided out of the card's times
     }
 
     @Override
@@ -1907,7 +1902,7 @@ public class Media3PlayerController implements Player.Listener {
             mNextPreloader.update();
         }
         if (!playWhenReady) {
-            // MEETUBE(issue #278): every pause names its reason and, for a call from the app, its caller,
+            // ORVITUBE(issue #278): every pause names its reason and, for a call from the app, its caller,
             // so a diagnostics log tells a tap from the focus, a headset or a setting.
             String by = pauseCaller();
             if ("-".equals(by) && mPauseBy != null) by = mPauseBy;
@@ -1928,11 +1923,11 @@ public class Media3PlayerController implements Player.Listener {
             }, 750);
         }
 
-        // MEETUNE(resume after interruption): another app took the sound for good (a reel, a voice
+        // ORVITUNE(resume after interruption): another app took the sound for good (a reel, a voice
         // note); a song plays on once that app goes quiet, like other music apps.
         mMainHandler.removeCallbacks(mQuietCheck);
         if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS
-                && MeeTune.isMusic(getVideo())) {
+                && OrviTune.isMusic(getVideo())) {
             mInterruptedAt = System.currentTimeMillis();
             mQuietChecks = 0;
             mMainHandler.postDelayed(mQuietCheck, 1_000);
@@ -1949,7 +1944,7 @@ public class Media3PlayerController implements Player.Listener {
     private final Runnable mQuietCheck = new Runnable() {
         @Override
         public void run() {
-            if (mPlayer == null || mPlayer.getPlayWhenReady() || !MeeTune.isMusic(getVideo())
+            if (mPlayer == null || mPlayer.getPlayWhenReady() || !OrviTune.isMusic(getVideo())
                     || System.currentTimeMillis() - mInterruptedAt > 30 * 60_000) {
                 return;
             }
@@ -2021,7 +2016,6 @@ public class Media3PlayerController implements Player.Listener {
                 mNextPreloader.onSeek();
             }
             mEventListener.onSeekEnd();
-            DiscordPresence.update(mContext, this); // MEETUBE(discord): new times for the card's bar
             // SmartTube 6331ce5: seek completion resets the buffering watchdog. Media3 may
             // already have emitted BUFFERING, with no further state transition until data arrives.
             // Re-arm only an actively playing seek; paused or already-ready seeks must stay idle.
@@ -2080,8 +2074,8 @@ public class Media3PlayerController implements Player.Listener {
             NetPath.log(NetPath.context() + " codec-keep release-timeout ignored");
             return;
         }
-        // MEETUNE(add-ons): the add-on's sound broke off: YouTube Music's goes on from the same spot.
-        if (mSongSource != null && mPlayer != null && com.newtube.mobile.ui.meetune.MeeTuneAddons.failed(getVideoId())) {
+        // ORVITUNE(add-ons): the add-on's sound broke off: YouTube Music's goes on from the same spot.
+        if (mSongSource != null && mPlayer != null && com.newtube.mobile.ui.orvitune.OrviTuneAddons.failed(getVideoId())) {
             mPlayer.setMediaSource(mSongSource, mPlayer.getCurrentPosition());
             mSongSource = null;
             mPlayer.prepare();
@@ -2101,7 +2095,7 @@ public class Media3PlayerController implements Player.Listener {
         }
         if (mSabrSourceActive) {
             if (!mSabrWasFallback) {
-                // MEETUBE(issue #109): the opt-in preference failing used to stop the video ("SABR
+                // ORVITUBE(issue #109): the opt-in preference failing used to stop the video ("SABR
                 // playback stopped"). Now the reload below plays this video over DASH (openDash
                 // skips SABR for it), from where it was.
                 mSabrDeclinedVideoId = getVideoId();

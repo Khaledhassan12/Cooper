@@ -105,7 +105,7 @@ public class MobileSignInActivity extends MobileActivity implements SignInView {
         mBackButton.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         mCodeCard.setOnClickListener(v -> copyCodeToClipboard());
         mWaitingCodeView.setOnClickListener(v -> copyCodeToClipboard());
-        // MEETUBE(one sign-in): the button signs in on the web and approves this code in the same
+        // ORVITUBE(one sign-in): the button signs in on the web and approves this code in the same
         // page; the yt.be link stays the TV-only route, in a browser tab.
         mUrlView.setOnClickListener(v -> openSignInUrl());
         mOpenButton.setOnClickListener(v -> openInApp());
@@ -217,7 +217,7 @@ public class MobileSignInActivity extends MobileActivity implements SignInView {
             mWaitingCodeView.setText(userCode);
             mUrlView.setText(signInUrl);
 
-            // MEETUBE(one sign-in): straight to Google's page, once, the spinner kept until then so the
+            // ORVITUBE(one sign-in): straight to Google's page, once, the spinner kept until then so the
             // code never flashes; this screen stays under it as the fallback (shown in onResume).
             if (!mAutoOpened) {
                 mAutoOpened = true;
@@ -324,7 +324,7 @@ public class MobileSignInActivity extends MobileActivity implements SignInView {
     }
 
     /**
-     * MEETUBE(one sign-in): Google's sign-in in MeeTube's own page ({@link MobileWebSignInActivity}),
+     * ORVITUBE(one sign-in): Google's sign-in in OrviTube's own page ({@link MobileWebSignInActivity}),
      * which then opens this code's approval page signed in. One Google sign-in gives both the TV
      * sign-in (videos, history, subscriptions) and the web one (live chat, posts, comments). The
      * poll's success relaunches this screen CLEAR_TOP, which closes that page.

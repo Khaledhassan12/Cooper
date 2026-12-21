@@ -21,7 +21,7 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
 
 /**
- * MEETUBE(issues #202, #203): Settings > Downloads - the folder, the quality a Download tap takes
+ * ORVITUBE(issues #202, #203): Settings > Downloads - the folder, the quality a Download tap takes
  * (Ask each time by default), and auto download from picked channels and playlists.
  */
 final class DownloadPages {
@@ -31,11 +31,11 @@ final class DownloadPages {
     static SettingsPages.Page downloads(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
 
-        // MEETUBE(#353): off, new downloads stay in MeeTube, out of the gallery and the file managers.
+        // ORVITUBE(#353): off, new downloads stay in OrviTube, out of the gallery and the file managers.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_download_gallery),
                 context.getString(R.string.mobile_settings_download_gallery_summary),
                 () -> DownloadFolder.inGallery(context), on -> DownloadFolder.setInGallery(context, on)));
-        if (DownloadFolder.isSupported()) { // MEETUBE(download-folder): also a long press on any Download button
+        if (DownloadFolder.isSupported()) { // ORVITUBE(download-folder): also a long press on any Download button
             rows.add(SettingsRow.action(0, context.getString(R.string.mobile_download_folder_video),
                     () -> DownloadFolder.label(context, false),
                     page -> page.showDialog(DownloadFolder.showOptions(page.requireActivity(), false))));
@@ -48,7 +48,7 @@ final class DownloadPages {
                 () -> DownloadFolder.embedsCover(context), on -> DownloadFolder.setEmbedsCover(context, on)));
         rows.add(quality(context, context.getString(R.string.mobile_settings_download_quality), true,
                 AutoDownload.defaultQuality(context), q -> AutoDownload.setDefaultQuality(context, q)));
-        // MEETUBE(issue #665): audio downloads as MP3 too, re-encoded on the phone.
+        // ORVITUBE(issue #665): audio downloads as MP3 too, re-encoded on the phone.
         SettingsRow.Choice<Integer> audioFormat = SettingsRow.choice(context.getString(R.string.mobile_settings_download_audio_format));
         audioFormat.option(context.getString(R.string.mobile_settings_download_audio_m4a),
                 context.getString(R.string.mobile_settings_download_audio_m4a_desc), 0);
@@ -57,7 +57,7 @@ final class DownloadPages {
                     context.getString(R.string.mobile_settings_download_audio_mp3_desc), kbps);
         }
         rows.add(audioFormat.bind(() -> DownloadFolder.mp3Kbps(context), kbps -> DownloadFolder.setMp3Kbps(context, kbps)));
-        // MEETUBE(issue #318): every download waits for Wi-Fi, and a running one pauses off it.
+        // ORVITUBE(issue #318): every download waits for Wi-Fi, and a running one pauses off it.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_download_wifi),
                 context.getString(R.string.mobile_settings_download_wifi_summary),
                 () -> AutoDownload.wifiOnlyAll(context), on -> AutoDownload.setWifiOnlyAll(context, on)));
@@ -90,7 +90,7 @@ final class DownloadPages {
         return new SettingsPages.Page(context.getString(R.string.header_downloads), rows);
     }
 
-    /** MEETUBE(issue #301): Smart Offline, a batch of Home and Shorts saved to watch without a connection. */
+    /** ORVITUBE(issue #301): Smart Offline, a batch of Home and Shorts saved to watch without a connection. */
     static SettingsPages.Page smartOffline(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_smart_offline),
@@ -135,7 +135,7 @@ final class DownloadPages {
                 context.getString(R.string.mobile_settings_smart_mobile_data_summary),
                 () -> SmartOffline.mobileData(context), on -> SmartOffline.setMobileData(context, on)));
 
-        // MEETUBE(issue #635): a new batch at night and on the charger only, for the battery.
+        // ORVITUBE(issue #635): a new batch at night and on the charger only, for the battery.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_smart_when)));
         SettingsRow.Choice<Boolean> when = SettingsRow.choice(context.getString(R.string.mobile_settings_smart_when_start));
         when.option(context.getString(R.string.mobile_settings_smart_when_any),

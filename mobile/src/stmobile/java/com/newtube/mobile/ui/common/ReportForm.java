@@ -28,7 +28,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.youtubeapi.service.YouTubeSignInService;
 
 /**
- * MEETUBE(report): what Send log opens. A frosted form that fills the repo's own bug or feature
+ * ORVITUBE(report): what Send log opens. A frosted form that fills the repo's own bug or feature
  * template on GitHub (the browser posts it under the person's account; the app holds no token).
  * A link can't carry a file, so the log file is shared separately from the form, and Copy puts the
  * whole report on the clipboard for anywhere else.

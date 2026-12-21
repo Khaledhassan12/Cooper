@@ -193,7 +193,7 @@
     <string name="mobile_settings_auto_backup_off">Никогда</string>
     <string name="mobile_settings_backup_note">Резервная копия содержит все ваши настройки OrviTube. Данные аккаунта YouTube, например подписки и история просмотров, остаются в аккаунте. Android также сам сохраняет настройки OrviTube в ваш аккаунт Google и возвращает их, когда вы снова устанавливаете OrviTube с тем же аккаунтом.</string>
 
-    <!-- MEETUBE(home-rows): General > Home layout (issue #4). -->
+    <!-- ORVITUBE(home-rows): General > Home layout (issue #4). -->
     <string name="mobile_settings_home_layout">Макет главной страницы</string>
     <string name="mobile_settings_app_icon">Значок приложения</string>
     <string name="mobile_app_icon_default">Классический (по умолчанию)</string>
@@ -221,7 +221,7 @@
     <string name="mobile_settings_home_layout_rows_desc">Отдельный горизонтально прокручиваемый ряд для каждой темы, как в SmartTube</string>
     <string name="mobile_settings_home_shorts">Shorts на главной</string>
     <string name="mobile_settings_home_shorts_summary">Горизонтальный ряд Shorts, как в приложении YouTube</string>
-    <!-- MEETUBE(glass, issue #80; minimal buttons) -->
+    <!-- ORVITUBE(glass, issue #80; minimal buttons) -->
     <string name="mobile_settings_player_buttons_look">Стиль кнопок плеера</string>
     <string name="mobile_settings_player_buttons_see_through">Полупрозрачный</string>
     <string name="mobile_settings_player_buttons_see_through_desc">Полупрозрачный стеклянный круг за каждой кнопкой поверх видео, Shorts и мини-плеера</string>
@@ -229,11 +229,11 @@
     <string name="mobile_settings_player_buttons_frosted_desc">Круги размывают изображение под ними. Расход батареи выше, а на медленных телефонах возможны подтормаживания</string>
     <string name="mobile_settings_player_buttons_minimal">Минималистичный</string>
     <string name="mobile_settings_player_buttons_minimal_desc">Без кругов — только значки с лёгкой тенью, как в YouTube</string>
-    <!-- MEETUBE(performance) -->
+    <!-- ORVITUBE(performance) -->
     <string name="mobile_settings_performance">Производительность</string>
     <string name="mobile_settings_high_refresh">Режим высокой производительности</string>
     <string name="mobile_settings_high_refresh_summary">Частота приложения — %1$d Гц для плавной анимации. Расход заряда выше; Android может снизить её при перегреве или энергосбережении.</string>
-    <!-- MEETUBE(nav lens, issue #46) -->
+    <!-- ORVITUBE(nav lens, issue #46) -->
     <string name="mobile_settings_tab_motion">Анимация переключения вкладок</string>
     <string name="mobile_settings_nav_lens">Линза выделения</string>
     <string name="mobile_settings_nav_lens_size">Размер линзы</string>
@@ -241,10 +241,10 @@
     <string name="mobile_settings_nav_lens_refraction">Преломление линзы</string>
     <string name="mobile_settings_nav_lens_frost">Матовость линзы</string>
     <string name="mobile_settings_tab_motion_summary">Стеклянный блик скользит к вкладке, панель покачивается. На медленных телефонах выключено по умолчанию.</string>
-    <!-- MEETUBE(bar reset) -->
+    <!-- ORVITUBE(bar reset) -->
     <string name="mobile_settings_tabs_reset">Сбросить панель к настройкам по умолчанию</string>
     <string name="mobile_settings_tabs_reset_summary">Главная, Shorts, Поиск, Подписки, Вы</string>
-    <!-- MEETUBE(list layout, issue #82) -->
+    <!-- ORVITUBE(list layout, issue #82) -->
     <string name="mobile_settings_video_layout">Макет видео</string>
     <string name="mobile_settings_video_layout_cards">Карточки</string>
     <string name="mobile_settings_video_layout_cards_desc">Большая миниатюра для каждого видео</string>
@@ -252,7 +252,7 @@
     <string name="mobile_settings_video_layout_list_desc">Небольшая миниатюра рядом с названием; на экране помещается больше видео</string>
 
     <!-- Playback -->
-    <!-- MEETUBE(background): the battery-optimization exemption row (Playback). -->
+    <!-- ORVITUBE(background): the battery-optimization exemption row (Playback). -->
     <string name="mobile_settings_screen_off">Продолжать воспроизведение при выключенном экране</string>
     <string name="mobile_settings_screen_off_on">Разрешено: режим энергосбережения не будет останавливать звук</string>
     <string name="mobile_settings_screen_off_off">Режим энергосбережения может остановить звук. Нажмите, чтобы разрешить OrviTube работать в фоне</string>
@@ -311,11 +311,11 @@
     <!-- Video quality -->
     <string name="mobile_settings_quality_intro">Качество, с которого запускаются видео. Для отдельного видео его можно изменить в настройках плеера.</string>
     <string name="mobile_settings_default_quality">Качество по умолчанию</string>
-    <!-- MEETUBE(quality-network): one default per network; "%1$s" are the two picks' labels. -->
+    <!-- ORVITUBE(quality-network): one default per network; "%1$s" are the two picks' labels. -->
     <string name="mobile_settings_quality_wifi">По Wi-Fi</string>
     <string name="mobile_settings_quality_mobile">По мобильной сети</string>
     <string name="mobile_settings_quality_same">Как по Wi-Fi</string>
-    <!-- MEETUBE(shorts-quality): issue #26. -->
+    <!-- ORVITUBE(shorts-quality): issue #26. -->
     <string name="mobile_settings_quality_shorts">Shorts</string>
     <string name="mobile_settings_quality_both">Wi-Fi: %1$s · Мобильная сеть: %2$s</string>
     <string name="mobile_settings_quality_auto">Авто (до %1$dp)</string>
@@ -411,7 +411,7 @@
     <!-- About -->
     <string name="mobile_settings_version">Версия</string>
     <string name="mobile_settings_update_notify_summary">Сообщает о выходе новой версии, даже когда приложение закрыто</string>
-    <!-- MEETUBE(customize): the Customization page's groups and its tiles' short names -->
+    <!-- ORVITUBE(customize): the Customization page's groups and its tiles' short names -->
     <string name="mobile_settings_customize_look">Внешний вид</string>
     <string name="mobile_settings_customize_layout">Макет</string>
     <string name="mobile_settings_customize_effects">Эффекты и отклик</string>
@@ -447,7 +447,7 @@
     <string name="mobile_settings_watched_bar_summary">Показывает под миниатюрой, какую часть видео вы посмотрели</string>
     <string name="mobile_settings_refresh_sound">Звук обновления</string>
     <string name="mobile_settings_refresh_sound_summary">Тихий щелчок, когда вы тянете страницу вниз, чтобы обновить её.</string>
-    <!-- MEETUBE(settings-transfer): Backup > Share or move your settings. -->
+    <!-- ORVITUBE(settings-transfer): Backup > Share or move your settings. -->
     <string name="mobile_settings_transfer">Поделиться настройками или перенести их</string>
     <string name="mobile_settings_transfer_export">Сохранить настройки в файл</string>
     <string name="mobile_settings_transfer_export_summary">Оставить на будущее или перенести на другой телефон</string>
@@ -459,14 +459,14 @@
     <string name="mobile_settings_transfer_import_confirm">Настройки будут заменены данными из файла, а OrviTube перезапустится. Аккаунты, история просмотров, загрузки и пароли останутся без изменений. Плейлисты OrviTune из файла добавятся к вашим.</string>
     <string name="mobile_settings_transfer_import_button">Импортировать</string>
     <string name="mobile_settings_transfer_include">Что включить</string>
-    <string name="mobile_settings_transfer_meetube">Настройки OrviTube</string>
-    <string name="mobile_settings_transfer_meetune">Настройки и плейлисты OrviTune</string>
+    <string name="mobile_settings_transfer_orvitube">Настройки OrviTube</string>
+    <string name="mobile_settings_transfer_orvitune">Настройки и плейлисты OrviTune</string>
     <string name="mobile_settings_transfer_both">Оба</string>
     <string name="mobile_settings_transfer_saved">Настройки сохранены</string>
     <string name="mobile_settings_transfer_imported">Настройки импортированы. OrviTube перезапускается</string>
     <string name="mobile_settings_transfer_failed">Не удалось сохранить файл настроек</string>
     <string name="mobile_settings_transfer_not_settings">Это не файл настроек OrviTube</string>
-    <!-- MEETUBE(issue #177): phone player audio. -->
+    <!-- ORVITUBE(issue #177): phone player audio. -->
     <string name="mobile_settings_stable_volume">Стабильная громкость</string>
     <string name="mobile_settings_stable_volume_summary">Позволяет смягчать перепады громкости в сжатом аудио YouTube. Применяется к следующему открытому видео</string>
     <string name="mobile_settings_audio_language">Язык аудио</string>
@@ -483,7 +483,7 @@
     <string name="mobile_settings_equalizer_custom">Пользовательский</string>
     <string name="mobile_settings_equalizer_reset">Сбросить</string>
     <string name="mobile_settings_equalizer_unavailable">Эквалайзер недоступен на этом устройстве</string>
-    <!-- Russian translations for the latest MeeTube additions. -->
+    <!-- Russian translations for the latest OrviTube additions. -->
     <string name="mobile_settings_downloads_summary">Папка, качество, автозагрузка</string>
     <string name="mobile_settings_download_quality">Качество загрузки</string>
     <string name="mobile_settings_download_ask">Спрашивать каждый раз</string>
@@ -557,45 +557,6 @@
     <string name="mobile_settings_coffee_qr">QR-код UPI</string>
     <string name="mobile_settings_coffee_scan">Или отсканируйте QR-код другим телефоном</string>
     <string name="mobile_settings_coffee_footer">Это необязательно. Звезда ⭐ на GitHub поможет не меньше ❤️</string>
-    <string name="mobile_settings_tv_title">Установить на телевизор</string>
-    <string name="mobile_settings_tv_summary">Установите MeeTube TV на Android TV с этого телефона</string>
-    <string name="mobile_settings_tv_android">Google TV / Android TV</string>
-    <string name="mobile_settings_tv_fire">Fire TV</string>
-    <string name="mobile_settings_tv_step_one">1</string>
-    <string name="mobile_settings_tv_step_two">2</string>
-    <string name="mobile_settings_tv_step_three">3</string>
-    <string name="mobile_settings_tv_step_four">4</string>
-    <string name="mobile_settings_tv_developer">Включите режим разработчика</string>
-    <string name="mobile_settings_tv_developer_android">На ТВ откройте «Настройки» › «Система» › «Об устройстве» (старые модели: «Настройки» › «Настройки устройства» › «Об устройстве»). Нажмите «Сборка ОС Android TV» (или «Номер сборки») 7 раз, пока не появится сообщение о режиме разработчика.</string>
-    <string name="mobile_settings_tv_developer_fire">На ТВ: «Настройки» › «Мой Fire TV» › «Об устройстве». Нажмите строку с названием Fire TV 7 раз, пока не появится сообщение о режиме разработчика.</string>
-    <string name="mobile_settings_tv_debugging">Включите отладку</string>
-    <string name="mobile_settings_tv_debugging_android">Откройте «Настройки» › «Система» › «Для разработчиков» (на старых моделях: «Настройки устройства» › «Для разработчиков») и включите «Отладку по USB». Она работает и по Wi‑Fi. Если есть «Сетевая отладка» или «ADB по сети», включите их. «Беспроводная отладка» с кодом сопряжения не подходит.</string>
-    <string name="mobile_settings_tv_debugging_fire">Откройте «Настройки» › «Мой Fire TV» › «Для разработчиков» и включите «Отладку ADB».</string>
-    <string name="mobile_settings_tv_find">Найти телевизор</string>
-    <string name="mobile_settings_tv_same_wifi">Подключите телефон и телевизор к одной сети Wi-Fi.</string>
-    <string name="mobile_settings_tv_search">Найти в сети Wi-Fi</string>
-    <string name="mobile_settings_tv_searching">Поиск…</string>
-    <string name="mobile_settings_tv_none_found">Телевизор не найден. Проверьте шаг 2 или введите IP-адрес вручную. Android TV: «Настройки» › «Сеть и Интернет» › Wi-Fi. Fire TV: «Настройки» › «Мой Fire TV» › «Об устройстве» › «Сеть».</string>
-    <string name="mobile_settings_tv_found">Найдено: %1$s. Выберите адрес ниже.</string>
-    <string name="mobile_settings_tv_ip">IP-адрес телевизора</string>
-    <string name="mobile_settings_tv_ip_invalid">Введите IPv4-адрес телевизора, например %1$s</string>
-    <string name="mobile_settings_tv_install">Установить</string>
-    <string name="mobile_settings_tv_install_button">Установить MeeTube TV</string>
-    <string name="mobile_settings_tv_connecting">Подключение к %1$s… Подтвердите запрос на ТВ и включите «Всегда разрешать».</string>
-    <string name="mobile_settings_tv_finding_release">Поиск последней версии MeeTube TV…</string>
-    <string name="mobile_settings_tv_downloading">Загрузка MeeTube TV %1$s… %2$s%%</string>
-    <string name="mobile_settings_tv_downloading_unknown">Загрузка MeeTube TV %1$s…</string>
-    <string name="mobile_settings_tv_installing">Установка на телевизор…</string>
-    <string name="mobile_settings_tv_done">Готово! MeeTube TV уже запущено на телевизоре 🎉</string>
-    <string name="mobile_settings_tv_unreachable">Нет связи с ТВ. Проверьте отладку (шаг 2) и IP-адрес.</string>
-    <string name="mobile_settings_tv_auth_failed">Телевизор не разрешил подключение. Повторите попытку и нажмите «Разрешить» на телевизоре.</string>
-    <string name="mobile_settings_tv_download_failed">Не удалось скачать MeeTube TV. Проверьте подключение к интернету.</string>
-    <string name="mobile_settings_tv_install_failed">Не удалось установить приложение на телевизор: %1$s</string>
-    <string name="mobile_settings_tv_unknown_error">Неизвестная ошибка</string>
-    <string name="mobile_settings_tv_launch_failed">MeeTube TV установлено. Запустите его из списка приложений на телевизоре.</string>
-    <string name="mobile_settings_tv_busy">Установка уже выполняется. Попробуйте ещё раз чуть позже.</string>
-    <string name="mobile_settings_tv_permission">Разрешите доступ к локальной сети, чтобы найти телевизор и подключиться к нему.</string>
-    <string name="mobile_settings_tv_footer">После установки отладку на телевизоре можно отключить.</string>
     <string name="mobile_settings_seek_line">Полоса прогресса под видео</string>
     <string name="mobile_settings_seek_line_summary">Полоса прогресса по краю видео при скрытых элементах управления (вертикальный режим).</string>
     <string name="mobile_settings_progress_color">Палитра акцентного цвета</string>
@@ -647,7 +608,7 @@
     <string name="mobile_web_signin_optional">Необязательно. Нужно для отправки сообщений в чат трансляции</string>
     <string name="mobile_web_signin_setting">Вход через сайт YouTube</string>
     <string name="mobile_web_signin_signed_as">Вход выполнен: %1$s</string>
-<!-- Newer MeeTube settings -->
+<!-- Newer OrviTube settings -->
     <string name="mobile_settings_battery">Энергосбережение</string>
     <string name="mobile_settings_battery_manual">Ручной режим энергосбережения</string>
     <string name="mobile_settings_battery_manual_summary">Эффекты будут отключены независимо от того, включено ли энергосбережение на телефоне.</string>
@@ -911,7 +872,7 @@
     <string name="mobile_settings_message_pills_summary">Короткое сообщение внизу после того, как вы поставили лайк, сохранили или загрузили что-то. Если выкл., они скрыты везде</string>
     <string name="mobile_settings_nav_style">Стиль панели навигации</string>
     <string name="mobile_settings_nav_style_summary">Применяется и к панели навигации OrviTune. Нажмите на вкладку в превью, чтобы увидеть переключение.</string>
-    <string name="mobile_settings_nav_style_meetube">OrviTube</string>
+    <string name="mobile_settings_nav_style_orvitube">OrviTube</string>
     <string name="mobile_settings_nav_style_glassy">Стеклянное стекло</string>
     <string name="mobile_settings_nav_style_jelly">Минималистичное желе</string>
     <string name="mobile_settings_nav_size">Размер</string>
@@ -992,45 +953,18 @@
     <string name="mobile_settings_codec_av1_desc">Самые маленькие файлы и меньше всего трафика. Если у видео его нет или телефон его не воспроизводит, используется другой</string>
     <string name="mobile_settings_codec_vp9_desc">Небольшие файлы, работает почти на любом телефоне</string>
     <string name="mobile_settings_codec_h264_desc">Легче всего для старых телефонов и батареи, но файлы больше</string>
-    <string name="discord_status">Статус в Discord</string>
-    <string name="discord_addon">Дополнение Discord</string>
-    <string name="discord_addon_get">Не загружено. Нажмите, чтобы получить (%1$s)</string>
-    <string name="discord_addon_downloading">Загрузка</string>
-    <string name="discord_addon_ready">Загружено. Нажмите, чтобы удалить</string>
-    <string name="discord_addon_failed">Не удалось загрузить дополнение Discord</string>
-    <string name="discord_addon_remove_title">Удалить дополнение Discord?</string>
-    <string name="discord_addon_remove_message">Вы выйдете из Discord, а дополнение будет удалено.</string>
-    <string name="discord_addon_remove">Удалить</string>
-    <string name="discord_account">Аккаунт Discord</string>
-    <string name="discord_signed_out">Вход не выполнен</string>
-    <string name="discord_signed_in">Вход выполнен как %1$s</string>
-    <string name="discord_signed_in_plain">Вход выполнен</string>
-    <string name="discord_signin_title">Войти в Discord?</string>
-    <string name="discord_signin_warning">У Discord нет официального способа, чтобы приложение меняло ваш статус, поэтому OrviTube входит от вашего имени, как это делает приложение Discord. Данные входа хранятся зашифрованными на этом телефоне и отправляются только в Discord. Правила Discord это запрещают, и за это аккаунт могут ограничить.</string>
-    <string name="discord_signin">Войти</string>
-    <string name="discord_signin_failed">Не удалось войти в Discord</string>
-    <string name="discord_signout_title">Выйти из Discord?</string>
-    <string name="discord_signout_message">Статус перестанет показываться, а Discord получит запрос завершить этот вход.</string>
-    <string name="discord_signout">Выйти</string>
-    <string name="discord_show_videos">Показывать видео</string>
-    <string name="discord_show_videos_summary">Смотрит OrviTube</string>
-    <string name="discord_show_music">Показывать музыку</string>
-    <string name="discord_show_music_summary">Слушает OrviTune</string>
-    <string name="discord_note">Пока что-то играет, ваш статус в Discord показывает название, канал или исполнителя и время. Он пропадает, когда вы ставите паузу.</string>
-    <string name="discord_button_watch">Смотреть на YouTube</string>
-    <string name="discord_button_listen">Слушать в YouTube Music</string>
     <string name="mobile_settings_gemini_key">Ключ Gemini API</string>
     <string name="mobile_settings_gemini_key_set">Задан. Используется в «Спросить об этом видео»</string>
     <string name="mobile_settings_gemini_key_unset">Не задан. Нужен для «Спросить об этом видео»</string>
     <string name="mobile_settings_gemini_key_save">Сохранить</string>
     <string name="mobile_settings_gemini_key_clear">Удалить</string>
     <string name="mobile_settings_parts">Части приложения</string>
-    <string name="mobile_settings_meetune_on_summary">Если выкл., в OrviTube нет входа в OrviTune: ни переключателя в верхней панели, ни «Открыть в OrviTune» в плеере, ни ярлыка, а ссылки music.youtube.com открываются здесь</string>
+    <string name="mobile_settings_orvitune_on_summary">Если выкл., в OrviTube нет входа в OrviTune: ни переключателя в верхней панели, ни «Открыть в OrviTune» в плеере, ни ярлыка, а ссылки music.youtube.com открываются здесь</string>
     <string name="mobile_settings_music_videos">Музыкальные клипы</string>
     <string name="mobile_settings_music_videos_on_summary">Если выкл., нет музыкальных клипов на Главной и в поиске и нет чипа «Музыка»</string>
     <string name="mobile_settings_shorts_on_summary">Если выкл., Shorts нет нигде: ни вкладки Shorts, ни полки на Главной, ни чипов Shorts, ни вкладки Shorts на каналах, ни Shorts в списках</string>
 
-    <!-- Added from upstream MeeTube 3.8.3 -->
+    <!-- Added from upstream OrviTube 3.8.3 -->
     <string name="mobile_settings_video_layout_grid">Сетка</string>
     <string name="mobile_settings_video_layout_grid_desc">Два видео рядом, название под каждым</string>
     <string name="mobile_settings_shorts_edge">От края до края</string>
@@ -1051,15 +985,6 @@
     <string name="mobile_settings_download_audio_m4a">M4A (оригинал YouTube)</string>
     <string name="mobile_settings_download_audio_m4a_desc">Сохраняется как его отдаёт YouTube, без потерь и сразу готов</string>
     <string name="mobile_settings_download_audio_mp3_desc">Конвертируется на телефоне после скачивания, играет в любом плеере. Звук YouTube обычно 128 кбит/с, поэтому битрейт выше сохраняет его точнее, но не добавит деталей</string>
-    <string name="mobile_settings_tv_code_title">По коду</string>
-    <string name="mobile_settings_tv_code_steps">1. На телевизоре установите Downloader от AFTVnews из Play Маркета (Fire TV: Appstore).\n2. Откройте Downloader, введите код выше и нажмите Go. Он всегда скачивает последнюю версию OrviTube TV.\n3. Нажмите «Установить». В первый раз телевизор попросит разрешить установку из Downloader: включите, вернитесь и снова нажмите «Установить».\n4. Откройте OrviTube TV. Войдите по коду или пропустите этот шаг.</string>
-    <string name="mobile_settings_tv_phone_title">С этого телефона</string>
-    <string name="mobile_settings_tv_code_hint">Нажмите на код, чтобы скопировать</string>
-    <string name="mobile_settings_tv_code_copied">Скопировано! Теперь введите его в Downloader</string>
-    <string name="mobile_settings_tv_code_progress">Отмечайте шаги: готово %1$d из %2$d</string>
-    <string name="mobile_settings_tv_code_all_done">Готово! Смотрите OrviTube TV на большом экране 🎉</string>
-    <string name="mobile_settings_tv_step_done">Готово</string>
-    <string name="mobile_settings_tv_step_todo">Ещё не сделано</string>
     <string name="mobile_settings_fullscreen_info">Информация в полноэкранном режиме</string>
     <string name="mobile_settings_fullscreen_info_summary">Оставшееся время, заряд батареи и часы вверху видео в полноэкранном режиме</string>
     <string name="mobile_settings_smart_when">Когда скачивать</string>

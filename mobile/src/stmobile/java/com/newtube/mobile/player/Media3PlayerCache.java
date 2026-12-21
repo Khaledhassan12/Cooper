@@ -191,7 +191,7 @@ public final class Media3PlayerCache {
     }
 
     /**
-     * MEETUBE(storage): empty the media cache through the open {@link SimpleCache} (its folder can't
+     * ORVITUBE(storage): empty the media cache through the open {@link SimpleCache} (its folder can't
      * just be deleted while the cache owns it). Slow: call off the main thread.
      */
     public static void clear(Context context) {
@@ -205,7 +205,7 @@ public final class Media3PlayerCache {
     }
 
     /**
-     * MEETUNE: a song's Remove from cache. Its streams' cached bytes, found by the stable keys its
+     * ORVITUNE: a song's Remove from cache. Its streams' cached bytes, found by the stable keys its
      * stream URLs make (the same id, itag and lmt the player keyed them by). Slow: off the main thread.
      */
     public static int remove(Context context, List<String> urls) {
@@ -230,8 +230,8 @@ public final class Media3PlayerCache {
             "380", "599", "600", "773", "774"));
 
     /**
-     * MEETUNE: songs in the cache, as {bytes, songs}: streams cached as sound alone, no picture beside
-     * them (MeeTune plays songs sound only; a MeeTube video caches its picture too). A MeeTube video
+     * ORVITUNE: songs in the cache, as {bytes, songs}: streams cached as sound alone, no picture beside
+     * them (OrviTune plays songs sound only; a OrviTube video caches its picture too). A OrviTube video
      * watched in Audio only counts here as well. Slow: off the main thread.
      */
     public static long[] songs(Context context) {

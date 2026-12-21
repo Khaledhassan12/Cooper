@@ -28,8 +28,8 @@ OrviTube is derived from an upstream open-source project; the original project a
 ### Downloads, Performance & Customization
 - Fast parallel video & audio downloads with **partial-download playback**, smart offline recovery, clip ranges, subtitles, and embedded cover art/tags
 - **Battery Saver dashboard** with daily/7-day watch stats, storage manager, and lazy-loaded player panels
-- Customizable glass UI, themes, fonts, accents, progress colors, **app lock**, **casting** (Cast v2 / DIAL), and **Discord Presence**
-- Built-in signed **in-app updates** and settings backup/transfer
+- Customizable glass UI, themes, fonts, accents, progress colors, **app lock**, and **casting** (Cast v2 / DIAL)
+- Built-in signed **in-app updates**, **remote notices**, in-app **bug/idea reporting**, and settings backup/transfer
 
 ## Screenshots
 

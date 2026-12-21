@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a OrviTube bug. This tracker is for OrviTube, a phone app forked from MeeTube. Report MeeTube TV bugs to its separate upstream repository.
+        Thanks for reporting an OrviTube bug. This tracker is for OrviTube, a phone and tablet app forked from SmartTube/MeeTube.
         Bugs in SmartTube itself belong in [SmartTube's tracker](https://github.com/yuliskov/SmartTube/issues).
 
   - type: checkboxes
@@ -26,7 +26,6 @@ body:
       label: Which app?
       options:
         - "OrviTube (phone or tablet)"
-        - "MeeTube TV"
     validations:
       required: true
 

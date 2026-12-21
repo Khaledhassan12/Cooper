@@ -55,7 +55,7 @@ public final class DownloadOptions {
             }
         }
 
-        // MEETUBE(4k-download): the VP9 rungs taller than every MP4 one go on top, tallest first.
+        // ORVITUBE(4k-download): the VP9 rungs taller than every MP4 one go on top, tallest first.
         MediaFormat opus = pickAudio(adaptiveFormats, null, null, true);
         if (opus != null) {
             int tallestMp4 = result.isEmpty() ? 0 : result.get(0).height;
@@ -78,7 +78,7 @@ public final class DownloadOptions {
     }
 
     /**
-     * MEETUBE(issue #501): {@link #build(List, List)} with Settings' Preferred codec. VP9 swaps
+     * ORVITUBE(issue #501): {@link #build(List, List)} with Settings' Preferred codec. VP9 swaps
      * each rung for its VP9 + Opus WebM, AV1 for its SDR AV1 + AAC MP4 (the caller only asks for
      * AV1 where the platform muxer takes it, Android 14+). A height without that codec keeps
      * what it had.
@@ -165,7 +165,7 @@ public final class DownloadOptions {
         return best;
     }
 
-    /** MEETUNE: a song's Low download, sound only: the original track's smallest AAC (48 kbps where YouTube has it). */
+    /** ORVITUNE: a song's Low download, sound only: the original track's smallest AAC (48 kbps where YouTube has it). */
     @Nullable
     public static DownloadOption lowAudio(@Nullable List<MediaFormat> formats) {
         MediaFormat best = null;

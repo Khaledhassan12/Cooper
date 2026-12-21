@@ -12,7 +12,7 @@
     android:layout_height="match_parent"
     android:background="@color/mobile_color_background">
 
-    <!-- MEETUBE(glass): everything the floating glass blurs. The nav pill and mini player sit
+    <!-- ORVITUBE(glass): everything the floating glass blurs. The nav pill and mini player sit
          outside it (a GlassSource may not hold the GlassView that samples it). -->
     <com.newtube.mobile.ui.common.GlassSource
         android:id="@+id/mobile_blur_target"
@@ -20,7 +20,7 @@
         android:layout_height="match_parent"
         android:background="@color/mobile_color_background">
 
-    <!-- MEETUBE(issue #471): snow, sakura or stars behind Home's cards (the glass never frosts it). -->
+    <!-- ORVITUBE(issue #471): snow, sakura or stars behind Home's cards (the glass never frosts it). -->
     <com.newtube.mobile.ui.common.HomeEffect
         android:id="@+id/mobile_home_effect"
         android:layout_width="match_parent"
@@ -52,7 +52,7 @@
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
                 android:paddingHorizontal="@dimen/mobile_card_spacing"
-                android:paddingBottom="@dimen/meetube_nav_clearance"
+                android:paddingBottom="@dimen/orvitube_nav_clearance"
                 android:scrollbars="none"
                 tools:listitem="@layout/item_video_card" />
 
@@ -84,20 +84,20 @@
             android:gravity="center"
             android:orientation="vertical"
             android:padding="24dp"
-            android:paddingBottom="@dimen/meetube_nav_clearance"
+            android:paddingBottom="@dimen/orvitube_nav_clearance"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- MEETUBE(glass): the empty glyph in a frosted glass bubble (the You page's icon glass). -->
+            <!-- ORVITUBE(glass): the empty glyph in a frosted glass bubble (the You page's icon glass). -->
             <com.newtube.mobile.ui.common.GlassView
                 android:layout_width="96dp"
                 android:layout_height="96dp"
                 android:layout_marginBottom="16dp"
                 app:glassCornerRadius="48dp"
-                app:glassTint="@color/meetube_glass_button">
+                app:glassTint="@color/orvitube_glass_button">
 
                 <ImageView
                     android:id="@+id/mobile_error_icon"
@@ -147,7 +147,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-            <!-- MEETUBE(rgb glow): the RGB light in the top left, behind the header and the top pills
+            <!-- ORVITUBE(rgb glow): the RGB light in the top left, behind the header and the top pills
                  (the rows below are padded by padUnderTopBar). Its own glass source: the Accounts and
                  Settings pills frost it (they sit inside mobile_blur_target, so can't sample that). -->
             <com.newtube.mobile.ui.common.GlassSource
@@ -168,7 +168,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingBottom="@dimen/meetube_nav_clearance">
+                android:paddingBottom="@dimen/orvitube_nav_clearance">
 
                 <!-- Account header, as YouTube's You page has it: a big avatar, the name and the
                      email, then the Accounts and Settings pills. A tap on the header or on Accounts
@@ -186,13 +186,13 @@
                     android:paddingTop="16dp"
                     android:paddingBottom="12dp">
 
-                    <!-- MEETUBE(glass): the avatar sits in a frosted disc; signed out, the disc is the avatar. -->
+                    <!-- ORVITUBE(glass): the avatar sits in a frosted disc; signed out, the disc is the avatar. -->
                     <com.newtube.mobile.ui.common.GlassView
                         android:id="@+id/mobile_you_avatar_glass"
                         android:layout_width="96dp"
                         android:layout_height="96dp"
                         app:glassCornerRadius="48dp"
-                        app:glassTint="@color/meetube_glass_button">
+                        app:glassTint="@color/orvitube_glass_button">
 
                         <ImageView
                             android:id="@+id/mobile_you_avatar"
@@ -211,7 +211,7 @@
                         android:layout_weight="1"
                         android:orientation="vertical">
 
-                        <!-- MEETUBE(recap, #487): in December the year's Recap sits beside the name. -->
+                        <!-- ORVITUBE(recap, #487): in December the year's Recap sits beside the name. -->
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -262,7 +262,7 @@
 
                 </LinearLayout>
 
-                <!-- MEETUBE(you page): Accounts / Settings as two tiles on an accent glass card, like Library's
+                <!-- ORVITUBE(you page): Accounts / Settings as two tiles on an accent glass card, like Library's
                      (the card is set in MobileBrowseActivity.setupYouPanel). -->
                 <LinearLayout
                     android:id="@+id/mobile_you_actions"
@@ -384,7 +384,7 @@
         </ScrollView>
 
 
-        <!-- MEETUBE(shorts): the Shorts tab shows only this while its player opens. -->
+        <!-- ORVITUBE(shorts): the Shorts tab shows only this while its player opens. -->
         <FrameLayout
             android:id="@+id/mobile_shorts_loading"
             android:layout_width="0dp"
@@ -398,7 +398,7 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <ProgressBar
-                style="@style/Widget.MeeTube.GlassSpinner"
+                style="@style/Widget.OrviTube.GlassSpinner"
                 android:layout_gravity="center" />
 
         </FrameLayout>
@@ -407,7 +407,7 @@
 
     </com.newtube.mobile.ui.common.GlassSource>
 
-    <!-- MEETUBE(you top fade): on the You page, the page colour fading down to nothing behind the
+    <!-- ORVITUBE(you top fade): on the You page, the page colour fading down to nothing behind the
          top pills, coming in as the page scrolls, so the rows melt away under them - no bar edge,
          no blur (a full-width live frost made scrolling lag). Gradient and alpha: MobileBrowseActivity. -->
     <View
@@ -420,7 +420,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- MEETUBE(youtube mode): YouTube's top bar - one flat frost behind the brand, the buttons and
+    <!-- ORVITUBE(youtube mode): YouTube's top bar - one flat frost behind the brand, the buttons and
          the tabs, full width, down to the tabs' foot (the top row alone when there are none). Gone
          unless YouTube mode is on; MobileBrowseActivity slides it with them. -->
     <com.newtube.mobile.ui.common.GlassView
@@ -431,13 +431,13 @@
         android:visibility="gone"
         app:glassCornerRadius="0dp"
         app:glassLiquid="false"
-        app:glassTint="?attr/meetubeNavTint"
+        app:glassTint="?attr/orvitubeNavTint"
         app:layout_constraintBottom_toBottomOf="@id/mobile_chip_track"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- MEETUBE(glass): no top bar - two floating liquid-glass pills, the same glass as the nav
+    <!-- ORVITUBE(glass): no top bar - two floating liquid-glass pills, the same glass as the nav
          capsule (Glass.blur): the brand on the left (a You sub-screen swaps it for a back arrow and
          the section's name - BrowseTopBar), cast and search on the right. The page scrolls under
          both; MobileBrowseActivity pads the lists by this row's height. -->
@@ -463,7 +463,7 @@
             android:layout_marginEnd="12dp"
             android:elevation="6dp"
             app:glassCornerRadius="22dp"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/orvitube_glass_tint">
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -506,7 +506,7 @@
                     android:textColor="@color/mobile_color_on_surface"
                     android:textSize="15sp" />
 
-                <!-- MEETUBE(issue #301): while the phone has no working connection the pill grows
+                <!-- ORVITUBE(issue #301): while the phone has no working connection the pill grows
                      this red label; Home is then Smart Offline's saved batch. -->
                 <TextView
                     android:id="@+id/mobile_offline_badge"
@@ -526,7 +526,7 @@
 
         </com.newtube.mobile.ui.common.GlassView>
 
-        <!-- MEETUBE(feed-strip): what Home's chips fold into while the feed scrolls back up, beside
+        <!-- ORVITUBE(feed-strip): what Home's chips fold into while the feed scrolls back up, beside
              the brand pill (ChipBar); a tap brings the chips back. -->
         <ImageView
             android:id="@+id/mobile_chip_expand"
@@ -552,7 +552,7 @@
             android:layout_height="44dp"
             android:elevation="6dp"
             app:glassCornerRadius="22dp"
-            app:glassTint="@color/meetube_glass_tint">
+            app:glassTint="@color/orvitube_glass_tint">
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -571,7 +571,7 @@
                     android:padding="11dp"
                     android:src="@drawable/ic_mobile_cast" />
 
-                <!-- MEETUBE(issue #326): Notifications, when Settings > Customization turns it on. -->
+                <!-- ORVITUBE(issue #326): Notifications, when Settings > Customization turns it on. -->
                 <FrameLayout
                     android:layout_width="wrap_content"
                     android:layout_height="44dp">
@@ -586,7 +586,7 @@
                         android:padding="11dp"
                         android:src="@drawable/ic_menu_bell" />
 
-                    <!-- MEETUBE(issue #541): new videos since the bell was last opened; the bell says it aloud. -->
+                    <!-- ORVITUBE(issue #541): new videos since the bell was last opened; the bell says it aloud. -->
                     <TextView
                         android:id="@+id/mobile_bell_badge"
                         android:layout_width="wrap_content"
@@ -622,9 +622,9 @@
 
     </LinearLayout>
 
-    <!-- MEETUBE(feed-strip): Home's topic chips, liquid-glass pills floating under the top pills;
+    <!-- ORVITUBE(feed-strip): Home's topic chips, liquid-glass pills floating under the top pills;
          the feed scrolls under them (FeedStrip, the page padded by this row too).
-         MEETUBE(issue #161): 4dp of headroom laid over the top row, so the chips' shadows aren't
+         ORVITUBE(issue #161): 4dp of headroom laid over the top row, so the chips' shadows aren't
          cut flat on top; refreshTopPadding takes it back off. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/mobile_chip_row"
@@ -641,7 +641,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/mobile_top_glass" />
 
-    <!-- MEETUBE(glass segmented): the same chips as one glass segment (Settings > Customization > Chips
+    <!-- ORVITUBE(glass segmented): the same chips as one glass segment (Settings > Customization > Chips
          style); ChipBar floats whichever is picked. -->
     <com.newtube.mobile.ui.common.GlassChipTrack
         android:id="@+id/mobile_chip_track"
@@ -665,8 +665,8 @@
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/mobile_mini_player"
         android:contentDescription="@string/mobile_mini_expand"
-        android:layout_width="@dimen/meetube_mini_width"
-        android:layout_height="@dimen/meetube_mini_height"
+        android:layout_width="@dimen/orvitube_mini_width"
+        android:layout_height="@dimen/orvitube_mini_height"
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="10dp"
         android:clickable="true"
@@ -675,7 +675,7 @@
         app:cardBackgroundColor="@android:color/black"
         app:cardCornerRadius="18dp"
         app:cardElevation="8dp"
-        app:strokeColor="@color/meetube_glass_stroke"
+        app:strokeColor="@color/orvitube_glass_stroke"
         app:strokeWidth="1dp"
         app:layout_constraintBottom_toTopOf="@id/mobile_nav_glass"
         app:layout_constraintEnd_toEndOf="parent"
@@ -703,7 +703,7 @@
 
             </androidx.media3.ui.AspectRatioFrameLayout>
 
-            <!-- MEETUBE(issue #233): compact corner controls on the Default card. -->
+            <!-- ORVITUBE(issue #233): compact corner controls on the Default card. -->
             <ImageButton
                 android:id="@+id/mobile_mini_play_pause"
                 android:layout_width="36dp"
@@ -779,24 +779,24 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- MEETUBE(glass): the bottom nav floats as a blurred glass capsule over the page (Glass.blur).
+    <!-- ORVITUBE(glass): the bottom nav floats as a blurred glass capsule over the page (Glass.blur).
          The screen's content already stops above the system navigation bar (MobileActivity insets),
          so the 12dp margin is measured from there. -->
     <com.newtube.mobile.ui.common.GlassView
         android:id="@+id/mobile_nav_glass"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="?attr/meetubeNavSideMargin"
-        android:layout_marginBottom="?attr/meetubeNavBottomMargin"
+        android:layout_marginHorizontal="?attr/orvitubeNavSideMargin"
+        android:layout_marginBottom="?attr/orvitubeNavBottomMargin"
         android:elevation="6dp"
         android:padding="6dp"
-        app:glassCornerRadius="?attr/meetubeNavCorner"
-        app:glassLiquid="?attr/meetubeNavLiquid"
-        app:glassTint="?attr/meetubeNavTint"
+        app:glassCornerRadius="?attr/orvitubeNavCorner"
+        app:glassLiquid="?attr/orvitubeNavLiquid"
+        app:glassTint="?attr/orvitubeNavTint"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintWidth_max="?attr/meetubeNavMaxWidth">
+        app:layout_constraintWidth_max="?attr/orvitubeNavMaxWidth">
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/mobile_bottom_nav"
@@ -804,7 +804,7 @@
             android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             app:elevation="0dp"
-            app:itemBackground="?attr/meetubeNavItemBackground"
+            app:itemBackground="?attr/orvitubeNavItemBackground"
             app:itemIconSize="24dp"
             app:itemIconTint="@color/mobile_bottom_nav_item"
             app:itemRippleColor="@android:color/transparent"
@@ -817,7 +817,7 @@
 
     </com.newtube.mobile.ui.common.GlassView>
 
-    <!-- MEETUBE(search fab): a scroll down shrinks the nav bar into this Search bubble in a bottom
+    <!-- ORVITUBE(search fab): a scroll down shrinks the nav bar into this Search bubble in a bottom
          corner, a scroll up stretches it back into the bar (MobileBrowseActivity.morphSearch; the
          corner is Settings > Customization's, set in code). Corners always round: a capsule at any size. -->
     <com.newtube.mobile.ui.common.GlassView
@@ -832,7 +832,7 @@
         android:focusable="true"
         android:visibility="invisible"
         app:glassCornerRadius="999dp"
-        app:glassTint="@color/meetube_glass_tint"
+        app:glassTint="@color/orvitube_glass_tint"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -846,7 +846,7 @@
 
     </com.newtube.mobile.ui.common.GlassView>
 
-    <!-- MEETUBE(issue #511): the open tab's bubble, in the corner Search's doesn't take, when
+    <!-- ORVITUBE(issue #511): the open tab's bubble, in the corner Search's doesn't take, when
          Settings > Customization folds the bar into the tab too. Its icon is set in code; a tap opens the bar. -->
     <com.newtube.mobile.ui.common.GlassView
         android:id="@+id/mobile_tab_fab"
@@ -859,7 +859,7 @@
         android:focusable="true"
         android:visibility="invisible"
         app:glassCornerRadius="999dp"
-        app:glassTint="@color/meetube_glass_tint"
+        app:glassTint="@color/orvitube_glass_tint"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
@@ -872,7 +872,7 @@
 
     </com.newtube.mobile.ui.common.GlassView>
 
-    <!-- MEETUBE(nav lens, issue #46): the liquid glass lens a tab switch glides across the bar;
+    <!-- ORVITUBE(nav lens, issue #46): the liquid glass lens a tab switch glides across the bar;
          sized and placed in code (NavLens.play), there only while it moves. -->
     <com.newtube.mobile.ui.common.NavLens
         android:id="@+id/mobile_nav_lens"
@@ -883,7 +883,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- MEETUBE(issue #130): a held tab's glass hint above the bar - "Tabs customization" with the
+    <!-- ORVITUBE(issue #130): a held tab's glass hint above the bar - "Tabs customization" with the
          tab names on; with them off the tab's name, and "Change" on a tab Settings can swap.
          Placed in code (showNavHint). -->
     <com.newtube.mobile.ui.common.GlassView
@@ -895,7 +895,7 @@
         android:focusable="true"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
-        app:glassTint="@color/meetube_glass_tint"
+        app:glassTint="@color/orvitube_glass_tint"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -930,10 +930,10 @@
 
     </com.newtube.mobile.ui.common.GlassView>
 
-    <!-- MEETUNE: "Tap here to switch to MeeTune" under the brand pill on Home, each time until its X
-         closes it (MobileBrowseActivity.showMeeTuneHint). Placed in code. -->
+    <!-- ORVITUNE: "Tap here to switch to OrviTune" under the brand pill on Home, each time until its X
+         closes it (MobileBrowseActivity.showOrviTuneHint). Placed in code. -->
     <com.newtube.mobile.ui.common.GlassView
-        android:id="@+id/mobile_meetune_hint"
+        android:id="@+id/mobile_orvitune_hint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:clickable="true"
@@ -941,7 +941,7 @@
         android:focusable="true"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
-        app:glassTint="@color/meetube_glass_tint"
+        app:glassTint="@color/orvitube_glass_tint"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -958,19 +958,19 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_meetune" />
+                android:src="@drawable/ic_orvitune" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:maxLines="1"
-                android:text="@string/meetune_home_hint"
+                android:text="@string/orvitune_home_hint"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textSize="15sp" />
 
             <ImageView
-                android:id="@+id/mobile_meetune_hint_close"
+                android:id="@+id/mobile_orvitune_hint_close"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_marginStart="4dp"
@@ -983,7 +983,7 @@
 
     </com.newtube.mobile.ui.common.GlassView>
 
-    <!-- MEETUBE(issue #471): once, after the update: background effects are in Settings. Tap opens
+    <!-- ORVITUBE(issue #471): once, after the update: background effects are in Settings. Tap opens
          Customize > Effects, the X closes it (MobileBrowseActivity.syncEffectsHint). Placed in code. -->
     <com.newtube.mobile.ui.common.GlassView
         android:id="@+id/mobile_effects_hint"
@@ -994,7 +994,7 @@
         android:focusable="true"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
-        app:glassTint="@color/meetube_glass_tint"
+        app:glassTint="@color/orvitube_glass_tint"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 

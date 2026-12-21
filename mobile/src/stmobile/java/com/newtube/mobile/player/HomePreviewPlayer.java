@@ -37,7 +37,7 @@ import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 
 /**
- * MEETUBE(home autoplay): the muted preview that plays on the centred Home card, as YouTube's does.
+ * ORVITUBE(home autoplay): the muted preview that plays on the centred Home card, as YouTube's does.
  * One small ExoPlayer on a TextureView: it resolves the video's /player answer, builds the same DASH
  * source the main player would (same transports and media cache), and plays it capped to 480p, or the
  * height Settings > Autoplay previews picks (up to 4K).
@@ -194,7 +194,7 @@ public final class HomePreviewPlayer {
                 ExoPlayer player = player();
                 player.setMediaSource(result);
                 player.setVolume(mMuted ? 0f : 1f);
-                if (!mMuted) com.newtube.mobile.ui.meetune.OrviTubeSongPill.quiet(); // MEETUNE(song pill): the preview's sound wins
+                if (!mMuted) com.newtube.mobile.ui.orvitune.OrviTubeSongPill.quiet(); // ORVITUNE(song pill): the preview's sound wins
                 player.prepare();
                 player.setPlayWhenReady(!mPaused);
                 NetPath.log("home-preview play video=" + mVideoId);
@@ -213,7 +213,7 @@ public final class HomePreviewPlayer {
     public void setMuted(boolean muted) {
         mMuted = muted;
         if (mPlayer != null) {
-            if (!muted) com.newtube.mobile.ui.meetune.OrviTubeSongPill.quiet(); // MEETUNE(song pill): turned up, the song pauses
+            if (!muted) com.newtube.mobile.ui.orvitune.OrviTubeSongPill.quiet(); // ORVITUNE(song pill): turned up, the song pauses
             mPlayer.setVolume(muted ? 0f : 1f);
         }
     }
@@ -228,7 +228,7 @@ public final class HomePreviewPlayer {
         }
     }
 
-    /** MEETUNE(discover, #410): the feed's play button. Home's previews never pause. */
+    /** ORVITUNE(discover, #410): the feed's play button. Home's previews never pause. */
     public void setPaused(boolean paused) {
         mPaused = paused; // paused while it loads: it stays so once built
         if (mPlayer != null) mPlayer.setPlayWhenReady(!paused);
@@ -311,7 +311,7 @@ public final class HomePreviewPlayer {
                 .setMaxVideoBitrate(mMaxHeight <= 480 ? MAX_BITRATE : Integer.MAX_VALUE));
     }
 
-    /** The player itself, made on first use (MeeTune Discover hands it to its media session). */
+    /** The player itself, made on first use (OrviTune Discover hands it to its media session). */
     public ExoPlayer player() {
         if (mPlayer == null) {
             mSelector = new DefaultTrackSelector(mContext);

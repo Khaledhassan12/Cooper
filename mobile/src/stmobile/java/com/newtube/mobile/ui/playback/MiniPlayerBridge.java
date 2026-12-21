@@ -58,7 +58,7 @@ public final class MiniPlayerBridge {
          */
         int getMiniCardBottomOffsetPx();
 
-        /** MEETUNE(song pill): show this screen's card again now (the song's pill closed over it). */
+        /** ORVITUNE(song pill): show this screen's card again now (the song's pill closed over it). */
         default void syncMiniCard() {
         }
     }
@@ -153,7 +153,7 @@ public final class MiniPlayerBridge {
         sClosingAbort = abort;
     }
 
-    /** MEETUBE(issue #233): a card already dismissed must not be saved by a Shorts takeover. */
+    /** ORVITUBE(issue #233): a card already dismissed must not be saved by a Shorts takeover. */
     static boolean isClosing() {
         return sClosingAbort != null;
     }
@@ -431,14 +431,14 @@ public final class MiniPlayerBridge {
         ViewManager.instance(context).startView(PlaybackView.class);
     }
 
-    /** MEETUNE: the next song, from the music pill. No-op when no mini session is active. */
+    /** ORVITUNE: the next song, from the music pill. No-op when no mini session is active. */
     public static void next() {
         if (isActive()) {
             sActivity.get().nextFromMiniPlayer();
         }
     }
 
-    /** MEETUNE: the song before, from a swipe on the music pill. No-op when no mini session is active. */
+    /** ORVITUNE: the song before, from a swipe on the music pill. No-op when no mini session is active. */
     /** False when Previous has nothing to go back to (it only restarts what plays). */
     public static boolean hasPrevious() {
         MobilePlaybackActivity activity = sActivity.get();
@@ -452,30 +452,30 @@ public final class MiniPlayerBridge {
     }
 
     /**
-     * MEETUNE: a MeeTube screen ({@code music} false) or MeeTune ({@code music} true) comes to the
+     * ORVITUNE: a OrviTube screen ({@code music} false) or OrviTune ({@code music} true) comes to the
      * front. The other side's song or video never plays or shows there: it pauses, and this side's
      * own parked session, if any, comes back paused in its place. True when the docked session is
      * now this side's (show it), false when there is none for this side (hide the card).
      */
-    /** MeeTune's Streaming quality changed: the song playing (if one is) takes it now. */
+    /** OrviTune's Streaming quality changed: the song playing (if one is) takes it now. */
     public static void applyMusicQuality() {
         MobilePlaybackActivity activity = sActivity.get();
-        if (activity != null) activity.applyMeeTuneQuality();
+        if (activity != null) activity.applyOrviTuneQuality();
     }
 
     public static boolean claim(boolean music) {
         if (!isActive()) {
-            com.newtube.mobile.ui.meetune.OrviTubeSongPill.hide();
+            com.newtube.mobile.ui.orvitune.OrviTubeSongPill.hide();
             return false;
         }
         MobilePlaybackActivity activity = sActivity.get();
-        // MEETUNE(song pill): a song playing when MeeTube comes to the front plays on there in its own pill
+        // ORVITUNE(song pill): a song playing when OrviTube comes to the front plays on there in its own pill
         if (music) {
-            com.newtube.mobile.ui.meetune.OrviTubeSongPill.hide(); // back in MeeTune: its own pill has the song
-        } else if (com.newtube.mobile.ui.meetune.OrviTubeSongPill.show()) {
+            com.newtube.mobile.ui.orvitune.OrviTubeSongPill.hide(); // back in OrviTune: its own pill has the song
+        } else if (com.newtube.mobile.ui.orvitune.OrviTubeSongPill.show()) {
             return false;
         }
-        if (com.newtube.mobile.ui.meetune.MeeTune.isMusic(activity.getVideo()) == music) {
+        if (com.newtube.mobile.ui.orvitune.OrviTune.isMusic(activity.getVideo()) == music) {
             return true;
         }
         activity.getSharedPlayer().pause();
@@ -483,7 +483,7 @@ public final class MiniPlayerBridge {
     }
 
     /**
-     * Close from the bar's X. MEETUNE: when the other side (MeeTube or MeeTune) has a parked session,
+     * Close from the bar's X. ORVITUNE: when the other side (OrviTube or OrviTune) has a parked session,
      * it takes the player back, paused and hidden here, and true is returned: the caller puts back the
      * volume it lowered for the close. Otherwise {@link #closeAll()}.
      */

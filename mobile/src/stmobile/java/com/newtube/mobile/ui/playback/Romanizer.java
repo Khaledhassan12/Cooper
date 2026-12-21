@@ -12,7 +12,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * MEETUBE(issue #587): lyric lines of another script in Latin letters, the way listeners write them
+ * ORVITUBE(issue #587): lyric lines of another script in Latin letters, the way listeners write them
  * ("thamizh", "pyaar") rather than the way scholars do ("tamiḻ", "pyāra"). Android's own ICU (Android
  * 10 and up) turns the script into ISO 15919; the spelling rules here make that readable.
  */

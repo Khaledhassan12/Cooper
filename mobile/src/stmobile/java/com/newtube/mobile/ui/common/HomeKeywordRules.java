@@ -8,7 +8,7 @@ import java.util.Locale;
 
 /** Home-only, local, literal keyword/phrase matching. No regex or network requests. */
 public final class HomeKeywordRules {
-    public static final String PREFS = "meetube_app";
+    public static final String PREFS = "orvitube_app";
     public static final String KEY = "orvi_home_muted_keywords";
     public static final int MAX_INPUT = 800;
     private final List<String> mTerms;

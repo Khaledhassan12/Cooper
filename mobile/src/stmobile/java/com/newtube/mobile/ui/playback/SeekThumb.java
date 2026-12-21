@@ -23,7 +23,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
- * MEETUBE(seek thumb): the player seek bar's dot can be a picture the user picks (a GIF or an
+ * ORVITUBE(seek thumb): the player seek bar's dot can be a picture the user picks (a GIF or an
  * animated WebP moves). The picked file is copied to the app's files dir; no file = the dot.
  * Also the invisible host for the system image picker, like {@code DownloadFolderActivity}.
  */
@@ -35,11 +35,11 @@ public final class SeekThumb extends LocalizedPickerActivity {
     public static final int DOT = 0;
     public static final int PICTURE = 1;
 
-    /** MeeTune's song bar keeps its own picture, apart from MeeTube's. */
+    /** OrviTune's song bar keeps its own picture, apart from OrviTube's. */
     private static final String EXTRA_MUSIC = "music";
 
     private static File file(Context context, boolean music) {
-        return new File(context.getFilesDir(), music ? "meetune_seek_thumb" : "seek_thumb");
+        return new File(context.getFilesDir(), music ? "orvitune_seek_thumb" : "seek_thumb");
     }
 
     public static int type(Context context) {

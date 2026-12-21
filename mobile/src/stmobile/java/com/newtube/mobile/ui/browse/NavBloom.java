@@ -37,7 +37,7 @@ import com.newtube.mobile.ui.common.NavStyle;
 import java.util.ArrayList;
 
 /**
- * MEETUBE(nav bloom, issue #47): a soft glow behind the lit tab's icon, the bar's background. On a
+ * ORVITUBE(nav bloom, issue #47): a soft glow behind the lit tab's icon, the bar's background. On a
  * switch it slides to the new tab, dimming as it travels and changing colour on the way. The lit
  * icon and its name take the glow's colour. Settings > Customization > Tab glow picks the colour
  * (plain white unless changed) or turns it off; it runs with or without Liquid glass.
@@ -47,7 +47,7 @@ public final class NavBloom extends Drawable {
     public static final int MODE_TABS = 1;
     public static final int MODE_ACCENT = 2;
     public static final int MODE_WHITE = 3;
-    private static final String PREFS = "meetube_app";
+    private static final String PREFS = "orvitube_app";
     private static final String KEY_MODE = "nav_bloom";
     private static final long GLIDE_MS = 280;
     public static final long JELLY_GLIDE_MS = 280;
@@ -107,14 +107,14 @@ public final class NavBloom extends Drawable {
         if (sMode == -1) {
             sMode = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_MODE, UNSET);
         }
-        // MEETUBE(nav style): untouched, Glassy glass marks the tab with its capsule alone and Minimal
+        // ORVITUBE(nav style): untouched, Glassy glass marks the tab with its capsule alone and Minimal
         // jelly with a plain spotlight (drawn wide in draw()); a pick wins on every style.
         int style = NavStyle.style(context);
-        if (style != NavStyle.MEETUBE && sMode == UNSET) {
+        if (style != NavStyle.ORVITUBE && sMode == UNSET) {
             return style == NavStyle.GLASSY ? MODE_OFF : MODE_WHITE;
         }
         if (sMode == UNSET) {
-            // MEETUBE(youtube mode): a plain bar, the filled icon marks the tab; a pick still wins (issue #287)
+            // ORVITUBE(youtube mode): a plain bar, the filled icon marks the tab; a pick still wins (issue #287)
             if (com.newtube.mobile.ui.common.YouTubeMode.isOn(context)) {
                 return MODE_OFF;
             }
@@ -183,7 +183,7 @@ public final class NavBloom extends Drawable {
     }
 
     /**
-     * MEETUBE(#90): the glow under a finger dragging along the bar, at {@code x} (bar coordinates) in
+     * ORVITUBE(#90): the glow under a finger dragging along the bar, at {@code x} (bar coordinates) in
      * the colour of the tab it is over; NaN lets go, and it glides to the lit tab from there.
      */
     public void follow(float x, int itemId) {
@@ -311,7 +311,7 @@ public final class NavBloom extends Drawable {
         animator.start();
     }
 
-    /** MEETUBE(nav style): Ease the spotlight in and out with zero velocity at both ends. */
+    /** ORVITUBE(nav style): Ease the spotlight in and out with zero velocity at both ends. */
     public static float jellyGlide(float t) {
         return t * t * (3f - 2f * t);
     }
@@ -333,7 +333,7 @@ public final class NavBloom extends Drawable {
                 return;
             }
             float t = a.getAnimatedFraction();
-            // MEETUBE(nav style): The glide's velocity relative to a one-tab switch at peak speed.
+            // ORVITUBE(nav style): The glide's velocity relative to a one-tab switch at peak speed.
             float speed = Math.min(1f, 4f * t * (1f - t) * distance / Math.max(1f, mTabW));
             for (NavigationBarItemView item : items) {
                 float dx = Math.abs(NavLens.centreInBar(item, mBar) - mCx);
@@ -386,7 +386,7 @@ public final class NavBloom extends Drawable {
         invalidateSelf();
     }
 
-    /** MEETUBE(issue #130): the glow's colour for a tab, or 0 with the glow off (the held tab's hint). */
+    /** ORVITUBE(issue #130): the glow's colour for a tab, or 0 with the glow off (the held tab's hint). */
     public static int colorOf(Context context, int itemId) {
         int mode = mode(context);
         return mode == MODE_OFF ? 0 : colorFor(context, mode, itemId);
@@ -398,7 +398,7 @@ public final class NavBloom extends Drawable {
             return ContextCompat.getColor(context, R.color.mobile_color_primary);
         }
         if (mode == MODE_WHITE) { // white on the dark glass; on the light glass white would vanish, so grey
-            return ContextCompat.getColor(context, R.color.meetube_nav_bloom_plain);
+            return ContextCompat.getColor(context, R.color.orvitube_nav_bloom_plain);
         }
         if (itemId == MobileBrowseActivity.YOU_ITEM_ID) {
             return 0xFFBF5AF2; // purple
@@ -492,7 +492,7 @@ public final class NavBloom extends Drawable {
     }
 
     /**
-     * MEETUBE(nav style): The spotlight flattens in flight and fades to clear inside the tab row.
+     * ORVITUBE(nav style): The spotlight flattens in flight and fades to clear inside the tab row.
      */
     public static void drawSpotlight(Canvas canvas, Paint paint, float cx, float cy, float tabW, float tabH,
                                      float squish, int color) {

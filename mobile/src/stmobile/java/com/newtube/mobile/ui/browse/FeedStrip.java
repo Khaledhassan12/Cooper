@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * MEETUBE(feed-strip, 2.9.8): the horizontal strip at the top of a browse feed, YouTube-style. Home
+ * ORVITUBE(feed-strip, 2.9.8): the horizontal strip at the top of a browse feed, YouTube-style. Home
  * shows topic chips (issue #4: All / Music / Gaming / ...), Subscriptions shows the subscribed
  * channels' avatars (issue #2: All first, a tap filters the feed to that channel). The avatars are
  * the grid's first row (a ConcatAdapter header, full span) and scroll away with the feed; the chips
@@ -69,9 +69,9 @@ final class FeedStrip extends RecyclerView.Adapter<FeedStrip.Holder> {
             if (mMode == MODE_AVATARS) mItems.notifyDataSetChanged();
         }
     }
-    /** MEETUBE(all subscriptions): long-press on the avatars' "All". */
+    /** ORVITUBE(all subscriptions): long-press on the avatars' "All". */
     @Nullable private Runnable mOnAllLongPressed;
-    // MEETUBE(issue #87): a channel avatar opens its own menu.
+    // ORVITUBE(issue #87): a channel avatar opens its own menu.
     @Nullable private Listener mOnAvatarLongPressed;
 
     FeedStrip(Listener listener, @Nullable GlassSource glass) {
@@ -240,14 +240,14 @@ final class FeedStrip extends RecyclerView.Adapter<FeedStrip.Holder> {
                 ImageView avatar = new ImageView(context);
                 avatar.setId(android.R.id.icon);
                 avatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                // MEETUBE(issue #73): a channel seen live gets the glowing red ring over its avatar.
+                // ORVITUBE(issue #73): a channel seen live gets the glowing red ring over its avatar.
                 android.widget.FrameLayout avatarBox = new android.widget.FrameLayout(context);
                 avatarBox.addView(avatar, new android.widget.FrameLayout.LayoutParams(dp(context, 56), dp(context, 56)));
                 com.newtube.mobile.ui.common.LiveRingView ring = new com.newtube.mobile.ui.common.LiveRingView(context, null);
                 ring.setId(android.R.id.icon2);
                 ring.setVisibility(View.GONE);
                 avatarBox.addView(ring, new android.widget.FrameLayout.LayoutParams(dp(context, 56), dp(context, 56)));
-                // MEETUBE(issue #582): how many new uploads the channel has.
+                // ORVITUBE(issue #582): how many new uploads the channel has.
                 TextView badge = new TextView(context);
                 badge.setId(android.R.id.text2);
                 badge.setGravity(Gravity.CENTER);
@@ -290,7 +290,7 @@ final class FeedStrip extends RecyclerView.Adapter<FeedStrip.Holder> {
                 lp.rightMargin = dp(context, 8);
                 chip.setLayoutParams(lp);
                 chip.setElevation(dp(context, 4));
-                // MEETUBE(glass): frosted, saturated feed under each pill (liquid: grain + rim too);
+                // ORVITUBE(glass): frosted, saturated feed under each pill (liquid: grain + rim too);
                 // made once per cell - apply() hooks a pre-draw listener.
                 GlassDrawable.applyPage(chip, mGlass, 0);
                 chip.setTag(R.id.mobile_feed_strip, chip.getBackground());
@@ -362,7 +362,7 @@ final class FeedStrip extends RecyclerView.Adapter<FeedStrip.Holder> {
                 label.setTextColor(selected ? GlassDrawable.pickedInk(context) : GlassDrawable.pageInk(context));
             }
             holder.itemView.setOnClickListener(v -> {
-                // MEETUBE(issue #87): a picked avatar can widen the feed to All.
+                // ORVITUBE(issue #87): a picked avatar can widen the feed to All.
                 if (item.id != mSelected || (mMode == MODE_AVATARS && item.data != null)) {
                     mListener.onPicked(item);
                 }

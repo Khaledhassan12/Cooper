@@ -13,7 +13,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.ConscryptMode;
 
-/** MEETUBE(issue #591): on Android 8 the player's window stays under the screens opened after it. */
+/** ORVITUBE(issue #591): on Android 8 the player's window stays under the screens opened after it. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 26, manifest = Config.NONE, application = Application.class)
 @ConscryptMode(ConscryptMode.Mode.OFF)

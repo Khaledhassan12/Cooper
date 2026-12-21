@@ -34,7 +34,7 @@ import androidx.annotation.Nullable;
  * ratio, and the accumulator resets, so one long gesture can toggle fill -> original -> fill,
  * matching YouTube's mid-gesture snapping.</p>
  *
- * <p>MEETUBE(issue #55): past the snap (or where there is none: the portrait player, Shorts) the
+ * <p>ORVITUBE(issue #55): past the snap (or where there is none: the portrait player, Shorts) the
  * pinch zooms the {@link #setZoomTarget target} freely, up to {@link #MAX_ZOOM}, around the
  * fingers, and two fingers pan it; it never shows more than the picture's own edges. Pinching
  * back to 1x lets a further pinch in snap to original again.</p>
@@ -54,7 +54,7 @@ public class PinchZoomLayout extends FrameLayout {
         void onZoomChanged(float zoom);
     }
 
-    private static final float MAX_ZOOM = 8f; // MEETUBE(issue #296): 8x like the official app
+    private static final float MAX_ZOOM = 8f; // ORVITUBE(issue #296): 8x like the official app
 
     /** Span change (vs the reference watermark) that triggers a zoom event. */
     private static final float PINCH_TRIGGER_RATIO = 1.15f;
@@ -78,14 +78,14 @@ public class PinchZoomLayout extends FrameLayout {
     private float mFocusY;
     private final Rect mZoomBox = new Rect();
     private boolean mSnapEnabled;
-    /** MEETUBE(issue #330): one finger pans a zoomed picture, like the official app. */
+    /** ORVITUBE(issue #330): one finger pans a zoomed picture, like the official app. */
     private final int mTouchSlop;
     private float mDownX;
     private float mDownY;
     /** A finger went up: the next move restarts the pan from where the finger left is. */
     private boolean mPanRestart;
 
-    /** MEETUBE(shorts): the child whose picture's edges fade into this box's background. */
+    /** ORVITUBE(shorts): the child whose picture's edges fade into this box's background. */
     @Nullable
     private View mFadeChild;
     /** The picture inside it (the video's frame), whose edges fade; null: the child's own. */
@@ -220,7 +220,7 @@ public class PinchZoomLayout extends FrameLayout {
     private android.animation.ValueAnimator mPop;
 
     /**
-     * MEETUBE(seek pill): one double-tap seek nudges the picture 3% bigger and 5dp toward the
+     * ORVITUBE(seek pill): one double-tap seek nudges the picture 3% bigger and 5dp toward the
      * tapped side, peaking at 130 ms and settled by 440 ms, over whatever zoom it is at.
      */
     public void pop(boolean forward) {
@@ -380,12 +380,12 @@ public class PinchZoomLayout extends FrameLayout {
         return true;
     }
     /**
-     * MEETUBE(shorts): {@code picture} (inside {@code child}) on this box's background (the ambient
+     * ORVITUBE(shorts): {@code picture} (inside {@code child}) on this box's background (the ambient
      * fill): its top and bottom fade {@code px} into it, its sides stay sharp with a glow (Ambient
      * mode on). With "Sharp top and bottom" on, the whole picture is sharp with rounded corners.
      * Null switches it off. Only that child fades; the overlays above it stay sharp.
      */
-    /** MEETUBE(issue #447): off while a long press has hidden the short's buttons (full screen). */
+    /** ORVITUBE(issue #447): off while a long press has hidden the short's buttons (full screen). */
     public void setEdgeFadeBottom(boolean fade) {
         if (fade != mFadeBottom) {
             mFadeBottom = fade;
@@ -420,7 +420,7 @@ public class PinchZoomLayout extends FrameLayout {
         int bottom = child.getBottom();
         mFadeAt.set(left, top, right, bottom);
         if (mFadePicture != null && mFadePicture.getWidth() > 0 && mFadePicture.isAttachedToWindow()) {
-            // MEETUBE(issue #117): through each view's matrix, so a zoomed or panned picture fades
+            // ORVITUBE(issue #117): through each view's matrix, so a zoomed or panned picture fades
             // at its real edges (offsetDescendantRectToMyCoords ignores scale and translation).
             RectF picture = mFadePictureAt;
             picture.set(0, 0, mFadePicture.getWidth(), mFadePicture.getHeight());
@@ -467,7 +467,7 @@ public class PinchZoomLayout extends FrameLayout {
             mGlowBottom = e.bottom;
         }
         if (sharpEnds) {
-            // MEETUBE(issue #437): a clip, not an offscreen layer erased outside the picture: on an
+            // ORVITUBE(issue #437): a clip, not an offscreen layer erased outside the picture: on an
             // Android 13 phone that layer left the whole short black. Square corners, as before.
             int clip = canvas.save();
             if (!e.isEmpty()) canvas.clipRect(e);
@@ -477,7 +477,7 @@ public class PinchZoomLayout extends FrameLayout {
         }
         boolean fadeBottom = mFadeBottom && com.newtube.mobile.ui.browse.NavTabs.shortsNav(getContext());
         if (e.left <= left && e.right >= right) {
-            // MEETUBE(shorts swipe): a full-width picture with square ends erases at most a strip at
+            // ORVITUBE(shorts swipe): a full-width picture with square ends erases at most a strip at
             // its foot. The whole short in an offscreen layer every frame (even with nothing to
             // erase) was a full-screen pass of GPU time on each frame of a swipe; now only the
             // strip, if any, goes through a layer.
@@ -498,7 +498,7 @@ public class PinchZoomLayout extends FrameLayout {
         }
         int save = canvas.saveLayer(left, top, right, bottom, null);
         boolean more = super.drawChild(canvas, child, drawingTime);
-        // The top stays a hard edge. MEETUBE(issue #447): full screen the bottom is hard too:
+        // The top stays a hard edge. ORVITUBE(issue #447): full screen the bottom is hard too:
         // buttons held away, or no tab bar under the short (turned off, or a low-end phone).
         if (fadeBottom) {
             mFadePaint.setShader(mFadeBottomShader);

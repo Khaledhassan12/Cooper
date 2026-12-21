@@ -441,7 +441,7 @@
     <string name="sabr_vod_stopped">Воспроизведение через SABR остановлено. Нажмите «Воспроизвести» или отключите SABR в настройках.</string>
     <string name="mobile_shorts_mute">Выключить звук</string>
     <string name="mobile_shorts_unmute">Включить звук</string>
-    <!-- Russian translations added for newer MeeTube mobile features -->
+    <!-- Russian translations added for newer OrviTube mobile features -->
     <string name="mobile_player_audio_only">Только звук</string>
     <string name="mobile_player_audio_off">Включить видео</string>
     <string name="mobile_player_hide_actions">Скрыть кнопки</string>
@@ -564,7 +564,7 @@
     <string name="mobile_shorts_clean_on">Кнопки скрыты. Удерживайте, чтобы вернуть их</string>
     <string name="mobile_shorts_clean_off">Кнопки вернулись. Удерживайте, чтобы скрыть их</string>
     <string name="mobile_shorts_clean_tip">Совет: удерживайте ролик Shorts, чтобы скрыть кнопки</string>
-<!-- Newer MeeTube mobile features -->
+<!-- Newer OrviTube mobile features -->
     <string name="mobile_settings_card_style">Стиль карточек</string>
     <string name="mobile_you_support">OrviTube • By Guru Mandal</string>
     <string name="mobile_card_style_plain">Минималистичный</string>
@@ -629,12 +629,6 @@
         <item quantity="many">%d дней хранятся на этом телефоне</item>
         <item quantity="other">%d дня хранятся на этом телефоне</item>
     </plurals>
-    <string name="mobile_about_tv_badge">НОВОЕ</string>
-    <string name="mobile_about_tv_title">OrviTube TV уже здесь 📺</string>
-    <string name="mobile_about_tv_text">OrviTube на большом экране: стеклянная боковая панель, светящиеся карточки Shorts и вход по коду.</string>
-    <string name="mobile_about_tv_button">Установить на телевизор</string>
-    <string name="mobile_about_tv_repo">⭐ Поставьте звезду на GitHub или скачайте APK самостоятельно</string>
-    <string name="mobile_about_tv_shot">Главная страница OrviTube TV на телевизоре</string>
     <string name="mobile_focus_idle">Таймер · %d мин.</string>
     <string name="mobile_focus_running">Таймер · %s</string>
     <string name="mobile_focus_start">Запустить таймер</string>
@@ -659,7 +653,7 @@
     <string name="mobile_download_subtitles_off">Выкл.</string>
     <string name="mobile_download_subtitles_current">Выбрано</string>
     <string name="mobile_mini_needs_keep_activities">Для мини-плеера отключите «Не сохранять действия» в параметрах разработчика</string>
-    <string name="mobile_player_open_meetune">Открыть в OrviTune</string>
+    <string name="mobile_player_open_orvitune">Открыть в OrviTune</string>
     <string name="mobile_player_voice">Перевод голоса</string>
     <string name="mobile_voice_translate">Перевести голос</string>
     <string name="mobile_voice_stop">Остановить перевод</string>

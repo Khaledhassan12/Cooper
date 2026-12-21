@@ -3,7 +3,7 @@ package com.newtube.mobile.player;
 import android.content.Context;
 
 /**
- * MEETUBE(issue #501): Settings > Player > Preferred codec, for playing and for downloads. Auto
+ * ORVITUBE(issue #501): Settings > Player > Preferred codec, for playing and for downloads. Auto
  * keeps the quality preset's own codec. A pick is a preference: a video without that codec, or a
  * phone that can't decode it, plays (or downloads) what there is, as before.
  */
@@ -13,7 +13,7 @@ public final class VideoCodec {
     public static final int VP9 = 2;
     public static final int H264 = 3;
 
-    private static final String PREFS = "meetube_player";
+    private static final String PREFS = "orvitube_player";
     private static final String KEY = "video_codec";
     /** Read by the track selection, which has no context; refreshed by every get/set. */
     static volatile int sCodec = AUTO;

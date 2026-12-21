@@ -43,7 +43,7 @@ public final class MobileSnackbar {
     private static final long PENDING_MAX_AGE_MS = 3_000;
     private static final long FALLBACK_TOAST_MS = 1_500;
     /**
-     * MEETUBE(issue #426): a confirmation (liked, saved, with its Undo or not) is read at a glance;
+     * ORVITUBE(issue #426): a confirmation (liked, saved, with its Undo or not) is read at a glance;
      * it was 2.75 s, 4 s with a button. The
      * Snackbar's clock starts once it has slid in (~250 ms) and it slides out after (~250 ms), so
      * 2500 here is about three seconds on screen (a second was too quick to read, so 3 s app wide).
@@ -81,7 +81,7 @@ public final class MobileSnackbar {
             return;
         }
         sInstalled = true;
-        // MEETUBE(toasts): the shared code's messages too, as this pill rather than a system Toast.
+        // ORVITUBE(toasts): the shared code's messages too, as this pill rather than a system Toast.
         MessageHelpers.setSink((context, message, isLong) ->
                 show(context, message, null, null, 0)); // issue #426: no 4 s ones either
         // Card/section menu confirmations (pin to You, subscribe) come from the shared menu presenters.
@@ -230,13 +230,13 @@ public final class MobileSnackbar {
      * e.g. "Download started" once a small file is already done before the Snackbar has gone.
      * Does nothing once the message is gone or another one replaced it.
      */
-    /** MEETUBE(issue #426): Settings > General > Pop-up messages; off, no message pill (nor its Toast) anywhere. */
+    /** ORVITUBE(issue #426): Settings > General > Pop-up messages; off, no message pill (nor its Toast) anywhere. */
     public static boolean isEnabled(@NonNull Context context) {
-        return context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).getBoolean("message_pills", true);
+        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("message_pills", true);
     }
 
     public static void setEnabled(@NonNull Context context, boolean on) {
-        context.getSharedPreferences("meetube_app", Context.MODE_PRIVATE).edit().putBoolean("message_pills", on).apply();
+        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("message_pills", on).apply();
     }
 
     public static void replaceText(CharSequence from, CharSequence to) {
@@ -262,7 +262,7 @@ public final class MobileSnackbar {
     /** A screen that is only a sheet over the one behind it: its message goes to that one. */
     private static boolean isOverlay(@Nullable Activity activity) {
         return activity instanceof MobileAppDialogActivity || activity instanceof MobileUpdateActivity
-                // MEETUBE(toasts): invisible screens that close at once (a folder or file picker's)
+                // ORVITUBE(toasts): invisible screens that close at once (a folder or file picker's)
                 || activity instanceof com.newtube.mobile.downloads.DownloadFolderActivity
                 || activity instanceof com.newtube.mobile.ui.settings.SettingsTransferActivity
                 || activity instanceof com.newtube.mobile.ui.playback.SeekThumb;
@@ -295,7 +295,7 @@ public final class MobileSnackbar {
     }
 
     /**
-     * MEETUBE(toasts): the app's message pill - the page behind it frosted (the sheets' glass, with
+     * ORVITUBE(toasts): the app's message pill - the page behind it frosted (the sheets' glass, with
      * their rim), fully rounded, no shadow (a see-through surface shows its own through itself);
      * held sideways, a compact pill on the right instead of a bar across the video.
      */
@@ -306,7 +306,7 @@ public final class MobileSnackbar {
         view.setBackgroundTintList(null);
         android.graphics.drawable.GradientDrawable tint = new android.graphics.drawable.GradientDrawable();
         tint.setCornerRadius(pill);
-        tint.setColor(ContextCompat.getColor(activity, R.color.meetube_toast_glass));
+        tint.setColor(ContextCompat.getColor(activity, R.color.orvitube_toast_glass));
         view.setBackground(tint); // until the page's frosted copy lands
         view.setElevation(0f);
         view.setOutlineProvider(new android.view.ViewOutlineProvider() {
@@ -329,7 +329,7 @@ public final class MobileSnackbar {
             lp.gravity = Gravity.BOTTOM | Gravity.END;
             view.setLayoutParams(lp);
         }
-        SheetGlass.frost(view, activity.getWindow(), pill, ContextCompat.getColor(activity, R.color.meetube_toast_glass));
+        SheetGlass.frost(view, activity.getWindow(), pill, ContextCompat.getColor(activity, R.color.orvitube_toast_glass));
     }
 
     private static final int PILL_RADIUS_DP = 64;

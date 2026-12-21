@@ -31,7 +31,7 @@ public final class PlayerGesturePrefs {
     }
 
     /**
-     * MEETUBE(issue #333): swipe up and down on the left of the fullscreen video for brightness, on
+     * ORVITUBE(issue #333): swipe up and down on the left of the fullscreen video for brightness, on
      * the right for volume, each its own switch. Both start from the old shared one (KEY_LEVEL_SWIPES).
      */
     public static boolean isBrightnessSwipeOn(Context context) {
@@ -55,7 +55,7 @@ public final class PlayerGesturePrefs {
     }
 
     /**
-     * MEETUBE(issue #420): the swiped brightness comes back on every video, after a restart too.
+     * ORVITUBE(issue #420): the swiped brightness comes back on every video, after a restart too.
      * Off, it lasts the app session for a few hours (SwipeLevels).
      */
     public static boolean isRememberBrightnessOn(Context context) {

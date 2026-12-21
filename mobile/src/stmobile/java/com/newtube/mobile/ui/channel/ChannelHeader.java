@@ -22,7 +22,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 
 /**
- * MEETUBE(channel header, issue #10): the top of a channel page - banner, avatar, name, handle,
+ * ORVITUBE(channel header, issue #10): the top of a channel page - banner, avatar, name, handle,
  * "subscribers • videos" and description. The TV client's channel browse carries none of it, so
  * this reads the header of an anonymous MWEB browse of the channel (~70 KB gzipped) on a plain
  * client: the shared one adds the TV sign-in, which WEB endpoints refuse (as ChannelAvatars).
@@ -35,14 +35,14 @@ final class ChannelHeader {
         String description;
         String avatarUrl;
         String bannerUrl;
-        /** MEETUBE(issue #73): the avatar's "LIVE" badge (YouTube's wording) and the stream, when live. */
+        /** ORVITUBE(issue #73): the avatar's "LIVE" badge (YouTube's wording) and the stream, when live. */
         String liveBadge;
         String liveVideoId;
-        /** MEETUBE(issue #430): the continuation that loads the full About panel. */
+        /** ORVITUBE(issue #430): the continuation that loads the full About panel. */
         String aboutToken;
     }
 
-    /** MEETUBE(issue #430): the channel's About panel - full description, links and info rows. */
+    /** ORVITUBE(issue #430): the channel's About panel - full description, links and info rows. */
     static final class About {
         String description;
         String descriptionLabel;
@@ -183,7 +183,7 @@ final class ChannelHeader {
     private static final String SHORTS_TAB_PARAMS = "EgZzaG9ydHPyBgUKA5oBAA==";
 
     /**
-     * MEETUBE(shorts): "26K views" for each short on the channel's Shorts tab, by video id - the TV
+     * ORVITUBE(shorts): "26K views" for each short on the channel's Shorts tab, by video id - the TV
      * client's Shorts tiles carry only the handle. One anonymous MWEB browse of that tab: its first
      * page, ~48 shorts; later ones go without. Main thread; {@code callback} on it, when found.
      */

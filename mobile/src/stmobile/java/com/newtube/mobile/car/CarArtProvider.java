@@ -36,7 +36,7 @@ import java.util.UUID;
 import java.util.regex.Pattern;
 
 /**
- * MEETUBE(android auto, issue #253): cover art for the car. Android Auto and Android Automotive
+ * ORVITUBE(android auto, issue #253): cover art for the car. Android Auto and Android Automotive
  * never fetch a web link themselves; they read a content URI from the app. This serves a YouTube
  * image (and only those hosts: the provider is exported for the car) from a file in the cache,
  * with rounded corners (the car draws covers square), and draws the tiles of the car's own folders.
@@ -65,7 +65,7 @@ public final class CarArtProvider extends ContentProvider {
                 .appendPath(Integer.toHexString(from) + "-" + Integer.toHexString(to)).build();
     }
 
-    /** A cover of a song on the phone (MeeTune's Phone music): MediaStore's album art, which the car cannot read itself. */
+    /** A cover of a song on the phone (OrviTune's Phone music): MediaStore's album art, which the car cannot read itself. */
     public static boolean isAlbumArt(@Nullable String url) {
         return url != null && url.startsWith("content://media/external/audio/albumart/");
     }

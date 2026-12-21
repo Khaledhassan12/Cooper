@@ -6,7 +6,7 @@
   ordinary touchscreen phones/tablets:
     * android.software.leanback  -> NOT required (TV manifest + leanbackassistant
       both declare it required=true; tools:replace forces the merged value false).
-    * android.hardware.touchscreen -> NOT required either (MEETUBE(tv), issue #21): Android TV and
+    * android.hardware.touchscreen -> NOT required either (ORVITUBE(tv), issue #21): Android TV and
       TV boxes have none, and the app is used there with the remote.
 
   SplashActivity already carries the normal LAUNCHER category in the main manifest,
@@ -47,9 +47,9 @@
          primitives, which only the Vibrator plays - View.performHapticFeedback has no way to ask
          for them. Normal, auto-granted permission. -->
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- MeeTune's Phone music (issue #383): the songs already on the phone. -->
+    <!-- OrviTune's Phone music (issue #383): the songs already on the phone. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <!-- MEETUBE(tv install): finding and reaching the TV on the Wi-Fi (asked for on Android 17+). -->
+    <!-- ORVITUBE(tv install): finding and reaching the TV on the Wi-Fi (asked for on Android 17+). -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <!-- The in-app updater hands its APK straight to Android's installer (AppUpdates.systemInstaller):
@@ -81,7 +81,7 @@
 
     <!-- TV leftovers the phone never uses, dropped from the merged manifest: Play Protect scored
          "draw over other apps + record audio + uninstall apps + autostart on boot/screen on/charger"
-         as a banking trojan (3.2.5), and banking apps then refused to open while MeeTube was
+         as a banking trojan (3.2.5), and banking apps then refused to open while OrviTube was
          installed. Overlay was only for TV remote control (device link is forced off on the phone),
          uninstall was the TV bridge. RECEIVE_BOOT_COMPLETED stays: WorkManager's reschedule receiver
          needs it. RECORD_AUDIO is back for hum search (#637), asked for only when the hum button is
@@ -131,13 +131,13 @@
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|uiMode"
-            android:theme="@style/Theme.MeeTube.Splash"
+            android:theme="@style/Theme.OrviTube.Splash"
             tools:replace="android:launchMode,android:configChanges">
-            <!-- MEETUBE(app icon): the launcher entries are the aliases below, one per icon. -->
+            <!-- ORVITUBE(app icon): the launcher entries are the aliases below, one per icon. -->
             <intent-filter tools:node="removeAll" />
         </activity>
 
-        <!-- MEETUBE(app icon): Settings > Customization > App icon enables exactly one (AppIcon). -->
+        <!-- ORVITUBE(app icon): Settings > Customization > App icon enables exactly one (AppIcon). -->
         <activity-alias
             android:name="com.newtube.mobile.icon.Default"
             android:enabled="true"
@@ -148,7 +148,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -162,7 +162,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -176,7 +176,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -190,7 +190,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -204,7 +204,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -218,7 +218,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -232,7 +232,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -246,11 +246,11 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- MEETUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
-        <!-- MEETUBE(app icon): the icons above on the White, Red and Glass icon backgrounds (AppIcon). -->
+        <!-- ORVITUBE(app icon): the icons above on the White, Red and Glass icon backgrounds (AppIcon). -->
         <activity-alias
             android:name="com.newtube.mobile.icon.DefaultWhite"
             android:enabled="false"
@@ -688,7 +688,7 @@
             android:name="com.newtube.mobile.ui.playback.MobilePlaybackService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
-        <!-- MEETUBE(lock screen): the playback session's media button receiver (vivo's lock screen card needs one). -->
+        <!-- ORVITUBE(lock screen): the playback session's media button receiver (vivo's lock screen card needs one). -->
         <receiver
             android:name="com.newtube.mobile.ui.playback.MobilePlaybackService$MediaButtons"
             android:exported="true">
@@ -696,7 +696,7 @@
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </receiver>
-        <!-- MEETUBE(widget): Quick actions (QuickActionsWidget), like the app icon's menu. -->
+        <!-- ORVITUBE(widget): Quick actions (QuickActionsWidget), like the app icon's menu. -->
         <receiver
             android:name="com.newtube.mobile.ui.common.QuickActionsWidget"
             android:label="@string/mobile_widget_quick_actions"
@@ -708,7 +708,7 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_quick_actions_info" />
         </receiver>
-        <!-- MEETUBE(widget): the home screen's Now playing (NowPlayingWidget). -->
+        <!-- ORVITUBE(widget): the home screen's Now playing (NowPlayingWidget). -->
         <receiver
             android:name="com.newtube.mobile.ui.playback.NowPlayingWidget"
             android:label="@string/mobile_widget_now_playing"
@@ -720,28 +720,28 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_now_playing_info" />
         </receiver>
-        <!-- MEETUNE(widgets): MeeTune's cover card and glass pill (MeeTuneWidget). -->
+        <!-- ORVITUNE(widgets): OrviTune's cover card and glass pill (OrviTuneWidget). -->
         <receiver
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneWidget$Square"
-            android:label="@string/meetune_widget_square"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneWidget$Square"
+            android:label="@string/orvitune_widget_square"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_meetune_square_info" />
+                android:resource="@xml/widget_orvitune_square_info" />
         </receiver>
         <receiver
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneWidget$Pill"
-            android:label="@string/meetune_widget_pill"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneWidget$Pill"
+            android:label="@string/orvitune_widget_pill"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_meetune_pill_info" />
+                android:resource="@xml/widget_orvitune_pill_info" />
         </receiver>
 
         <!--
@@ -774,25 +774,25 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- MEETUBE(settings-transfer): invisible host for the settings file's save / open pickers. -->
+        <!-- ORVITUBE(settings-transfer): invisible host for the settings file's save / open pickers. -->
         <activity
             android:name="com.newtube.mobile.ui.settings.SettingsTransferActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- MEETUBE(download-folder): invisible host for the system folder picker. -->
+        <!-- ORVITUBE(download-folder): invisible host for the system folder picker. -->
         <activity
             android:name="com.newtube.mobile.downloads.DownloadFolderActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- MEETUBE(font): invisible host for the file picker of Settings > Font > Your font file. -->
+        <!-- ORVITUBE(font): invisible host for the file picker of Settings > Font > Your font file. -->
         <activity
             android:name="com.newtube.mobile.ui.common.AppFont$Picker"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- MEETUBE(seek thumb): invisible host for the image picker of the seek bar's picture. -->
+        <!-- ORVITUBE(seek thumb): invisible host for the image picker of the seek bar's picture. -->
         <activity
             android:name="com.newtube.mobile.ui.playback.SeekThumb"
             android:exported="false"
@@ -855,9 +855,9 @@
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
 
-        <!-- MEETUNE: the music screen (Home / Explore / Library / Search). -->
+        <!-- ORVITUNE: the music screen (Home / Explore / Library / Search). -->
         <activity
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneActivity"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -865,16 +865,16 @@
             android:windowSoftInputMode="adjustNothing"
             android:theme="@style/Theme.NewTube" />
 
-        <!-- MEETUNE: Explore's Discover feed, one song a screen (#410). -->
+        <!-- ORVITUNE: Explore's Discover feed, one song a screen (#410). -->
         <activity
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneDiscover"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneDiscover"
             android:exported="false"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
-        <!-- MEETUBE(issue #432): Discover's song keeps playing in the background. -->
+        <!-- ORVITUBE(issue #432): Discover's song keeps playing in the background. -->
         <service
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneDiscoverService"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneDiscoverService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
@@ -917,7 +917,7 @@
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
 
-        <!-- MEETUBE(recap, #487): YouTube's Recap, full screen like a story. -->
+        <!-- ORVITUBE(recap, #487): YouTube's Recap, full screen like a story. -->
         <activity
             android:name="com.newtube.mobile.ui.signin.MobileRecapActivity"
             android:exported="false"
@@ -983,13 +983,13 @@
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
 
-        <!-- MEETUBE(android auto, issue #253): MeeTune in the car, sound only, on its own player
-             (CarMediaService). The phone's player and screens never use it. The car shows it as MeeTune,
-             with MeeTune's icon: it plays only music. -->
+        <!-- ORVITUBE(android auto, issue #253): OrviTune in the car, sound only, on its own player
+             (CarMediaService). The phone's player and screens never use it. The car shows it as OrviTune,
+             with OrviTune's icon: it plays only music. -->
         <service
             android:name="com.newtube.mobile.car.CarMediaService"
-            android:icon="@drawable/ic_meetune"
-            android:label="@string/meetune_name"
+            android:icon="@drawable/ic_orvitune"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1016,7 +1016,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Classic"
             android:enabled="false"
             android:icon="@mipmap/app_icon_classic"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1029,7 +1029,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Fantasy"
             android:enabled="false"
             android:icon="@mipmap/app_icon_fantasy"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1042,7 +1042,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$GlassHeart"
             android:enabled="false"
             android:icon="@mipmap/app_icon_glass_heart"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1055,7 +1055,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Ruby"
             android:enabled="false"
             android:icon="@mipmap/app_icon_ruby"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1068,7 +1068,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Play"
             android:enabled="false"
             android:icon="@mipmap/app_icon_play"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1081,7 +1081,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$PlayDark"
             android:enabled="false"
             android:icon="@mipmap/app_icon_play_dark"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1094,7 +1094,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Blaze"
             android:enabled="false"
             android:icon="@mipmap/app_icon_blaze"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1107,7 +1107,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$RedCrt"
             android:enabled="false"
             android:icon="@mipmap/app_icon_red_crt"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1120,7 +1120,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Chrome"
             android:enabled="false"
             android:icon="@mipmap/app_icon_chrome"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1133,7 +1133,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$PixelPlay"
             android:enabled="false"
             android:icon="@mipmap/app_icon_pixel_play"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1146,7 +1146,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$StarryNight"
             android:enabled="false"
             android:icon="@mipmap/app_icon_starry_night"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1159,7 +1159,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$ViceCity"
             android:enabled="false"
             android:icon="@mipmap/app_icon_gta_vi"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1178,7 +1178,7 @@
             android:resource="@xml/automotive_app_desc" />
         <meta-data
             android:name="com.google.android.gms.car.application.theme"
-            android:resource="@style/Theme.MeeTube.Car" />
+            android:resource="@style/Theme.OrviTube.Car" />
         <!-- The same opt-in for cars that run Android themselves (Android Automotive OS). -->
         <meta-data
             android:name="com.android.automotive"

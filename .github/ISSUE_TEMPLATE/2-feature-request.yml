@@ -10,7 +10,6 @@ body:
       label: Which app?
       options:
         - "OrviTube (phone or tablet)"
-        - "MeeTube TV"
     validations:
       required: true
 

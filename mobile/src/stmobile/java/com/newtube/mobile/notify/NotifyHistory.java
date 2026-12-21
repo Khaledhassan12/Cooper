@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * MEETUBE(notifications): every new-upload notification MeeTube posted, newest first, so a missed
+ * ORVITUBE(notifications): every new-upload notification OrviTube posted, newest first, so a missed
  * one can still be found (the bell page's history). Kept a day: older entries drop on every read
  * and write, and the page can delete one or all.
  */
@@ -58,7 +58,7 @@ public final class NotifyHistory {
         return entries;
     }
 
-    /** MEETUBE(issue #541): new videos since the notifications were last looked at, for the bell's badge. */
+    /** ORVITUBE(issue #541): new videos since the notifications were last looked at, for the bell's badge. */
     public static int unseen(Context context) {
         long seen = prefs(context).getLong("seen_at", 0);
         int count = 0;

@@ -81,7 +81,7 @@ public class VideoStateService implements ProfileChangeListener {
     }
 
     public void removeByVideoId(String videoId) {
-        // MEETUBE: one pass. Helpers.removeIf's removeAll compared every state with every match by
+        // ORVITUBE: one pass. Helpers.removeIf's removeAll compared every state with every match by
         // Video.hashCode, ~300 x 300 hashes on the main thread as a song opened. Not removeIf either:
         // Android 7's CopyOnWriteArrayList has no removeIf, the Collection default calls the
         // iterator's remove() and crashed every Shorts swipe. Identity set = no hashCode.
@@ -172,7 +172,7 @@ public class VideoStateService implements ProfileChangeListener {
             this.positionMs = positionMs;
             this.durationMs = durationMs;
             this.speed = speed;
-            // MEETUBE(history): a video opened without its card's time (a link, the Music pill, a song)
+            // ORVITUBE(history): a video opened without its card's time (a link, the Music pill, a song)
             // showed none in History; it is the length watched here.
             if (video != null && !video.isLive && !video.isShorts && !video.belongsToShorts() && durationMs > 0 && (video.badge == null || video.badge.isEmpty())) {
                 long s = durationMs / 1000;
@@ -182,7 +182,7 @@ public class VideoStateService implements ProfileChangeListener {
         }
 
         /**
-         * MEETUBE(history): the video as History lists it. A short the Shorts tab played is still that
+         * ORVITUBE(history): the video as History lists it. A short the Shorts tab played is still that
          * tab's card (a 9:16 tile, outsized in History's rows); History's is a plain card labelled
          * Shorts that opens as one.
          */
@@ -220,7 +220,7 @@ public class VideoStateService implements ProfileChangeListener {
             }
 
             video.percentWatched = (positionMs * 100f) / lengthMs;
-            video.isShorts |= Helpers.parseBoolean(split, 4); // MEETUBE(history): a short stays one after a restart
+            video.isShorts |= Helpers.parseBoolean(split, 4); // ORVITUBE(history): a short stays one after a restart
             video.isMusic |= Helpers.parseBoolean(split, 5); // and music music, for History's Music chip
 
             return new State(video, positionMs, lengthMs, speed);

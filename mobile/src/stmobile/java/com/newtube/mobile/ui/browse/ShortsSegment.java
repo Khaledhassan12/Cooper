@@ -17,7 +17,7 @@ import com.newtube.mobile.ui.common.GlassDrawable;
 import java.util.Arrays;
 
 /**
- * MEETUBE(feed segment): the All | Videos | Shorts pill at the top of Subscriptions and of a
+ * ORVITUBE(feed segment): the All | Videos | Shorts pill at the top of Subscriptions and of a
  * channel pinned to You, the playlist page's control; History's adds Music. One row in front of
  * the cards, or none.
  */
@@ -31,7 +31,7 @@ class ShortsSegment extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         void onPicked(int filter);
     }
 
-    /** MEETUBE(history search): a query searched, or null when the box is cleared. */
+    /** ORVITUBE(history search): a query searched, or null when the box is cleared. */
     interface Searched {
         void onSearch(@androidx.annotation.Nullable String query);
     }
@@ -86,7 +86,7 @@ class ShortsSegment extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         return mShown ? 1 : 0;
     }
 
-    /** MEETUBE(issue #309): Settings > Chips style, as on Home and Search (it was always the segment, YouTube mode's tabs). */
+    /** ORVITUBE(issue #309): Settings > Chips style, as on Home and Search (it was always the segment, YouTube mode's tabs). */
     @Override
     public int getItemViewType(int position) {
         return Glass.chipStyle(mContext) * 2 + (mMusic ? 1 : 0) + (shortsOff() ? 1000 : 0);

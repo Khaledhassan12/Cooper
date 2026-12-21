@@ -73,7 +73,7 @@ public final class AccountsSheet {
                 selected = account;
             }
 
-            // Signed in before one sign-in: no web sign-in, so live chat and MeeTune can't follow it.
+            // Signed in before one sign-in: no web sign-in, so live chat and OrviTune can't follow it.
             boolean signInAgain = OneAccount.webFor(activity, account) == null;
             addAccountRow(activity, list, account, signInAgain, () -> {
                 sheet.dismiss();
@@ -82,7 +82,7 @@ public final class AccountsSheet {
                     return;
                 }
                 AccountSelectionPresenter.instance(activity).selectAccount(account);
-                OneAccount.follow(activity, account); // live chat, comments and MeeTune too
+                OneAccount.follow(activity, account); // live chat, comments and OrviTune too
                 onAccountsChanged.run();
             });
         }

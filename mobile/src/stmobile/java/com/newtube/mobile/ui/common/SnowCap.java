@@ -18,8 +18,8 @@ import android.view.ViewTreeObserver;
 import androidx.annotation.NonNull;
 
 /**
- * MEETUBE(issue #471): with the snow effect on, a little snow settled on the brand pill's top,
- * MeeTube's and MeeTune's. The pill clips to its outline, so the cap lives in its parent's overlay
+ * ORVITUBE(issue #471): with the snow effect on, a little snow settled on the brand pill's top,
+ * OrviTube's and OrviTune's. The pill clips to its outline, so the cap lives in its parent's overlay
  * and copies the pill every frame: place, scale, alpha, and Stretch's animation matrix.
  */
 public final class SnowCap extends View implements ViewTreeObserver.OnPreDrawListener {
@@ -106,7 +106,7 @@ public final class SnowCap extends View implements ViewTreeObserver.OnPreDrawLis
     }
 
     /**
-     * MEETUBE(issue #471): Trace the rim first, then come back over one uneven drift.
+     * ORVITUBE(issue #471): Trace the rim first, then come back over one uneven drift.
      * Work in dp from the left end of the flat rim. Both edges meet tangent to the glass
      * at each tip, where the radius points 0.6 across and 0.8 up.
      */

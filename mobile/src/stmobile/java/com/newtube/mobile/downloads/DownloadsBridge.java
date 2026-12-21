@@ -61,7 +61,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
         synchronized (mCards) {
             Map<String, Video> alive = new HashMap<>();
             for (DownloadItem item : items) {
-                if (item.song) continue; // MEETUNE: songs are on MeeTune's own Downloads
+                if (item.song) continue; // ORVITUNE: songs are on OrviTune's own Downloads
                 Video card = videoFor(item);
                 alive.put(item.id, card);
                 result.add(card);
@@ -76,7 +76,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
     private final AtomicBoolean mPruning = new AtomicBoolean();
 
     /**
-     * MEETUBE(#551): a finished download whose file the user deleted leaves the list. Checked off
+     * ORVITUBE(#551): a finished download whose file the user deleted leaves the list. Checked off
      * the main thread (one open per file); each removal refreshes the tab through the registry.
      */
     private void pruneGone(List<DownloadItem> items) {
@@ -94,12 +94,12 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
             } finally {
                 mPruning.set(false);
             }
-        }, "meetube-downloads-prune").start();
+        }, "orvitube-downloads-prune").start();
     }
 
     @Override
     public boolean dropIfGone(String localUri) {
-        if (PartialPlay.is(localUri) || com.newtube.mobile.ui.meetune.MeeTuneAddons.is(localUri) // MEETUNE: no file
+        if (PartialPlay.is(localUri) || com.newtube.mobile.ui.orvitune.OrviTuneAddons.is(localUri) // ORVITUNE: no file
                 || !new DownloadStorage(mContext).gone(localUri)) {
             return false;
         }
@@ -111,7 +111,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
         return true;
     }
 
-    /** MEETUNE: a downloaded song's file (sound only), so MeeTune plays it from the phone; null when none is here. */
+    /** ORVITUNE: a downloaded song's file (sound only), so OrviTune plays it from the phone; null when none is here. */
     @Nullable
     public String localSongUri(String videoId) {
         DownloadItem item = DownloadRegistry.instance(mContext).findDone(videoId, DownloadOption.KIND_AUDIO);
@@ -134,7 +134,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
     private final Map<String, Boolean> mShorts = new HashMap<>();
 
     /**
-     * MEETUBE(shorts): a downloaded short (a finished file, portrait, 3 minutes or less) plays in the
+     * ORVITUBE(shorts): a downloaded short (a finished file, portrait, 3 minutes or less) plays in the
      * Shorts player. Read from the file: a download never recorded it. Remembered per download.
      */
     public boolean isShort(@Nullable Video card) {
