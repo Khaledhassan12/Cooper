@@ -83,11 +83,12 @@
          "draw over other apps + record audio + uninstall apps + autostart on boot/screen on/charger"
          as a banking trojan (3.2.5), and banking apps then refused to open while MeeTube was
          installed. Overlay was only for TV remote control (device link is forced off on the phone),
-         voice search is RecognizerIntent (the recognizer app records, not us), uninstall was the TV
-         bridge. RECEIVE_BOOT_COMPLETED stays: WorkManager's reschedule receiver needs it. -->
+         uninstall was the TV bridge. RECEIVE_BOOT_COMPLETED stays: WorkManager's reschedule receiver
+         needs it. RECORD_AUDIO is back for hum search (#637), asked for only when the hum button is
+         tapped; voice search is still RecognizerIntent. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove" />
     <uses-permission android:name="android.permission.ACTION_MANAGE_OVERLAY_PERMISSION" tools:node="remove" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" tools:node="remove" />
     <uses-permission android:name="android.permission.QUICKBOOT_POWERON" tools:node="remove" />
 
@@ -1008,6 +1009,165 @@
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/orvitube_update_paths" />
         </provider>
+
+        <!-- The same service with the other app icons: AppIcon enables exactly one, so the car shows
+             the icon picked in Settings. -->
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$Classic"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_classic"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$Fantasy"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_fantasy"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$GlassHeart"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_glass_heart"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$Ruby"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_ruby"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$Play"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_play"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$PlayDark"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_play_dark"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$Blaze"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_blaze"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$RedCrt"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_red_crt"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$Chrome"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_chrome"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$PixelPlay"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_pixel_play"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$StarryNight"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_starry_night"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
+        <service
+            android:name="com.newtube.mobile.car.CarMediaService$ViceCity"
+            android:enabled="false"
+            android:icon="@mipmap/app_icon_gta_vi"
+            android:label="@string/meetune_name"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+            <meta-data android:name="androidx.car.app.launchable" android:value="true" />
+        </service>
         <!-- Cover art for the car: serves only YouTube image hosts (CarArtProvider). -->
         <provider
             android:name="com.newtube.mobile.car.CarArtProvider"

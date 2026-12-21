@@ -140,7 +140,7 @@ public class Media3PlayerController implements Player.Listener {
      * sample loading. The preloader explicitly releases its loaders/periods on cancellation and
      * removes that prepared raw source from this stash; an untouched entry is a plain GC.
      */
-    private final SourceStash<MediaSource> mSourceStash = new SourceStash<>();
+    private final SourceStash<MediaItemFormatInfo, MediaSource> mSourceStash = new SourceStash<>();
 
     /** NEWTUBE(open-phases): release-build milestones between prepare and first frame. */
     private final OpenPhaseLog mOpenPhaseLog = new OpenPhaseLog();
@@ -153,7 +153,7 @@ public class Media3PlayerController implements Player.Listener {
      * gain; AudioEffects supplies any boost. Separate so a
      * caller that saves and restores the volume never bakes one track's normalization into the next.
      */
-    private float mUserVolume = 1f;
+    private float mUserVolume = AudioEffects.FULL_VOLUME;
     private float mLoudnessGain = 1f;
     /** MEETUBE(voice-over): the original sound's level under a Yandex voice translation (1 = untouched). */
     private float mOriginalGain = 1f;
@@ -192,6 +192,14 @@ public class Media3PlayerController implements Player.Listener {
                 public void onAudioInputFormatChanged(EventTime eventTime, Format format,
                         @Nullable androidx.media3.exoplayer.DecoderReuseEvaluation decoderReuseEvaluation) {
                     updateLoudnessGain(format);
+                }
+
+                @Override
+                public void onAudioTrackInitialized(EventTime eventTime,
+                        androidx.media3.exoplayer.audio.AudioSink.AudioTrackConfig audioTrackConfig) {
+                    if (mAudioEffects != null) {
+                        mAudioEffects.onSoundStarted(); // MEETUBE(issue #655)
+                    }
                 }
 
                 @Override
@@ -372,7 +380,7 @@ public class Media3PlayerController implements Player.Listener {
         // NEWTUBE(prepare-stash): a pre-built source for this exact video skips the XML gen+parse
         // AND the executor round-trip - prepare fires synchronously, within ~1ms of this call.
         if (!formatInfo.isLive()) {
-            MediaSource stashed = takeStashedSource(formatInfo.getVideoId());
+            MediaSource stashed = takeStashedSource(formatInfo);
             if (stashed != null) {
                 // Adopt exactly like a fresh build: bump the open generation first (any in-flight
                 // off-main build is stale now), then the same openMediaSource path (whose
@@ -408,12 +416,12 @@ public class Media3PlayerController implements Player.Listener {
         final String stashKey = sourceStashKey(videoId, playbackInfo.stableVolume);
         final int generation = mOpenGeneration.current();
 
-        if (mSourceStash.contains(stashKey)) {
+        if (mSourceStash.contains(stashKey, formatInfo)) {
             return; // already stashed (the minute tick fires again inside the 80s window)
         }
 
         SOURCE_BUILD_EXECUTOR.execute(mOpenGeneration.guard(generation, "prebuild", () -> {
-            if (mSourceStash.contains(stashKey)) {
+            if (mSourceStash.contains(stashKey, formatInfo)) {
                 return; // another queued prebuild already published this exact next video
             }
             MediaSource mediaSource;
@@ -427,7 +435,7 @@ public class Media3PlayerController implements Player.Listener {
             if (mediaSource != null) {
                 final MediaSource result = mediaSource;
                 mOpenGeneration.publishIfCurrent(generation, "prebuild-publish",
-                        () -> mSourceStash.offerIfAbsent(stashKey, result));
+                        () -> mSourceStash.offerIfAbsent(stashKey, formatInfo, result));
                 // Manager/player interactions belong to main. Recorded live/OTF keeps only the
                 // existing XML prebuild; its normalized manifest must not start speculative loads.
                 // MEETUBE(shorts): media itself only for a swiped-to short (or with the debug prop);
@@ -485,11 +493,13 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * Consume-at-most-once stash read (id match required). Logs the NetPath consult line only
+     * Consume only a source built from the same format answer: a fresh answer for the same video
+     * (after a network switch) can carry other URLs and tracks. Logs the NetPath consult line only
      * when an entry exists - at most one {@code prepare-stash hit|miss} line per open.
      */
     @Nullable
-    private MediaSource takeStashedSource(@Nullable String videoId) {
+    private MediaSource takeStashedSource(MediaItemFormatInfo formatInfo) {
+        String videoId = formatInfo.getVideoId();
         MediaSource stashed = null;
 
         synchronized (mSourceStash) {
@@ -497,8 +507,8 @@ public class Media3PlayerController implements Player.Listener {
                 return null; // nothing stashed -> no consult line
             }
             stashed = mSourceStash.take(sourceStashKey(videoId,
-                    AudioPreferences.isStableVolumeEnabled(mContext)));
-            // Mismatch: leave the entry; resetPlayerState (this very open runs it) clears it.
+                    AudioPreferences.isStableVolumeEnabled(mContext)), formatInfo);
+            // A different video is cleared by resetPlayerState. A replaced answer drops here.
         }
 
         if (stashed != null && mNextPreloader != null) {
@@ -557,6 +567,11 @@ public class Media3PlayerController implements Player.Listener {
         if (urlList != null && urlList.size() == 1 && com.newtube.mobile.downloads.PartialPlay.is(urlList.get(0))) {
             // MEETUBE(issue #619): what an unfinished download already has
             openMediaSource(com.newtube.mobile.downloads.PartialPlay.source(mContext, urlList.get(0)), "progressive");
+            return;
+        }
+        if (urlList != null && urlList.size() == 1 && com.newtube.mobile.ui.meetune.MeeTuneAddons.is(urlList.get(0))) {
+            // MEETUNE(add-ons): a song only an add-on has
+            openMediaSource(com.newtube.mobile.ui.meetune.MeeTuneAddons.source(mContext, urlList.get(0)), "progressive");
             return;
         }
         // MEETUBE(subtitles): a downloaded video's saved track rides along, shown from the start.
@@ -643,6 +658,31 @@ public class Media3PlayerController implements Player.Listener {
         }));
     }
 
+    /** MEETUNE: where the song openMediaSource starts begins, else 0. Cleared by the resume it replaces. */
+    private long mSongStartMs;
+    /** MEETUNE(add-ons): YouTube Music's sound of the song that is open through MeeTuneAddons, else null. */
+    @Nullable private MediaSource mSongSource;
+    /** MEETUNE: the saved position VideoStateController's resume will seek the song to (0: none). */
+    private long mSongSavedMs;
+
+    /**
+     * MEETUNE: where a MeeTune song opens, else 0: its saved position, past a skipped SponsorBlock
+     * segment it would open in (a music video's non-music intro).
+     */
+    private long songStartMs() {
+        mSongSavedMs = 0;
+        Video video = getVideo();
+        if (video == null || video.isLive || video.pendingPosMs > 0 || !MeeTune.isMusic(video)) return 0;
+        com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService.State state =
+                com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService
+                        .instance(mContext).getByVideoId(video.videoId);
+        mSongSavedMs = state != null ? Math.max(0, state.positionMs) : 0;
+        com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.SponsorBlockController sponsor =
+                com.liskovsoft.smartyoutubetv2.common.app.presenters.PlaybackPresenter.instance(mContext).getController(
+                        com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.SponsorBlockController.class);
+        return sponsor != null ? sponsor.startAfterSkip(video, mSongSavedMs) : mSongSavedMs;
+    }
+
     private void openMediaSource(@Nullable MediaSource mediaSource, String netPathType) {
         if (mPlayer == null) {
             // Nothing downstream reports this, so without a line here the open simply evaporates:
@@ -689,7 +729,14 @@ public class Media3PlayerController implements Player.Listener {
         // value only lands once the renderer reads it (posted to main), so a loud video used to start
         // at full volume for a moment, or at the previous video's gain.
         updateLoudnessGain(null);
-        mPlayer.setMediaSource(mediaSource);
+        // MEETUNE: a song opens at its saved spot. The resume seek waits for the tracks to reach the
+        // main thread, by then the song had played its first second from 0:00, so it started, cut and jumped.
+        mSongStartMs = songStartMs();
+        // MEETUNE(add-ons): a MeeTune song plays from the listener's add-on when one has it; anything else is mediaSource itself.
+        MediaSource playing = com.newtube.mobile.ui.meetune.MeeTuneAddons.over(mContext, getVideo(), mediaSource);
+        mSongSource = playing != mediaSource ? mediaSource : null;
+        if (mSongStartMs > 0) mPlayer.setMediaSource(playing, mSongStartMs);
+        else mPlayer.setMediaSource(playing);
         mPlayer.prepare();
         sendFirstFrameFence();
         if (mNextPreloader != null) {
@@ -885,6 +932,10 @@ public class Media3PlayerController implements Player.Listener {
      */
     public void seekToResumePosition(long positionMs) {
         if (mPlayer == null || positionMs < 0) {
+            return;
+        }
+        if (mSongStartMs > 0 && positionMs == mSongSavedMs) { // MEETUNE: the song already opened there (or past its intro)
+            mSongStartMs = 0;
             return;
         }
         boolean live = mPlayer.isCurrentMediaItemLive()
@@ -1207,7 +1258,8 @@ public class Media3PlayerController implements Player.Listener {
         mPlayer = player;
         sCurrent = this;
         mKeepCodecSuspended = false; // a new player starts with its builder's foreground mode
-        mUserVolume = 1f; // a new player starts at full volume
+        mUserVolume = com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController
+                .fullVolume(mContext); // a new player starts at full volume
         mLoudnessGain = 1f;
         player.addListener(this);
         player.addAnalyticsListener(mOpenPhaseLog);
@@ -1218,7 +1270,7 @@ public class Media3PlayerController implements Player.Listener {
         if (mAudioEffects != null) {
             mAudioEffects.release();
         }
-        mAudioEffects = new AudioEffects(mContext, this::setVolume);
+        mAudioEffects = new AudioEffects(mContext);
         mAudioEffects.attach(player.getAudioSessionId());
     }
 
@@ -1251,7 +1303,11 @@ public class Media3PlayerController implements Player.Listener {
     private void applyPersistedFormats() {
         com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData playerData =
                 com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData.instance(mContext);
-        selectFormat(playerData.getFormat(FormatItem.TYPE_VIDEO));
+        // NEWTUBE(quality-pin): the per-session video override (an explicit rung picked while the
+        // Auto default is persisted) must survive an engine restart (error fix, settings change),
+        // exactly as VideoStateController.restoreVideoFormat restores temp first on a new source.
+        FormatItem tempVideo = playerData.getTempVideoFormat();
+        selectFormat(tempVideo != null ? tempVideo : playerData.getFormat(FormatItem.TYPE_VIDEO));
         selectFormat(playerData.getStoredAudioPreference()); // never a stored language pick (#52)
         selectFormat(playerData.getFormat(FormatItem.TYPE_SUBTITLE));
     }
@@ -1720,9 +1776,9 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * media3's volume: the user's (at most 100%, the session effect boosts past it) times loudness.
+     * media3's volume: the user's (at most 1, the session effect boosts past it) times loudness.
      * MEETUNE(crossfade, issue #444): a fade comes off the boost first ({@link AudioEffects#setFade}),
-     * then this - at 200% the first half of a fade only takes the boost down.
+     * then this - the first two thirds of a fade only take the boost down.
      */
     private float playerVolume() {
         return Math.min(mUserVolume * mFadeGain, 1f) * mLoudnessGain * mOriginalGain;
@@ -2022,6 +2078,13 @@ public class Media3PlayerController implements Player.Listener {
             // release into this error. Nothing was playing and nothing failed to load, so it
             // must not reach the reload/quarantine machinery (see onBackgroundAudio).
             NetPath.log(NetPath.context() + " codec-keep release-timeout ignored");
+            return;
+        }
+        // MEETUNE(add-ons): the add-on's sound broke off: YouTube Music's goes on from the same spot.
+        if (mSongSource != null && mPlayer != null && com.newtube.mobile.ui.meetune.MeeTuneAddons.failed(getVideoId())) {
+            mPlayer.setMediaSource(mSongSource, mPlayer.getCurrentPosition());
+            mSongSource = null;
+            mPlayer.prepare();
             return;
         }
         if (mNextPreloader != null) {

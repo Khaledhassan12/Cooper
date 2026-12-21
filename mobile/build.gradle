@@ -330,10 +330,10 @@ android {
             // 1.0.0 -> 10000, 1.0.1 -> 10001, 1.1.0 -> 10100, 2.0.0 -> 20000.
             // MEETUBE: every release has a code name after its number (Settings > About, App info);
             // APK files and the update manifest use the number alone.
-            versionCode 40010
+            versionCode 40011
             // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion=3.6.5.N: same versionCode,
             // so a beta installs over the release and the next release updates it.
-            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "4.0.10"
+            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "4.0.11"
         }
     }
 }
@@ -404,6 +404,9 @@ dependencies {
     // Touch UI (stmobile flavor): spring physics for the magnetic drags (ui/common/MagneticDrag).
     // Material already brings this exact version in; named here because we call it directly.
     implementation 'androidx.dynamicanimation:dynamicanimation:1.1.0'
+    // MEETUBE(back peek): Material brings 1.5.0, where a settings page swiped back too quickly stayed
+    // on screen for good: its slide ended before it was ready to start. Fixed in 1.5.1.
+    implementation 'androidx.transition:transition:1.5.1'
 
     implementation 'com.github.bumptech.glide:glide:' + glideVersion
     implementation 'com.github.bumptech.glide:annotations:' + glideVersion
@@ -428,6 +431,8 @@ dependencies {
     // (EXTENSION_RENDERER_MODE_ON), so it only plays what the phone can't. Built against media3
     // 1.9.0; its renderer implements every abstract method 1.10.1 has. Bump with media3.
     stmobileImplementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.9.0+1'
+    // MEETUBE(issue #665): MP3 audio downloads. LAME ported to Java (LGPL), no native code; Android has no MP3 encoder.
+    stmobileImplementation 'de.sciss:jump3r:1.0.5'
     // MEETUBE(android auto, issue #253): CarMediaService's library session for the car.
     stmobileImplementation 'androidx.media3:media3-session:' + media3Version
     // Cronet leaf transport for the media path (H2/QUIC, like the legacy engine had): our copy of

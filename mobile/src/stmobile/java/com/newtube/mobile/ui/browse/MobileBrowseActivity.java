@@ -261,6 +261,11 @@ public class MobileBrowseActivity extends MobileActivity
 
     private void onAccountSwitched() {
         updateAccountRow();
+        // MEETUBE(issue #678): the old account's channels and RSS Shorts, and any still on their way
+        com.liskovsoft.sharedutils.rx.RxHelper.disposeActions(mSubsChannelsAction, mRssShortsAction);
+        mRssShorts = null;
+        mRssShortsAt = -10 * 60_000;
+        mSeenOnRefresh.clear();
         mSubsChannels = null; // the other account's
         if (mCurrentSectionId == MediaGroup.TYPE_SUBSCRIPTIONS) {
             clearSubsChannel();
@@ -552,6 +557,7 @@ public class MobileBrowseActivity extends MobileActivity
                 findViewById(R.id.mobile_blur_target));
         mSearchFab = findViewById(R.id.mobile_search_fab);
         com.newtube.mobile.ui.common.Stretch.attach(findViewById(R.id.mobile_brand_glass)); // MEETUBE(stretch, #489)
+        mSnowCap = com.newtube.mobile.ui.common.SnowCap.install(findViewById(R.id.mobile_brand_glass));
         com.newtube.mobile.ui.common.Glass.blur(mSearchFab, findViewById(R.id.mobile_blur_target));
         com.newtube.mobile.ui.common.Glass.blur(findViewById(R.id.mobile_tab_fab), findViewById(R.id.mobile_blur_target));
         // The pill floats above the system bar (content is already inset), so the bar must not
@@ -2772,11 +2778,16 @@ public class MobileBrowseActivity extends MobileActivity
      * Home (and its chips) only when Settings says so; never in Shorts. Under You it shows through
      * the panel, whose opaque page would hide it, and the feed it covers isn't drawn meanwhile.
      */
+    /** MEETUBE(issue #471): snow on the brand pill while it snows. */
+    private com.newtube.mobile.ui.common.SnowCap mSnowCap;
+
     private void syncHomeEffect() {
         boolean home = !mYouShowing && isHomeChip(mCurrentSectionId);
         boolean shown = com.newtube.mobile.ui.common.HomeEffect.homeOnly(this) ? home
                 : mYouShowing || mCurrentSectionId != MediaGroup.TYPE_SHORTS;
-        ((com.newtube.mobile.ui.common.HomeEffect) findViewById(R.id.mobile_home_effect)).setHome(shown);
+        com.newtube.mobile.ui.common.HomeEffect effect = findViewById(R.id.mobile_home_effect);
+        effect.setHome(shown);
+        if (mSnowCap != null) mSnowCap.setSnowing(effect.isSnowing());
         boolean throughYou = shown && mYouShowing && com.newtube.mobile.ui.common.HomeEffect.running(this);
         mYouPanel.setBackgroundColor(throughYou ? 0
                 : androidx.core.content.ContextCompat.getColor(this, R.color.mobile_color_background));
@@ -5383,6 +5394,9 @@ public class MobileBrowseActivity extends MobileActivity
     @Override
     protected void onDestroy() {
         ++mHomeChipsGeneration;
+        if (mMiniPip != null) {
+            mMiniPip.release(); // destroyed in PiP: its audio receiver would otherwise stay registered
+        }
         MediaServiceManager.instance().removeAccountListener(mAccountListener);
         if (PhoneSubs.listener == mPhoneSubsListener) {
             PhoneSubs.listener = null; // a newer page's stays
@@ -6074,12 +6088,31 @@ public class MobileBrowseActivity extends MobileActivity
                 mCurrentVideos.add(video);
             }
         }
-        if (skipped && mCurrentVideos.isEmpty()) {
+        if (skipped && mCurrentVideos.isEmpty() && mSeenFallback == null) {
             // A topic with a short, fixed page (Gaming): all of it was seen - start over, never an empty feed.
-            seen.clear();
-            appendNew(videos);
+            // MEETUBE(issue #644): judged once the page's other shelves are in. A seen first shelf (the
+            // same 5 videos every load) used to clear the seen ones and come back on top of every refresh.
+            mSeenFallback = videos;
+            mSeenFallbackSection = mCurrentSectionId;
+            mNavHandler.post(mSeenFallbackCheck);
         }
     }
+
+    @Nullable private List<Video> mSeenFallback;
+    private int mSeenFallbackSection;
+    private final Runnable mSeenFallbackCheck = () -> {
+        List<Video> videos = mSeenFallback;
+        mSeenFallback = null;
+        if (isDestroyed() || videos == null || mSeenFallbackSection != mCurrentSectionId || !mCurrentVideos.isEmpty()) {
+            return;
+        }
+        seenOnRefresh().clear();
+        appendNew(videos);
+        submitFeed(false);
+        if (!mCurrentVideos.isEmpty()) {
+            setSkeletonVisible(false);
+        }
+    };
 
     /**
      * Browse sections are video feeds, not discovery results. YouTube occasionally injects a
@@ -6343,15 +6376,18 @@ public class MobileBrowseActivity extends MobileActivity
                 || mErrorContainer.getVisibility() == View.VISIBLE) {
             return;
         }
+        boolean covering = mGridHiddenForSkeleton && mFeedSkeleton.getVisibility() == View.VISIBLE;
         setSkeletonVisible(true);
         mContentSwipe.setRefreshing(false);
-        // The old cards leave with the item animator's fade, which showed through the skeleton's
-        // gaps: they go under it - once it is on screen (hidden in the same frame, the grid left a
-        // blank frame while the skeleton drew its first). The grid is back when the skeleton leaves.
+        if (covering) {
+            return; // the presenter clears twice per refresh: one dissolve
+        }
+        // The old cards dissolve into the skeleton over them, then the grid hides. It is back when
+        // the skeleton leaves.
         mGridHiddenForSkeleton = true;
-        FrameGate.afterNextFrame(mFeedSkeleton, 50, () -> {
+        SkeletonReveal.coverCards((ViewGroup) mFeedSkeleton, mContentGrid, () -> {
             if (mGridHiddenForSkeleton && mFeedSkeleton.getVisibility() == View.VISIBLE) {
-                com.newtube.mobile.ui.common.SkeletonReveal.trace("reload skeleton drawn, grid hidden");
+                com.newtube.mobile.ui.common.SkeletonReveal.trace("cards covered, grid hidden");
                 mContentGrid.animate().cancel();
                 mContentGrid.setAlpha(0f);
             }
@@ -6657,6 +6693,7 @@ public class MobileBrowseActivity extends MobileActivity
             mLastSessionFallback = null;
             setSkeletonVisible(false);
             mContentSwipe.setRefreshing(false);
+            maybeLaunchShorts(); // no fetch is coming: a Shorts tab spinning for its feed plays from these
         });
     }
     @Override

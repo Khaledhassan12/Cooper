@@ -87,7 +87,7 @@ public final class MeeTune {
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.sStartOver =
                 video -> MeeTune.sApp != null && isMusic(video) && startOver(MeeTune.sApp); // issue #497
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.sOwnVolume =
-                (context, video) -> isMusic(video) ? volume(context) : null; // issue #272
+                (context, video) -> isMusic(video) && MeeTuneBitPerfect.isActive(context) ? 1f : null; // untouched, no boost
         // Automix analyzes the next song's opening before the blend: fetch it a minute ahead, not 20 s.
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoLoaderController.sPrefetchLeadMs =
                 (context, video) -> context != null && isMusic(video) && automix(context) ? 60_000 : 0;
@@ -603,7 +603,7 @@ public final class MeeTune {
             long from = at;
             MAIN.post(() -> {
                 sReturnToVideo = new ReturnToVideo(song.videoId, video);
-                play(context, song, from);
+                play(app, song, from); // app, not the Activity: it may be gone by now
             });
         });
     }
@@ -627,6 +627,7 @@ public final class MeeTune {
         if (item.art != null) ART.put(item.videoId, item.art);
         Video video = video(item);
         offline(context, video);
+        if (video.localUri == null) MeeTuneAddons.warm(context, item);
         sPlaylistId = video.playlistId;
         sVideoId = item.videoId;
         SONGS.add(item.videoId);
@@ -858,7 +859,9 @@ public final class MeeTune {
         }
         video.localUri = com.newtube.mobile.downloads.DownloadsBridge.instance(context).localSongUri(video.videoId);
         // Else a song whole in the cache (Library's Cached songs) plays from it: no network needed.
-        if (video.localUri == null) video.localUri = MeeTuneSongCache.cachedUri(context, video.videoId);
+        // With an add-on on, only when offline: the cached sound is YouTube Music's.
+        if (video.localUri == null && !(MeeTuneAddons.on(context)
+                && com.liskovsoft.smartyoutubetv2.common.utils.LoadFailure.hasValidatedNetwork(context))) video.localUri = MeeTuneSongCache.cachedUri(context, video.videoId);
     }
 
     /** What MeeTune knows of a song (title, artist, cover), or null. */
@@ -1237,7 +1240,7 @@ public final class MeeTune {
         if (videoId.equals(sLastRemembered)) return;
         sLastRemembered = videoId;
         // Issue #340: YouTube Music's History is the account's YouTube History, so Settings' "Don't save" stops it too.
-        if (syncingHistory(context) && com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData.instance(context).isHistorySaved()) { // as music.youtube.com does
+        if (!MeeTuneLocal.is(videoId) && syncingHistory(context) && com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData.instance(context).isHistorySaved()) { // as music.youtube.com does
             Context app = context.getApplicationContext();
             WORKER.execute(() -> {
                 try {
@@ -1658,18 +1661,10 @@ public final class MeeTune {
 
     static void setStreamQuality(Context context, int quality) {
         prefs(context).edit().putInt("stream_quality", quality).apply();
+        MeeTuneAddons.forget();
     }
 
     /** Crossfade between songs, 0 (off: gapless, each song to its end) to 12 seconds. */
-    /** MEETUNE(issue #272): songs' own player volume, 0.1 to 2.0 (200%: the volume boost). */
-    public static float volume(Context context) {
-        return Math.max(0.1f, Math.min(2f, prefs(context).getFloat("volume", 1f)));
-    }
-
-    public static void setVolume(Context context, float volume) {
-        prefs(context).edit().putFloat("volume", Math.max(0.1f, Math.min(2f, volume))).apply();
-    }
-
     public static int crossfadeSeconds(Context context) {
         return Math.max(0, Math.min(12, prefs(context).getInt("crossfade_s", 0)));
     }
@@ -1825,8 +1820,43 @@ public final class MeeTune {
         prefs(context).edit().putBoolean("player_format", on).apply();
     }
 
-    /** Player styles: MeeTune's glass (the default), Glacier (big tonal buttons, a wavy bar), Glastic Glacier (Glacier in glass). */
-    public static final int STYLE_MEETUNE = 0, STYLE_GLACIER = 1, STYLE_GLASTIC = 2;
+    /** Player styles: MeeTune's glass (the default), Glacier (big tonal buttons, a wavy bar), Glastic Glacier (Glacier in glass), Minimal (plain icons). */
+    public static final int STYLE_MEETUNE = 0, STYLE_GLACIER = 1, STYLE_GLASTIC = 2, STYLE_MINIMAL = 3;
+    /** Minimal's options (the player menu's Player appearance), each 0 until picked. */
+    public static final String MIN_THEME = "theme", MIN_SEEK = "seek", MIN_TALL = "tall", MIN_HIDE_HANDLE = "no_handle";
+    /** MIN_THEME: the cover's colours carried on down the page, its blur behind it all, or drifting blobs. */
+    public static final int THEME_DEFAULT = 0, THEME_LEGACY = 1, THEME_SIMPLE = 2;
+    /** Cover style: edge to edge, a rounded card with its glow, or a spinning record (plain or with a black rim). */
+    public static final int ART_IMMERSIVE = 0, ART_CARD = 1, ART_VINYL = 2, ART_VINYL_LEGACY = 3;
+    public static final int SEEK_CAPSULE = 0, SEEK_WAVEFORM = 1;
+
+    public static int minimal(Context context, String option) {
+        return prefs(context).getInt("minimal_" + option, 0);
+    }
+
+    static void setMinimal(Context context, String option, int value) {
+        prefs(context).edit().putInt("minimal_" + option, value).apply();
+    }
+
+    /** The player shows the song's length where it counts down, in every style. */
+    public static boolean totalTime(Context context) {
+        return prefs(context).getBoolean("player_total_time", false);
+    }
+
+    static void setTotalTime(Context context, boolean on) {
+        prefs(context).edit().putBoolean("player_total_time", on).apply();
+    }
+
+    /** All the player page is built from, in one string: another one, and the page is built again. */
+    public static String playerLook(Context context) {
+        int style = playerStyle(context);
+        StringBuilder look = new StringBuilder().append(style).append(totalTime(context)).append(playerVolume(context))
+                .append(coverStyle(context));
+        if (style == STYLE_MINIMAL) {
+            for (String option : new String[] {MIN_THEME, MIN_SEEK, MIN_TALL, MIN_HIDE_HANDLE}) look.append(minimal(context, option));
+        }
+        return look.toString();
+    }
 
     public static int playerStyle(Context context) {
         SharedPreferences prefs = prefs(context);
@@ -1839,7 +1869,8 @@ public final class MeeTune {
 
     /** Glacier's layout, solid or in glass. */
     public static boolean glacierPlayer(Context context) {
-        return playerStyle(context) != STYLE_MEETUNE;
+        int style = playerStyle(context);
+        return style == STYLE_GLACIER || style == STYLE_GLASTIC;
     }
 
     /** The heart beside pause on the mini player; off leaves pause alone. */
@@ -1868,13 +1899,15 @@ public final class MeeTune {
         return prefs(context).getBoolean("cover_glow", true);
     }
 
-    /** The Glacier styles' cover as a rounded card with its glow, like Reels (on by default); off, edge to edge. */
-    public static boolean glacierCard(Context context) {
-        return prefs(context).getBoolean("glacier_card", true);
+    /** The cover's ART_*, each player style its own: the Glacier styles start as a card ("glacier_card" was their switch before), the others edge to edge. */
+    public static int coverStyle(Context context) {
+        SharedPreferences prefs = prefs(context);
+        boolean card = glacierPlayer(context) && prefs.getBoolean("glacier_card", true);
+        return prefs.getInt("cover_style_" + playerStyle(context), card ? ART_CARD : ART_IMMERSIVE);
     }
 
-    static void setGlacierCard(Context context, boolean on) {
-        prefs(context).edit().putBoolean("glacier_card", on).apply();
+    static void setCoverStyle(Context context, int art) {
+        prefs(context).edit().putInt("cover_style_" + playerStyle(context), art).apply();
     }
 
     static void setCoverGlow(Context context, boolean on) {

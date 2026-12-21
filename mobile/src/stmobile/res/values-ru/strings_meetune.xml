@@ -527,4 +527,30 @@
     <string name="meetune_car_note">В машине используется ваше качество потока. Скажите «Окей, Google, включи мои любимые песни в OrviTune» (или мои загрузки, недавние, мой микс или любую песню или исполнителя).</string>
     <string name="meetune_car_show">Показывать OrviTune в Android Auto</string>
     <string name="meetune_car_show_summary">Android Auto скрывает приложения не из Play Маркета, пока вы их не разрешите. Нажмите здесь, чтобы открыть его настройки, прокрутите вниз и нажмите «Версия» около 10 раз, затем откройте меню с тремя точками, «Настройки для разработчиков» и включите «Неизвестные источники». Переподключитесь к машине, и OrviTune появится рядом с другими музыкальными приложениями.</string>
+
+    <!-- Added from upstream MeeTube 3.8.3 -->
+    <string name="meetune_karaoke_off_title">Выключить караоке?</string>
+    <string name="meetune_karaoke_off_message">Песня снова зазвучит с вокалом.</string>
+    <string name="meetune_karaoke_off_action">Выключить</string>
+    <string name="meetune_lyrics_line">Текст над панелью песни</string>
+    <string name="meetune_lyrics_line_summary">Строка, которая сейчас поётся, над панелью песни. Если выкл., текст открывается кнопкой «Текст»</string>
+    <string name="meetune_player_style_minimal">Стиль Minimal</string>
+    <string name="meetune_player_appearance">Вид плеера</string>
+    <string name="meetune_player_appearance_summary">Тема, полоса и расположение плеера</string>
+    <string name="meetune_back_to_menu">Назад в меню песни</string>
+    <string name="meetune_min_theme">Тема плеера</string>
+    <string name="meetune_cover_style">Стиль обложки</string>
+    <string name="meetune_min_seek">Стиль полосы</string>
+    <string name="meetune_min_default">Обычная</string>
+    <string name="meetune_min_legacy">Классическая</string>
+    <string name="meetune_min_simple">Простая</string>
+    <string name="meetune_cover_immersive">Во всю ширину</string>
+    <string name="meetune_cover_vinyl">Винил</string>
+    <string name="meetune_cover_vinyl_legacy">Классический винил</string>
+    <string name="meetune_min_capsule">Капсула</string>
+    <string name="meetune_min_waveform">Звуковая волна</string>
+    <string name="meetune_min_tall">Обложка 4:3</string>
+    <string name="meetune_min_total">Показывать общую длину</string>
+    <string name="meetune_min_no_volume">Скрыть полосу громкости</string>
+    <string name="meetune_min_no_handle">Скрыть ручку плеера</string>
 </resources>

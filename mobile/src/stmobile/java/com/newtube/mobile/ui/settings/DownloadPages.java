@@ -48,6 +48,15 @@ final class DownloadPages {
                 () -> DownloadFolder.embedsCover(context), on -> DownloadFolder.setEmbedsCover(context, on)));
         rows.add(quality(context, context.getString(R.string.mobile_settings_download_quality), true,
                 AutoDownload.defaultQuality(context), q -> AutoDownload.setDefaultQuality(context, q)));
+        // MEETUBE(issue #665): audio downloads as MP3 too, re-encoded on the phone.
+        SettingsRow.Choice<Integer> audioFormat = SettingsRow.choice(context.getString(R.string.mobile_settings_download_audio_format));
+        audioFormat.option(context.getString(R.string.mobile_settings_download_audio_m4a),
+                context.getString(R.string.mobile_settings_download_audio_m4a_desc), 0);
+        for (int kbps : new int[] {128, 192, 320}) {
+            audioFormat.option("MP3 " + kbps + " kbps",
+                    context.getString(R.string.mobile_settings_download_audio_mp3_desc), kbps);
+        }
+        rows.add(audioFormat.bind(() -> DownloadFolder.mp3Kbps(context), kbps -> DownloadFolder.setMp3Kbps(context, kbps)));
         // MEETUBE(issue #318): every download waits for Wi-Fi, and a running one pauses off it.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_download_wifi),
                 context.getString(R.string.mobile_settings_download_wifi_summary),
@@ -125,8 +134,45 @@ final class DownloadPages {
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_smart_mobile_data),
                 context.getString(R.string.mobile_settings_smart_mobile_data_summary),
                 () -> SmartOffline.mobileData(context), on -> SmartOffline.setMobileData(context, on)));
+
+        // MEETUBE(issue #635): a new batch at night and on the charger only, for the battery.
+        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_smart_when)));
+        SettingsRow.Choice<Boolean> when = SettingsRow.choice(context.getString(R.string.mobile_settings_smart_when_start));
+        when.option(context.getString(R.string.mobile_settings_smart_when_any),
+                context.getString(R.string.mobile_settings_smart_when_any_desc), false);
+        when.option(context.getString(R.string.mobile_settings_smart_when_night),
+                context.getString(R.string.mobile_settings_smart_when_night_desc), true);
+        rows.add(when.bind(() -> SmartOffline.night(context), on -> SmartOffline.setNight(context, on)));
+        rows.add(nightHour(context, R.string.mobile_settings_smart_night_from, new int[] {21, 22, 23, 0, 1, 2, 3},
+                () -> SmartOffline.nightFrom(context), hour -> SmartOffline.setNightFrom(context, hour)));
+        rows.add(nightHour(context, R.string.mobile_settings_smart_night_until, new int[] {4, 5, 6, 7, 8, 9},
+                () -> SmartOffline.nightUntil(context), hour -> SmartOffline.setNightUntil(context, hour)));
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_smart_charging),
+                context.getString(R.string.mobile_settings_smart_charging_summary),
+                () -> SmartOffline.charging(context), on -> SmartOffline.setCharging(context, on)));
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_smart_note)));
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_smart_offline), rows);
+    }
+
+    /** An hour of the night, in the phone's time format; greyed out while batches start any time. */
+    private static SettingsRow nightHour(Context context, int title, int[] hours, java.util.function.IntSupplier get,
+                                         java.util.function.IntConsumer set) {
+        int current = get.getAsInt();
+        SettingsRow.Choice<Integer> choice = SettingsRow.choice(context.getString(title));
+        java.text.DateFormat format = android.text.format.DateFormat.getTimeFormat(context);
+        java.util.Calendar at = java.util.Calendar.getInstance();
+        at.set(java.util.Calendar.MINUTE, 0);
+        boolean listed = false;
+        for (int hour : hours) {
+            at.set(java.util.Calendar.HOUR_OF_DAY, hour);
+            choice.option(format.format(at.getTime()), hour);
+            listed |= hour == current;
+        }
+        if (!listed) {
+            at.set(java.util.Calendar.HOUR_OF_DAY, current);
+            choice.option(format.format(at.getTime()), current);
+        }
+        return choice.bind(get::getAsInt, set::accept).enabledWhen(() -> SmartOffline.night(context));
     }
 
     /** 50, 100, 200, 500, or a number typed in. */

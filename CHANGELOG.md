@@ -7,6 +7,17 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.0.11
+
+### Features & upstream compatibility update
+- **Hum to search:** Hum, whistle, or sing a tune from the search bar to identify songs in OrviTube and OrviTune.
+- **OrviTune add-ons & Minimal player:** Support for link-based music add-ons (BitChord-compatible), a new Minimal player style, Player appearance options (Immersive, Card, Vinyl, Vinyl Legacy), and live music-reactive equalizer bars.
+- **Audio & downloads:** Volume boost toggle (Settings > Audio and quick player/Shorts/song menu switches, off by default), improved self-leveling Stable volume, Equalizer audio-session fix, and MP3 audio downloads (128/192/320 kbps).
+- **Shorts & playback:** Edge-to-edge Shorts option, Smoother scrolling mode, card drop-down close animation, Dim screen when paused, Smart Offline night/charger schedule, manual quality persistence, exact view count, DeArrow in Up next, and inline switches in player menus.
+- **Fixes & stability:** Home feed pagination & account-switch separation, Android 7 Shorts swipe crash, Shorts tab spin fix, released video-texture resume crash, watch history queueing, Android Auto picked app icon, full Turkish translation, and `androidx.transition:1.5.1`.
+
+Preserves existing OrviTube branding, Hype discovery, Home feed API, OrviTune transport animations, v4.0.10 bitmap/download fixes, PR #4 file renames, `com.orvitube.guru`, and permanent signing identity. Adapted GPL-3.0 upstream improvements; original copyright and third-party notices are preserved in `THIRD_PARTY_NOTICES.md`.
+
 ## 4.0.10
 
 ### Bug fixes & stability

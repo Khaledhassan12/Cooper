@@ -226,7 +226,7 @@ public class CastSessionService extends Service implements CastSessionManager.Li
             if (power != null) {
                 mWakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MeeTube:CastSession");
                 mWakeLock.setReferenceCounted(false);
-                mWakeLock.acquire();
+                mWakeLock.acquire(); // no time limit: a cast can run all night; released when the session ends
             }
         } catch (Exception e) {
             Log.e(TAG, "WakeLock acquire failed: " + e);

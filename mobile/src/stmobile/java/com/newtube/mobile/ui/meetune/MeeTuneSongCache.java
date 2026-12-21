@@ -57,6 +57,7 @@ public final class MeeTuneSongCache {
         sTarget = videoId;
         WORKER.execute(() -> {
             try {
+                if (MeeTuneAddons.has(app, videoId)) return; // plays from its add-on, found by now
                 cache(app, videoId, formatId);
             } catch (Exception e) {
                 Log.d(TAG, "next song " + videoId + " not cached: " + e);
@@ -164,6 +165,11 @@ public final class MeeTuneSongCache {
 
     private static String key(String url) {
         return Media3PlayerCache.getCacheKeyFactory().buildCacheKey(new DataSpec(Uri.parse(url)));
+    }
+
+    /** Starts reading the kept songs, so the first tap on play doesn't wait for the file. */
+    static void warmUp(Context context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
     /** The link a song whole in the cache plays from, or null (not noted, or some of it gone). */

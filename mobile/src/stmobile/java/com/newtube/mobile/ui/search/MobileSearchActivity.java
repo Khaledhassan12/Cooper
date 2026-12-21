@@ -3,6 +3,7 @@ package com.newtube.mobile.ui.search;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
 import android.text.Editable;
@@ -81,6 +82,7 @@ public class MobileSearchActivity extends MobileActivity
         implements SearchView, MiniPlayerBridge.MiniHost {
     private static final int SCROLL_END_THRESHOLD_ITEMS = 20; // asked early, as Home (16 + a screen): the next page is in before you get there
     private static final int REQUEST_VOICE = 5001;
+    private static final int REQUEST_HUM = 5002;
     /** Pause after the last keystroke before hitting the suggest endpoint. */
     private static final long SUGGEST_DEBOUNCE_MS = 200;
 
@@ -180,6 +182,7 @@ public class MobileSearchActivity extends MobileActivity
 
         mBackButton.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         mMicButton.setOnClickListener(v -> startVoiceRecognition());
+        setupHumButton();
         // MEETUBE(search filters, #11): YouTube's own filter dialog.
         findViewById(R.id.mobile_search_filters).setOnClickListener(v -> SearchFiltersDialog.show(this,
                 mPresenter.getSearchOptions(), options -> {
@@ -738,15 +741,11 @@ public class MobileSearchActivity extends MobileActivity
                 + " chars=" + normalized.length()
                 + " hadFocus=" + (mSearchInput.hasFocus() ? "y" : "n"));
 
-        mSearchInput.removeCallbacks(mSuggestReload); // a pending suggest reload is moot now
-        mSuggestGeneration++;                         // and any in-flight response is stale
         mSubmittedQuery = normalized;
         sKeptQuery = normalized;
         mPendingFailure = -1;
         mSearchMessage.setVisibility(View.GONE);
-        hideKeyboard();
-        mSearchInput.clearFocus();
-        mSuggestions.setVisibility(View.GONE);
+        dismissSuggestions();
         mTagAdapter.clearTags();
         (segmentChips() ? mChipTrack : (View) mChips.getParent()).setVisibility(View.VISIBLE);
         syncChips();
@@ -1093,13 +1092,31 @@ public class MobileSearchActivity extends MobileActivity
 
     private void handleBack() {
         if (coversResults()) {
-            hideKeyboard();
-            mSearchInput.clearFocus();
-            mSuggestions.setVisibility(View.GONE);
+            dismissSuggestions();
             return;
         }
         sKeptQuery = null; // closed by hand
         finish();
+    }
+
+    private void dismissSuggestions() {
+        mSearchInput.removeCallbacks(mSuggestReload); // a pending suggest reload is moot now
+        mSuggestGeneration++;                         // and any in-flight response is stale
+        hideKeyboard();
+        clearSearchFocus(mSearchInput, findViewById(R.id.mobile_search_root));
+        mSuggestions.setVisibility(View.GONE);
+    }
+
+    static void clearSearchFocus(EditText input, View root) {
+        // Before Android 9, clearFocus in touch mode may refocus the first eligible view (this
+        // input) right away, which asks for fresh suggestions over the results.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P && input.isInTouchMode() && input.hasFocus()) {
+            root.setFocusableInTouchMode(true);
+            if (root.requestFocus()) {
+                return;
+            }
+        }
+        input.clearFocus();
     }
 
     /**
@@ -1505,9 +1522,7 @@ public class MobileSearchActivity extends MobileActivity
             mResultGroups.add(group);
         }
         mSearchShorts.putAll((java.util.Map<String, Video>) kept[3]);
-        hideKeyboard();
-        mSearchInput.clearFocus();
-        mSuggestions.setVisibility(View.GONE);
+        dismissSuggestions();
         mSearchMessage.setVisibility(View.GONE);
         setSkeletonVisible(false);
         mAdapter.submitList(gridItems(), () -> mLayoutManager.onRestoreInstanceState((android.os.Parcelable) kept[4]));
@@ -1522,6 +1537,42 @@ public class MobileSearchActivity extends MobileActivity
     @Override
     public void startVoiceRecognition() {
         runOnUiThread(this::launchVoiceRecognition);
+    }
+
+    /** Issue #637: hum to search, in app (HumSearch). The mic is asked for on the first tap only. */
+    private void setupHumButton() {
+        View hum = findViewById(R.id.mobile_search_hum);
+        if (!HumSearch.isEnabled(this)) {
+            hum.setVisibility(View.GONE); // Settings > General > Hum to search
+            return;
+        }
+        hum.setOnClickListener(v -> {
+            if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                startHumSearch();
+            } else {
+                requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, REQUEST_HUM);
+            }
+        });
+    }
+
+    private void startHumSearch() {
+        hideKeyboard(); // the dialog sits over the list, not half under the keyboard
+        HumSearch.start(this, song -> {
+            setQueryText(song);
+            submitSearch(song);
+        });
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_HUM) {
+            if (grantResults.length > 0 && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                startHumSearch();
+            } else {
+                android.widget.Toast.makeText(this, R.string.mobile_search_hum_mic, android.widget.Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     private void launchVoiceRecognition() {

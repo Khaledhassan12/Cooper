@@ -406,4 +406,28 @@
     <plurals name="meetune_offline_kept">
         <item quantity="other">Đã giữ %1$d bài hát, %2$s</item>
     </plurals>
+
+    <!-- Added from upstream MeeTube 3.8.3 -->
+    <string name="meetune_karaoke_off_title">Tắt Karaoke?</string>
+    <string name="meetune_karaoke_off_message">Bài hát sẽ phát lại cùng giọng hát.</string>
+    <string name="meetune_karaoke_off_action">Tắt</string>
+    <string name="meetune_player_style_minimal">Kiểu Minimal</string>
+    <string name="meetune_player_appearance">Giao diện trình phát</string>
+    <string name="meetune_player_appearance_summary">Chủ đề, thanh tua và bố cục trình phát</string>
+    <string name="meetune_back_to_menu">Quay lại menu bài hát</string>
+    <string name="meetune_min_theme">Chủ đề trình phát</string>
+    <string name="meetune_cover_style">Kiểu ảnh bìa</string>
+    <string name="meetune_min_seek">Kiểu thanh tua</string>
+    <string name="meetune_min_default">Mặc định</string>
+    <string name="meetune_min_legacy">Cổ điển</string>
+    <string name="meetune_min_simple">Đơn giản</string>
+    <string name="meetune_cover_immersive">Tràn màn hình</string>
+    <string name="meetune_cover_vinyl">Đĩa than</string>
+    <string name="meetune_cover_vinyl_legacy">Đĩa than cổ điển</string>
+    <string name="meetune_min_capsule">Viên nang</string>
+    <string name="meetune_min_waveform">Dạng sóng</string>
+    <string name="meetune_min_tall">Ảnh bìa 4:3</string>
+    <string name="meetune_min_total">Hiện tổng thời lượng</string>
+    <string name="meetune_min_no_volume">Ẩn thanh âm lượng</string>
+    <string name="meetune_min_no_handle">Ẩn tay cầm trình phát</string>
 </resources>

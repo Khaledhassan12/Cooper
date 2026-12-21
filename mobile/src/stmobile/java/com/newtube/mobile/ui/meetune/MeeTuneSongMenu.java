@@ -35,6 +35,8 @@ public final class MeeTuneSongMenu {
         final Runnable run;
         /** Optional: a long press runs this instead (Ambient blur's long press picks its speed). */
         @Nullable Runnable longPress;
+        /** Optional: an on/off row, drawn with a switch that its tap flips in place (the menu stays). */
+        @Nullable java.util.function.BooleanSupplier on;
 
         public Row(int icon, int label, Runnable run) {
             this(icon, label, null, run);
@@ -49,6 +51,11 @@ public final class MeeTuneSongMenu {
 
         public Row onLongPress(Runnable longPress) {
             this.longPress = longPress;
+            return this;
+        }
+
+        public Row switchOn(java.util.function.BooleanSupplier on) {
+            this.on = on;
             return this;
         }
     }
@@ -167,6 +174,174 @@ public final class MeeTuneSongMenu {
         place(a, popup, null, true);
     }
 
+    /** The Player styles' names, in MeeTune.STYLE_* order. */
+    static final int[] STYLES = {R.string.meetune_player_style_meetune, R.string.meetune_player_style_glacier,
+            R.string.meetune_player_style_glastic, R.string.meetune_player_style_minimal};
+    /** The Cover styles' names, in MeeTune.ART_* order. */
+    static final int[] COVERS = {R.string.meetune_cover_immersive, R.string.meetune_cover_card,
+            R.string.meetune_cover_vinyl, R.string.meetune_cover_vinyl_legacy};
+
+    /**
+     * The player's look, changed over the player itself: its style, then what that style can change. A value's
+     * row opens its choices under it, the picked one checked; {@code apply} builds the page behind again. Its arrow goes {@code back} to the song's menu.
+     */
+    public static void appearance(Activity a, Runnable apply, Runnable back) {
+        LinearLayout content = new LinearLayout(a);
+        PopupWindow popup = glassPopup(a, content, 320, 28);
+        appearanceRows(a, content, popup, apply, back, 0);
+        place(a, popup, null, true);
+    }
+
+    private static void appearanceRows(Activity a, LinearLayout content, PopupWindow popup, Runnable apply, Runnable back, int open) {
+        content.removeAllViews();
+        java.util.function.IntConsumer show = row -> { // the value row (its label) whose choices are out, 0: none
+            appearanceRows(a, content, popup, apply, back, row);
+            fit(a, popup);
+        };
+        Runnable changed = () -> {
+            apply.run();
+            show.accept(open);
+        };
+        TextView title = row(content, R.drawable.ic_mobile_back_arrow, a.getString(R.string.meetune_player_appearance), null, () -> {
+            popup.dismiss();
+            back.run();
+        });
+        title.setTextSize(18);
+        title.setContentDescription(a.getString(R.string.meetune_back_to_menu));
+        content.addView(divider(a));
+        int style = MeeTune.playerStyle(a);
+        boolean minimal = style == MeeTune.STYLE_MINIMAL;
+        valueRow(content, R.string.meetune_player_style, STYLES, style, open, show, next -> {
+            MeeTune.setPlayerStyle(a, next);
+            changed.run();
+        });
+        int cover = MeeTune.coverStyle(a);
+        valueRow(content, R.string.meetune_cover_style, COVERS, cover, open, show, next -> {
+            MeeTune.setCoverStyle(a, next);
+            changed.run();
+        });
+        if (minimal) {
+            option(a, content, R.string.meetune_min_theme, MeeTune.MIN_THEME, open, show, changed, R.string.meetune_min_default,
+                    R.string.meetune_min_legacy, R.string.meetune_min_simple);
+            option(a, content, R.string.meetune_min_seek, MeeTune.MIN_SEEK, open, show, changed, R.string.meetune_min_capsule, R.string.meetune_min_waveform);
+        }
+        content.addView(divider(a));
+        if (minimal && cover == MeeTune.ART_IMMERSIVE) flag(a, content, R.string.meetune_min_tall, MeeTune.MIN_TALL, changed);
+        checkRow(content, R.string.meetune_min_total, MeeTune.totalTime(a), () -> {
+            MeeTune.setTotalTime(a, !MeeTune.totalTime(a));
+            changed.run();
+        });
+        checkRow(content, R.string.meetune_min_no_volume, !MeeTune.playerVolume(a), () -> { // Customize's Volume bar, the other way round
+            MeeTune.setPlayerVolume(a, !MeeTune.playerVolume(a));
+            changed.run();
+        });
+        if (minimal) flag(a, content, R.string.meetune_min_no_handle, MeeTune.MIN_HIDE_HANDLE, changed);
+    }
+
+    private static void option(Activity a, ViewGroup parent, int label, String option, int open,
+                               java.util.function.IntConsumer show, Runnable changed, int... values) {
+        valueRow(parent, label, values, MeeTune.minimal(a, option), open, show, next -> {
+            MeeTune.setMinimal(a, option, next);
+            changed.run();
+        });
+    }
+
+    private static void flag(Activity a, ViewGroup parent, int label, String option, Runnable changed) {
+        boolean on = MeeTune.minimal(a, option) == 1;
+        checkRow(parent, label, on, () -> {
+            MeeTune.setMinimal(a, option, on ? 0 : 1);
+            changed.run();
+        });
+    }
+
+    /** A row with its value at the end, in the accent colour; a tap opens its choices under it, or folds them back. */
+    private static void valueRow(ViewGroup parent, int label, int[] values, int picked, int open,
+                                 java.util.function.IntConsumer show, java.util.function.IntConsumer pick) {
+        android.content.Context c = parent.getContext();
+        int now = Math.max(0, Math.min(values.length - 1, picked));
+        boolean out = open == label;
+        LinearLayout row = endRow(parent, label, () -> show.accept(out ? 0 : label));
+        TextView value = new TextView(c);
+        value.setText(values[now]);
+        value.setTextSize(15);
+        value.setGravity(Gravity.END);
+        value.setTextColor(c.getColor(R.color.mobile_color_primary));
+        row.addView(value);
+        android.widget.ImageView arrow = new android.widget.ImageView(c);
+        arrow.setImageResource(R.drawable.ic_watch_expand);
+        arrow.setImageTintList(android.content.res.ColorStateList.valueOf(c.getColor(R.color.mobile_color_on_surface_secondary)));
+        arrow.setRotation(out ? 180f : 0f);
+        LinearLayout.LayoutParams arrowParams = new LinearLayout.LayoutParams(MeeTuneAdapter.dp(c, 20), MeeTuneAdapter.dp(c, 20));
+        arrowParams.setMarginStart(MeeTuneAdapter.dp(c, 6));
+        row.addView(arrow, arrowParams);
+        for (int i = 0; out && i < values.length; i++) {
+            int index = i;
+            LinearLayout choice = checkRow(parent, values[i], i == now, () -> {
+                if (index != now) pick.accept(index);
+            });
+            choice.setPaddingRelative(MeeTuneAdapter.dp(c, 38), 0, choice.getPaddingEnd(), 0);
+        }
+    }
+
+    /** A row with a check at its end while {@code on}. */
+    private static LinearLayout checkRow(ViewGroup parent, int label, boolean on, Runnable toggle) {
+        android.content.Context c = parent.getContext();
+        LinearLayout row = endRow(parent, label, toggle);
+        android.widget.ImageView check = new android.widget.ImageView(c);
+        check.setImageResource(R.drawable.ic_mobile_check);
+        check.setImageTintList(android.content.res.ColorStateList.valueOf(c.getColor(R.color.mobile_color_primary)));
+        check.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+        row.addView(check, new LinearLayout.LayoutParams(MeeTuneAdapter.dp(c, 22), MeeTuneAdapter.dp(c, 22)));
+        row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setCheckable(true);
+                info.setChecked(on);
+            }
+        });
+        return row;
+    }
+
+    private static LinearLayout endRow(ViewGroup parent, int label, Runnable onClick) {
+        android.content.Context c = parent.getContext();
+        LinearLayout row = new LinearLayout(c);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(MeeTuneAdapter.dp(c, 48));
+        int h = MeeTuneAdapter.dp(c, 22), v = MeeTuneAdapter.dp(c, 8);
+        row.setPadding(h, v, h, v);
+        android.util.TypedValue ripple = new android.util.TypedValue();
+        c.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
+        row.setBackgroundResource(ripple.resourceId);
+        TextView name = new TextView(c);
+        name.setText(label);
+        name.setTextSize(16);
+        name.setTextColor(c.getColor(R.color.mobile_color_on_surface));
+        LinearLayout.LayoutParams wide = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        wide.setMarginEnd(MeeTuneAdapter.dp(c, 12));
+        row.addView(name, wide);
+        row.setOnClickListener(x -> {
+            Haptics.click(x);
+            onClick.run();
+        });
+        parent.addView(row, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        return row;
+    }
+
+    /** An open centred popup whose rows changed: as tall as they need, still in the middle. */
+    private static void fit(Activity a, PopupWindow popup) {
+        View glass = popup.getContentView();
+        glass.measure(View.MeasureSpec.makeMeasureSpec(popup.getWidth(), View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        View decor = a.getWindow().getDecorView();
+        android.view.WindowInsets insets = decor.getRootWindowInsets();
+        int margin = MeeTuneAdapter.dp(a, 12);
+        int top = (insets != null ? insets.getSystemWindowInsetTop() : 0) + margin;
+        int bottom = decor.getHeight() - (insets != null ? insets.getSystemWindowInsetBottom() : 0) - margin;
+        int height = Math.min(glass.getMeasuredHeight(), bottom - top);
+        popup.update((decor.getWidth() - popup.getWidth()) / 2, top + (bottom - top - height) / 2, popup.getWidth(), height);
+    }
+
     /** A labelled glass slider, its value at the label's end; a drag plays the sheet's settings ({@code apply} in the tag). */
     @SuppressWarnings("unchecked")
     private static android.widget.SeekBar slider(LinearLayout parent, int label, int max,
@@ -231,7 +406,10 @@ public final class MeeTuneSongMenu {
     private static PopupWindow build(Activity a, MusicApi.Item item, Consumer<String> openBrowse,
                                      @Nullable Row car, @Nullable Row upgrade, Row... tail) {
         LinearLayout content = new LinearLayout(a);
-        PopupWindow popup = glassPopup(a, content, 264, 28);
+        boolean switches = false;
+        for (Row r : tail) switches |= r != null && r.on != null;
+        // a switch takes 58dp of the row: wider, "Pulse to the beat" still fits beside it
+        PopupWindow popup = glassPopup(a, content, switches ? 280 : 264, 28);
         LinearLayout top = new LinearLayout(a);
         top.setPadding(MeeTuneAdapter.dp(a, 8), MeeTuneAdapter.dp(a, 6), MeeTuneAdapter.dp(a, 8), MeeTuneAdapter.dp(a, 2));
         content.addView(top);
@@ -299,8 +477,12 @@ public final class MeeTuneSongMenu {
                 MobileSnackbar.show(a, R.string.meetune_download_deleted);
                 if (a instanceof MeeTuneActivity) ((MeeTuneActivity) a).downloadsChanged();
             });
-        } else row(content, R.drawable.ic_meetune_download, a.getString(R.string.meetune_download), null, () -> {
+        } else if (!MeeTuneAddons.is(item.videoId) || MeeTuneAddons.keeps(a, item.videoId)) row(content, R.drawable.ic_meetune_download, a.getString(R.string.meetune_download), null, () -> {
             popup.dismiss();
+            if (MeeTuneAddons.is(item.videoId)) {
+                downloadAddon(a, item);
+                return;
+            }
             com.newtube.mobile.downloads.DownloadPicker.show(a, MeeTune.video(item), MeeTune.downloadQuality(a));
             if (MeeTune.downloadLyrics(a)) {
                 com.newtube.mobile.ui.playback.MeeTunePlayerSkin.keepLyrics(a, MeeTune.video(item));
@@ -334,6 +516,10 @@ public final class MeeTuneSongMenu {
             content.addView(divider(a));
             for (Row extra : tail) {
                 if (extra == null) continue;
+                if (extra.on != null) {
+                    switchRow(content, popup, extra);
+                    continue;
+                }
                 String label = a.getString(extra.label);
                 String detail = extra.detail != null ? extra.detail.get() : null;
                 TextView view = row(content, extra.icon, label, detail, () -> {
@@ -352,6 +538,42 @@ public final class MeeTuneSongMenu {
             }
         }
         return popup;
+    }
+
+    /** An on/off row: its name, and the switch at the end where the menu's padding ends. */
+    private static void switchRow(ViewGroup parent, PopupWindow popup, Row r) {
+        android.content.Context c = parent.getContext();
+        LinearLayout line = new LinearLayout(c);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        parent.addView(line, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        TextView text = row(line, r.icon, c.getString(r.label), null, () -> { });
+        text.setClickable(false);
+        text.setBackground(null);
+        text.setMaxLines(2); // a long translation wraps rather than losing its end to the switch
+        android.graphics.drawable.Drawable icon = text.getCompoundDrawablesRelative()[0];
+        int size = MeeTuneAdapter.dp(c, 24); // the other rows' icon size, whatever the drawable's own
+        icon.setBounds(0, 0, size, size);
+        text.setCompoundDrawablesRelative(icon, null, null, null);
+        text.setPaddingRelative(text.getPaddingStart(), text.getPaddingTop(), 0, text.getPaddingBottom());
+        text.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        com.newtube.mobile.ui.common.GlassSwitch knob = com.newtube.mobile.ui.common.GlassSwitch.addToRow(
+                line, r.on.getAsBoolean(), MeeTuneAdapter.dp(c, 22));
+        android.util.TypedValue ripple = new android.util.TypedValue();
+        c.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
+        line.setBackgroundResource(ripple.resourceId);
+        line.setOnClickListener(x -> {
+            Haptics.click(x);
+            r.run.run();
+            knob.setChecked(r.on.getAsBoolean());
+        });
+        if (r.longPress != null) {
+            line.setOnLongClickListener(x -> {
+                Haptics.longPress(x);
+                popup.dismiss();
+                r.longPress.run();
+                return true;
+            });
+        }
     }
 
     private static void refreshDetail(PopupWindow popup, TextView view, String label,
@@ -670,6 +892,21 @@ public final class MeeTuneSongMenu {
         songInfo(a, MeeTune.item(video), audio);
     }
 
+    /** MEETUNE(add-ons): a song only an add-on has, kept in the phone's Music folder (Phone music lists it). */
+    static void downloadAddon(Activity a, MusicApi.Item item) {
+        String write = android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
+        if (android.os.Build.VERSION.SDK_INT < 29
+                && a.checkSelfPermission(write) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            a.requestPermissions(new String[]{write}, 0); // Android 9 and older: allowed, the next tap saves it
+            return;
+        }
+        MeeTune.run(a, () -> {
+            MeeTuneAddons.download(a.getApplicationContext(), item);
+            return true;
+        }, (ok, error) -> MobileSnackbar.show(a, ok != null ? R.string.meetune_source_downloading
+                : error instanceof MeeTuneAddons.Refused ? ((MeeTuneAddons.Refused) error).message : R.string.meetune_source_unreachable));
+    }
+
     /** Song info: its title, artist, album and length (and audio, from the player) on the same frosted glass. */
     private static void songInfo(Activity a, MusicApi.Item item, @Nullable String audio) {
         LinearLayout content = new LinearLayout(a);
@@ -680,6 +917,16 @@ public final class MeeTuneSongMenu {
         infoLine(content, R.string.meetune_info_length, item.duration);
         infoLine(content, R.string.meetune_info_audio, audio);
         place(a, popup, null, true);
+        if (!MeeTuneAddons.hasInfo(a)) return;
+        MeeTune.run(a, () -> MeeTuneAddons.info(a, item), (more, error) -> { // what an add-on knows of it, under that
+            if (more == null || more.isEmpty() || !popup.isShowing()) return;
+            for (java.util.Map.Entry<Integer, String> line : more.entrySet()) infoLine(content, line.getKey(), line.getValue());
+            View glass = popup.getContentView(), decor = a.getWindow().getDecorView();
+            glass.measure(View.MeasureSpec.makeMeasureSpec(popup.getWidth(), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            int height = Math.min(glass.getMeasuredHeight(), decor.getHeight() - MeeTuneAdapter.dp(a, 120)); // clear of the bars
+            popup.update((decor.getWidth() - popup.getWidth()) / 2, (decor.getHeight() - height) / 2, popup.getWidth(), height);
+        });
     }
 
     private static void infoLine(ViewGroup parent, int label, @Nullable String value) {

@@ -708,7 +708,7 @@ public final class MeeTuneDiscover extends MobileActivity implements HomePreview
         mLyricsAsked = false;
         mLyricLit = -1;
         if (id == null) return;
-        MeeTunePlayerSkin.findLyrics(id, song.title, song.artist != null ? song.artist : song.subtitle, (lines, times) -> {
+        MeeTunePlayerSkin.findLyrics(this, id, song.title, song.artist != null ? song.artist : song.subtitle, (lines, times) -> {
             if (!id.equals(mLyricsId) || isDestroyed()) return; // an answer for a song swiped past
             mLyricsAsked = true;
             mLyricLines = lines;

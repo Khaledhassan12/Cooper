@@ -3,6 +3,8 @@ package com.newtube.mobile.ui.playback;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.liskovsoft.smartyoutubetv2.tv.R;
+
 /**
  * MEETUBE(watch-look): Settings > Customization - the watch page compact (default) or classic, and
  * which player buttons show (PlayerButton reads them).
@@ -27,6 +29,19 @@ public final class WatchLook {
         prefs(context).edit().putBoolean(KEY_CLASSIC, classic).apply();
     }
 
+    /** Settings > Player buttons > Speed button: the top bar button a speed button takes the place
+     *  of ("mobile_player_cast", "mobile_player_subtitles" or "mobile_player_audio"), or "" for none. */
+    public static String speedReplaces(Context context) {
+        return prefs(context).getString("speed_button_for", "");
+    }
+
+    public static void setSpeedReplaces(Context context, String button) {
+        prefs(context).edit().putString("speed_button_for", button).apply();
+        if (!button.isEmpty()) {
+            setShown(context, button, true); // picking a hidden spot would show nothing
+        }
+    }
+
     /** {@code button} is the layout id's name ("mobile_player_cast"). */
     public static boolean isShown(Context context, String button) {
         // the Yandex voice button starts hidden: the viewer turns it on in Player buttons
@@ -44,6 +59,22 @@ public final class WatchLook {
 
     public static void setIconPills(Context context, boolean icons) {
         prefs(context).edit().putBoolean("player_pills_icons", icons).apply();
+    }
+
+    // MEETUBE(issue #597): the gear menu's rows, by label, for videos and for Shorts each. "More" has no
+    // switch, so the sheet is never empty.
+    public static final int[] VIDEO_MENU = {R.string.mobile_player_quality, R.string.mobile_player_audio_track,
+            R.string.mobile_player_subtitles, R.string.mobile_transcript, R.string.mobile_ask_title,
+            R.string.mobile_player_speed, R.string.mobile_settings_equalizer, R.string.mobile_settings_volume_boost,
+            R.string.mobile_player_autoplay, R.string.mobile_player_sleep_timer, R.string.mobile_player_pip,
+            R.string.mobile_settings_ambient};
+    /** Shorts have all of those, and these. */
+    public static final int[] SHORTS_MENU = {R.string.mobile_menu_watch_regular, R.string.mobile_shorts_autoscroll,
+            R.string.not_interested, R.string.not_recommend_channel};
+
+    /** What a gear menu row is called in {@link #isShown}. */
+    public static String menuKey(Context context, boolean shorts, int label) {
+        return (shorts ? "shorts_menu_" : "video_menu_") + context.getResources().getResourceEntryName(label);
     }
 
     // The watch page's button row in the order picked in Settings > Player buttons (#393).

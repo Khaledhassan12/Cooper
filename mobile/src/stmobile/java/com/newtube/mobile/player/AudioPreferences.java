@@ -25,6 +25,16 @@ public final class AudioPreferences {
 
     public static void setStableVolumeEnabled(Context context, boolean enabled) {
         prefs(context).edit().putBoolean("stable_volume", enabled).apply();
+        AudioEffects.reapplyStable();
+    }
+
+    /** MEETUBE: off, nothing is boosted (VideoStateController.fullVolume reads the same key). */
+    public static boolean isVolumeBoostEnabled(Context context) {
+        return prefs(context).getBoolean("volume_boost", false);
+    }
+
+    public static void setVolumeBoostEnabled(Context context, boolean enabled) {
+        prefs(context).edit().putBoolean("volume_boost", enabled).apply();
     }
 
     /** Spatial sound on videos, a MeeTuneSpatial level: Wide by default, as on MeeTune songs. */

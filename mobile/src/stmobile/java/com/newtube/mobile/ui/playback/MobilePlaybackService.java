@@ -744,7 +744,12 @@ public class MobilePlaybackService extends Service {
 
         // Each notification update supplies a new callback (older ones can be ignored by Media3).
         // Keep the latest callback while the same URL is loading instead of restarting its request.
-        final long request = mArtwork.request(url, callback::onBitmap);
+        // MEETUBE(issue #660): not callback.onBitmap. Media3 builds from that bitmap later, in a posted
+        // message, and some phones crashed there on a recycled one ("Can't copy a recycled bitmap").
+        // A rebuild asks getCurrentLargeIcon again, and art() checks the cover at that very moment.
+        final long request = mArtwork.request(url, bitmap -> {
+            if (mNotificationManager != null) mNotificationManager.invalidate();
+        });
         if (request == 0) {
             return null;
         }
@@ -802,6 +807,8 @@ public class MobilePlaybackService extends Service {
                 .asBitmap()
                 .load(url)
                 .override(ART_SIZE_PX, ART_SIZE_PX)
+                // MEETUBE: a hardware bitmap's copy below is a GPU readback, ~250 ms of the main thread.
+                .disallowHardwareConfig()
                 .into(mArtTarget);
 
         return null;

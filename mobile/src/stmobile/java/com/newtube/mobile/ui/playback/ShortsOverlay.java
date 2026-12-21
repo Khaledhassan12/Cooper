@@ -135,6 +135,8 @@ final class ShortsOverlay {
     private static final int QUEUE_LOW = 8;
 
     private final View mOverlay;
+    /** Every button, line and scrim of the overlay: all of it but the peek. */
+    private final View mChrome;
     private final View mVideo;
     private final TextView mChannel;
     private final TextView mTitle;
@@ -157,6 +159,9 @@ final class ShortsOverlay {
     /** The paged-to short whose first frame the peek still shows, until the player's own lands. */
     @Nullable
     private String mPeekCoverId;
+    /** The paged-to short whose own picture came up while the old one was still sliding away. */
+    @Nullable
+    private String mPictureUpId;
     private final Runnable mUncover = this::uncover;
     /** Where the peek's frame waits while unused: far off screen, but laid out and drawn. */
     private static final float PARKED = 100_000f;
@@ -195,6 +200,7 @@ final class ShortsOverlay {
 
     ShortsOverlay(@NonNull View root, @NonNull View video, @NonNull Host host, @NonNull Watch watch) {
         mOverlay = root.findViewById(R.id.mobile_shorts_overlay);
+        mChrome = root.findViewById(R.id.mobile_shorts_chrome);
         mVideo = video;
         mHost = host;
         mWatch = watch;
@@ -345,8 +351,16 @@ final class ShortsOverlay {
     /**
      * The player's own first frame of {@code videoId} is on screen: the peek's stand-in goes.
      * True when it stood in (the caller drops its thumbnail at once, not in a fade over the video).
+     *
+     * <p>A preloaded short gets here before the slide is over, under the old one's frozen frame. The
+     * peek must not cover it then: it stood paused over the playing short for ~400 ms (until the next
+     * peek was prepared), then the picture jumped.
      */
     boolean onPictureVisible(@Nullable String videoId) {
+        if (mPaging && mPagedOpen && mPeekVideo != null && mPeekVideo.videoId.equals(videoId)) {
+            mPictureUpId = videoId;
+            return true;
+        }
         if (mPeekCoverId != null && mPeekCoverId.equals(videoId)) {
             uncover();
             return true;
@@ -775,7 +789,10 @@ final class ShortsOverlay {
         // MEETUBE(shorts peek): a real frame that came in with the swipe stays over the paged-to
         // short until the player's own first frame of it (onPictureVisible). A frame still standing
         // in for the LAST paged-to short (a swipe inside its open) is not this one: park it.
-        boolean frame = mPeekCoverId == null && mPeekVideo != null && mPeekFrame.getTranslationY() != PARKED;
+        boolean frame = mPeekCoverId == null && mPeekVideo != null && mPeekFrame.getTranslationY() != PARKED
+                && needsCover(mPeekVideo.videoId, mPictureUpId);
+        com.liskovsoft.smartyoutubetv2.common.misc.NetPath.log("shorts-paged cover=" + (frame ? "peek" : mPictureUpId != null ? "none" : "thumb"));
+        mPictureUpId = null;
         mOverlay.removeCallbacks(mUncover);
         mPeekCoverId = frame ? mPeekVideo.videoId : null;
         mPeekFrame.setTranslationY(frame ? 0f : PARKED);
@@ -793,6 +810,11 @@ final class ShortsOverlay {
             // Its still (or already its video) has been under the frozen frame since the open.
             hidePeek();
         }
+    }
+
+    /** The paged-to short needs the peek over it only until its own picture is up. */
+    static boolean needsCover(@Nullable String pagedTo, @Nullable String pictureUp) {
+        return pagedTo != null && !pagedTo.equals(pictureUp);
     }
 
     /**
@@ -884,8 +906,8 @@ final class ShortsOverlay {
 
     /** MEETUBE(shorts): a held short shows only itself - every button and line fades until the finger lifts. */
     void setClean(boolean clean) {
-        mOverlay.animate().cancel();
-        mOverlay.animate().alpha(clean ? 0f : 1f).setDuration(150).start();
+        mChrome.animate().cancel();
+        mChrome.animate().alpha(clean ? 0f : 1f).setDuration(150).start();
     }
 
     private void showChrome(boolean show) {
@@ -978,6 +1000,9 @@ final class ShortsOverlay {
             return;
         }
         // MEETUBE(issue #227): a Home shelf's queue grows from the Shorts feed; Home itself has no page for it.
+        if (queue.size() == 1) {
+            com.newtube.mobile.ui.common.ShortsFeedTail.arm(); // a lone short (a /shorts/ link): the feed follows it
+        }
         if (!com.newtube.mobile.ui.common.ShortsFeedTail.extend() && last != mPagedFrom) {
             mPagedFrom = last; // one request per page
             BrowsePresenter.instance(mOverlay.getContext().getApplicationContext()).onScrollEnd(last);
@@ -1108,7 +1133,13 @@ final class ShortsOverlay {
             int decimals = sep >= 0 && num.length() - sep - 1 != 3 ? num.length() - sep - 1 : 0;
             char point = decimals > 0 ? num.charAt(sep) : '.';
             char group = decimals == 0 && sep >= 0 ? num.charAt(sep) : point == '.' ? ',' : '.';
-            double target = Double.parseDouble(num.replace(String.valueOf(group), "").replace(point, '.'));
+            double target;
+            try {
+                target = Double.parseDouble(num.replace(String.valueOf(group), "").replace(point, '.'));
+            } catch (NumberFormatException e) { // "1.2.3", "1,234.567": not a number after all
+                mView.setText(text);
+                return;
+            }
             String format = (num.indexOf(group) >= 0 ? "%,." : "%.") + decimals + "f";
             CharSequence before = text.subSequence(0, m.start());
             CharSequence after = text.subSequence(m.end(), text.length());

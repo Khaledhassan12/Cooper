@@ -184,6 +184,7 @@ public final class AppIcon {
             return;
         }
         prefs(context).edit().remove(KEY_PENDING).apply();
+        sEnabled = icon;
         PackageManager pm = context.getPackageManager();
         pm.setComponentEnabledSetting(component(context, icon),
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
@@ -200,9 +201,11 @@ public final class AppIcon {
     public static void applyPending(Context context) {
         String icon = prefs(context).getString(KEY_PENDING, null);
         if (icon == null) {
+            syncCar(context, enabled(context)); // an icon picked before the car followed it
             return;
         }
         prefs(context).edit().remove(KEY_PENDING).apply();
+        sEnabled = icon;
         context.getPackageManager().setComponentEnabledSetting(component(context, icon),
                 PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
         disableOthers(context, icon);
@@ -216,6 +219,35 @@ public final class AppIcon {
                         PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
             }
         }
+        syncCar(context, icon);
+    }
+
+    /**
+     * Android Auto shows the car service's own icon (stmobile AndroidManifest, CarMediaService.*), so
+     * the service copy with the picked icon is enabled and the rest disabled. The default icon keeps
+     * MeeTune's; the car shows a full-colour icon without the picked background.
+     */
+    private static void syncCar(Context context, String alias) {
+        int pick = index(base(alias));
+        PackageManager pm = context.getPackageManager();
+        int state = pm.getComponentEnabledSetting(car(context, pick));
+        if (state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                || (pick == 0 && state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT)) {
+            return;
+        }
+        pm.setComponentEnabledSetting(car(context, pick),
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+        for (int i = 0; i < ICONS.length; i++) {
+            if (i != pick) {
+                pm.setComponentEnabledSetting(car(context, i),
+                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+            }
+        }
+    }
+
+    private static ComponentName car(Context context, int icon) {
+        String service = com.newtube.mobile.car.CarMediaService.class.getName();
+        return new ComponentName(context.getPackageName(), icon == 0 ? service : service + "$" + ICONS[icon]);
     }
 
     /**
@@ -261,16 +293,25 @@ public final class AppIcon {
         return alias;
     }
 
+    /**
+     * MEETUBE: the enabled alias, asked once per process. Each ask was a binder call per alias, ~200 ms
+     * of the main thread in every activity's onCreate (the player's too, as a song opened).
+     */
+    private static volatile String sEnabled;
+
     private static String enabled(Context context) {
+        if (sEnabled != null) {
+            return sEnabled;
+        }
         PackageManager pm = context.getPackageManager();
         for (String icon : ALIASES) {
             int state = pm.getComponentEnabledSetting(component(context, icon));
             if (state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT ? DEFAULT.equals(icon)
                     : state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
-                return icon;
+                return sEnabled = icon;
             }
         }
-        return DEFAULT;
+        return sEnabled = DEFAULT;
     }
 
     private static SharedPreferences prefs(Context context) {

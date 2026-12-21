@@ -770,6 +770,11 @@ public class MobileMainApplication extends MainApplication {
         // Issue #470: channels open with YouTube's tabs when Settings > Feeds asks for them.
         com.liskovsoft.youtubeapi.browse.v2.BrowseServiceGates.setYouTubeChannelTabs(
                 com.newtube.mobile.ui.settings.PlayerPages.youTubeChannelTabs(this));
+        // Issue #656: Home goes on from where the last open left it, not YouTube's same first page.
+        android.content.SharedPreferences home = getSharedPreferences(HOME_PREFS, MODE_PRIVATE);
+        if (System.currentTimeMillis() - home.getLong("at", 0) < HOME_RESUME_MS) {
+            com.liskovsoft.youtubeapi.browse.v2.BrowseServiceGates.setWebHomeResume(home.getString("next", null));
+        }
         com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter.setHomeFeedOff(!com.newtube.mobile.ui.settings.AppPages.homeFeed(this)); // issue #545
 
         // SEARCH HISTORY (mobile-only): a typed query the suggest endpoint has nothing for used to
@@ -1040,7 +1045,10 @@ public class MobileMainApplication extends MainApplication {
         // MEETUBE: music.youtube.com links (opened or shared) go to MeeTune.
         com.liskovsoft.smartyoutubetv2.common.app.presenters.SplashPresenter.sMusicLink =
                 com.newtube.mobile.ui.meetune.MeeTune::openLink;
-        MediaServiceManager.instance().addAccountListener(account -> FeedCache.clear());
+        MediaServiceManager.instance().addAccountListener(account -> {
+            FeedCache.clear();
+            getSharedPreferences(HOME_PREFS, MODE_PRIVATE).edit().clear().apply(); // issue #678: the old account's Home page
+        });
 
         // API PRECONNECT (mobile-only): warm the www.youtube.com TLS/H2 session the instant the
         // process starts. RetrofitOkHttpHelper's InnerTube client is built via newBuilder() off
@@ -1172,6 +1180,10 @@ public class MobileMainApplication extends MainApplication {
      * purely as a cache, so hand it back the moment the system asks for memory. It is rebuilt lazily
      * on the next video open (costing that one open what every open used to cost).
      */
+    private static final String HOME_PREFS = "meetube_home_resume";
+    /** ponytail: a fixed 6 h, after which YouTube's own first page has changed anyway. */
+    private static final long HOME_RESUME_MS = 6 * 60 * 60 * 1000L;
+
     @Override
     public void onTrimMemory(int level) {
         super.onTrimMemory(level);
@@ -1181,6 +1193,11 @@ public class MobileMainApplication extends MainApplication {
         if (level == TRIM_MEMORY_UI_HIDDEN
                 && com.liskovsoft.smartyoutubetv2.common.app.presenters.PlaybackPresenter.instance(this).getView() == null) {
             com.newtube.mobile.ui.common.AppIcon.applyPending(this);
+        }
+        String homeNext = com.liskovsoft.youtubeapi.browse.v2.BrowseServiceGates.getWebHomeNext();
+        if (level == TRIM_MEMORY_UI_HIDDEN && homeNext != null) { // issue #656: the next open goes on from here
+            getSharedPreferences(HOME_PREFS, MODE_PRIVATE).edit()
+                    .putString("next", homeNext).putLong("at", System.currentTimeMillis()).apply();
         }
 
         if (level >= TRIM_MEMORY_RUNNING_LOW) {

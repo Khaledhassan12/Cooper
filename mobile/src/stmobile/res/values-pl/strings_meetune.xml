@@ -497,4 +497,28 @@
         <item quantity="many">%1$d utworów zachowanych, %2$s</item>
         <item quantity="other">%1$d utworów zachowanych, %2$s</item>
     </plurals>
+
+    <!-- Added from upstream MeeTube 3.8.3 -->
+    <string name="meetune_karaoke_off_title">Wyłączyć karaoke?</string>
+    <string name="meetune_karaoke_off_message">Utwór znów zagra z wokalem.</string>
+    <string name="meetune_karaoke_off_action">Wyłącz</string>
+    <string name="meetune_player_style_minimal">Styl Minimal</string>
+    <string name="meetune_player_appearance">Wygląd odtwarzacza</string>
+    <string name="meetune_player_appearance_summary">Motyw, pasek i układ odtwarzacza</string>
+    <string name="meetune_back_to_menu">Wróć do menu utworu</string>
+    <string name="meetune_min_theme">Motyw odtwarzacza</string>
+    <string name="meetune_cover_style">Styl okładki</string>
+    <string name="meetune_min_seek">Styl paska</string>
+    <string name="meetune_min_default">Domyślny</string>
+    <string name="meetune_min_legacy">Klasyczny</string>
+    <string name="meetune_min_simple">Prosty</string>
+    <string name="meetune_cover_immersive">Na całą szerokość</string>
+    <string name="meetune_cover_vinyl">Winyl</string>
+    <string name="meetune_cover_vinyl_legacy">Klasyczny winyl</string>
+    <string name="meetune_min_capsule">Kapsuła</string>
+    <string name="meetune_min_waveform">Fala dźwięku</string>
+    <string name="meetune_min_tall">Okładka 4:3</string>
+    <string name="meetune_min_total">Pokaż całkowity czas</string>
+    <string name="meetune_min_no_volume">Ukryj pasek głośności</string>
+    <string name="meetune_min_no_handle">Ukryj uchwyt odtwarzacza</string>
 </resources>

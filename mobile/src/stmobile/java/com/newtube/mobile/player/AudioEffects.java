@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.media.AudioManager;
 import android.media.audiofx.AudioEffect;
+import android.media.audiofx.DynamicsProcessing;
 import android.media.audiofx.Equalizer;
 import android.media.audiofx.LoudnessEnhancer;
 
@@ -11,19 +12,20 @@ import androidx.annotation.Nullable;
 
 import com.liskovsoft.sharedutils.mylogger.Log;
 
-import java.util.function.Consumer;
-
 /** MEETUBE(issue #177): optional effects on the main player's session; failures never stop audio. */
 public final class AudioEffects {
     private static final String TAG = AudioEffects.class.getSimpleName();
     @Nullable private static AudioEffects sCurrent;
 
     private final Context mContext;
-    private final Consumer<Float> mSetPlayerVolume;
     @Nullable private Equalizer mEqualizer;
     @Nullable private LoudnessEnhancer mEnhancer;
+    /** MEETUBE(issue #663): Stable volume, our own compressor (YouTube's stable audio never reaches the phone's clients). */
+    @Nullable private DynamicsProcessing mStable;
     private int mSessionId;
-    private float mVolume = 1f;
+    /** MEETUBE(issue #653): everything plays boosted; 1 is the untouched sound. */
+    static final float FULL_VOLUME = com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.FULL_VOLUME;
+    private float mVolume = FULL_VOLUME;
     /** MEETUNE(crossfade, issue #444): the fade over {@link #mVolume}; the boost fades with it. */
     private float mFade = 1f;
     /** The crossfade tail's boost and the volume it was set for (see {@link #fadeTail}). */
@@ -33,9 +35,9 @@ public final class AudioEffects {
     /** MEETUBE(issue #485): the audio session every main player of this process plays on. */
     private static int sSharedSessionId;
 
-    AudioEffects(Context context, Consumer<Float> setPlayerVolume) {
+    AudioEffects(Context context) {
         mContext = context.getApplicationContext();
-        mSetPlayerVolume = setPlayerVolume;
+        mVolume = com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.fullVolume(mContext);
         sCurrent = this;
     }
 
@@ -55,8 +57,10 @@ public final class AudioEffects {
         } catch (RuntimeException e) {
             Log.w(TAG, "Equalizer unavailable: " + e);
         }
+        applyStable(); // after the curve, before the boost's limiter
         try {
             mEnhancer = new LoudnessEnhancer(sessionId);
+            mBoostMb = -1; // a new effect: the next apply sets it
         } catch (RuntimeException e) {
             Log.w(TAG, "Volume boost unavailable: " + e);
         }
@@ -71,17 +75,26 @@ public final class AudioEffects {
 
     /**
      * MEETUNE(crossfade, issue #444): the player's own volume goes in BEFORE the boost's limiter, so
-     * at 200% a song faded to a third still came out as loud: the fade has to take the boost down too.
+     * boosted, a song faded to a third still came out as loud: the fade has to take the boost down too.
      */
     void setFade(float fade) {
         mFade = fade;
         applyBoost();
     }
 
+    /** What the enhancer was last set to, its switch in the sign: each set is a binder call to the
+     * audio server, which held the main thread ~185 ms while it built a track, and the fade ramp
+     * sets it every 16 ms. */
+    private int mBoostMb = -1;
+
     private void applyBoost() {
         if (mEnhancer != null) {
+            int mb = boostMb(mVolume * mFade);
+            int key = boosts(mVolume) ? mb : -2 - mb;
+            if (key == mBoostMb) return;
+            mBoostMb = key;
             try {
-                // MEETUBE(issue #272): +10 dB per doubling (200% = +10 dB), what the ear hears as twice as loud;
+                // MEETUBE(issue #272): +10 dB per doubling (2 = +10 dB), what the ear hears as twice as loud;
                 // the amplitude's +6 dB was hardly heard once the effect's limiter met loud music.
                 mEnhancer.setTargetGain(boostMb(mVolume * mFade));
                 mEnhancer.setEnabled(boosts(mVolume));
@@ -91,11 +104,8 @@ public final class AudioEffects {
         }
     }
 
-    /** MEETUBE(issue #629): 100% plays as loud as 150% did; YouTube's audio is mastered quiet. */
-    private static final float BASE_GAIN = 1.5f;
-
-    private static int boostMb(float volume) {
-        volume *= BASE_GAIN;
+    @androidx.annotation.VisibleForTesting
+    static int boostMb(float volume) {
         return volume > 1f ? (int) Math.round(1000 * Math.log(volume) / Math.log(2)) : 0;
     }
 
@@ -110,8 +120,8 @@ public final class AudioEffects {
      */
     static void attachTail(Context context, androidx.media3.exoplayer.ExoPlayer tail) {
         AudioEffects current = sCurrent;
-        int sessionId = tail.getAudioSessionId();
-        if (current == null || sessionId <= 0) {
+        int sessionId = current != null ? newSession(context, tail) : 0;
+        if (sessionId <= 0) {
             return;
         }
         Equalizer equalizer = null;
@@ -157,6 +167,83 @@ public final class AudioEffects {
         });
     }
 
+    /** A session id of {@code player}'s own, known now: a new player's reads 0 until media3 makes one in the background. */
+    private static int newSession(Context context, androidx.media3.exoplayer.ExoPlayer player) {
+        AudioManager manager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+        int id = manager != null ? manager.generateAudioSessionId() : 0;
+        if (id > 0) {
+            useSession(player, id);
+        }
+        return Math.max(0, id);
+    }
+
+    /**
+     * MEETUBE(issue #655): media3 1.10 makes a new player's own session on a background thread. Set
+     * before that lands, ours was kept as the player's id while the renderers got media3's, so the
+     * sound played on a session with no equalizer or boost on it. Set once media3's is in.
+     */
+    public static void useSession(androidx.media3.exoplayer.ExoPlayer player, int id) {
+        if (player.getAudioSessionId() != androidx.media3.common.C.AUDIO_SESSION_ID_UNSET) {
+            player.setAudioSessionId(id);
+            return;
+        }
+        player.addListener(new androidx.media3.common.Player.Listener() {
+            @Override
+            public void onAudioSessionIdChanged(int generated) {
+                player.removeListener(this);
+                player.setAudioSessionId(id);
+            }
+        });
+    }
+
+    /**
+     * MEETUBE(issue #655): the equalizer switched on before its session had any sound stayed off on
+     * the phone (getEnabled() false, never processed); switched on again once the sound plays.
+     */
+    void onSoundStarted() {
+        try {
+            if (mEqualizer != null && !mEqualizer.getEnabled()) {
+                mEqualizer.setEnabled(true);
+            }
+            if (mStable != null && mStable.getEnabled() != AudioPreferences.isStableVolumeEnabled(mContext)) {
+                mStable.setEnabled(!mStable.getEnabled());
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Can't enable equalizer: " + e);
+        }
+    }
+
+    /**
+     * MEETUBE(issue #653): the same boost on a player of its own (Home's previews, the translated
+     * voice, Android Auto), so all sound is equally loud. Call it before the player plays.
+     */
+    public static void boost(Context context, androidx.media3.exoplayer.ExoPlayer player) {
+        if (!AudioPreferences.isVolumeBoostEnabled(context)) {
+            return; // Volume boost off: as recorded, like the main player
+        }
+        int sessionId = newSession(context, player);
+        if (sessionId <= 0) {
+            return;
+        }
+        try {
+            LoudnessEnhancer enhancer = new LoudnessEnhancer(sessionId);
+            player.addAnalyticsListener(new androidx.media3.exoplayer.analytics.AnalyticsListener() {
+                @Override
+                public void onPlayerReleased(@androidx.annotation.NonNull EventTime eventTime) {
+                    try {
+                        enhancer.release();
+                    } catch (RuntimeException e) {
+                        Log.w(TAG, "Can't release volume boost: " + e);
+                    }
+                }
+            });
+            enhancer.setTargetGain(boostMb(FULL_VOLUME));
+            enhancer.setEnabled(true);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Volume boost unavailable: " + e);
+        }
+    }
+
     /**
      * MEETUNE(crossfade, issue #444): the outgoing song at {@code fade} of {@code base} (its volume
      * before any fade), its boost faded with it as the main player's ({@link #setFade}).
@@ -178,11 +265,42 @@ public final class AudioEffects {
         }
     }
 
-    /** The volume row also updates media3's base volume, including values below 100%. */
-    public static void applyPlayerVolume(float volume) {
+    /** MEETUBE(issue #663): the Stable volume switch, heard at once. */
+    public static void reapplyStable() {
         AudioEffects current = sCurrent;
         if (current != null) {
-            current.mSetPlayerVolume.accept(volume);
+            current.applyStable();
+        }
+    }
+
+    /**
+     * MEETUBE(issue #663): Stable volume as YouTube's does it, loud parts brought down and quiet ones
+     * up: one slow full-band compressor over the whole sound, made up so speech sits where it was.
+     */
+    private void applyStable() {
+        if (android.os.Build.VERSION.SDK_INT < 28 || mSessionId <= 0) {
+            return;
+        }
+        boolean on = AudioPreferences.isStableVolumeEnabled(mContext);
+        try {
+            if (on && mStable == null) {
+                // The time-resolution variant is refused by some phones ("bad parameter value").
+                DynamicsProcessing.Config config = new DynamicsProcessing.Config.Builder(
+                        DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION, 2,
+                        false, 0, true, 1, false, 0, false).setPreferredFrameDuration(10).build();
+                // ponytail: one fixed curve, tuned by ear on speech and music; per-band if it pumps
+                DynamicsProcessing.MbcBand band = new DynamicsProcessing.MbcBand(true, 20000f,
+                        /* attack ms */ 15f, /* release ms */ 400f, /* ratio */ 3f, /* threshold dB */ -30f,
+                        /* knee dB */ 8f, /* noise gate dB */ -90f, /* expander ratio */ 1f,
+                        /* pre gain */ 0f, /* makeup dB */ 8f);
+                mStable = new DynamicsProcessing(0, mSessionId, config);
+                mStable.setMbcBandAllChannelsTo(0, band);
+            }
+            if (mStable != null) {
+                mStable.setEnabled(on);
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Stable volume unavailable: " + e);
         }
     }
 
@@ -377,6 +495,14 @@ public final class AudioEffects {
     private void releaseEffects() {
         releaseEqualizer(mEqualizer);
         mEqualizer = null;
+        if (mStable != null) {
+            try {
+                mStable.release();
+            } catch (RuntimeException e) {
+                Log.w(TAG, "Can't release stable volume: " + e);
+            }
+            mStable = null;
+        }
         if (mEnhancer != null) {
             try {
                 mEnhancer.release();
