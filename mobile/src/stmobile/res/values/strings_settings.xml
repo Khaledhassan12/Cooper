@@ -798,7 +798,7 @@
     <string name="mobile_settings_transfer_import_button">Import</string>
     <string name="mobile_settings_transfer_include">What to include</string>
     <string name="mobile_settings_transfer_meetube">OrviTube settings</string>
-    <string name="mobile_settings_transfer_meetune">OrviTune settings and playlists</string>
+    <string name="mobile_settings_transfer_orvitune">OrviTune settings and playlists</string>
     <string name="mobile_settings_transfer_both">Both</string>
     <string name="mobile_settings_transfer_saved">Settings saved</string>
     <string name="mobile_settings_transfer_imported">Settings imported. OrviTube is restarting</string>
@@ -1008,7 +1008,7 @@
     <string name="mobile_settings_shake_report">Shake to report a bug</string>
     <string name="mobile_settings_shake_report_summary">Shake the phone on any screen to send the diagnostic log</string>
     <string name="mobile_settings_parts">Parts of the app</string>
-    <string name="mobile_settings_meetune_on_summary">Off, OrviTube shows no way into OrviTune: not the top bar switch, not Open in OrviTune in the player, not its shortcut, and music.youtube.com links play here</string>
+    <string name="mobile_settings_orvitune_on_summary">Off, OrviTube shows no way into OrviTune: not the top bar switch, not Open in OrviTune in the player, not its shortcut, and music.youtube.com links play here</string>
     <string name="mobile_settings_music_videos">Music videos</string>
     <string name="mobile_settings_music_videos_on_summary">Off, no music videos on Home or in search, and no Music chip</string>
     <string name="mobile_settings_shorts_on_summary">Off, no Shorts anywhere: no Shorts tab, Home shelf, Shorts chips or channel Shorts tab, and no Shorts in any list</string>

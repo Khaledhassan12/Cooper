@@ -460,7 +460,7 @@
     <string name="mobile_settings_transfer_import_button">Импортировать</string>
     <string name="mobile_settings_transfer_include">Что включить</string>
     <string name="mobile_settings_transfer_meetube">Настройки OrviTube</string>
-    <string name="mobile_settings_transfer_meetune">Настройки и плейлисты OrviTune</string>
+    <string name="mobile_settings_transfer_orvitune">Настройки и плейлисты OrviTune</string>
     <string name="mobile_settings_transfer_both">Оба</string>
     <string name="mobile_settings_transfer_saved">Настройки сохранены</string>
     <string name="mobile_settings_transfer_imported">Настройки импортированы. OrviTube перезапускается</string>
@@ -1025,7 +1025,7 @@
     <string name="mobile_settings_gemini_key_save">Сохранить</string>
     <string name="mobile_settings_gemini_key_clear">Удалить</string>
     <string name="mobile_settings_parts">Части приложения</string>
-    <string name="mobile_settings_meetune_on_summary">Если выкл., в OrviTube нет входа в OrviTune: ни переключателя в верхней панели, ни «Открыть в OrviTune» в плеере, ни ярлыка, а ссылки music.youtube.com открываются здесь</string>
+    <string name="mobile_settings_orvitune_on_summary">Если выкл., в OrviTube нет входа в OrviTune: ни переключателя в верхней панели, ни «Открыть в OrviTune» в плеере, ни ярлыка, а ссылки music.youtube.com открываются здесь</string>
     <string name="mobile_settings_music_videos">Музыкальные клипы</string>
     <string name="mobile_settings_music_videos_on_summary">Если выкл., нет музыкальных клипов на Главной и в поиске и нет чипа «Музыка»</string>
     <string name="mobile_settings_shorts_on_summary">Если выкл., Shorts нет нигде: ни вкладки Shorts, ни полки на Главной, ни чипов Shorts, ни вкладки Shorts на каналах, ни Shorts в списках</string>

@@ -14,7 +14,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import java.util.function.Consumer;
 
 /**
- * MEETUBE(app label): the name in the top-left brand pill, MeeTube's or MeeTune's, picked by the
+ * MEETUBE(app label): the name in the top-left brand pill, MeeTube's or OrviTune's, picked by the
  * user (Customization). Up to {@link #MAX} characters; saved empty, the app's own name comes back.
  */
 public final class BrandLabel {
@@ -66,15 +66,15 @@ public final class BrandLabel {
         fit(view, text, null);
     }
 
-    /** {@link #fit}, in the font style picked for {@code app} ("meetube" or "meetune"; null: as laid out). */
+    /** {@link #fit}, in the font style picked for {@code app} ("meetube" or "orvitune"; null: as laid out). */
     public static void fit(android.widget.TextView view, CharSequence text, @androidx.annotation.Nullable String app) {
         if (view.getTag(R.id.mobile_title_bar) == null) {
             view.setTag(R.id.mobile_title_bar, view.getTypeface() != null ? view.getTypeface() : android.graphics.Typeface.DEFAULT);
         }
-        if (view.getTag(R.id.meetune_brand_name) == null) {
-            view.setTag(R.id.meetune_brand_name, view.getTextColors());
+        if (view.getTag(R.id.orvitune_brand_name) == null) {
+            view.setTag(R.id.orvitune_brand_name, view.getTextColors());
         }
-        android.content.res.ColorStateList ink = (android.content.res.ColorStateList) view.getTag(R.id.meetune_brand_name);
+        android.content.res.ColorStateList ink = (android.content.res.ColorStateList) view.getTag(R.id.orvitune_brand_name);
         int opacity = app != null ? OPACITY[opacity(view.getContext(), app)] : 100;
         view.setTextColor(opacity == 100 ? ink : ink.withAlpha(Math.round(255 * opacity / 100f)));
         int font = app != null ? font(view.getContext(), app) : 0;

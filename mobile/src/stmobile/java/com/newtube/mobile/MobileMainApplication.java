@@ -157,10 +157,10 @@ public class MobileMainApplication extends MainApplication {
             return;
         }
         com.newtube.mobile.ui.settings.StoragePage.autoClear(this); // MEETUBE(issue #474)
-        // MEETUNE(play mode): songs play by MeeTune's own mode; MeeTube's Autoplay is for videos.
+        // ORVITUNE(play mode): songs play by OrviTune's own mode; MeeTube's Autoplay is for videos.
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.QueuePlaybackMode.setOwnMode(video ->
-                com.newtube.mobile.ui.meetune.MeeTune.isMusic(video)
-                        ? com.newtube.mobile.ui.meetune.MeeTune.playMode(this) : -1);
+                com.newtube.mobile.ui.orvitune.OrviTune.isMusic(video)
+                        ? com.newtube.mobile.ui.orvitune.OrviTune.playMode(this) : -1);
         // MEETUBE(glass): the text dialogs (Create playlist, Rename...) as the app's frosted, rounded card.
         com.liskovsoft.smartyoutubetv2.common.utils.SimpleEditDialog.sStyle =
                 new com.liskovsoft.smartyoutubetv2.common.utils.SimpleEditDialog.Style() {
@@ -1042,9 +1042,9 @@ public class MobileMainApplication extends MainApplication {
         // Feeds are per-account, so an account switch must drop every snapshot (memory + disk)
         // or the next repaint shows the previous user's feed.
         FeedCache.init(this);
-        // MEETUBE: music.youtube.com links (opened or shared) go to MeeTune.
+        // MEETUBE: music.youtube.com links (opened or shared) go to OrviTune.
         com.liskovsoft.smartyoutubetv2.common.app.presenters.SplashPresenter.sMusicLink =
-                com.newtube.mobile.ui.meetune.MeeTune::openLink;
+                com.newtube.mobile.ui.orvitune.OrviTune::openLink;
         MediaServiceManager.instance().addAccountListener(account -> {
             FeedCache.clear();
             getSharedPreferences(HOME_PREFS, MODE_PRIVATE).edit().clear().apply(); // issue #678: the old account's Home page

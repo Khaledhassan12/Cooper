@@ -948,15 +948,15 @@
         <item name="appFontBlack">NotoSansSC</item>
     </style>
     <!-- MEETUBE(android auto, issue #253): the car's own theme, read only by the car host (the phone
-         theme's accent is near black there): MeeTune red for the seekbar and highlights. -->
+         theme's accent is near black there): OrviTune red for the seekbar and highlights. -->
     <style name="Theme.MeeTube.Car" parent="">
-        <item name="android:colorPrimary">@color/meetune_accent</item>
+        <item name="android:colorPrimary">@color/orvitune_accent</item>
         <item name="android:colorPrimaryDark">#FF121212</item>
-        <item name="android:colorAccent">@color/meetune_accent</item>
+        <item name="android:colorAccent">@color/orvitune_accent</item>
     </style>
 
-    <!-- MeeTune games: the paused / over card's pill buttons (GamesPage paints them). -->
-    <style name="MeeTuneGamePill">
+    <!-- OrviTune games: the paused / over card's pill buttons (GamesPage paints them). -->
+    <style name="OrviTuneGamePill">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">42dp</item>
         <item name="android:minWidth">104dp</item>

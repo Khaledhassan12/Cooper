@@ -59,10 +59,10 @@ public final class DownloadPicker {
         show(context, video, context != null ? AutoDownload.defaultQuality(context) : AutoDownload.ASK, false);
     }
 
-    /** MEETUNE: a song's Low download (sound only, the smallest AAC); {@link AutoDownload#AUDIO} is its High. */
+    /** ORVITUNE: a song's Low download (sound only, the smallest AAC); {@link AutoDownload#AUDIO} is its High. */
     public static final int AUDIO_LOW = -2;
 
-    /** MEETUNE: a song's Download, at MeeTune's own download quality instead of Settings > Downloads'. */
+    /** ORVITUNE: a song's Download, at OrviTune's own download quality instead of Settings > Downloads'. */
     public static void show(Context context, Video video, int quality) {
         show(context, video, quality, true);
     }
@@ -128,7 +128,7 @@ public final class DownloadPicker {
             DownloadRegistry registry = DownloadRegistry.instance(context);
             DownloadItem existing = registry.findKept(video.videoId, preset.kind);
             if (song && existing != null && !existing.song) {
-                // MeeTube's own sound download of it: MeeTune's Downloads lists it now, where the
+                // MeeTube's own sound download of it: OrviTune's Downloads lists it now, where the
                 // "Already downloaded" note sends you (it was on MeeTube's page only, issue #468).
                 existing.song = true;
                 registry.notifyChanged();
@@ -370,9 +370,9 @@ public final class DownloadPicker {
     private static void start(Context context, Video video, String title, String author, String thumb,
                               DownloadOption option, boolean alreadyHere, long clipStartMs, long clipEndMs,
                               long bytes, boolean song) {
-        if (song) { // MEETUNE: a song only says where it will be; MeeTune's Library has its Downloads
+        if (song) { // ORVITUNE: a song only says where it will be; OrviTune's Library has its Downloads
             if (alreadyHere) {
-                MobileSnackbar.show(context, R.string.meetune_download_already_here);
+                MobileSnackbar.show(context, R.string.orvitune_download_already_here);
                 return;
             }
             DownloadItem item = DownloadItem.create(video.videoId, title != null ? title : video.videoId,
@@ -381,7 +381,7 @@ public final class DownloadPicker {
             MobileDownloadService.enqueue(context, item);
             DownloadDescription.save(context, video.videoId, sDescription);
             MobileSnackbar.show(context, AutoDownload.mustWait(context)
-                    ? R.string.mobile_download_wifi_wait : R.string.meetune_download_started);
+                    ? R.string.mobile_download_wifi_wait : R.string.orvitune_download_started);
             return;
         }
         if (alreadyHere) {

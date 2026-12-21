@@ -24,7 +24,7 @@ import java.util.regex.Pattern;
 
 /**
  * MEETUBE(discord): Settings > Discord status. The add-on's download, the Discord sign in, and which
- * side shows: MeeTube videos as "Watching", MeeTune songs as "Listening to". MeeTune's Add-ons card
+ * side shows: MeeTube videos as "Watching", OrviTune songs as "Listening to". OrviTune's Add-ons card
  * opens this same page.
  */
 final class DiscordPages {

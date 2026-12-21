@@ -662,18 +662,18 @@ public final class PlayerPages {
                 () -> AudioPreferences.decodesDolby() && AudioPreferences.isDolbyEnabled(context),
                 enabled -> AudioPreferences.setDolbyEnabled(context, enabled))
                 .enabledWhen(AudioPreferences::decodesDolby)); // greyed out: this phone has no Dolby decoder
-        // Spatial sound on videos, the same sound MeeTune's songs get, with its own pick.
-        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.meetune_spatial))
+        // Spatial sound on videos, the same sound OrviTune's songs get, with its own pick.
+        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.orvitune_spatial))
                 .option(context.getString(R.string.mobile_menu_off),
-                        context.getString(R.string.mobile_settings_spatial_off_desc), com.newtube.mobile.ui.meetune.MeeTuneSpatial.OFF)
-                .option(context.getString(R.string.meetune_spatial_light),
-                        context.getString(R.string.meetune_spatial_light_summary), com.newtube.mobile.ui.meetune.MeeTuneSpatial.LIGHT)
-                .option(context.getString(R.string.meetune_spatial_strong),
-                        context.getString(R.string.meetune_spatial_strong_summary), com.newtube.mobile.ui.meetune.MeeTuneSpatial.STRONG)
-                .option(context.getString(R.string.meetune_spatial_cinema),
-                        context.getString(R.string.meetune_spatial_cinema_summary), com.newtube.mobile.ui.meetune.MeeTuneSpatial.CINEMA)
-                .option(context.getString(R.string.meetune_spatial_wide),
-                        context.getString(R.string.meetune_spatial_wide_summary), com.newtube.mobile.ui.meetune.MeeTuneSpatial.WIDE)
+                        context.getString(R.string.mobile_settings_spatial_off_desc), com.newtube.mobile.ui.orvitune.OrviTuneSpatial.OFF)
+                .option(context.getString(R.string.orvitune_spatial_light),
+                        context.getString(R.string.orvitune_spatial_light_summary), com.newtube.mobile.ui.orvitune.OrviTuneSpatial.LIGHT)
+                .option(context.getString(R.string.orvitune_spatial_strong),
+                        context.getString(R.string.orvitune_spatial_strong_summary), com.newtube.mobile.ui.orvitune.OrviTuneSpatial.STRONG)
+                .option(context.getString(R.string.orvitune_spatial_cinema),
+                        context.getString(R.string.orvitune_spatial_cinema_summary), com.newtube.mobile.ui.orvitune.OrviTuneSpatial.CINEMA)
+                .option(context.getString(R.string.orvitune_spatial_wide),
+                        context.getString(R.string.orvitune_spatial_wide_summary), com.newtube.mobile.ui.orvitune.OrviTuneSpatial.WIDE)
                 .bind(() -> AudioPreferences.getSpatialLevel(context),
                         level -> AudioPreferences.setSpatialLevel(context, level)));
         // MEETUBE(issue #256): which track a dubbed video starts on; a pick in the player still wins.
@@ -1224,12 +1224,12 @@ public final class PlayerPages {
                 () -> com.newtube.mobile.ui.common.ShakeReport.isOn(context),
                 on -> com.newtube.mobile.ui.common.ShakeReport.setOn(context, on)));
 
-        // MEETUBE(parts off): MeeTune and Shorts can each go away entirely.
+        // MEETUBE(parts off): OrviTune and Shorts can each go away entirely.
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_parts)));
-        rows.add(SettingsRow.toggle(context.getString(R.string.meetune_name),
-                context.getString(R.string.mobile_settings_meetune_on_summary),
-                () -> !com.newtube.mobile.ui.meetune.MeeTune.off(context),
-                on -> com.newtube.mobile.ui.meetune.MeeTune.setOff(context, !on)));
+        rows.add(SettingsRow.toggle(context.getString(R.string.orvitune_name),
+                context.getString(R.string.mobile_settings_orvitune_on_summary),
+                () -> !com.newtube.mobile.ui.orvitune.OrviTune.off(context),
+                on -> com.newtube.mobile.ui.orvitune.OrviTune.setOff(context, !on)));
         rows.add(SettingsRow.toggle(context.getString(R.string.header_shorts),
                 context.getString(R.string.mobile_settings_shorts_on_summary),
                 () -> !com.newtube.mobile.ui.common.ShortsFilter.off(context),

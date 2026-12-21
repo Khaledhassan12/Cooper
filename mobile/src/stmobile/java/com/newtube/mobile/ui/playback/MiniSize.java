@@ -30,7 +30,7 @@ import com.newtube.mobile.ui.common.GlassSource;
  * is a frosted pill with the whole video in a 16:9 window, then the title. Disabled has no card:
  * minimizing closes.
  *
- * <p>MEETUBE(issue #543): Pill is MeeTune's mini player for videos: the video as a
+ * <p>MEETUBE(issue #543): Pill is OrviTune's mini player for videos: the video as a
  * rounded square cover, title and channel, pause in a progress ring. As a scroll folds the bar into
  * bubbles it goes down into the row between them (NavFold.cardHomeY).
  */

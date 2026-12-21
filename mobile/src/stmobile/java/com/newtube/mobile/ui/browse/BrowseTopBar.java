@@ -27,13 +27,13 @@ final class BrowseTopBar {
         mMark = activity.findViewById(R.id.mobile_brand_mark);
         syncMark(activity);
         mBack.setOnClickListener(v -> onBack.run());
-        // MEETUNE: on a tab the brand pill opens MeeTune; on a sub-screen it goes back.
+        // ORVITUNE: on a tab the brand pill opens OrviTune; on a sub-screen it goes back.
         activity.findViewById(R.id.mobile_brand_glass).setOnClickListener(v -> {
             if (mBack.getVisibility() == View.VISIBLE) {
                 onBack.run();
-            } else if (!com.newtube.mobile.ui.meetune.MeeTune.off(activity)) { // off in Settings > Advanced
+            } else if (!com.newtube.mobile.ui.orvitune.OrviTune.off(activity)) { // off in Settings > Advanced
                 com.newtube.mobile.ui.common.Motion.nudge(v);
-                com.newtube.mobile.ui.meetune.MeeTune.open(activity);
+                com.newtube.mobile.ui.orvitune.OrviTune.open(activity);
             }
         });
         // MEETUBE(greeting): held, on a tab or a sub-screen, it greets with three shortcuts.

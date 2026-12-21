@@ -443,7 +443,7 @@ public class VideoStateController extends BasePlayerController {
         if (sameVideo) {
             isShort = false;
         }
-        // MEETUNE(issue #497): a song opened again starts over, when the listener asked for that.
+        // ORVITUNE(issue #497): a song opened again starts over, when the listener asked for that.
         // Not on a reload of the playing one (sameVideo), and a set position (pendingPosMs) still wins.
         boolean startOver = !sameVideo && sStartOver != null && sStartOver.test(item);
 
@@ -660,11 +660,11 @@ public class VideoStateController extends BasePlayerController {
         }
     }
 
-    /** MEETUNE(issue #497): videos that always start from the beginning when opened again. */
+    /** ORVITUNE(issue #497): videos that always start from the beginning when opened again. */
     @androidx.annotation.Nullable
     public static java.util.function.Predicate<Video> sStartOver;
 
-    /** MEETUNE: songs MeeTune plays keep their own history (on the phone), never YouTube's. */
+    /** ORVITUNE: songs OrviTune plays keep their own history (on the phone), never YouTube's. */
     @androidx.annotation.Nullable
     public static java.util.function.Predicate<Video> sOwnHistory;
 
@@ -795,7 +795,7 @@ public class VideoStateController extends BasePlayerController {
                 .getBoolean("volume_boost", false) ? FULL_VOLUME : 1f;
     }
 
-    /** MEETUNE: a song's own volume (null: {@link #FULL_VOLUME}, like everything else). */
+    /** ORVITUNE: a song's own volume (null: {@link #FULL_VOLUME}, like everything else). */
     @androidx.annotation.Nullable
     public static java.util.function.BiFunction<android.content.Context, Video, Float> sOwnVolume;
 

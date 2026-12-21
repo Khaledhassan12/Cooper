@@ -299,8 +299,8 @@ public class MobilePlaybackActivity extends MobileActivity
     private TextView mNoticeView;
     /** MEETUBE(sponsorblock): "Skip Sponsor" by the fullscreen button (showSkipSegment). */
     private TextView mSkipSegmentPill;
-    /** MEETUBE(issue #417): Open in MeeTune, top right, for a song YouTube Music has. */
-    private View mMeeTuneButton;
+    /** MEETUBE(issue #417): Open in OrviTune, top right, for a song YouTube Music has. */
+    private View mOrviTuneButton;
     private final Runnable mHideSkipSegment = this::hideSkipSegment;
     /** MEETUBE(issue #223): Chapter pop-ups (showChapterPill). */
     private TextView mChapterPill;
@@ -575,12 +575,12 @@ public class MobilePlaybackActivity extends MobileActivity
     private PlaybackPresenter mPresenter;
     private Media3PlayerInitializer mPlayerInitializer;
     private Media3PlayerController mExoPlayerController;
-    /** MEETUNE(issue #372): how long each MeeTune song played, told to YouTube Music so its Home learns from it. */
-    private final com.newtube.mobile.ui.meetune.MeeTuneWatchtime mWatchtime = new com.newtube.mobile.ui.meetune.MeeTuneWatchtime(
-            new com.newtube.mobile.ui.meetune.MeeTuneWatchtime.Source() {
+    /** ORVITUNE(issue #372): how long each OrviTune song played, told to YouTube Music so its Home learns from it. */
+    private final com.newtube.mobile.ui.orvitune.OrviTuneWatchtime mWatchtime = new com.newtube.mobile.ui.orvitune.OrviTuneWatchtime(
+            new com.newtube.mobile.ui.orvitune.OrviTuneWatchtime.Source() {
         @Override public String songId() {
             Video video = getVideo();
-            return mPlayer != null && video != null && com.newtube.mobile.ui.meetune.MeeTune.isMusic(video) ? video.videoId : null;
+            return mPlayer != null && video != null && com.newtube.mobile.ui.orvitune.OrviTune.isMusic(video) ? video.videoId : null;
         }
 
         @Override public long positionMs() {
@@ -596,8 +596,8 @@ public class MobilePlaybackActivity extends MobileActivity
         }
     });
 
-    /** MEETUNE: the crossfade between MeeTune songs (Settings > Crossfade; off at 0 s). */
-    private final MeeTuneCrossfade mCrossfade = new MeeTuneCrossfade(this, new MeeTuneCrossfade.Host() {
+    /** ORVITUNE: the crossfade between OrviTune songs (Settings > Crossfade; off at 0 s). */
+    private final OrviTuneCrossfade mCrossfade = new OrviTuneCrossfade(this, new OrviTuneCrossfade.Host() {
         @Override
         public Media3PlayerController controller() {
             return mExoPlayerController;
@@ -618,8 +618,8 @@ public class MobilePlaybackActivity extends MobileActivity
         public boolean crossfades() {
             Video video = getVideo();
             if (video == null || video.finishOnEnded || mPresenter == null
-                    || !com.newtube.mobile.ui.meetune.MeeTune.isMusic(video)
-                    || !com.newtube.mobile.ui.meetune.MeeTune.musicPlayer(MobilePlaybackActivity.this)) {
+                    || !com.newtube.mobile.ui.orvitune.OrviTune.isMusic(video)
+                    || !com.newtube.mobile.ui.orvitune.OrviTune.musicPlayer(MobilePlaybackActivity.this)) {
                 return false;
             }
             int mode = com.liskovsoft.smartyoutubetv2.common.app.models.playback.QueuePlaybackMode.apply(
@@ -635,7 +635,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
         @Override
         public int maxAudioBitrate() {
-            return com.newtube.mobile.ui.meetune.MeeTune.maxAudioBitrate(MobilePlaybackActivity.this);
+            return com.newtube.mobile.ui.orvitune.OrviTune.maxAudioBitrate(MobilePlaybackActivity.this);
         }
 
         @Override
@@ -698,11 +698,11 @@ public class MobilePlaybackActivity extends MobileActivity
     private boolean mBackgroundAudioMode;
     /** MEETUBE(audio-only): the headphones button is on - the video track stays dropped on screen too. */
     private boolean mAudioOnly;
-    /** MEETUNE: the music look, made the first time a MeeTune song plays (else never). */
+    /** ORVITUNE: the music look, made the first time a OrviTune song plays (else never). */
     @Nullable
-    private MeeTunePlayerSkin mMeeTune;
-    /** MEETUNE: sound-only was switched on for a song, so the next plain video turns it back off. */
-    private boolean mMeeTuneAudioOnly;
+    private OrviTunePlayerSkin mOrviTune;
+    /** ORVITUNE: sound-only was switched on for a song, so the next plain video turns it back off. */
+    private boolean mOrviTuneAudioOnly;
     /** MEETUBE(audio-only): the live session's state, for the mini card's headphones button. */
     static volatile boolean sAudioOnly;
     static final String EXTRA_AUDIO_TOGGLE = "toggle";
@@ -754,7 +754,7 @@ public class MobilePlaybackActivity extends MobileActivity
         super.onCreate(savedInstanceState);
         // The window's format follows the decor background whenever the decor gets a new drawable:
         // setBackgroundColor(BLACK) over the light theme's WatchBackdropDrawable made it OPAQUE, the
-        // screen beneath counted as covered, and a minimize over MeeTune faded to black (vivo).
+        // screen beneath counted as covered, and a minimize over OrviTune faded to black (vivo).
         getWindow().setFormat(android.graphics.PixelFormat.TRANSLUCENT);
 
         SystemPipBridge.attach(this);
@@ -826,8 +826,8 @@ public class MobilePlaybackActivity extends MobileActivity
         mPresenter.onViewInitialized();
 
         createPlayerObjects();
-        mCrossfade.start(); // MEETUNE(crossfade)
-        mWatchtime.start(this); // MEETUNE(issue #372)
+        mCrossfade.start(); // ORVITUNE(crossfade)
+        mWatchtime.start(this); // ORVITUNE(issue #372)
 
         registerPipReceiver();
 
@@ -1043,10 +1043,10 @@ public class MobilePlaybackActivity extends MobileActivity
                 restored.pendingPosMs = savedMs >= 5_000 ? savedMs : 0;
                 NetPath.log("playback-activity restore=process-death video=" + restored.videoId
                         + " posMs=" + restored.pendingPosMs);
-                // MEETUNE(restore-song): MeeTune's song marks live in memory and died with the process;
+                // ORVITUNE(restore-song): OrviTune's song marks live in memory and died with the process;
                 // unmarked, the song came back as a MeeTube video in MeeTube's mini player.
                 if (savedInstanceState.getBoolean(STATE_MUSIC)) {
-                    com.newtube.mobile.ui.meetune.MeeTune.keep(restored);
+                    com.newtube.mobile.ui.orvitune.OrviTune.keep(restored);
                 }
                 // MEETUBE(issue #673): toString() keeps no Shorts mark either; without it a short the
                 // phone killed in the background came back in the normal player.
@@ -1097,7 +1097,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (video != null && video.hasVideo() && !video.isLocal()) {
             outState.putString(STATE_VIDEO, video.toString());
             outState.putLong(STATE_POSITION_MS, getPositionMs());
-            outState.putBoolean(STATE_MUSIC, com.newtube.mobile.ui.meetune.MeeTune.isMusic(video));
+            outState.putBoolean(STATE_MUSIC, com.newtube.mobile.ui.orvitune.OrviTune.isMusic(video));
             outState.putBoolean(STATE_SHORTS, isShortsMode());
         }
     }
@@ -1304,8 +1304,8 @@ public class MobilePlaybackActivity extends MobileActivity
         mSetupHint = findViewById(R.id.mobile_player_setup_hint);
         mNoticeView = findViewById(R.id.mobile_player_notice);
         mSkipSegmentPill = findViewById(R.id.mobile_player_skip_segment);
-        mMeeTuneButton = findViewById(R.id.mobile_player_meetune);
-        mMeeTuneButton.setOnClickListener(v -> continueInMeeTune());
+        mOrviTuneButton = findViewById(R.id.mobile_player_orvitune);
+        mOrviTuneButton.setOnClickListener(v -> continueInOrviTune());
         mNextCountdown = new NextCountdown(findViewById(R.id.mobile_next_countdown), this::isPlaying, () -> {
             setPositionMs(0);
             setPlayWhenReady(true);
@@ -1331,7 +1331,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // with Player buttons on Minimal, no discs at all (applyButton).
         com.newtube.mobile.ui.common.GlassSource videoGlass =
                 com.newtube.mobile.ui.common.Glass.isPlayerFrost(this) ? findViewById(R.id.mobile_player_glass) : null;
-        for (View control : new View[] {mBackButton, mAudioButton, mMeeTuneButton, mCastButton, mSubtitlesButton, mMoreButton,
+        for (View control : new View[] {mBackButton, mAudioButton, mOrviTuneButton, mCastButton, mSubtitlesButton, mMoreButton,
                 mPrevButton, mNextButton, mFullscreenButton, mActionsToggle, mSpeedButton}) {
             String key = control == mSpeedButton ? WatchLook.speedReplaces(this) // the glass of the spot it took
                     : getResources().getResourceEntryName(control.getId());
@@ -1364,7 +1364,7 @@ public class MobilePlaybackActivity extends MobileActivity
             com.newtube.mobile.ui.common.GlassDrawable.apply(pill, videoGlass, 0);
         }
         if (videoGlass != null) {
-            mGlassControls = new View[] {mBackButton, mAudioButton, mMeeTuneButton, mCastButton, mSubtitlesButton, mMoreButton,
+            mGlassControls = new View[] {mBackButton, mAudioButton, mOrviTuneButton, mCastButton, mSubtitlesButton, mMoreButton,
                     mSpeedButton, mPrevButton, mNextButton, mFullscreenButton, mActionsToggle, mPlayPauseButton, time, mActionsRow,
                     mPlayerLock, mPlayerUnlock, mSpeedPill, mQualityPill, mAudioTrackPill, mVoicePill};
         }
@@ -2257,7 +2257,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private void sizePlayerControls(boolean compact) {
         int icon = compact ? dp(40) : getResources().getDimensionPixelSize(R.dimen.mobile_player_icon_button);
         int pad = compact ? dp(10) : dp(12);
-        for (View button : new View[] {mBackButton, mAudioButton, mMeeTuneButton, mCastButton, mSubtitlesButton, mMoreButton,
+        for (View button : new View[] {mBackButton, mAudioButton, mOrviTuneButton, mCastButton, mSubtitlesButton, mMoreButton,
                 mPrevButton, mNextButton, mFullscreenButton, mSpeedButton}) {
             if (button != null) {
                 ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) button.getLayoutParams();
@@ -2981,12 +2981,12 @@ public class MobilePlaybackActivity extends MobileActivity
     protected void onResume() {
         super.onResume();
         WatchLook.arrangeWatchButtons(this); // a new order from Settings > Player buttons, the activity kept
-        if (mMeeTune != null && mMeeTune.isShown() && !MiniPlayerBridge.isActive()
-                && mMeeTune.stale(this)) {
-            updateMeeTune(getVideo()); // MEETUNE: back from Customize with another Player style
+        if (mOrviTune != null && mOrviTune.isShown() && !MiniPlayerBridge.isActive()
+                && mOrviTune.stale(this)) {
+            updateOrviTune(getVideo()); // ORVITUNE: back from Customize with another Player style
         }
-        if (mMeeTune != null) {
-            mMeeTune.restore(); // MEETUNE: back from the mini card, the music look comes back
+        if (mOrviTune != null) {
+            mOrviTune.restore(); // ORVITUNE: back from the mini card, the music look comes back
         }
         if (MiniPlayerBridge.isActive() && MiniPip.isHostEntering()) {
             // MEETUBE(mini-pip): resumed only because Home under us left for its PiP task; the
@@ -3068,7 +3068,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // Re-enable the video track BEFORE any texture reattach below, so the first frame comes
         // back promptly (true background audio-only mode dropped the whole video renderer).
         setBackgroundAudioMode(false);
-        if (mMeeTune != null) mMeeTune.regrabVideo(); // MEETUNE(video song): back from MeeTune's pill
+        if (mOrviTune != null) mOrviTune.regrabVideo(); // ORVITUNE(video song): back from OrviTune's pill
         if (!mIsInPip && mExoPlayerController != null) {
             // Back from the mini card / PiP: full size again, fetch full resolution (VideoViewportCap).
             mExoPlayerController.clearSmallWindowViewport("resume");
@@ -3105,9 +3105,9 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         MiniPlayerBridge.deactivate();
         updateHdrOutput(); // back from the card (#35)
-        if (launch == null && mMeeTune != null
-                && mMeeTune.stale(this)) {
-            updateMeeTune(getVideo()); // MEETUNE: Player style changed while minimized: the song's page in it at once
+        if (launch == null && mOrviTune != null
+                && mOrviTune.stale(this)) {
+            updateOrviTune(getVideo()); // ORVITUNE: Player style changed while minimized: the song's page in it at once
         }
 
         if (launch != null) {
@@ -3251,7 +3251,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // uninhibited means a real background (home without PiP, screen off, another screen on top).
         // Re-enabled at the top of onResume, before the texture reattach.
         boolean videoPausesOnLeave = !com.newtube.mobile.ui.settings.PlayerPages.backgroundPlay(this)
-                && !com.newtube.mobile.ui.meetune.MeeTune.isMusic(getVideo());
+                && !com.newtube.mobile.ui.orvitune.OrviTune.isMusic(getVideo());
         if (isShortUp() && !isFinishing() && !com.newtube.mobile.ui.settings.PlayerPages.shortsBackground(this)) {
             // MEETUBE(shorts): no background play for Shorts - leaving pauses, coming back plays.
             // (Home with a short playing opens PiP instead; this is a paused short or the screen off.)
@@ -3262,9 +3262,9 @@ public class MobilePlaybackActivity extends MobileActivity
                 mShortPausedByLeave = true;
             }
         } else if (mPlayer != null && !mIsInPip && !mSuppressAutoPip && !isFinishing()
-                // MEETUNE(video song): docked in MeeTune's pill, which plays the picture.
-                // ponytail: MeeTune then going Home keeps the video track on; drop it there if data matters.
-                && !(com.newtube.mobile.ui.meetune.MeeTune.isVideoSong(getVideo()) && MiniPlayerBridge.isActive())) {
+                // ORVITUNE(video song): docked in OrviTune's pill, which plays the picture.
+                // ponytail: OrviTune then going Home keeps the video track on; drop it there if data matters.
+                && !(com.newtube.mobile.ui.orvitune.OrviTune.isVideoSong(getVideo()) && MiniPlayerBridge.isActive())) {
             if (!isShortUp() && videoPausesOnLeave && mExoPlayerController != null) {
                 // Background play off (issue #469): leaving pauses the video; it waits paused for you.
                 // A short here has its own Background play on (#499), so it plays on.
@@ -3722,7 +3722,7 @@ public class MobilePlaybackActivity extends MobileActivity
         });
     }
 
-    // MEETUNE: MeeTube and MeeTune share this one player but each keeps its own session. The side
+    // ORVITUNE: MeeTube and OrviTune share this one player but each keeps its own session. The side
     // whose song or video is replaced by the other side's parks it here; going back to that side
     // brings it back paused where it was (MiniPlayerBridge.claim), parking the other one in turn.
     private static final class Parked {
@@ -3744,8 +3744,8 @@ public class MobilePlaybackActivity extends MobileActivity
                 || Helpers.equals(item.videoId, previous.videoId)) {
             return;
         }
-        boolean music = com.newtube.mobile.ui.meetune.MeeTune.isMusic(previous);
-        if (music == com.newtube.mobile.ui.meetune.MeeTune.isMusic(item)) {
+        boolean music = com.newtube.mobile.ui.orvitune.OrviTune.isMusic(previous);
+        if (music == com.newtube.mobile.ui.orvitune.OrviTune.isMusic(item)) {
             return;
         }
         Parked parked = new Parked();
@@ -3781,7 +3781,7 @@ public class MobilePlaybackActivity extends MobileActivity
      * the closed one is gone (not parked). False when the other side has none: close as before.
      */
     boolean closeToParked() {
-        boolean music = com.newtube.mobile.ui.meetune.MeeTune.isMusic(getVideo());
+        boolean music = com.newtube.mobile.ui.orvitune.OrviTune.isMusic(getVideo());
         if (!restoreParked(!music)) {
             return false;
         }
@@ -4030,10 +4030,10 @@ public class MobilePlaybackActivity extends MobileActivity
         Insets bars = Build.VERSION.SDK_INT >= 30 ? insets.getInsetsIgnoringVisibility(
                 WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout())
                 : super.contentInsets(insets);
-        // MEETUNE(status bar): the song's blurred cover runs up under the status bar and down under the
+        // ORVITUNE(status bar): the song's blurred cover runs up under the status bar and down under the
         // gesture bar (the skin keeps its handle and controls clear of them); the watch page under the
         // skin is hidden meanwhile.
-        return mMeeTune != null && mMeeTune.isShown() ? Insets.of(bars.left, 0, bars.right, 0) : bars;
+        return mOrviTune != null && mOrviTune.isShown() ? Insets.of(bars.left, 0, bars.right, 0) : bars;
     }
 
     /**
@@ -4117,7 +4117,7 @@ public class MobilePlaybackActivity extends MobileActivity
         ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) mTitleView.getLayoutParams();
         lp.setMarginStart(dp(full ? 16 : 104));
         lp.topMargin = dp(full ? 62 : 10);
-        lp.setMarginEnd(dp(full ? 16 : 148 + (mMeeTuneButton != null && mMeeTuneButton.getVisibility() == View.VISIBLE ? 48 : 0)));
+        lp.setMarginEnd(dp(full ? 16 : 148 + (mOrviTuneButton != null && mOrviTuneButton.getVisibility() == View.VISIBLE ? 48 : 0)));
         mTitleView.setLayoutParams(lp);
         // Landscape: centred on the top row's buttons (issue #165); upright: its first line at the top.
         // Both: TextView.setMinHeight leaves the View-level floor (the layout's minHeight) in place,
@@ -4159,7 +4159,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // MEETUBE(issue #271): fullscreen, and the normal player unless Customize > Player buttons
         // turns it off there (not songs, Shorts or a locked player).
         boolean pills = (!inline || WatchLook.isShown(this, "mobile_player_pills_inline"))
-                && !mLockedChrome && !meeTuneSong() && !isShortsMode();
+                && !mLockedChrome && !orviTuneSong() && !isShortsMode();
         mSpeedPill.setVisibility(pills && WatchLook.isShown(this, "mobile_player_speed_pill") ? View.VISIBLE : View.GONE);
         mQualityPill.setVisibility(pills && WatchLook.isShown(this, "mobile_player_quality_pill") ? View.VISIBLE : View.GONE);
         mPillsAllowed = pills;
@@ -4400,7 +4400,7 @@ public class MobilePlaybackActivity extends MobileActivity
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 window.setStatusBarContrastEnforced(false);
             }
-            if (Build.VERSION.SDK_INT < 30) { // fitted; from 11 the decor's black shows through (#402: not over MeeTune's cover)
+            if (Build.VERSION.SDK_INT < 30) { // fitted; from 11 the decor's black shows through (#402: not over OrviTune's cover)
                 window.setStatusBarColor(Color.BLACK);
             }
         }
@@ -4859,7 +4859,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     private void setAudioOnly(boolean audioOnly, boolean announce) {
-        mMeeTuneAudioOnly = false; // a choice made here is the user's; MeeTune sets it again after its own
+        mOrviTuneAudioOnly = false; // a choice made here is the user's; OrviTune sets it again after its own
         mAudioOnly = audioOnly;
         sAudioOnly = audioOnly;
         mAudioButton.setSelected(audioOnly);
@@ -4874,61 +4874,61 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     // ---------------------------------------------------------------------------------
-    // MEETUNE: a song started from MeeTune plays here in the music look. Nothing below runs for a
-    // MeeTube video: updateMeeTune only hides a skin that exists and undoes MeeTune's own sound-only.
+    // ORVITUNE: a song started from OrviTune plays here in the music look. Nothing below runs for a
+    // MeeTube video: updateOrviTune only hides a skin that exists and undoes OrviTune's own sound-only.
 
-    /** MeeTune's Streaming quality changed: the song playing takes it at once. */
-    void applyMeeTuneQuality() {
-        if (mExoPlayerController != null && com.newtube.mobile.ui.meetune.MeeTune.isMusic(getVideo())) {
-            mExoPlayerController.setMaxAudioBitrate(com.newtube.mobile.ui.meetune.MeeTune.maxAudioBitrate(this));
+    /** OrviTune's Streaming quality changed: the song playing takes it at once. */
+    void applyOrviTuneQuality() {
+        if (mExoPlayerController != null && com.newtube.mobile.ui.orvitune.OrviTune.isMusic(getVideo())) {
+            mExoPlayerController.setMaxAudioBitrate(com.newtube.mobile.ui.orvitune.OrviTune.maxAudioBitrate(this));
         }
     }
 
-    private void updateMeeTune(@Nullable Video item) {
-        boolean music = item != null && com.newtube.mobile.ui.meetune.MeeTune.isMusic(item)
-                && com.newtube.mobile.ui.meetune.MeeTune.musicPlayer(this);
-        com.newtube.mobile.ui.meetune.MeeTuneEq.setPlaying(music); // MeeTune's equalizer: its songs only
-        if (mExoPlayerController != null) { // MeeTune's Streaming quality: its songs only
+    private void updateOrviTune(@Nullable Video item) {
+        boolean music = item != null && com.newtube.mobile.ui.orvitune.OrviTune.isMusic(item)
+                && com.newtube.mobile.ui.orvitune.OrviTune.musicPlayer(this);
+        com.newtube.mobile.ui.orvitune.OrviTuneEq.setPlaying(music); // OrviTune's equalizer: its songs only
+        if (mExoPlayerController != null) { // OrviTune's Streaming quality: its songs only
             mExoPlayerController.setMaxAudioBitrate(music
-                    ? com.newtube.mobile.ui.meetune.MeeTune.maxAudioBitrate(this) : Integer.MAX_VALUE);
+                    ? com.newtube.mobile.ui.orvitune.OrviTune.maxAudioBitrate(this) : Integer.MAX_VALUE);
         }
         if (!music) {
-            if (mMeeTune != null) {
-                mMeeTune.dropVideo(); // a MeeTube video gets its picture back
-                mMeeTune.hide();
+            if (mOrviTune != null) {
+                mOrviTune.dropVideo(); // a MeeTube video gets its picture back
+                mOrviTune.hide();
                 ViewCompat.requestApplyInsets(findViewById(android.R.id.content));
             }
             if (mRelatedStale && item != null) {
                 renderRelatedList(); // MEETUBE: held while the song played
             }
-            if (item != null && mMeeTuneAudioOnly && mAudioOnly) {
-                setAudioOnly(false, false); // MeeTune turned it on; the video gets its picture back
+            if (item != null && mOrviTuneAudioOnly && mAudioOnly) {
+                setAudioOnly(false, false); // OrviTune turned it on; the video gets its picture back
             }
             return;
         }
-        if (mMeeTune != null && mMeeTune.stale(this)) {
-            mMeeTune.release(); // Customize's Player style changed: the page is built again in it
-            mMeeTune = null;
+        if (mOrviTune != null && mOrviTune.stale(this)) {
+            mOrviTune.release(); // Customize's Player style changed: the page is built again in it
+            mOrviTune = null;
         }
-        if (mMeeTune == null) {
-            mMeeTune = new MeeTunePlayerSkin(findViewById(R.id.mobile_player_container), meeTuneControls());
+        if (mOrviTune == null) {
+            mOrviTune = new OrviTunePlayerSkin(findViewById(R.id.mobile_player_container), orviTuneControls());
         }
-        mMeeTune.bind(item);
+        mOrviTune.bind(item);
         // Back from the video's full screen: the song player keeps the status bar (it stayed hidden).
         setPortraitFull(false);
         if (!isLandscape()) applySystemBarsForOrientation(Configuration.ORIENTATION_PORTRAIT);
-        mMeeTune.show();
+        mOrviTune.show();
         ViewCompat.requestApplyInsets(findViewById(android.R.id.content));
-        if (com.newtube.mobile.ui.meetune.MeeTune.isVideoSong(item)) {
+        if (com.newtube.mobile.ui.orvitune.OrviTune.isVideoSong(item)) {
             if (mAudioOnly) setAudioOnly(false, false); // a video song is watched
-        } else if (com.newtube.mobile.ui.meetune.MeeTune.audioOnly(this) && !mAudioOnly) {
+        } else if (com.newtube.mobile.ui.orvitune.OrviTune.audioOnly(this) && !mAudioOnly) {
             setAudioOnly(true, false);
-            mMeeTuneAudioOnly = true;
+            mOrviTuneAudioOnly = true;
         }
     }
 
-    private MeeTunePlayerSkin.Controls meeTuneControls() {
-        return new MeeTunePlayerSkin.Controls() {
+    private OrviTunePlayerSkin.Controls orviTuneControls() {
+        return new OrviTunePlayerSkin.Controls() {
             @Override public long position() {
                 return mExoPlayerController != null ? mExoPlayerController.getPositionMs() : 0;
             }
@@ -4977,13 +4977,13 @@ public class MobilePlaybackActivity extends MobileActivity
                 return mCommentsKey != null;
             }
             @Override public void comments() {
-                openMeeTuneComments();
+                openOrviTuneComments();
             }
             @Override public List<Video> related() {
                 return new ArrayList<>(mRelatedVideos);
             }
             @Override public void play(Video video) {
-                com.newtube.mobile.ui.meetune.MeeTune.keep(video);
+                com.newtube.mobile.ui.orvitune.OrviTune.keep(video);
                 onRelatedClicked(video);
             }
             @Override public void like() {
@@ -4996,7 +4996,7 @@ public class MobilePlaybackActivity extends MobileActivity
                         == com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerUI.BUTTON_ON;
             }
             @Override public void more() {
-                showMeeTuneMenu();
+                showOrviTuneMenu();
             }
             @Nullable @Override public androidx.media3.common.Format audioFormat() {
                 return mExoPlayerController != null ? mExoPlayerController.getPlayingAudioFormat() : null;
@@ -5005,65 +5005,65 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * MEETUNE: the music player's More is the song's own glass menu, as on MeeTune's lists, with
+     * ORVITUNE: the music player's More is the song's own glass menu, as on OrviTune's lists, with
      * the player's rows: Upgrade quality (only while Streaming quality caps the sound), Sleep timer,
      * Lyrics offset and Send log.
      */
-    /** MEETUNE: a song is playing, so the sleep timer says song instead of video. */
-    private boolean meeTuneSong() {
-        return com.newtube.mobile.ui.meetune.MeeTune.isMusic(getVideo());
+    /** ORVITUNE: a song is playing, so the sleep timer says song instead of video. */
+    private boolean orviTuneSong() {
+        return com.newtube.mobile.ui.orvitune.OrviTune.isMusic(getVideo());
     }
 
-    private void showMeeTuneMenu() {
+    private void showOrviTuneMenu() {
         Video video = getVideo();
         if (video == null || isFinishing()) {
             return;
         }
-        com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row upgrade =
-                com.newtube.mobile.ui.meetune.MeeTune.maxAudioBitrate(this) < Integer.MAX_VALUE && mExoPlayerController != null
-                ? new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_meetune_upgrade, R.string.meetune_upgrade_quality, () -> {
+        com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row upgrade =
+                com.newtube.mobile.ui.orvitune.OrviTune.maxAudioBitrate(this) < Integer.MAX_VALUE && mExoPlayerController != null
+                ? new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_orvitune_upgrade, R.string.orvitune_upgrade_quality, () -> {
                     mExoPlayerController.setMaxAudioBitrate(Integer.MAX_VALUE); // this song; the next one takes the setting again
-                    com.newtube.mobile.ui.common.MobileSnackbar.show(this, R.string.meetune_upgraded);
+                    com.newtube.mobile.ui.common.MobileSnackbar.show(this, R.string.orvitune_upgraded);
                 }) : null;
-        com.newtube.mobile.ui.meetune.MeeTuneSongMenu.showForPlayer(this, video,
+        com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.showForPlayer(this, video,
                 () -> getOnBackPressedDispatcher().onBackPressed(),
-                mMeeTune != null && mMeeTune.glacier() ? findViewById(R.id.meetune_player_more) : null, upgrade,
-                mCommentsKey != null && com.newtube.mobile.ui.meetune.MeeTune.playerComments(this)
-                        ? new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_watch_comment,
-                        R.string.mobile_comments_title, this::openMeeTuneComments) : null,
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_meetune_games,
-                        R.string.meetune_games, () -> mMeeTune.openGames(this)),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_player_sleep_timer,
+                mOrviTune != null && mOrviTune.glacier() ? findViewById(R.id.orvitune_player_more) : null, upgrade,
+                mCommentsKey != null && com.newtube.mobile.ui.orvitune.OrviTune.playerComments(this)
+                        ? new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_watch_comment,
+                        R.string.mobile_comments_title, this::openOrviTuneComments) : null,
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_orvitune_games,
+                        R.string.orvitune_games, () -> mOrviTune.openGames(this)),
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_player_sleep_timer,
                         R.string.mobile_player_sleep_timer, this::showSleepTimerSheet),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_player_speed,
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_player_speed,
                         R.string.mobile_player_speed, this::showSpeedSheet),
-                com.newtube.mobile.ui.meetune.MeeTuneSongMenu.karaoke(this),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_meetune_video, R.string.meetune_canvas,
-                        () -> com.newtube.mobile.ui.meetune.MeeTuneSongMenu.canvas(this, video, mMeeTune.canvasIsLoop(),
-                                () -> mMeeTune.reloadCanvas(video))),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_meetune_appearance, R.string.meetune_player_appearance,
-                        () -> getString(R.string.meetune_player_appearance_summary),
-                        () -> com.newtube.mobile.ui.meetune.MeeTuneSongMenu.appearance(this,
-                                () -> updateMeeTune(getVideo()), this::showMeeTuneMenu)),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_player_volume_up, R.string.mobile_settings_volume_boost,
+                com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.karaoke(this),
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_orvitune_video, R.string.orvitune_canvas,
+                        () -> com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.canvas(this, video, mOrviTune.canvasIsLoop(),
+                                () -> mOrviTune.reloadCanvas(video))),
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_orvitune_appearance, R.string.orvitune_player_appearance,
+                        () -> getString(R.string.orvitune_player_appearance_summary),
+                        () -> com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.appearance(this,
+                                () -> updateOrviTune(getVideo()), this::showOrviTuneMenu)),
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_player_volume_up, R.string.mobile_settings_volume_boost,
                         this::toggleVolumeBoost).switchOn(() -> com.newtube.mobile.player.AudioPreferences.isVolumeBoostEnabled(this)),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_meetune_ambient, R.string.meetune_ambient,
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_orvitune_ambient, R.string.orvitune_ambient,
                         () -> {
-                            com.newtube.mobile.ui.meetune.MeeTune.setAmbient(this, !com.newtube.mobile.ui.meetune.MeeTune.ambient(this));
-                            mMeeTune.applyAmbient();
+                            com.newtube.mobile.ui.orvitune.OrviTune.setAmbient(this, !com.newtube.mobile.ui.orvitune.OrviTune.ambient(this));
+                            mOrviTune.applyAmbient();
                         }).onLongPress(() -> showGlowSpeedSheet(true))
-                        .switchOn(() -> com.newtube.mobile.ui.meetune.MeeTune.ambient(this)),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_meetune_pulse, R.string.meetune_beat_pulse,
-                        () -> com.newtube.mobile.ui.meetune.MeeTune.setBeatPulse(this, !com.newtube.mobile.ui.meetune.MeeTune.beatPulse(this)))
-                        .switchOn(() -> com.newtube.mobile.ui.meetune.MeeTune.beatPulse(this)),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_mobile_tune, R.string.meetune_lyrics_offset,
-                        () -> com.newtube.mobile.ui.meetune.MeeTuneSongMenu.lyricsOffset(this,
-                                mMeeTune::lyricsOffset, mMeeTune::setLyricsOffset)),
-                new com.newtube.mobile.ui.meetune.MeeTuneSongMenu.Row(R.drawable.ic_about_bug_report, R.string.meetune_send_log,
+                        .switchOn(() -> com.newtube.mobile.ui.orvitune.OrviTune.ambient(this)),
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_orvitune_pulse, R.string.orvitune_beat_pulse,
+                        () -> com.newtube.mobile.ui.orvitune.OrviTune.setBeatPulse(this, !com.newtube.mobile.ui.orvitune.OrviTune.beatPulse(this)))
+                        .switchOn(() -> com.newtube.mobile.ui.orvitune.OrviTune.beatPulse(this)),
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_mobile_tune, R.string.orvitune_lyrics_offset,
+                        () -> com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.lyricsOffset(this,
+                                mOrviTune::lyricsOffset, mOrviTune::setLyricsOffset)),
+                new com.newtube.mobile.ui.orvitune.OrviTuneSongMenu.Row(R.drawable.ic_about_bug_report, R.string.orvitune_send_log,
                         () -> com.newtube.mobile.ui.common.ReportForm.show(this)));
     }
 
-    /** MEETUNE: Up next as a list of songs; a pick stays in the music look. */
+    /** ORVITUNE: Up next as a list of songs; a pick stays in the music look. */
     /** The audio-only cover: {@code video}'s thumbnail, dimmed, with the headphones over it. */
     private void showAudioCover(@Nullable Video video) {
         if (!mAudioOnly || video == null || mPlayerView == null) {
@@ -7685,7 +7685,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
         @Override
         public void onTimelineChanged(androidx.media3.common.Timeline timeline, int reason) {
-            // A song opened from MeeTune carries no live flag: the stream says so, so the video
+            // A song opened from OrviTune carries no live flag: the stream says so, so the video
             // view shows LIVE and a still bar like any live video, not a clock that keeps counting.
             Video video = getVideo();
             if (video != null && !video.isLive && mPlayer != null && mPlayer.isCurrentMediaItemLive()) {
@@ -9218,9 +9218,9 @@ public class MobilePlaybackActivity extends MobileActivity
                 || isLandscape() || isTallMode() || mIsInPip || mClosing || mMorphFraction != 0f
                 || (mCommentsPanel != null && mCommentsPanel.isOpen())
                 || (openSidePanel() != null)
-                // MeeTune's page covers the video page: a swipe down there is its minimize, never the
+                // OrviTune's page covers the video page: a swipe down there is its minimize, never the
                 // hidden page's fullscreen, which only hid the status and nav bars under the music.
-                || (mMeeTune != null && mMeeTune.isShown())) {
+                || (mOrviTune != null && mOrviTune.isShown())) {
             return false;
         }
         // MEETUBE(#345): a pull on the playlist card scrolls it back up while it can.
@@ -9475,8 +9475,8 @@ public class MobilePlaybackActivity extends MobileActivity
             return PlayerContainerLayout.SWIPE_NONE;
         }
         mSwipeDownRawX = downRawX;
-        if (mMeeTune != null && mMeeTune.isShown()) { // MEETUNE: the music look only swipes down, to minimize
-            return direction == PlayerContainerLayout.DOWN && canStartDismissDrag() && !mMeeTune.holdsSwipeDown(downRawX, downRawY)
+        if (mOrviTune != null && mOrviTune.isShown()) { // ORVITUNE: the music look only swipes down, to minimize
+            return direction == PlayerContainerLayout.DOWN && canStartDismissDrag() && !mOrviTune.holdsSwipeDown(downRawX, downRawY)
                     ? SWIPE_MINIMIZE : PlayerContainerLayout.SWIPE_NONE;
         }
         boolean vertical = direction == PlayerContainerLayout.UP || direction == PlayerContainerLayout.DOWN;
@@ -10179,7 +10179,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 return;
             }
             computeMorphTarget(sourceBounds);
-            if (mMeeTune != null && mMeeTune.isShown()) mMeeTune.openFrom(sourceBounds, frame); // MEETUNE: a song card's cover
+            if (mOrviTune != null && mOrviTune.isShown()) mOrviTune.openFrom(sourceBounds, frame); // ORVITUNE: a song card's cover
             applyMorph(1f);
             mContainer.setVisibility(View.VISIBLE);
             PlayerTransitionBridge.trace("posted target=" + mMorphScaleX + "x" + mMorphScaleY);
@@ -10219,10 +10219,10 @@ public class MobilePlaybackActivity extends MobileActivity
         // background more slowly. This reads as a black sheet becoming transparent while the live
         // video remains fully opaque above it.
         float contentAlpha = Math.max(0f, 1f - f * 5f);
-        if (mMeeTune != null && mMeeTune.isShown()) {
-            // MEETUNE: the music page slides down after the finger, over a blurring MeeTune; the
+        if (mOrviTune != null && mOrviTune.isShown()) {
+            // ORVITUNE: the music page slides down after the finger, over a blurring OrviTune; the
             // (sound-only) video box it covered would fly to a card corner the pill is not at.
-            mMeeTune.follow(f);
+            mOrviTune.follow(f);
             mVideoArea.setAlpha(f > 0f ? 0f : 1f);
             // Nor the video's page under it: fading by itself, it showed through the music page's.
             contentAlpha = f > 0f ? 0f : 1f;
@@ -10368,8 +10368,8 @@ public class MobilePlaybackActivity extends MobileActivity
         mMorphFraction = 0f;
         updateHdrOutput();
         mMorphOverOwnBackdrop = false;
-        if (mMeeTune != null && mMeeTune.isShown()) {
-            mMeeTune.follow(0f);
+        if (mOrviTune != null && mOrviTune.isShown()) {
+            mOrviTune.follow(0f);
             mVideoArea.setAlpha(1f);
         }
         mVideoArea.setScaleX(1f);
@@ -10875,7 +10875,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /** X tapped on the Browse mini bar: stop playback and quietly retire this hidden activity. */
-    /** MEETUNE: the music pill's next button, while the song plays minimized. */
+    /** ORVITUNE: the music pill's next button, while the song plays minimized. */
     void nextFromMiniPlayer() {
         if (mPresenter != null) {
             mPresenter.onNextClicked();
@@ -10904,11 +10904,11 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mPresenter != null) {
             mPresenter.onFinish();
         }
-        // finishReally(false) (not finish()): the card's host (Browse or MeeTune) is already in the
+        // finishReally(false) (not finish()): the card's host (Browse or OrviTune) is already in the
         // foreground; finish()'s root-screen branch would send the whole app to the background when
         // the player was deep-linked (no parent view), yanking Browse away mid-scroll. And no parent
         // launch either: with the player at the task's root it relaunched MeeTube's Home over
-        // MeeTune when a song's card was swiped away.
+        // OrviTune when a song's card was swiped away.
         finishReally(false);
     }
 
@@ -11009,9 +11009,9 @@ public class MobilePlaybackActivity extends MobileActivity
         if (mNextCountdown == null || !watched) {
             return false;
         }
-        // MEETUNE: a music app plays the next song at once; the countdown held it ~5 s and broke the crossfade.
-        if (com.newtube.mobile.ui.meetune.MeeTune.isMusic(getVideo())
-                && com.newtube.mobile.ui.meetune.MeeTune.musicPlayer(this)) {
+        // ORVITUNE: a music app plays the next song at once; the countdown held it ~5 s and broke the crossfade.
+        if (com.newtube.mobile.ui.orvitune.OrviTune.isMusic(getVideo())
+                && com.newtube.mobile.ui.orvitune.OrviTune.musicPlayer(this)) {
             return false;
         }
         // MEETUBE(#353): one download into the next plays on at once, like a playlist on the phone.
@@ -13014,7 +13014,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     private String sleepTimerLabel() {
         int picked = SleepTimer.picked();
-        return picked == SleepTimer.END_OF_VIDEO ? getString(meeTuneSong() ? R.string.meetune_sleep_end_of_song : R.string.mobile_sleep_end_of_video)
+        return picked == SleepTimer.END_OF_VIDEO ? getString(orviTuneSong() ? R.string.orvitune_sleep_end_of_song : R.string.mobile_sleep_end_of_video)
                 : picked == SleepTimer.OFF ? getString(R.string.mobile_menu_off)
                 : getString(R.string.mobile_sleep_left, SleepTimer.minutesLeft());
     }
@@ -13031,7 +13031,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     private String sleepPresetLabel(int minutes) {
-        return minutes == SleepTimer.END_OF_VIDEO ? getString(meeTuneSong() ? R.string.meetune_sleep_end_of_song : R.string.mobile_sleep_end_of_video)
+        return minutes == SleepTimer.END_OF_VIDEO ? getString(orviTuneSong() ? R.string.orvitune_sleep_end_of_song : R.string.mobile_sleep_end_of_video)
                 : minutes == SleepTimer.OFF ? getString(R.string.mobile_menu_off)
                 : getResources().getQuantityString(R.plurals.mobile_settings_minutes, minutes, minutes);
     }
@@ -13051,7 +13051,7 @@ public class MobilePlaybackActivity extends MobileActivity
         for (int minutes : SleepTimer.PRESETS) {
             addQualityRow(list, sleepPresetLabel(minutes), minutes == picked, () -> {
                 SleepTimer.set(minutes);
-                String toast = minutes == SleepTimer.END_OF_VIDEO ? getString(meeTuneSong() ? R.string.meetune_sleep_toast_end : R.string.mobile_sleep_toast_end)
+                String toast = minutes == SleepTimer.END_OF_VIDEO ? getString(orviTuneSong() ? R.string.orvitune_sleep_toast_end : R.string.mobile_sleep_toast_end)
                         : minutes == SleepTimer.OFF ? getString(R.string.mobile_sleep_toast_off)
                         : getString(R.string.mobile_sleep_toast_minutes, sleepPresetLabel(minutes));
                 com.newtube.mobile.ui.common.MobileSnackbar.show(this, toast);
@@ -13063,27 +13063,27 @@ public class MobilePlaybackActivity extends MobileActivity
         showPlayerSheet(dialog);
     }
 
-    /** The glow speed picker, MeeTube's (Settings > Player) or a MeeTune song's own. */
-    void showGlowSpeedSheet(boolean meeTune) {
+    /** The glow speed picker, MeeTube's (Settings > Player) or a OrviTune song's own. */
+    void showGlowSpeedSheet(boolean orviTune) {
         cancelAutoHide();
         BottomSheetDialog dialog = Haptics.watch(new BottomSheetDialog(this));
         View content = getLayoutInflater().inflate(R.layout.sheet_mobile_speed, null);
         dialog.setContentView(content);
         ((TextView) content.findViewById(R.id.speed_sheet_title)).setText(
-                meeTune ? R.string.meetune_ambient_speed : R.string.mobile_settings_ambient_speed);
+                orviTune ? R.string.orvitune_ambient_speed : R.string.mobile_settings_ambient_speed);
         content.findViewById(R.id.speed_sheet_more).setVisibility(View.GONE);
         LinearLayout list = content.findViewById(R.id.speed_sheet_list);
-        int[] labels = meeTune
-                ? new int[] {R.string.meetune_ambient_instant, R.string.meetune_ambient_fast,
-                        R.string.meetune_ambient_normal, R.string.meetune_ambient_slow}
+        int[] labels = orviTune
+                ? new int[] {R.string.orvitune_ambient_instant, R.string.orvitune_ambient_fast,
+                        R.string.orvitune_ambient_normal, R.string.orvitune_ambient_slow}
                 : new int[] {R.string.mobile_settings_ambient_instant, R.string.mobile_settings_ambient_fast,
                         R.string.mobile_settings_ambient_normal, R.string.mobile_settings_ambient_slow};
-        int picked = meeTune ? com.newtube.mobile.ui.meetune.MeeTune.ambientSpeed(this) : AmbientGlow.speed(this);
+        int picked = orviTune ? com.newtube.mobile.ui.orvitune.OrviTune.ambientSpeed(this) : AmbientGlow.speed(this);
         for (int i = 0; i < labels.length; i++) {
             int speed = i;
             addQualityRow(list, getString(labels[i]), i == picked, () -> {
-                if (meeTune) {
-                    com.newtube.mobile.ui.meetune.MeeTune.setAmbientSpeed(this, speed);
+                if (orviTune) {
+                    com.newtube.mobile.ui.orvitune.OrviTune.setAmbientSpeed(this, speed);
                 } else {
                     AmbientGlow.setSpeed(this, speed);
                     applyAmbientSetting(); // the playing video takes the new speed now
@@ -13139,7 +13139,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         addFineSpeed(list, current);
         addFinePitch(list);
-        if (meeTuneSong()) { // the TV list sets the videos' speed memory; a song keeps its own
+        if (orviTuneSong()) { // the TV list sets the videos' speed memory; a song keeps its own
             content.findViewById(R.id.speed_sheet_more).setVisibility(View.GONE);
         }
 
@@ -13164,8 +13164,8 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     private void applySpeed(float speed, boolean confirm) {
-        if (meeTuneSong()) { // MEETUBE(issue #265): songs' own speed; the videos' stays as it was
-            com.newtube.mobile.ui.meetune.MeeTune.setSpeed(this, speed);
+        if (orviTuneSong()) { // MEETUBE(issue #265): songs' own speed; the videos' stays as it was
+            com.newtube.mobile.ui.orvitune.OrviTune.setSpeed(this, speed);
             setSpeed(speed);
             if (confirm) {
                 com.newtube.mobile.ui.common.MobileSnackbar.show(this, getString(R.string.mobile_speed_toast, speedLabel(speed)));
@@ -13311,12 +13311,12 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /** MEETUBE(issue #391): the song's comments slide up over the music look, down to where the watch page's would. */
-    private void openMeeTuneComments() {
+    private void openOrviTuneComments() {
         View panel = findViewById(R.id.mobile_comments_panel);
-        if (mMeeTune == null || panel == null || mCommentsPanel == null) {
+        if (mOrviTune == null || panel == null || mCommentsPanel == null) {
             return;
         }
-        ViewGroup root = mMeeTune.root();
+        ViewGroup root = mOrviTune.root();
         if (panel.getParent() != root) {
             mCommentsPanelHome = (ViewGroup) panel.getParent();
             mCommentsPanelHomeIndex = mCommentsPanelHome.indexOfChild(panel);
@@ -13337,7 +13337,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /** MEETUBE(issue #391): closed, the panel goes back to the watch page. */
-    private void returnMeeTuneComments() {
+    private void returnOrviTuneComments() {
         View panel = findViewById(R.id.mobile_comments_panel);
         if (mCommentsPanelHome == null || panel == null) {
             return;
@@ -13536,7 +13536,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 setPortraitFull(true);
             }
             if (!shown && mCommentsPanel != null && !mCommentsPanel.isOpen()) {
-                returnMeeTuneComments();
+                returnOrviTuneComments();
             }
             // The page under the panel is covered: keep TalkBack off it (the video stays reachable).
             updateSidePanelsShown(shown);
@@ -13840,7 +13840,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // New video: clear comments/chat availability and any buffered chat until metadata returns.
         mCommentsKey = null;
         mLiveChatKey = null;
-        if (mMeeTune != null) mMeeTune.commentsChanged(); // MEETUNE: its Comments button waits for the key
+        if (mOrviTune != null) mOrviTune.commentsChanged(); // ORVITUNE: its Comments button waits for the key
         if (mWatchCommentsEntry != null) {
             setCommentsEntryVisibility(View.VISIBLE); // reserved; see above
         }
@@ -14009,7 +14009,7 @@ public class MobilePlaybackActivity extends MobileActivity
             // non-null live-chat key = live stream. Reuse the same keys the TV controllers use.
             mCommentsKey = metadata.getCommentsKey();
             mLiveChatKey = metadata.getLiveChatKey();
-            if (mMeeTune != null) mMeeTune.commentsChanged();
+            if (mOrviTune != null) mOrviTune.commentsChanged();
             if (mWatchCommentsEntry != null) {
                 setCommentsEntryVisibility(mCommentsKey != null ? View.VISIBLE : View.GONE);
             }
@@ -14850,7 +14850,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         mMusicPillVideoId = videoId;
         mWatchMusic.setVisibility(View.GONE);
-        showMeeTuneButton(false);
+        showOrviTuneButton(false);
         closeSidePanelImmediately(mLyricsPanel);
         if (mLyricsSheet != null) {
             mLyricsSheet.dismiss();
@@ -14867,29 +14867,29 @@ public class MobilePlaybackActivity extends MobileActivity
             if (WatchLook.isShown(this, "mobile_watch_music")) { // #400
                 mWatchMusic.setVisibility(View.VISIBLE);
             }
-            showMeeTuneButton(!meeTuneSong() // #417: not for one already playing there
-                    && !com.newtube.mobile.ui.meetune.MeeTune.off(this)); // nor with MeeTune off (Settings > Advanced)
+            showOrviTuneButton(!orviTuneSong() // #417: not for one already playing there
+                    && !com.newtube.mobile.ui.orvitune.OrviTune.off(this)); // nor with OrviTune off (Settings > Advanced)
         });
     }
 
-    private void showMeeTuneButton(boolean show) {
-        if (mMeeTuneButton != null && (mMeeTuneButton.getVisibility() == View.VISIBLE) != show) {
-            mMeeTuneButton.setVisibility(show ? View.VISIBLE : View.GONE); // stays gone when hidden in Player buttons
+    private void showOrviTuneButton(boolean show) {
+        if (mOrviTuneButton != null && (mOrviTuneButton.getVisibility() == View.VISIBLE) != show) {
+            mOrviTuneButton.setVisibility(show ? View.VISIBLE : View.GONE); // stays gone when hidden in Player buttons
             placeTitle(); // the title keeps clear of it
         }
     }
 
     /**
-     * MEETUBE(issue #417): the song goes on in MeeTune's player from where it is, the same stream
-     * (shown only for videos YouTube Music has, so MeeTune has it too).
+     * MEETUBE(issue #417): the song goes on in OrviTune's player from where it is, the same stream
+     * (shown only for videos YouTube Music has, so OrviTune has it too).
      */
-    private void continueInMeeTune() {
+    private void continueInOrviTune() {
         Video video = getVideo();
         if (video == null || TextUtils.isEmpty(video.videoId) || mExoPlayerController == null) {
             return;
         }
-        showMeeTuneButton(false);
-        com.newtube.mobile.ui.meetune.MeeTune.continueAsSong(this, video, mExoPlayerController.getPositionMs());
+        showOrviTuneButton(false);
+        com.newtube.mobile.ui.orvitune.OrviTune.continueAsSong(this, video, mExoPlayerController.getPositionMs());
     }
 
     /** MEETUBE(lyrics): the Music pill opens the song's lyrics (LyricsSheet) under the video. */
@@ -15091,9 +15091,9 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
         Video song = getVideo();
-        if (song != null && com.newtube.mobile.ui.meetune.MeeTune.isMusic(song)
-                && com.newtube.mobile.ui.meetune.MeeTune.musicPlayer(this)) {
-            // MEETUNE: nor under the music player; its cards measured ~800 ms (debug) as a song began.
+        if (song != null && com.newtube.mobile.ui.orvitune.OrviTune.isMusic(song)
+                && com.newtube.mobile.ui.orvitune.OrviTune.musicPlayer(this)) {
+            // ORVITUNE: nor under the music player; its cards measured ~800 ms (debug) as a song began.
             mRelatedStale = true;
             return;
         }
@@ -15527,7 +15527,7 @@ public class MobilePlaybackActivity extends MobileActivity
     public void prebuildNextSource(MediaItemFormatInfo formatInfo, boolean preloadMedia) {
         mExoPlayerController.prebuildNextSource(formatInfo, preloadMedia);
         if (preloadMedia) {
-            mCrossfade.analyzeNext(formatInfo); // MEETUNE(automix): the next song is known; find both beats
+            mCrossfade.analyzeNext(formatInfo); // ORVITUNE(automix): the next song is known; find both beats
         }
         if (preloadMedia && mShorts != null && !mBackgroundAudioMode) {
             mShorts.preparePeek(formatInfo, mExoPlayerController); // MEETUBE(shorts peek)
@@ -15781,9 +15781,9 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     public void setSpeed(float speed) {
-        if (meeTuneSong()) { // MEETUBE(issue #265): a song keeps its own speed, and the video speed stays saved
-            mExoPlayerController.setSpeed(com.newtube.mobile.ui.meetune.MeeTune.speed(this), false);
-            if (com.newtube.mobile.ui.meetune.MeeTuneSlowed.isOn(this)) setPitch(1f); // MEETUNE: Slowed's pitch follows the new speed
+        if (orviTuneSong()) { // MEETUBE(issue #265): a song keeps its own speed, and the video speed stays saved
+            mExoPlayerController.setSpeed(com.newtube.mobile.ui.orvitune.OrviTune.speed(this), false);
+            if (com.newtube.mobile.ui.orvitune.OrviTuneSlowed.isOn(this)) setPitch(1f); // ORVITUNE: Slowed's pitch follows the new speed
             return;
         }
         mExoPlayerController.setSpeed(speed);
@@ -15801,11 +15801,11 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     public void setPitch(float pitch) {
-        if (meeTuneSong()) {
-            // MEETUNE: with Natural voice off the pitch is the speed (withSpeed). The saved pitch used to play
+        if (orviTuneSong()) {
+            // ORVITUNE: with Natural voice off the pitch is the speed (withSpeed). The saved pitch used to play
             // over a song's first half second, until the next setSpeed dropped it
-            if (!PlayerTweaksData.instance(this).isAudioTimeStretchingEnabled()) pitch = com.newtube.mobile.ui.meetune.MeeTune.speed(this);
-            pitch = com.newtube.mobile.ui.meetune.MeeTuneSlowed.pitch(this, pitch); // Slowed + reverb, songs only
+            if (!PlayerTweaksData.instance(this).isAudioTimeStretchingEnabled()) pitch = com.newtube.mobile.ui.orvitune.OrviTune.speed(this);
+            pitch = com.newtube.mobile.ui.orvitune.OrviTuneSlowed.pitch(this, pitch); // Slowed + reverb, songs only
         }
         mExoPlayerController.setPitch(pitch);
     }
@@ -15913,7 +15913,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (item != null && item != getVideo() && mExoPlayerController != null) {
             mExoPlayerController.setOnVideoLoaded(null);
         }
-        parkOtherSide(item); // MEETUNE: before mMiniQueue below is the new video's
+        parkOtherSide(item); // ORVITUNE: before mMiniQueue below is the new video's
         // MEETUBE(issue #233): every Shorts entry reaches here before replacing the old Video or
         // resetting its position. Keep the original object: copy() drops playlistParams/localUri.
         if (item != null && item.belongsToShorts()) {
@@ -15983,7 +15983,7 @@ public class MobilePlaybackActivity extends MobileActivity
             maybeShowLoadingStill(item);
             showAudioCover(item); // MEETUBE(audio-only): the next video's thumbnail
             updateMusicPill(item);
-            updateMeeTune(item);
+            updateOrviTune(item);
         });
 
         // LOADING SKELETON: a new video is being set on the view and its related feed hasn't landed

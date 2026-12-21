@@ -25,7 +25,7 @@ public final class SleepTimer {
     private static long sDeadlineMs; // elapsedRealtime; 0 = no countdown
     private static boolean sEndOfVideo;
     private static int sPicked = OFF;
-    /** MEETUNE(greeting): the last length picked anywhere (song menu or greeting), the greeting pill's idle pick. */
+    /** ORVITUNE(greeting): the last length picked anywhere (song menu or greeting), the greeting pill's idle pick. */
     private static int sLastMinutes = 30;
     @Nullable private static ExoPlayer sPlayer;
     @Nullable private static Runnable sPause; // the live player's pause
@@ -55,7 +55,7 @@ public final class SleepTimer {
         if (minutes > 0) {
             sLastMinutes = minutes;
         }
-        // MEETUNE(sleep-timer): the greeting can cancel an end-of-song pick while the player is docked.
+        // ORVITUNE(sleep-timer): the greeting can cancel an end-of-song pick while the player is docked.
         if (sPlayer != null) {
             sPlayer.setPauseAtEndOfMediaItems(sEndOfVideo);
         }

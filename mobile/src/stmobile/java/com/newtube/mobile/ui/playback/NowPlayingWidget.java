@@ -37,7 +37,7 @@ public class NowPlayingWidget extends AppWidgetProvider {
     @Nullable
     private static Object[] sShown;
 
-    /** The playing session, or null (MeeTune's widgets drive it too). */
+    /** The playing session, or null (OrviTune's widgets drive it too). */
     @Nullable
     public static MediaSessionCompat session() {
         return sSession;

@@ -38,7 +38,7 @@ import java.lang.reflect.Field;
 import java.util.Map;
 
 /**
- * MEETUBE(font): Settings > Customization > Font, for all of MeeTube and MeeTune. The pick is a
+ * MEETUBE(font): Settings > Customization > Font, for all of MeeTube and OrviTune. The pick is a
  * theme overlay (ThemeOverlay.MeeTube.Font.*) on every screen: text with no family of its own takes
  * its android:fontFamily, and styles and layouts that want medium or black text name
  * ?attr/appFontMedium / ?attr/appFontBlack. Text set or drawn in code asks {@link #regular},

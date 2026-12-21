@@ -587,7 +587,7 @@
     <string name="mobile_settings_transfer_import_button">İçe aktar</string>
     <string name="mobile_settings_transfer_include">Neler dahil edilsin</string>
     <string name="mobile_settings_transfer_meetube">OrviTube ayarları</string>
-    <string name="mobile_settings_transfer_meetune">OrviTune ayarları ve çalma listeleri</string>
+    <string name="mobile_settings_transfer_orvitune">OrviTune ayarları ve çalma listeleri</string>
     <string name="mobile_settings_transfer_both">İkisi de</string>
     <string name="mobile_settings_transfer_saved">Ayarlar kaydedildi</string>
     <string name="mobile_settings_transfer_imported">Ayarlar içe aktarıldı. OrviTube yeniden başlatılıyor.</string>
@@ -1057,7 +1057,7 @@
     <string name="mobile_settings_gemini_key_save">Kaydet</string>
     <string name="mobile_settings_gemini_key_clear">Kaldır</string>
     <string name="mobile_settings_parts">Uygulama bölümleri</string>
-    <string name="mobile_settings_meetune_on_summary">Kapalıyken OrviTube\'da OrviTune\'a geçiş seçenekleri gizlenir: üst çubuktaki düğme, oynatıcıdaki \"OrviTune\'da aç\" seçeneği ve OrviTune kısayolu. music.youtube.com bağlantıları OrviTube\'da oynatılır</string>
+    <string name="mobile_settings_orvitune_on_summary">Kapalıyken OrviTube\'da OrviTune\'a geçiş seçenekleri gizlenir: üst çubuktaki düğme, oynatıcıdaki \"OrviTune\'da aç\" seçeneği ve OrviTune kısayolu. music.youtube.com bağlantıları OrviTube\'da oynatılır</string>
     <string name="mobile_settings_music_videos">Müzik videoları</string>
     <string name="mobile_settings_music_videos_on_summary">Kapalıyken müzik videoları Ana Sayfada ve arama sonuçlarında görünmez. Müzik filtresi de gizlenir</string>
     <string name="mobile_settings_shorts_on_summary">Kapalıyken Shorts sekmesi, Ana Sayfadaki Shorts bölümü, Shorts filtreleri ve kanalların Shorts sekmesi gizlenir. Listelerde de Shorts videosu görünmez</string>

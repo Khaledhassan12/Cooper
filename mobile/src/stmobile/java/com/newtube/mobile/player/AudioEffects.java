@@ -26,7 +26,7 @@ public final class AudioEffects {
     /** MEETUBE(issue #653): everything plays boosted; 1 is the untouched sound. */
     static final float FULL_VOLUME = com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.VideoStateController.FULL_VOLUME;
     private float mVolume = FULL_VOLUME;
-    /** MEETUNE(crossfade, issue #444): the fade over {@link #mVolume}; the boost fades with it. */
+    /** ORVITUNE(crossfade, issue #444): the fade over {@link #mVolume}; the boost fades with it. */
     private float mFade = 1f;
     /** The crossfade tail's boost and the volume it was set for (see {@link #fadeTail}). */
     @Nullable private static androidx.media3.exoplayer.ExoPlayer sTail;
@@ -74,7 +74,7 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUNE(crossfade, issue #444): the player's own volume goes in BEFORE the boost's limiter, so
+     * ORVITUNE(crossfade, issue #444): the player's own volume goes in BEFORE the boost's limiter, so
      * boosted, a song faded to a third still came out as loud: the fade has to take the boost down too.
      */
     void setFade(float fade) {
@@ -114,7 +114,7 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUNE(crossfade): the main player's equalizer and volume boost on the crossfade tail's own
+     * ORVITUNE(crossfade): the main player's equalizer and volume boost on the crossfade tail's own
      * session (see {@link #tailSessionId}), released with it. Without them the outgoing song lost
      * the curve at the handoff, a jump in loudness and tone right where the blend starts.
      */
@@ -245,7 +245,7 @@ public final class AudioEffects {
     }
 
     /**
-     * MEETUNE(crossfade, issue #444): the outgoing song at {@code fade} of {@code base} (its volume
+     * ORVITUNE(crossfade, issue #444): the outgoing song at {@code fade} of {@code base} (its volume
      * before any fade), its boost faded with it as the main player's ({@link #setFade}).
      */
     public static void fadeTail(androidx.media3.exoplayer.ExoPlayer tail, float base, float fade) {
@@ -347,7 +347,7 @@ public final class AudioEffects {
         }
     }
 
-    /** MeeTune's Bass boost curve (+6 dB at 60 Hz, +4 at 150, +1 at 400, flat from 1 kHz), in millibels at {@code hz}. */
+    /** OrviTune's Bass boost curve (+6 dB at 60 Hz, +4 at 150, +1 at 400, flat from 1 kHz), in millibels at {@code hz}. */
     static int bassBoost(float hz) {
         float[] at = {60, 150, 400, 1000};
         int[] mb = {600, 400, 100, 0};

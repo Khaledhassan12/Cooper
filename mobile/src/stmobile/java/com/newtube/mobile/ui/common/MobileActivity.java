@@ -713,7 +713,7 @@ public abstract class MobileActivity extends MotherActivity {
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
 
         // MEETUBE(issue #402): edge to edge from Android 11, as Android 16 forces it. Fitted, Android
-        // 11-15 kept two solid bands where OG Mode's docked bar and the MeeTune player run under the
+        // 11-15 kept two solid bands where OG Mode's docked bar and the OrviTune player run under the
         // bars; installContentInsets already keeps every other screen off them.
         boolean edgeToEdge = Build.VERSION.SDK_INT >= 30;
         window.setStatusBarColor(edgeToEdge ? android.graphics.Color.TRANSPARENT

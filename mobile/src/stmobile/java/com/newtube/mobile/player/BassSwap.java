@@ -8,7 +8,7 @@ import java.nio.ByteBuffer;
 import java.util.Arrays;
 
 /**
- * MEETUNE(automix): a DJ mixer's bass knob for one player. {@link #setLowGain} 1 plays the sound as it is;
+ * ORVITUNE(automix): a DJ mixer's bass knob for one player. {@link #setLowGain} 1 plays the sound as it is;
  * 0 cuts what is under ~200 Hz (kick and bass line: a 24 dB/octave high-pass, about -40 dB at 60 Hz), so two
  * songs' bass never plays at once while Automix blends them. Each audio sink the player's renderers factory
  * builds gets its own {@link #processor}, all following the one knob; a plain copy while it is at 1.

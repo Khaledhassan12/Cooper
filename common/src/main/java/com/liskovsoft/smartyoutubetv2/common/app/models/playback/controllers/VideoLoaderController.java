@@ -302,7 +302,7 @@ public class VideoLoaderController extends BasePlayerController {
 
         // Stop the playback if the user is browsing options or reading comments
         int playbackMode = getPlaybackMode();
-        // MEETUNE(issue: no next song): a diagnostics log names the end's decision.
+        // ORVITUNE(issue: no next song): a diagnostics log names the end's decision.
         Log.d(TAG, "play end mode=%s stored=%s dialog=%s overlay=%s queueNext=%s next=%s actions=%s", playbackMode,
                 getPlayerData().getPlaybackMode(), getAppDialogPresenter().isDialogShown(), getAppDialogPresenter().isOverlay(),
                 mPlaylist.getNext() != null, mSuggestionsController.getNext() != null, isActionsRunning());
@@ -385,7 +385,7 @@ public class VideoLoaderController extends BasePlayerController {
     }
 
     /**
-     * MEETUNE(automix): a longer prefetch lead for this video, or 0 for the usual one. Automix analyzes the
+     * ORVITUNE(automix): a longer prefetch lead for this video, or 0 for the usual one. Automix analyzes the
      * next song's opening before the crossfade, which the usual 20 s leaves no time for.
      */
     public static java.util.function.ToLongBiFunction<android.content.Context, Video> sPrefetchLeadMs;
@@ -1221,7 +1221,7 @@ public class VideoLoaderController extends BasePlayerController {
                 }
                 PlaybackView player = getPlayer();
                 if (player != null && formatInfo != null && wouldOpenPlainDash(formatInfo)) {
-                    // MEETUNE: a MeeTune song (sOwnHistory) also loads the next song's opening, so it starts at once.
+                    // ORVITUNE: a OrviTune song (sOwnHistory) also loads the next song's opening, so it starts at once.
                     player.prebuildNextSource(formatInfo, shortsSwipe || (VideoStateController.sOwnHistory != null
                             && VideoStateController.sOwnHistory.test(currentVideo)));
                 }

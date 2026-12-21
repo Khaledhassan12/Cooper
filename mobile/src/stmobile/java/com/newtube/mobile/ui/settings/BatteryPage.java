@@ -338,7 +338,7 @@ final class BatteryPage {
         boolean ambient = AmbientGlow.isOn(context);
         boolean ambientShorts = AmbientGlow.isOnShorts(context);
         if (ambient || ambientShorts) {
-            tips.add(new Tip(R.drawable.ic_meetune_ambient, context.getString(R.string.mobile_settings_ambient),
+            tips.add(new Tip(R.drawable.ic_orvitune_ambient, context.getString(R.string.mobile_settings_ambient),
                     context.getString(R.string.mobile_battery_suggest_ambient), false,
                     () -> AmbientGlow.isOn(context) || AmbientGlow.isOnShorts(context), on -> {
                         AmbientGlow.setOn(context, on && ambient);

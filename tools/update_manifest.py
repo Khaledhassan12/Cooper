@@ -60,7 +60,7 @@ def app_languages():
 
 def translate(lines, target):
     """lines in target, one for one, or None when Google Translate fails or merges lines."""
-    # The names go through as __0__, __1__: translated, MeeTune came back "MeetTune" in Spanish and
+    # The names go through as __0__, __1__: translated, OrviTune came back "MeetTune" in Spanish and
     # "PoznajTuneMix" in Polish.
     names = []
 
@@ -115,7 +115,7 @@ def lead(bullet):
 
 
 def display_brand(text):
-    text = re.sub(r"\bMeeTune", "OrviTune", text)
+    text = re.sub(r"\bOrviTune", "OrviTune", text)
     return re.sub(r"\bMeeTube(?!\s+TV\b)", "OrviTube", text)
 
 

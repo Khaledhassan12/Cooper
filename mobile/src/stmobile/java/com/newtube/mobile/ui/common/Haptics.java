@@ -193,7 +193,7 @@ public final class Haptics {
         }
     }
 
-    /** Search results are in (MeeTube and MeeTune): two soft taps. No vibrator: CONFIRM. */
+    /** Search results are in (MeeTube and OrviTune): two soft taps. No vibrator: CONFIRM. */
     public static void loaded(@Nullable View view) {
         if (view == null || !isOn(view.getContext())) {
             return;

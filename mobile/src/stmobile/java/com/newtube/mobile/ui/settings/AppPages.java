@@ -215,7 +215,7 @@ public final class AppPages {
                 80, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER,
                 Tiles.LOADER, Tiles.LOADER, Tiles.LOADER, Tiles.LOADER));
 
-        // MEETUBE(font): every screen's text, MeeTube's and MeeTune's (AppFont; Android 8+).
+        // MEETUBE(font): every screen's text, MeeTube's and OrviTune's (AppFont; Android 8+).
         if (com.newtube.mobile.ui.common.AppFont.isSupported()) {
             SettingsRow.Choice<String> fonts = SettingsRow.<String>choice(context.getString(R.string.mobile_settings_font))
                     .option(AppFont.preview(context, AppFont.SYSTEM, context.getString(R.string.mobile_theme_system)), AppFont.SYSTEM);
@@ -349,7 +349,7 @@ public final class AppPages {
 
     /**
      * MEETUBE(nav style): the bar's style, size and spacing over a live preview of it; a tap on the
-     * preview's tabs plays the style's switch. MeeTune's bar takes the same settings.
+     * preview's tabs plays the style's switch. OrviTune's bar takes the same settings.
      */
     private static SettingsRow navStyle(Context context) {
         String title = context.getString(R.string.mobile_settings_nav_style);
@@ -1065,7 +1065,7 @@ public final class AppPages {
                 72, Tiles.SHEET_GLASS, Tiles.SHEET_AMOLED, Tiles.SHEET_MIST));
 
         rows.add(SettingsRow.divider());
-        // MEETUBE(issue #471): snow, sakura or stars behind Home's cards, MeeTube's and MeeTune's.
+        // MEETUBE(issue #471): snow, sakura or stars behind Home's cards, MeeTube's and OrviTune's.
         rows.add(Tiles.homeEffect(context));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_home_effect_home_only),
                 context.getString(R.string.mobile_settings_home_effect_home_only_summary),
@@ -1622,7 +1622,7 @@ public final class AppPages {
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_transfer)));
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_transfer_include))
                 .option(context.getString(R.string.mobile_settings_transfer_meetube), SettingsTransferActivity.SCOPE_MEETUBE)
-                .option(context.getString(R.string.mobile_settings_transfer_meetune), SettingsTransferActivity.SCOPE_MEETUNE)
+                .option(context.getString(R.string.mobile_settings_transfer_orvitune), SettingsTransferActivity.SCOPE_ORVITUNE)
                 .option(context.getString(R.string.mobile_settings_transfer_both), SettingsTransferActivity.SCOPE_BOTH)
                 .bind(() -> SettingsTransferActivity.scope(context), scope -> SettingsTransferActivity.setScope(context, scope)));
         rows.add(SettingsRow.action(context.getString(R.string.mobile_settings_transfer_export),

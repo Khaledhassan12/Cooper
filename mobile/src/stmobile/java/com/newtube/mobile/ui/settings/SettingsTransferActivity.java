@@ -38,8 +38,8 @@ import java.util.Map;
  * MEETUBE(settings-transfer): the app's settings as one JSON file - saved for later, shared with a
  * friend, or imported back - and the invisible host for the system file pickers it needs.
  *
- * <p>What goes in is picked on the Backup page ({@link #SCOPE_MEETUBE}, {@link #SCOPE_MEETUNE} or
- * {@link #SCOPE_BOTH}); an import applies whatever the file holds. MeeTune's part is its own prefs
+ * <p>What goes in is picked on the Backup page ({@link #SCOPE_MEETUBE}, {@link #SCOPE_ORVITUNE} or
+ * {@link #SCOPE_BOTH}); an import applies whatever the file holds. OrviTune's part is its own prefs
  * file, with its phone playlists, which an import adds to the ones here instead of replacing them.
  *
  * <p>Only settings travel, by allowlist: never the signed-in accounts, linked devices, watch
@@ -65,13 +65,13 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
             "meetube_shorts", "mini_pip", "newtube_theme", "newtube_playback_sources"};
     /** general_data's settings password and master password (GeneralData.restoreData). */
     private static final int[] PASSWORDS = {33, 41};
-    /** MeeTune's settings and phone playlists (its "local_library" key). */
-    private static final String MEETUNE = "meetune";
-    private static final String MEETUNE_LIBRARY = "local_library";
-    /** MeeTune keys that are this phone's or personal, not settings: they never travel. */
-    private static final String[] MEETUNE_KEEP = {"history", "skips", "resume", "local_hidden_folders"};
+    /** OrviTune's settings and phone playlists (its "local_library" key). */
+    private static final String ORVITUNE = "orvitune";
+    private static final String ORVITUNE_LIBRARY = "local_library";
+    /** OrviTune keys that are this phone's or personal, not settings: they never travel. */
+    private static final String[] ORVITUNE_KEEP = {"history", "skips", "resume", "local_hidden_folders"};
     static final int SCOPE_MEETUBE = 0;
-    static final int SCOPE_MEETUNE = 1;
+    static final int SCOPE_ORVITUNE = 1;
     static final int SCOPE_BOTH = 2;
     private static final String SCOPE_KEY = "settings_transfer_scope";
 
@@ -167,7 +167,7 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
     }
 
     private static String fileName(int scope) {
-        String what = scope == SCOPE_MEETUNE ? "OrviTune" : scope == SCOPE_BOTH ? "OrviTube_OrviTune" : "OrviTube";
+        String what = scope == SCOPE_ORVITUNE ? "OrviTune" : scope == SCOPE_BOTH ? "OrviTube_OrviTune" : "OrviTube";
         return what + "_settings_" + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".json";
     }
 
@@ -183,15 +183,15 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
         try (OutputStream o = out) {
             JSONObject root = new JSONObject().put("format", FORMAT).put("version", 1);
             if (scope != SCOPE_MEETUBE) {
-                JSONObject meetune = new JSONObject();
-                for (Map.Entry<String, ?> entry : context.getSharedPreferences(MEETUNE, Context.MODE_PRIVATE).getAll().entrySet()) {
+                JSONObject orvitune = new JSONObject();
+                for (Map.Entry<String, ?> entry : context.getSharedPreferences(ORVITUNE, Context.MODE_PRIVATE).getAll().entrySet()) {
                     if (travels(entry.getKey())) {
-                        putTyped(meetune, entry.getKey(), entry.getValue());
+                        putTyped(orvitune, entry.getKey(), entry.getValue());
                     }
                 }
-                root.put(MEETUNE, meetune);
+                root.put(ORVITUNE, orvitune);
             }
-            if (scope == SCOPE_MEETUNE) {
+            if (scope == SCOPE_ORVITUNE) {
                 o.write(root.toString(2).getBytes(StandardCharsets.UTF_8));
                 return;
             }
@@ -242,31 +242,31 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
         }
     }
 
-    /** A MeeTune key that is a setting (or the playlists), not this phone's history or files. */
+    /** A OrviTune key that is a setting (or the playlists), not this phone's history or files. */
     private static boolean travels(String key) {
-        return !key.startsWith("local:") && !java.util.Arrays.asList(MEETUNE_KEEP).contains(key);
+        return !key.startsWith("local:") && !java.util.Arrays.asList(ORVITUNE_KEEP).contains(key);
     }
 
     /**
-     * MeeTune's part of a file: its settings replace these, its playlists join the ones here. The
+     * OrviTune's part of a file: its settings replace these, its playlists join the ones here. The
      * history and anything tied to this phone's files stay.
      */
-    private static void applyMeeTune(Context context, JSONObject meetune) throws JSONException {
-        String library = meetune.has(MEETUNE_LIBRARY) ? meetune.getJSONObject(MEETUNE_LIBRARY).optString("v", null) : null;
+    private static void applyOrviTune(Context context, JSONObject orvitune) throws JSONException {
+        String library = orvitune.has(ORVITUNE_LIBRARY) ? orvitune.getJSONObject(ORVITUNE_LIBRARY).optString("v", null) : null;
         if (library != null) {
-            com.newtube.mobile.ui.meetune.MeeTuneLibrary.merge(context, new JSONObject(library));
+            com.newtube.mobile.ui.orvitune.OrviTuneLibrary.merge(context, new JSONObject(library));
         }
-        SharedPreferences prefs = context.getSharedPreferences(MEETUNE, Context.MODE_PRIVATE);
+        SharedPreferences prefs = context.getSharedPreferences(ORVITUNE, Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         for (String key : prefs.getAll().keySet()) {
-            if (travels(key) && !MEETUNE_LIBRARY.equals(key)) {
+            if (travels(key) && !ORVITUNE_LIBRARY.equals(key)) {
                 editor.remove(key);
             }
         }
-        for (Iterator<String> keys = meetune.keys(); keys.hasNext(); ) {
+        for (Iterator<String> keys = orvitune.keys(); keys.hasNext(); ) {
             String key = keys.next();
-            if (travels(key) && !MEETUNE_LIBRARY.equals(key)) {
-                getTyped(editor, key, meetune.getJSONObject(key));
+            if (travels(key) && !ORVITUNE_LIBRARY.equals(key)) {
+                getTyped(editor, key, orvitune.getJSONObject(key));
             }
         }
         editor.commit(); // on disk before the restart, the merged playlists with it
@@ -277,9 +277,9 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
         if (!FORMAT.equals(root.optString("format"))) {
             throw new JSONException("not a OrviTube settings file");
         }
-        JSONObject meetune = root.optJSONObject(MEETUNE);
-        if (meetune != null) {
-            applyMeeTune(activity, meetune);
+        JSONObject orvitune = root.optJSONObject(ORVITUNE);
+        if (orvitune != null) {
+            applyOrviTune(activity, orvitune);
         }
         JSONObject data = root.optJSONObject("data");
         if (data != null) {

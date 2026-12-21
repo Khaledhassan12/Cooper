@@ -496,7 +496,7 @@ final class ShortsOverlay {
     }
 
     void setLiked(boolean liked) {
-        mLikeIcon.setImageResource(liked ? R.drawable.ic_meetune_heart_filled : R.drawable.ic_meetune_heart);
+        mLikeIcon.setImageResource(liked ? R.drawable.ic_orvitune_heart_filled : R.drawable.ic_orvitune_heart);
     }
 
     void setSubscribed(boolean subscribed) {

@@ -25,7 +25,7 @@ import java.util.function.BooleanSupplier;
 /**
  * MEETUBE(search fab, issue #511): NavHider's Morph, for every screen that shows the bar (Browse, a
  * channel, Search). A scroll down shrinks the bar into a Search bubble in the corner Settings picked,
- * or splits it into Home's and Search's, as MeeTune's; or Home's alone. A scroll up
+ * or splits it into Home's and Search's, as OrviTune's; or Home's alone. A scroll up
  * stretches them back into the bar. One glass changing shape all the way (corners always round, so it
  * stays a capsule), on a spring; a morph cut short turns round from the shape it had reached.
  */
@@ -196,7 +196,7 @@ public final class NavFold implements NavHider.Morph {
                 home.setState(new int[] {android.R.attr.state_checked});
                 icon.setImageDrawable(home.getCurrent());
             }
-            mTabFab.setContentDescription(mBar.getContext().getString(R.string.meetune_home));
+            mTabFab.setContentDescription(mBar.getContext().getString(R.string.orvitune_home));
         }
     }
 
@@ -253,7 +253,7 @@ public final class NavFold implements NavHider.Morph {
         morph.addUpdateListener(a -> {
             float t = (float) a.getAnimatedValue();
             float f = a.getAnimatedFraction();
-            // Two halves join as MeeTune's do: the whole bar's glass comes in under them as they meet
+            // Two halves join as OrviTune's do: the whole bar's glass comes in under them as they meet
             // and they fade off it, no snap from two capsules to one bar at the end.
             float join = !toButton && count > 1 ? clamp01((t - 0.7f) / 0.3f) : 0f;
             if (join > 0f) {

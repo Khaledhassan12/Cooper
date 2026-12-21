@@ -195,7 +195,7 @@ public final class MobileMiniPlayerController {
         mClosing = false;
         MiniPlayerBridge.setClosing(null);
         fold();
-        if (MiniPlayerBridge.close()) { // MEETUNE: the other side's session lives on, paused: its sound back
+        if (MiniPlayerBridge.close()) { // ORVITUNE: the other side's session lives on, paused: its sound back
             MiniPlayerBridge.setVolume(mVolumeBeforeClose);
         }
     }
@@ -253,7 +253,7 @@ public final class MobileMiniPlayerController {
         finishClose(); // a card closing when this runs is closed, not brought back
         MiniPlayerBridge.clearPendingCardFold(mCardFold);
         ExoPlayer player = MiniPlayerBridge.getPlayer();
-        if (player == null || !MiniPlayerBridge.claim(false)) { // MEETUNE: a song stays in MeeTune
+        if (player == null || !MiniPlayerBridge.claim(false)) { // ORVITUNE: a song stays in OrviTune
             hide();
             return;
         }

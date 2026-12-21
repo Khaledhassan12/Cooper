@@ -47,7 +47,7 @@
          primitives, which only the Vibrator plays - View.performHapticFeedback has no way to ask
          for them. Normal, auto-granted permission. -->
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- MeeTune's Phone music (issue #383): the songs already on the phone. -->
+    <!-- OrviTune's Phone music (issue #383): the songs already on the phone. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <!-- MEETUBE(tv install): finding and reaching the TV on the Wi-Fi (asked for on Android 17+). -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
@@ -720,28 +720,28 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_now_playing_info" />
         </receiver>
-        <!-- MEETUNE(widgets): MeeTune's cover card and glass pill (MeeTuneWidget). -->
+        <!-- ORVITUNE(widgets): OrviTune's cover card and glass pill (OrviTuneWidget). -->
         <receiver
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneWidget$Square"
-            android:label="@string/meetune_widget_square"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneWidget$Square"
+            android:label="@string/orvitune_widget_square"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_meetune_square_info" />
+                android:resource="@xml/widget_orvitune_square_info" />
         </receiver>
         <receiver
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneWidget$Pill"
-            android:label="@string/meetune_widget_pill"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneWidget$Pill"
+            android:label="@string/orvitune_widget_pill"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_meetune_pill_info" />
+                android:resource="@xml/widget_orvitune_pill_info" />
         </receiver>
 
         <!--
@@ -855,9 +855,9 @@
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
 
-        <!-- MEETUNE: the music screen (Home / Explore / Library / Search). -->
+        <!-- ORVITUNE: the music screen (Home / Explore / Library / Search). -->
         <activity
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneActivity"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
@@ -865,16 +865,16 @@
             android:windowSoftInputMode="adjustNothing"
             android:theme="@style/Theme.NewTube" />
 
-        <!-- MEETUNE: Explore's Discover feed, one song a screen (#410). -->
+        <!-- ORVITUNE: Explore's Discover feed, one song a screen (#410). -->
         <activity
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneDiscover"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneDiscover"
             android:exported="false"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
         <!-- MEETUBE(issue #432): Discover's song keeps playing in the background. -->
         <service
-            android:name="com.newtube.mobile.ui.meetune.MeeTuneDiscoverService"
+            android:name="com.newtube.mobile.ui.orvitune.OrviTuneDiscoverService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
@@ -983,13 +983,13 @@
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
 
-        <!-- MEETUBE(android auto, issue #253): MeeTune in the car, sound only, on its own player
-             (CarMediaService). The phone's player and screens never use it. The car shows it as MeeTune,
-             with MeeTune's icon: it plays only music. -->
+        <!-- MEETUBE(android auto, issue #253): OrviTune in the car, sound only, on its own player
+             (CarMediaService). The phone's player and screens never use it. The car shows it as OrviTune,
+             with OrviTune's icon: it plays only music. -->
         <service
             android:name="com.newtube.mobile.car.CarMediaService"
-            android:icon="@drawable/ic_meetune"
-            android:label="@string/meetune_name"
+            android:icon="@drawable/ic_orvitune"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1016,7 +1016,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Classic"
             android:enabled="false"
             android:icon="@mipmap/app_icon_classic"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1029,7 +1029,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Fantasy"
             android:enabled="false"
             android:icon="@mipmap/app_icon_fantasy"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1042,7 +1042,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$GlassHeart"
             android:enabled="false"
             android:icon="@mipmap/app_icon_glass_heart"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1055,7 +1055,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Ruby"
             android:enabled="false"
             android:icon="@mipmap/app_icon_ruby"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1068,7 +1068,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Play"
             android:enabled="false"
             android:icon="@mipmap/app_icon_play"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1081,7 +1081,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$PlayDark"
             android:enabled="false"
             android:icon="@mipmap/app_icon_play_dark"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1094,7 +1094,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Blaze"
             android:enabled="false"
             android:icon="@mipmap/app_icon_blaze"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1107,7 +1107,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$RedCrt"
             android:enabled="false"
             android:icon="@mipmap/app_icon_red_crt"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1120,7 +1120,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$Chrome"
             android:enabled="false"
             android:icon="@mipmap/app_icon_chrome"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1133,7 +1133,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$PixelPlay"
             android:enabled="false"
             android:icon="@mipmap/app_icon_pixel_play"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1146,7 +1146,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$StarryNight"
             android:enabled="false"
             android:icon="@mipmap/app_icon_starry_night"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1159,7 +1159,7 @@
             android:name="com.newtube.mobile.car.CarMediaService$ViceCity"
             android:enabled="false"
             android:icon="@mipmap/app_icon_gta_vi"
-            android:label="@string/meetune_name"
+            android:label="@string/orvitune_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>

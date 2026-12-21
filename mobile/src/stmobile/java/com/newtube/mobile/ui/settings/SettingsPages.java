@@ -174,7 +174,7 @@ public final class SettingsPages {
                 context.getString(R.string.mobile_settings_downloads_summary), DOWNLOADS));
         rows.add(SettingsRow.page(R.drawable.ic_about_notifications, context.getString(R.string.mobile_settings_notifications),
                 null, NOTIFICATIONS).summary(() -> NotificationPages.summary(context)));
-        rows.add(SettingsRow.page(R.drawable.ic_meetune_addon, context.getString(R.string.discord_status), null, DISCORD));
+        rows.add(SettingsRow.page(R.drawable.ic_orvitune_addon, context.getString(R.string.discord_status), null, DISCORD));
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_video)));
         rows.add(SettingsRow.page(R.drawable.ic_settings_playback, context.getString(R.string.mobile_settings_playback),
@@ -207,19 +207,19 @@ public final class SettingsPages {
                 versionLine(context), ABOUT));
         rows.add(SettingsRow.page(R.drawable.ic_about_gavel, context.getString(R.string.mobile_settings_legal),
                 null, LEGAL));
-        // Install on TV lives in About. MEETUNE: the foot of the page switches to MeeTune.
+        // Install on TV lives in About. ORVITUNE: the foot of the page switches to OrviTune.
         for (SettingsRow row : rows) { // the top list stays minimal: names only, what is inside shows on the page
             row.summary = null;
         }
-        if (!com.newtube.mobile.ui.meetune.MeeTune.off(context)) rows.add(SettingsRow.custom(context.getString(R.string.meetune_link_meetune), (parent, page) -> {
+        if (!com.newtube.mobile.ui.orvitune.OrviTune.off(context)) rows.add(SettingsRow.custom(context.getString(R.string.orvitune_link_orvitune), (parent, page) -> {
             Context c = parent.getContext();
             while (!(c instanceof android.app.Activity) && c instanceof android.content.ContextWrapper) {
                 c = ((android.content.ContextWrapper) c).getBaseContext();
             }
             android.app.Activity activity = (android.app.Activity) c;
-            return com.newtube.mobile.ui.meetune.MeeTune.switchLink(activity,
-                    activity.getString(R.string.meetune_link_meetune),
-                    v -> com.newtube.mobile.ui.meetune.MeeTune.open(activity));
+            return com.newtube.mobile.ui.orvitune.OrviTune.switchLink(activity,
+                    activity.getString(R.string.orvitune_link_orvitune),
+                    v -> com.newtube.mobile.ui.orvitune.OrviTune.open(activity));
         }));
 
         return new Page(context.getString(R.string.header_settings), rows);

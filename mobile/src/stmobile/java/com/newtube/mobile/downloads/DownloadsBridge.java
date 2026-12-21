@@ -61,7 +61,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
         synchronized (mCards) {
             Map<String, Video> alive = new HashMap<>();
             for (DownloadItem item : items) {
-                if (item.song) continue; // MEETUNE: songs are on MeeTune's own Downloads
+                if (item.song) continue; // ORVITUNE: songs are on OrviTune's own Downloads
                 Video card = videoFor(item);
                 alive.put(item.id, card);
                 result.add(card);
@@ -99,7 +99,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
 
     @Override
     public boolean dropIfGone(String localUri) {
-        if (PartialPlay.is(localUri) || com.newtube.mobile.ui.meetune.MeeTuneAddons.is(localUri) // MEETUNE: no file
+        if (PartialPlay.is(localUri) || com.newtube.mobile.ui.orvitune.OrviTuneAddons.is(localUri) // ORVITUNE: no file
                 || !new DownloadStorage(mContext).gone(localUri)) {
             return false;
         }
@@ -111,7 +111,7 @@ public final class DownloadsBridge implements VideoDownloads.Handler {
         return true;
     }
 
-    /** MEETUNE: a downloaded song's file (sound only), so MeeTune plays it from the phone; null when none is here. */
+    /** ORVITUNE: a downloaded song's file (sound only), so OrviTune plays it from the phone; null when none is here. */
     @Nullable
     public String localSongUri(String videoId) {
         DownloadItem item = DownloadRegistry.instance(mContext).findDone(videoId, DownloadOption.KIND_AUDIO);

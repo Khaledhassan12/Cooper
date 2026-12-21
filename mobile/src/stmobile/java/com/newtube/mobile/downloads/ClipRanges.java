@@ -27,7 +27,7 @@ public final class ClipRanges {
         public final long endMs;
         /**
          * A sidx for just the fetched fragments, to write between the header and them: a file that
-         * keeps it stays seekable (MeeTune's canvas loops play such a file clipped, round and round).
+         * keeps it stays seekable (OrviTune's canvas loops play such a file clipped, round and round).
          */
         public final byte[] sidx;
 

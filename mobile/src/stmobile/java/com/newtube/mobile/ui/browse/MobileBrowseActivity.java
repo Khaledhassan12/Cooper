@@ -1014,7 +1014,7 @@ public class MobileBrowseActivity extends MobileActivity
         mMiniClosing = false;
         MiniPlayerBridge.setClosing(null);
         foldMiniCard();
-        if (MiniPlayerBridge.close()) { // MEETUNE: the other side's session lives on, paused: its sound back
+        if (MiniPlayerBridge.close()) { // ORVITUNE: the other side's session lives on, paused: its sound back
             MiniPlayerBridge.setVolume(mMiniVolumeBeforeClose);
         }
     }
@@ -1032,7 +1032,7 @@ public class MobileBrowseActivity extends MobileActivity
     private void syncMiniPlayer() {
         finishMiniClose(); // a card closing when this runs is closed, not brought back
         ExoPlayer player = MiniPlayerBridge.getPlayer();
-        if (player == null || !MiniPlayerBridge.claim(false)) { // MEETUNE: a song stays in MeeTune
+        if (player == null || !MiniPlayerBridge.claim(false)) { // ORVITUNE: a song stays in OrviTune
             hideMiniPlayer();
             return;
         }
@@ -2799,7 +2799,7 @@ public class MobileBrowseActivity extends MobileActivity
                 && mBottomNav.getMenu().findItem(toMenuItemId(mCurrentSectionId)) == null;
         mTopBar.show(subScreen, mYouShowing ? getString(R.string.mobile_nav_you) : getCurrentSectionTitle());
         updateChipRow();
-        syncMeeTuneHint();
+        syncOrviTuneHint();
         syncHomeEffect();
     }
 
@@ -2828,14 +2828,14 @@ public class MobileBrowseActivity extends MobileActivity
 
     /**
      * MEETUBE(issue #471): once, after the update, a frosted card under the logo: background
-     * effects are in Settings. It waits for the MeeTune card, which sits in the same place.
+     * effects are in Settings. It waits for the OrviTune card, which sits in the same place.
      */
     private void syncEffectsHint() {
         View hint = findViewById(R.id.mobile_effects_hint);
         View brand = findViewById(R.id.mobile_brand_glass);
         if (hint == null) return;
         boolean show = brand != null && com.newtube.mobile.ui.common.HomeEffect.hintDue(this)
-                && !com.newtube.mobile.ui.meetune.MeeTune.homeHint(this)
+                && !com.newtube.mobile.ui.orvitune.OrviTune.homeHint(this)
                 && !mYouShowing && mCurrentSectionId == MediaGroup.TYPE_HOME
                 && findViewById(R.id.mobile_title_back).getVisibility() != View.VISIBLE;
         if (!show) {
@@ -2843,7 +2843,7 @@ public class MobileBrowseActivity extends MobileActivity
             return;
         }
         com.newtube.mobile.ui.common.HomeEffect.hintShown(this);
-        com.newtube.mobile.ui.meetune.MeeTune.showSwitchHint(this, hint, brand, findViewById(R.id.mobile_blur_target),
+        com.newtube.mobile.ui.orvitune.OrviTune.showSwitchHint(this, hint, brand, findViewById(R.id.mobile_blur_target),
                 R.id.mobile_effects_hint_close, () -> {
                     com.newtube.mobile.ui.common.HomeEffect.closeHint(this);
                     startActivity(com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(this,
@@ -2852,13 +2852,13 @@ public class MobileBrowseActivity extends MobileActivity
     }
 
     /**
-     * MEETUNE: "Tap the icon to switch to MeeTune" under the brand pill, on Home's own screen only,
-     * until its X closes it or the user first switches to MeeTune. It rides with the pill.
+     * ORVITUNE: "Tap the icon to switch to OrviTune" under the brand pill, on Home's own screen only,
+     * until its X closes it or the user first switches to OrviTune. It rides with the pill.
      */
-    private void syncMeeTuneHint() {
-        View hint = findViewById(R.id.mobile_meetune_hint);
+    private void syncOrviTuneHint() {
+        View hint = findViewById(R.id.mobile_orvitune_hint);
         View brand = findViewById(R.id.mobile_brand_glass);
-        boolean show = hint != null && brand != null && com.newtube.mobile.ui.meetune.MeeTune.homeHint(this)
+        boolean show = hint != null && brand != null && com.newtube.mobile.ui.orvitune.OrviTune.homeHint(this)
                 && !mYouShowing && mCurrentSectionId == MediaGroup.TYPE_HOME
                 && findViewById(R.id.mobile_title_back).getVisibility() != View.VISIBLE;
         if (hint == null) return;
@@ -2866,9 +2866,9 @@ public class MobileBrowseActivity extends MobileActivity
             hint.setVisibility(View.GONE);
             return;
         }
-        com.newtube.mobile.ui.meetune.MeeTune.showSwitchHint(this, hint, brand, findViewById(R.id.mobile_blur_target),
-                R.id.mobile_meetune_hint_close, () -> com.newtube.mobile.ui.meetune.MeeTune.open(this),
-                () -> com.newtube.mobile.ui.meetune.MeeTune.closeHomeHint(this));
+        com.newtube.mobile.ui.orvitune.OrviTune.showSwitchHint(this, hint, brand, findViewById(R.id.mobile_blur_target),
+                R.id.mobile_orvitune_hint_close, () -> com.newtube.mobile.ui.orvitune.OrviTune.open(this),
+                () -> com.newtube.mobile.ui.orvitune.OrviTune.closeHomeHint(this));
     }
 
     /** MEETUBE(you page): Subscriptions and Downloads stay in Library while on the bottom bar too. */
@@ -2985,7 +2985,7 @@ public class MobileBrowseActivity extends MobileActivity
         support.setTextColor(ink);
         support.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         support.setBackground(fill);
-        android.graphics.drawable.Drawable heart = getDrawable(R.drawable.ic_meetune_heart_filled).mutate();
+        android.graphics.drawable.Drawable heart = getDrawable(R.drawable.ic_orvitune_heart_filled).mutate();
         heart.setTint(ink);
         heart.setBounds(0, 0, Math.round(12 * dp), Math.round(12 * dp));
         support.setCompoundDrawablesRelative(heart, null, null, null);
@@ -3331,7 +3331,7 @@ public class MobileBrowseActivity extends MobileActivity
         mCurrentSectionId = sectionId;
         showNav();
         updateStrip();
-        syncMeeTuneHint();
+        syncOrviTuneHint();
         syncHomeEffect();
         applyVideoLayout();
         paintCachedSnapshot(sectionId, switched);
@@ -4638,15 +4638,15 @@ public class MobileBrowseActivity extends MobileActivity
     /** MEETUBE(issue #378): an entry of the app icon's menu (AppShortcuts), opened from Home. */
     private void openShortcut(@Nullable String target) {
         if (target == null) return;
-        if (target.startsWith(com.newtube.mobile.ui.common.AppShortcuts.MEETUNE)
-                && com.newtube.mobile.ui.meetune.MeeTune.off(this)) return; // off: the app just opens
+        if (target.startsWith(com.newtube.mobile.ui.common.AppShortcuts.ORVITUNE)
+                && com.newtube.mobile.ui.orvitune.OrviTune.off(this)) return; // off: the app just opens
         switch (target) {
-            case com.newtube.mobile.ui.common.AppShortcuts.MEETUNE:
-                com.newtube.mobile.ui.meetune.MeeTune.openFromShortcut(this);
+            case com.newtube.mobile.ui.common.AppShortcuts.ORVITUNE:
+                com.newtube.mobile.ui.orvitune.OrviTune.openFromShortcut(this);
                 break;
-            case com.newtube.mobile.ui.common.AppShortcuts.MEETUNE_RESUME:
-                com.newtube.mobile.ui.meetune.MeeTune.openFromShortcut(this);
-                com.newtube.mobile.ui.meetune.MeeTune.resume(this);
+            case com.newtube.mobile.ui.common.AppShortcuts.ORVITUNE_RESUME:
+                com.newtube.mobile.ui.orvitune.OrviTune.openFromShortcut(this);
+                com.newtube.mobile.ui.orvitune.OrviTune.resume(this);
                 break;
             case com.newtube.mobile.ui.common.AppShortcuts.SEARCH:
                 SearchPresenter.instance(this).startSearch(null);
@@ -4712,7 +4712,7 @@ public class MobileBrowseActivity extends MobileActivity
 
         List<DownloadItem> items = new ArrayList<>();
         for (DownloadItem item : DownloadRegistry.instance(this).itemsNewestFirst()) {
-            if (!item.song) items.add(item); // MeeTune's songs are not on this page
+            if (!item.song) items.add(item); // OrviTune's songs are not on this page
         }
         Set<String> shown = new HashSet<>();
         for (Video card : downloadCards()) {
@@ -4996,7 +4996,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (mOfflineWatch == null) mOfflineWatch = new com.newtube.mobile.ui.common.OfflineWatch(this, this::syncOffline);
         mOfflineWatch.start();
         com.newtube.mobile.downloads.DownloadRegistry.saveMissingSponsorBlock(this); // MEETUBE(issue #366)
-        syncMeeTuneHint(); // MEETUNE
+        syncOrviTuneHint(); // ORVITUNE
         syncHomeEffect();
         if (mAdapter != null && isHomeChip(mCurrentSectionId)
                 && !java.util.Objects.equals(homeKeywordRaw(), mHomeKeywordRaw)) {
@@ -5671,7 +5671,7 @@ public class MobileBrowseActivity extends MobileActivity
             }
             mCurrentSectionId = section.getId();
             updateStrip();
-            syncMeeTuneHint();
+            syncOrviTuneHint();
             syncHomeEffect();
             applyVideoLayout();
             paintCachedSnapshot(section.getId(), switched);
@@ -5816,7 +5816,7 @@ public class MobileBrowseActivity extends MobileActivity
             checkFeedRunway();
             maybeLaunchShorts();
             if (mCurrentSectionId == MediaGroup.TYPE_HOME && !mAwaitingFreshContent && !mCurrentVideos.isEmpty()) {
-                com.newtube.mobile.ui.meetune.MeeTune.warmUp(this); // MEETUNE: its Home, behind ours
+                com.newtube.mobile.ui.orvitune.OrviTune.warmUp(this); // ORVITUNE: its Home, behind ours
             }
 
             if (isDownloadsSectionShowing()) {

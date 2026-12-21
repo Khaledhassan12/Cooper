@@ -44,7 +44,7 @@ public final class DownloadItem {
     /** A part of the video only (issue #241): start and end in ms; both 0 = the whole video. */
     public volatile long clipStartMs;
     public volatile long clipEndMs;
-    /** MEETUNE: downloaded from MeeTune: listed on its Library's Downloads, not on MeeTube's. */
+    /** ORVITUNE: downloaded from OrviTune: listed on its Library's Downloads, not on MeeTube's. */
     public volatile boolean song;
 
     public volatile int state = STATE_QUEUED;

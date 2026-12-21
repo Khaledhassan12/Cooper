@@ -221,7 +221,7 @@ public class MobileWebSignInActivity extends MobileActivity {
                             mWeb.loadUrl(mThenUrl);
                         } else {
                             // MEETUBE(one sign-in): signed in on the web from live chat, comments or
-                            // MeeTune: the same account is signed in for videos too, when it isn't yet.
+                            // OrviTune: the same account is signed in for videos too, when it isn't yet.
                             OneAccount.finishEverywhere(this, found.name);
                             finish();
                         }

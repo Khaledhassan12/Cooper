@@ -106,7 +106,7 @@ public class Media3PlayerInitializer {
     private final int mMaxBufferBytes;
     @Nullable private DefaultPreloadManager.Builder mPreloadManagerBuilder;
     @Nullable private DefaultTrackSelector mPreloadTrackSelector;
-    /** MEETUNE(automix): the main player's bass knob. */
+    /** ORVITUNE(automix): the main player's bass knob. */
     private final BassSwap mBassSwap = new BassSwap();
 
     public Media3PlayerInitializer(Context context) {
@@ -568,14 +568,14 @@ public class Media3PlayerInitializer {
         @Override
         protected androidx.media3.exoplayer.audio.AudioSink buildAudioSink(Context context,
                 boolean enableFloatOutput, boolean enableAudioOutputPlaybackParams) {
-            // MEETUNE(issue #281): Karaoke, MeeTune songs only; the sink tells it where seeks land, for its cache
-            androidx.media3.common.audio.AudioProcessor karaoke = com.newtube.mobile.ui.meetune.MeeTuneKaraoke.processor(context);
-            // MEETUNE: its own equalizer, only on MeeTune songs (untouched copy otherwise); the sink tells it when its sound is heard
-            androidx.media3.common.audio.AudioProcessor eq = com.newtube.mobile.ui.meetune.MeeTuneEq.processor(context);
-            // MEETUNE: wrapped to ask a USB DAC for bit-perfect output of each song's format
-            return com.newtube.mobile.ui.meetune.MeeTuneBitPerfect.wrap(context,
-                    com.newtube.mobile.ui.meetune.MeeTuneEq.withClock(eq,
-                    com.newtube.mobile.ui.meetune.MeeTuneKaraoke.withSongPosition(karaoke,
+            // ORVITUNE(issue #281): Karaoke, OrviTune songs only; the sink tells it where seeks land, for its cache
+            androidx.media3.common.audio.AudioProcessor karaoke = com.newtube.mobile.ui.orvitune.OrviTuneKaraoke.processor(context);
+            // ORVITUNE: its own equalizer, only on OrviTune songs (untouched copy otherwise); the sink tells it when its sound is heard
+            androidx.media3.common.audio.AudioProcessor eq = com.newtube.mobile.ui.orvitune.OrviTuneEq.processor(context);
+            // ORVITUNE: wrapped to ask a USB DAC for bit-perfect output of each song's format
+            return com.newtube.mobile.ui.orvitune.OrviTuneBitPerfect.wrap(context,
+                    com.newtube.mobile.ui.orvitune.OrviTuneEq.withClock(eq,
+                    com.newtube.mobile.ui.orvitune.OrviTuneKaraoke.withSongPosition(karaoke,
                     new androidx.media3.exoplayer.audio.DefaultAudioSink.Builder(context)
                     .setEnableFloatOutput(enableFloatOutput)
                     .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
@@ -583,10 +583,10 @@ public class Media3PlayerInitializer {
                             HeadphoneEq.processor(context),
                             karaoke,
                             eq,
-                            // MEETUNE(issue #262): Spatial sound, after the equalizer, MeeTune songs only
-                            com.newtube.mobile.ui.meetune.MeeTuneSpatial.processor(context),
-                            com.newtube.mobile.ui.meetune.MeeTuneSlowed.processor(context), // MEETUNE: Slowed + reverb, songs only
-                            mBassSwap.processor()}) // MEETUNE(automix)
+                            // ORVITUNE(issue #262): Spatial sound, after the equalizer, OrviTune songs only
+                            com.newtube.mobile.ui.orvitune.OrviTuneSpatial.processor(context),
+                            com.newtube.mobile.ui.orvitune.OrviTuneSlowed.processor(context), // ORVITUNE: Slowed + reverb, songs only
+                            mBassSwap.processor()}) // ORVITUNE(automix)
                     .build())));
         }
 
@@ -623,8 +623,8 @@ public class Media3PlayerInitializer {
     }
 
     /**
-     * MEETUNE(crossfade): a second, sound-only player for a song's last seconds while the next one
-     * starts. The same audio chain as the main player (headphone correction, MeeTune's equalizer and
+     * ORVITUNE(crossfade): a second, sound-only player for a song's last seconds while the next one
+     * starts. The same audio chain as the main player (headphone correction, OrviTune's equalizer and
      * Spatial sound), no video or text, never takes audio focus, and the same bitrate ceiling.
      */
     public static ExoPlayer createTailPlayer(Context context, int maxAudioBitrate, BassSwap bassSwap) {
@@ -649,7 +649,7 @@ public class Media3PlayerInitializer {
         return player;
     }
 
-    /** MEETUNE(automix): the main player's bass knob. */
+    /** ORVITUNE(automix): the main player's bass knob. */
     public BassSwap getBassSwap() {
         return mBassSwap;
     }

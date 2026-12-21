@@ -24,7 +24,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.NavBloom;
 
 /**
- * MEETUBE(nav style): Settings > Customization > Nav bar style, for MeeTube's bar and MeeTune's
+ * MEETUBE(nav style): Settings > Customization > Nav bar style, for MeeTube's bar and OrviTune's
  * alike. MeeTube is the bar as it always was; Glassy glass is a clearer pill whose lit tab is a
  * glass capsule and whose lens swells big over the bar; Minimal jelly is a solid dark pill with a
  * soft spotlight under the lit tab that slides and squishes, the bar wobbling (no lens). Size scales
@@ -360,7 +360,7 @@ public final class NavStyle {
     }
 
     /**
-     * The bar's tint, blur and glass on a piece of glass that goes with it (MeeTune's mini player and
+     * The bar's tint, blur and glass on a piece of glass that goes with it (OrviTune's mini player and
      * the tab and Search circles its bar folds into on a scroll), its own shape and size kept.
      */
     public static void applyGlass(GlassView glass) {
@@ -410,7 +410,7 @@ public final class NavStyle {
     public static final class Preview extends View {
         private static final int[] ICONS = {R.drawable.ic_nav_home, R.drawable.ic_nav_shorts,
                 R.drawable.ic_nav_subscriptions, R.drawable.ic_nav_you};
-        private static final int[] LABELS = {R.string.meetune_home, R.string.mobile_settings_buttons_tab_shorts,
+        private static final int[] LABELS = {R.string.orvitune_home, R.string.mobile_settings_buttons_tab_shorts,
                 R.string.mobile_settings_video_layout_subscriptions, R.string.mobile_nav_you};
         private final float mDp;
         private final boolean mLight;

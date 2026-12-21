@@ -41,7 +41,7 @@ public class SponsorBlockController extends BasePlayerController {
     private Disposable mSegmentsAction;
     private Observable<List<SponsorSegment>> mCachedSegmentsAction;
     private String mVideoId;
-    // MEETUNE(sponsorblock): the segments as they arrive, for startAfterSkip.
+    // ORVITUNE(sponsorblock): the segments as they arrive, for startAfterSkip.
     private String mKnownId;
     private List<SponsorSegment> mKnown;
     private Disposable mPrefetch;
@@ -102,7 +102,7 @@ public class SponsorBlockController extends BasePlayerController {
     }
 
     /**
-     * MEETUNE(sponsorblock): where a song opening at {@code positionMs} starts instead: past the
+     * ORVITUNE(sponsorblock): where a song opening at {@code positionMs} starts instead: past the
      * segments that would be skipped there (or within the watcher's first 2 s), when they are known
      * before its stream opens. Playing the intro's first second and then jumping was a glitch at a
      * song's start, and its snackbar held the main thread ~300 ms.

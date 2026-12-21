@@ -91,7 +91,7 @@
             android:layout_marginTop="@dimen/mobile_search_results_top" />
 
         <!-- MEETUBE(glass): a progressive frost behind the search pill and the chips, thinning out to
-             nothing below them (as MeeTune's top bar); over the results only, under the chips.
+             nothing below them (as OrviTune's top bar); over the results only, under the chips.
              Solid under the pills, which show it rather than blurring the results again. -->
         <com.newtube.mobile.ui.common.GlassView
             app:glassTopBar="true"

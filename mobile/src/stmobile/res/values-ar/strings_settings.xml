@@ -422,7 +422,7 @@
     <string name="mobile_settings_transfer_import_button">استيراد</string>
     <string name="mobile_settings_transfer_include">ما يُضمَّن</string>
     <string name="mobile_settings_transfer_meetube">إعدادات OrviTube</string>
-    <string name="mobile_settings_transfer_meetune">إعدادات OrviTune وقوائم التشغيل</string>
+    <string name="mobile_settings_transfer_orvitune">إعدادات OrviTune وقوائم التشغيل</string>
     <string name="mobile_settings_transfer_both">كلاهما</string>
     <string name="mobile_settings_transfer_saved">تم حفظ الإعدادات</string>
     <string name="mobile_settings_transfer_imported">تم استيراد الإعدادات. جارٍ إعادة تشغيل OrviTube</string>

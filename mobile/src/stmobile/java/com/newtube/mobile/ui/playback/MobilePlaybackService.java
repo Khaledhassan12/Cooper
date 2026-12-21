@@ -439,7 +439,7 @@ public class MobilePlaybackService extends Service {
                     @Override
                     public PendingIntent createCurrentContentIntent(Player player) {
                         // MEETUBE(issue #432): while Discover's reel plays, this (paused) song's tap opens the reel
-                        PendingIntent reel = com.newtube.mobile.ui.meetune.MeeTuneDiscoverService.reelActivity();
+                        PendingIntent reel = com.newtube.mobile.ui.orvitune.OrviTuneDiscoverService.reelActivity();
                         return reel != null ? reel : contentIntent;
                     }
 
@@ -558,7 +558,7 @@ public class MobilePlaybackService extends Service {
         if (mMediaSession != null) {
             NowPlayingWidget.sSession = null; // MEETUBE(widget)
             NowPlayingWidget.idle(getApplicationContext());
-            com.newtube.mobile.ui.meetune.MeeTuneWidget.idle(getApplicationContext()); // the last song, paused
+            com.newtube.mobile.ui.orvitune.OrviTuneWidget.idle(getApplicationContext()); // the last song, paused
             mMediaSession.setActive(false);
             mMediaSession.release();
             mMediaSession = null;
@@ -589,9 +589,9 @@ public class MobilePlaybackService extends Service {
      */
     @Override
     public void onTaskRemoved(Intent rootIntent) {
-        // Background play off (issue #469): a video stops with the app too; MeeTune's songs play on.
+        // Background play off (issue #469): a video stops with the app too; OrviTune's songs play on.
         boolean playOn = com.newtube.mobile.ui.settings.PlayerPages.backgroundPlay(this)
-                || com.newtube.mobile.ui.meetune.MeeTune.isMusic(mPresenter != null ? mPresenter.getVideo() : null);
+                || com.newtube.mobile.ui.orvitune.OrviTune.isMusic(mPresenter != null ? mPresenter.getVideo() : null);
         if (mPlayer == null || !mPlayer.getPlayWhenReady() || !playOn
                 || mPlayer.getPlaybackState() == Player.STATE_ENDED) {
             mDemoteHandler.removeCallbacks(mDemote);
@@ -677,14 +677,14 @@ public class MobilePlaybackService extends Service {
         Bitmap art = usableArt(artworkUrl(video));
         NowPlayingWidget.show(getApplicationContext(), Helpers.toString(video.getTitleFull()), video.getAuthor(),
                 art, playing, mContentIntent);
-        // MEETUNE(resume, widgets): a MeeTune song is kept with where it is, for after the app closes.
-        if (com.newtube.mobile.ui.meetune.MeeTune.isMusic(video)) {
-            com.newtube.mobile.ui.meetune.MeeTune.saveResume(getApplicationContext(), video,
+        // ORVITUNE(resume, widgets): a OrviTune song is kept with where it is, for after the app closes.
+        if (com.newtube.mobile.ui.orvitune.OrviTune.isMusic(video)) {
+            com.newtube.mobile.ui.orvitune.OrviTune.saveResume(getApplicationContext(), video,
                     mPlayer.getCurrentPosition(), mPlayer.getDuration(), playing);
-            com.newtube.mobile.ui.meetune.MeeTuneWidget.show(getApplicationContext(), Helpers.toString(video.getTitleFull()),
+            com.newtube.mobile.ui.orvitune.OrviTuneWidget.show(getApplicationContext(), Helpers.toString(video.getTitleFull()),
                     video.getAuthor(), art, playing, mContentIntent);
         } else {
-            com.newtube.mobile.ui.meetune.MeeTuneWidget.idle(getApplicationContext());
+            com.newtube.mobile.ui.orvitune.OrviTuneWidget.idle(getApplicationContext());
         }
     }
 

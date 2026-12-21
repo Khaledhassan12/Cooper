@@ -225,7 +225,7 @@ public final class AppIcon {
     /**
      * Android Auto shows the car service's own icon (stmobile AndroidManifest, CarMediaService.*), so
      * the service copy with the picked icon is enabled and the rest disabled. The default icon keeps
-     * MeeTune's; the car shows a full-colour icon without the picked background.
+     * OrviTune's; the car shows a full-colour icon without the picked background.
      */
     private static void syncCar(Context context, String alias) {
         int pick = index(base(alias));

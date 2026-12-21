@@ -21,7 +21,7 @@ import java.util.Random;
 
 /**
  * MEETUBE(issue #471): snow, sakura petals or stars drifting behind Home's cards, MeeTube's and
- * MeeTune's. It is a child of the page's {@link GlassSource}, which draws it straight to the window
+ * OrviTune's. It is a child of the page's {@link GlassSource}, which draws it straight to the window
  * and leaves it out of what the glass frosts: a frame of it redraws only itself, and the glass bars
  * keep their blurred layer instead of blurring again every frame. It runs only while Home shows and
  * the app is in front, never with the phone's animations off or in Battery saver's lite mode, at
@@ -125,7 +125,7 @@ public final class HomeEffect extends View {
         prefs(context).edit().putBoolean(KEY_HINT, true).apply();
     }
 
-    /** Only Home shows it (MeeTube's and MeeTune's), not every feed, You and search too. */
+    /** Only Home shows it (MeeTube's and OrviTune's), not every feed, You and search too. */
     public static boolean homeOnly(@NonNull Context context) {
         return prefs(context).getBoolean(KEY_HOME_ONLY, false);
     }
@@ -168,7 +168,7 @@ public final class HomeEffect extends View {
         removeCallbacks(mTick);
     }
 
-    /** An effect is picked and allowed to move; MeeTune's cover glow rests meanwhile. */
+    /** An effect is picked and allowed to move; OrviTune's cover glow rests meanwhile. */
     public static boolean running(@NonNull Context context) {
         return get(context) != OFF && BatterySaver.animationsEnabled(context);
     }

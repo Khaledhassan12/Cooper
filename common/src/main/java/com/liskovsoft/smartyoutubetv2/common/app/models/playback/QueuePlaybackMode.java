@@ -80,14 +80,14 @@ public final class QueuePlaybackMode {
         return own >= 0 ? own : storedMode;
     }
 
-    /** MEETUNE(play mode): a mode of its own for some videos (a song: MeeTune's), or -1 for the stored one. */
+    /** ORVITUNE(play mode): a mode of its own for some videos (a song: OrviTune's), or -1 for the stored one. */
     public interface OwnMode {
         int modeFor(Video video);
     }
 
     private static OwnMode sOwnMode;
 
-    /** Songs follow MeeTune's own mode, so MeeTube's Autoplay switch never stops them. */
+    /** Songs follow OrviTune's own mode, so MeeTube's Autoplay switch never stops them. */
     public static void setOwnMode(OwnMode ownMode) {
         sOwnMode = ownMode;
     }

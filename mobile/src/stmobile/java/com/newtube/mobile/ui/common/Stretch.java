@@ -17,7 +17,7 @@ import androidx.dynamicanimation.animation.SpringForce;
  * animations stay untouched, and so does where it takes touches: drag far off it and the press
  * cancels as it always did.
  *
- * <p>The nav bars (MeeTube's and MeeTune's) can stretch too, when Customization's Bar stretch is on:
+ * <p>The nav bars (MeeTube's and OrviTune's) can stretch too, when Customization's Bar stretch is on:
  * only a pull past their ends, or up and down, since a drag along them moves the tab lens. The lens
  * takes the bar's matrix so it stays on its tab.
  */

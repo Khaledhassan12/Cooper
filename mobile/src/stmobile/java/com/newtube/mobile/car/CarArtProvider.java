@@ -65,7 +65,7 @@ public final class CarArtProvider extends ContentProvider {
                 .appendPath(Integer.toHexString(from) + "-" + Integer.toHexString(to)).build();
     }
 
-    /** A cover of a song on the phone (MeeTune's Phone music): MediaStore's album art, which the car cannot read itself. */
+    /** A cover of a song on the phone (OrviTune's Phone music): MediaStore's album art, which the car cannot read itself. */
     public static boolean isAlbumArt(@Nullable String url) {
         return url != null && url.startsWith("content://media/external/audio/albumart/");
     }

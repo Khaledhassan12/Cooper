@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * MEETUBE(select): pick rows of a list (a playlist's videos, MeeTune's songs or downloads). A tap ticks or
+ * MEETUBE(select): pick rows of a list (a playlist's videos, OrviTune's songs or downloads). A tap ticks or
  * unticks a row (a check circle in its corner) instead of opening it; a glass bar at the bottom counts
  * them and runs its actions (Download, Pause, Cancel) on the ticked ones. Back or the bar's X leaves.
  */

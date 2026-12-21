@@ -112,7 +112,7 @@ public final class Tiles {
     static final int YOUTUBE_MODE = 49;
     /** MEETUBE(launch): the option's own launch animation on the app's background; plays on show and on a tap. */
     static final int SPLASH = 50;
-    // MEETUNE(customize): MeeTune's switches, drawn in the same hand (MeeTuneSettings).
+    // ORVITUNE(customize): OrviTune's switches, drawn in the same hand (OrviTuneSettings).
     public static final int MT_MINI_LIKE = 51;
     public static final int MT_COVER_GLOW = 52;
     public static final int MT_BEST_PART = 53;
@@ -134,18 +134,18 @@ public final class Tiles {
     static final int HAPTIC_LIGHT = 68;
     static final int HAPTIC_MEDIUM = 69;
     static final int HAPTIC_STRONG = 70;
-    /** MeeTune's "Lyrics available" pill, its X to close it. */
+    /** OrviTune's "Lyrics available" pill, its X to close it. */
     public static final int MT_LYRICS_HINT = 71;
-    /** MeeTune's Glacier cover as a card: a rounded cover glowing over the page, the song's lines under it. */
+    /** OrviTune's Glacier cover as a card: a rounded cover glowing over the page, the song's lines under it. */
     public static final int MT_COVER_CARD = 72;
-    /** MeeTune's sung line over the song bar (issue #590). */
+    /** OrviTune's sung line over the song bar (issue #590). */
     public static final int MT_LYRICS_LINE = 80;
     /** MEETUBE(issue #471): Home effect, Off then each effect in HomeEffect's order. */
     static final int FX_HOME_OFF = 73;
     static final int FX_HOME_SNOW = 74;
     static final int FX_HOME_SAKURA = 75;
     static final int FX_HOME_STARS = 76;
-    // MeeTube's own pictures MeeTune's same switches show.
+    // MeeTube's own pictures OrviTune's same switches show.
     public static final int SEARCH_GLOW = FX_SEARCH;
     public static final int TYPING_GLOW = FX_TYPING;
     public static final int BRAND_NAME = FX_BRAND_NAME;
@@ -269,7 +269,7 @@ public final class Tiles {
         return drawable;
     }
 
-    /** MEETUBE(issue #471): Home effect, a tile each; MeeTune's Settings show the same row. */
+    /** MEETUBE(issue #471): Home effect, a tile each; OrviTune's Settings show the same row. */
     static SettingsRow homeEffect(Context context) {
         SettingsRow row = of(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_home_effect))
                 .option(context.getString(R.string.mobile_menu_off),
@@ -295,7 +295,7 @@ public final class Tiles {
         return row;
     }
 
-    /** The Home effect row as a view, for MeeTune's own Settings screen. */
+    /** The Home effect row as a view, for OrviTune's own Settings screen. */
     public static View homeEffectPicker(ViewGroup parent) {
         return homeEffect(parent.getContext()).custom.create(parent, row -> { });
     }
@@ -929,7 +929,7 @@ public final class Tiles {
             float cy = b.centerY();
             if (mKind >= MT_BUTTON_MODE && mKind <= MT_BUTTON_COMMENTS) {
                 // The bottom row's five discs, this switch's one lit.
-                int[] icons = {R.drawable.ic_meetune_autoplay, R.drawable.ic_meetune_lyrics, R.drawable.ic_mobile_cast,
+                int[] icons = {R.drawable.ic_orvitune_autoplay, R.drawable.ic_orvitune_lyrics, R.drawable.ic_mobile_cast,
                         R.drawable.ic_player_queue, R.drawable.ic_watch_comment};
                 float step = w / icons.length, r = Math.min(step * 0.42f, h * 0.3f);
                 for (int i = 0; i < icons.length; i++) {

@@ -165,7 +165,7 @@ public final class DownloadOptions {
         return best;
     }
 
-    /** MEETUNE: a song's Low download, sound only: the original track's smallest AAC (48 kbps where YouTube has it). */
+    /** ORVITUNE: a song's Low download, sound only: the original track's smallest AAC (48 kbps where YouTube has it). */
     @Nullable
     public static DownloadOption lowAudio(@Nullable List<MediaFormat> formats) {
         MediaFormat best = null;

@@ -135,7 +135,7 @@
     <!-- Added from upstream MeeTube 3.8.3 -->
     <string name="mobile_player_back">Geri</string>
     <string name="mobile_player_minimize">Küçült</string>
-    <string name="mobile_player_open_meetune">OrviTune’da aç</string>
+    <string name="mobile_player_open_orvitune">OrviTune’da aç</string>
     <string name="mobile_player_audio_off">Videoyu aç</string>
     <string name="mobile_player_play">Oynat</string>
     <string name="mobile_player_pause">Duraklat</string>

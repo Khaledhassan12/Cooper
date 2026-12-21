@@ -19,7 +19,7 @@ import androidx.annotation.NonNull;
 
 /**
  * MEETUBE(issue #471): with the snow effect on, a little snow settled on the brand pill's top,
- * MeeTube's and MeeTune's. The pill clips to its outline, so the cap lives in its parent's overlay
+ * MeeTube's and OrviTune's. The pill clips to its outline, so the cap lives in its parent's overlay
  * and copies the pill every frame: place, scale, alpha, and Stretch's animation matrix.
  */
 public final class SnowCap extends View implements ViewTreeObserver.OnPreDrawListener {

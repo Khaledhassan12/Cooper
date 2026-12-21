@@ -11,7 +11,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 /**
  * MEETUBE(one sign-in): one account everywhere. Every sign-in signs in both ways at once (the
  * account sign-in for videos, and Google's web sign-in for live chat, comments, posts and
- * MeeTune), and the web sign-in follows the account picked: the web account of the same name.
+ * OrviTune), and the web sign-in follows the account picked: the web account of the same name.
  */
 public final class OneAccount {
     private OneAccount() {}

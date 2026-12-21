@@ -184,8 +184,8 @@ public final class StoragePage {
         TextView songs = null;
         for (int i = 0; i < labels.length; i++) {
             values[i] = line(root, context.getString(labels[i]), i == 0 ? 12 : 8)[1];
-            if (i == 1) { // MEETUNE: the songs MeeTune cached, part of the cache above
-                songs = line(root, context.getString(R.string.meetune_storage_songs), 8)[1];
+            if (i == 1) { // ORVITUNE: the songs OrviTune cached, part of the cache above
+                songs = line(root, context.getString(R.string.orvitune_storage_songs), 8)[1];
             }
         }
         TextView songLine = songs;
@@ -262,7 +262,7 @@ public final class StoragePage {
                     }
                     totalLine.setText(context.getString(R.string.mobile_settings_storage_total, size(context, (long) (sum * f))));
                     int n = Math.round(songs[1] * f);
-                    songLine.setText(context.getResources().getQuantityString(R.plurals.meetune_storage_songs_value,
+                    songLine.setText(context.getResources().getQuantityString(R.plurals.orvitune_storage_songs_value,
                             n, size(context, (long) (songs[0] * f)), n));
                 });
                 count.start();

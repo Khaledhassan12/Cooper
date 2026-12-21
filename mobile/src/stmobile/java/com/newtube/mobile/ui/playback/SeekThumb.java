@@ -35,11 +35,11 @@ public final class SeekThumb extends LocalizedPickerActivity {
     public static final int DOT = 0;
     public static final int PICTURE = 1;
 
-    /** MeeTune's song bar keeps its own picture, apart from MeeTube's. */
+    /** OrviTune's song bar keeps its own picture, apart from MeeTube's. */
     private static final String EXTRA_MUSIC = "music";
 
     private static File file(Context context, boolean music) {
-        return new File(context.getFilesDir(), music ? "meetune_seek_thumb" : "seek_thumb");
+        return new File(context.getFilesDir(), music ? "orvitune_seek_thumb" : "seek_thumb");
     }
 
     public static int type(Context context) {

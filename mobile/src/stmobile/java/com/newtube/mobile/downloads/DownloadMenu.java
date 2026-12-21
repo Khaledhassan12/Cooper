@@ -132,7 +132,7 @@ public final class DownloadMenu {
         }
     }
 
-    /** What Delete all removes: every download not running, but MeeTune's songs (not on this page). */
+    /** What Delete all removes: every download not running, but OrviTune's songs (not on this page). */
     private static List<DownloadItem> deletable(Context context) {
         List<DownloadItem> items = new ArrayList<>();
         for (DownloadItem item : DownloadRegistry.instance(context).items()) {
