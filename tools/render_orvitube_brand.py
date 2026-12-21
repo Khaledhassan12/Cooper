@@ -27,7 +27,7 @@ for p in RES.glob("mipmap-*/app_icon.png"):
     mark(size,.92).save(p)
 readme = Image.new("RGBA",(256,256),"#F8F9FB")
 readme.alpha_composite(mark(256,.78))
-readme.save(ROOT/".github/assets/meetube/icon.png")
+readme.save(ROOT/".github/assets/orvitube/icon.png")
 # Android TV displays this banner for the phone APK; the upstream TV app itself is not modified.
 banner = Image.new("RGB",(640,360),"#151B2B")
 banner.paste(mark(170,.92),(45,95),mark(170,.92))

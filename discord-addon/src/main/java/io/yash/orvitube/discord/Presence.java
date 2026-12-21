@@ -1,4 +1,4 @@
-package io.yash.meetube.discord;
+package io.yash.orvitube.discord;
 
 import android.os.Build;
 import android.os.SystemClock;

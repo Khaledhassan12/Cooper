@@ -1,8 +1,8 @@
-"""Renders the README showcase (bento, the one in use) from the app screenshots in .github/assets/meetube/.
+"""Renders the README showcase (bento, the one in use) from the app screenshots in .github/assets/orvitube/.
 
     python tools/render_showcase.py [bento|coverflow|tv] [out path]
 
-Writes .github/assets/meetube/showcase.webp by default (tv: MeeTube TV's poster, tv.webp). Re-run after
+Writes .github/assets/orvitube/showcase.webp by default (tv: MeeTube TV's poster, tv.webp). Re-run after
 retaking a screenshot.
 """
 import os
@@ -11,7 +11,7 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ASSETS = os.path.join(os.path.dirname(__file__), '..', '.github', 'assets', 'meetube')
+ASSETS = os.path.join(os.path.dirname(__file__), '..', '.github', 'assets', 'orvitube')
 FONTS = 'C:/Windows/Fonts/'
 RED = (255, 69, 58)
 
