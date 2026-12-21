@@ -477,9 +477,6 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:' + okhttpVersion
     implementation 'com.google.protobuf:protobuf-javalite:3.22.3'
 
-    // ORVITUBE(tv install): ADB over Wi-Fi to install MeeTube TV from the phone
-    implementation 'dev.mobile:dadb:2.0.0'
-
     // debugImplementation 'com.squareup.leakcanary:leakcanary-android:2.14'
 
     // ByeByeDPI fix

@@ -878,46 +878,6 @@
     <string name="mobile_settings_coffee_footer">Totally optional. A ⭐ on GitHub helps just as much ❤️</string>
 
     <!-- ORVITUBE(tv install): the phone walks through an ADB install on the TV. -->
-    <string name="mobile_settings_tv_title">Install on TV</string>
-    <string name="mobile_settings_tv_summary">Put OrviTube TV on your Android TV from this phone</string>
-    <string name="mobile_settings_tv_android">Google TV / Android TV</string>
-    <string name="mobile_settings_tv_fire">Fire TV</string>
-    <string name="mobile_settings_tv_step_one">1</string>
-    <string name="mobile_settings_tv_step_two">2</string>
-    <string name="mobile_settings_tv_step_three">3</string>
-    <string name="mobile_settings_tv_step_four">4</string>
-    <string name="mobile_settings_tv_developer">Turn on developer mode</string>
-    <string name="mobile_settings_tv_developer_android">On the TV: Settings › System › About (older TVs: Settings › Device Preferences › About). Click Android TV OS build (or Build) 7 times, until it says you’re a developer.</string>
-    <string name="mobile_settings_tv_developer_fire">On the TV: Settings › My Fire TV › About. Click the first line, your Fire TV’s name, 7 times, until it says you’re a developer.</string>
-    <string name="mobile_settings_tv_debugging">Turn on debugging</string>
-    <string name="mobile_settings_tv_debugging_android">Go back to Settings › System › Developer options (older TVs: Device Preferences › Developer options) and turn on USB debugging. It works over Wi-Fi too, no cable needed. If you also see Network debugging or ADB over network, turn that on too. Wireless debugging (the one with a pairing code) is not the one.</string>
-    <string name="mobile_settings_tv_debugging_fire">Go back to Settings › My Fire TV › Developer options and turn on ADB debugging.</string>
-    <string name="mobile_settings_tv_find">Find your TV</string>
-    <string name="mobile_settings_tv_same_wifi">Keep this phone and the TV on the same Wi-Fi.</string>
-    <string name="mobile_settings_tv_search">Search my Wi-Fi</string>
-    <string name="mobile_settings_tv_searching">Searching…</string>
-    <string name="mobile_settings_tv_none_found">No TV answered. Check step 2, or type the TV’s IP. Android TV: Settings › Network &amp; Internet › your Wi-Fi. Fire TV: Settings › My Fire TV › About › Network.</string>
-    <string name="mobile_settings_tv_found">Found %1$s. Tap an address below.</string>
-    <string name="mobile_settings_tv_ip">TV IP address</string>
-    <string name="mobile_settings_tv_ip_hint" translatable="false">192.168.1.20</string>
-    <string name="mobile_settings_tv_ip_invalid">Enter the TV’s IPv4 address, like %1$s</string>
-    <string name="mobile_settings_tv_install">Install</string>
-    <string name="mobile_settings_tv_install_button">Install OrviTube TV</string>
-    <string name="mobile_settings_tv_connecting">Connecting to %1$s…  Look at your TV and choose Allow (tick Always allow).</string>
-    <string name="mobile_settings_tv_finding_release">Finding the latest OrviTube TV…</string>
-    <string name="mobile_settings_tv_downloading">Downloading OrviTube TV %1$s… %2$s%%</string>
-    <string name="mobile_settings_tv_downloading_unknown">Downloading OrviTube TV %1$s…</string>
-    <string name="mobile_settings_tv_installing">Installing on your TV…</string>
-    <string name="mobile_settings_tv_done">Done! OrviTube TV is open on your TV 🎉</string>
-    <string name="mobile_settings_tv_unreachable">Couldn’t reach the TV. Is debugging on (step 2) and the IP right?</string>
-    <string name="mobile_settings_tv_auth_failed">The TV didn’t allow this phone. Try again and choose Allow on the TV.</string>
-    <string name="mobile_settings_tv_download_failed">Couldn’t download OrviTube TV. Check your internet.</string>
-    <string name="mobile_settings_tv_install_failed">The TV refused the install: %1$s</string>
-    <string name="mobile_settings_tv_unknown_error">Unknown error</string>
-    <string name="mobile_settings_tv_launch_failed">OrviTube TV is installed. Open it from your TV’s apps.</string>
-    <string name="mobile_settings_tv_busy">An install is already running. Give it a moment.</string>
-    <string name="mobile_settings_tv_permission">Allow local network access to find and connect to your TV.</string>
-    <string name="mobile_settings_tv_footer">You can turn debugging off on the TV afterwards.</string>
     <string name="mobile_settings_controls_corners">Controls at the screen corners</string>
     <string name="mobile_settings_controls_corners_summary">In landscape, the player buttons sit in the screen corners over the black bars instead of at the video edges</string>
     <string name="mobile_settings_seek_line">Progress line under the video</string>
@@ -1071,16 +1031,6 @@
     <string name="mobile_settings_volume_boost">Volume boost</string>
     <string name="mobile_settings_volume_boost_summary">Plays everything louder than recorded. Turn it off if even the lowest volume steps are too loud</string>
     <string name="mobile_settings_stable_volume_summary_none">Needs Android 9 or newer, this phone can\'t even out the volume</string>
-    <string name="mobile_settings_tv_code" translatable="false">1355347</string>
-    <string name="mobile_settings_tv_code_title">With a code</string>
-    <string name="mobile_settings_tv_code_steps">1. On the TV, install Downloader by AFTVnews from the Play Store (Fire TV: the Appstore).\n2. Open Downloader, type the code above and press Go. It always gets the latest OrviTube TV.\n3. Press Install. The first time, the TV asks you to allow installs from Downloader: turn it on, go back and press Install again.\n4. Open OrviTube TV. Sign in with a code, or skip that.</string>
-    <string name="mobile_settings_tv_phone_title">From this phone</string>
-    <string name="mobile_settings_tv_code_hint">Tap the code to copy it</string>
-    <string name="mobile_settings_tv_code_copied">Copied! Now type it in Downloader</string>
-    <string name="mobile_settings_tv_code_progress">Tick each step as you go: %1$d of %2$d done</string>
-    <string name="mobile_settings_tv_code_all_done">All set! Enjoy OrviTube TV on the big screen 🎉</string>
-    <string name="mobile_settings_tv_step_done">Done</string>
-    <string name="mobile_settings_tv_step_todo">Not done yet</string>
     <string name="mobile_settings_fullscreen_info">Fullscreen info</string>
     <string name="mobile_settings_fullscreen_info_summary">Time left, battery and the clock at the top of the fullscreen video</string>
     <string name="mobile_settings_shorts_side_place">Side buttons</string>

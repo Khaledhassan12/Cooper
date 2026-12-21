@@ -568,12 +568,6 @@
         <item quantity="many">%d dni zapisanych na tym telefonie</item>
         <item quantity="other">%d dnia zapisanego na tym telefonie</item>
     </plurals>
-    <string name="mobile_about_tv_badge">NOWOŚĆ</string>
-    <string name="mobile_about_tv_title">OrviTube TV już jest 📺</string>
-    <string name="mobile_about_tv_text">Wszystko, co tu lubisz, teraz na dużym ekranie. Szklany pasek boczny, Shorts świecące we własnych kartach i logowanie kodem. Kanapa czeka.</string>
-    <string name="mobile_about_tv_button">Zainstaluj na moim telewizorze</string>
-    <string name="mobile_about_tv_repo">⭐ Daj gwiazdkę na GitHubie albo pobierz APK samodzielnie</string>
-    <string name="mobile_about_tv_shot">Strona główna OrviTube TV na telewizorze</string>
     <string name="mobile_about_reporters">Zgłaszający problemy</string>
     <string name="mobile_about_reporters_summary">Dziękujemy wszystkim zgłaszającym problemy</string>
     <string name="mobile_about_reporters_note">Dziękujemy każdemu, kto zgłosił problem. Każde zgłoszenie i pomysł uczyniły OrviTube lepszym.</string>

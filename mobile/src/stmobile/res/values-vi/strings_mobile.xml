@@ -698,12 +698,6 @@
         <item quantity="one">Đang lưu %d ngày trên điện thoại này</item>
         <item quantity="other">Đang lưu %d ngày trên điện thoại này</item>
     </plurals>
-    <string name="mobile_about_tv_badge">MỚI</string>
-    <string name="mobile_about_tv_title">MeeTube TV đã ra mắt 📺</string>
-    <string name="mobile_about_tv_text">Mọi thứ bạn yêu thích ở đây, nay đã có trên màn hình lớn. Thanh bên kính mờ, thẻ Shorts phát sáng riêng biệt và đăng nhập nhanh bằng mã. Chiếc sofa đang vẫy gọi đấy.</string>
-    <string name="mobile_about_tv_button">Cài đặt lên TV của tôi</string>
-    <string name="mobile_about_tv_repo">⭐ Tặng sao trên GitHub hoặc tự tải tệp APK</string>
-    <string name="mobile_about_tv_shot">Trang chủ MeeTube TV trên màn hình TV</string>
     <string name="mobile_about_reporters">Người báo lỗi</string>
     <string name="mobile_about_reporters_summary">Tri ân tất cả những người đã báo lỗi</string>
     <string name="mobile_about_reporters_note">Cảm ơn tất cả mọi người đã mở issue báo lỗi. Mọi góp ý và ý tưởng đều giúp OrviTube tốt hơn từng ngày.</string>

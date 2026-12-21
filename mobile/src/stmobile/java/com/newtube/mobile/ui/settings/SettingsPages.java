@@ -64,7 +64,6 @@ public final class SettingsPages {
     public static final String BATTERY = "battery";
     public static final String ADVANCED = "advanced";
     public static final String ABOUT = "about";
-    public static final String TV_INSTALL = "tv_install";
     public static final String LEGAL = "legal";
 
     /** A built page: its title and rows. */
@@ -146,8 +145,6 @@ public final class SettingsPages {
                 return PlayerPages.advanced(context);
             case ABOUT:
                 return about(context);
-            case TV_INSTALL:
-                return Build.VERSION.SDK_INT >= 26 ? TvInstall.page(context) : root(context);
             case LEGAL:
                 return legal(context);
             case ROOT:
@@ -289,27 +286,6 @@ public final class SettingsPages {
                 page -> com.newtube.mobile.ui.common.RemoteNotice.checkNow(page.requireContext()))));
 
         return new Page(context.getString(R.string.about_app, context.getString(R.string.app_name)), rows);
-    }
-
-    /**
-     * ORVITUBE(about): a look at MeeTube TV at the bottom of About. The card leans with the phone and the
-     * screenshot, a little zoomed, pans inside its rounded window. The button opens Install on TV.
-     */
-    private static android.view.View tvTeaser(@NonNull android.view.ViewGroup parent, @NonNull SettingsAdapter.Listener page) {
-        Context context = parent.getContext();
-        android.view.View card = android.view.LayoutInflater.from(context).inflate(R.layout.item_mobile_about_tv, parent, false);
-        card.findViewById(R.id.about_tv_window).setClipToOutline(true);
-        card.findViewById(R.id.about_tv_install).setOnClickListener(v -> {
-            if (Build.VERSION.SDK_INT >= 26 && page instanceof SettingsPageFragment) {
-                ((SettingsPageFragment) page).openPage(TV_INSTALL);
-            } else {
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv");
-            }
-        });
-        card.findViewById(R.id.about_tv_repo).setOnClickListener(v ->
-                Utils.openLinkExt(context, "https://github.com/yashoncode/meetube-tv"));
-        TiltParallax.attach((android.view.ViewGroup) card, 0.6f, card.findViewById(R.id.about_tv_shot));
-        return card;
     }
 
     /** ORVITUBE(about): an About row's icon, in the same glass bead as the top level's. */

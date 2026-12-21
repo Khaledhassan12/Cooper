@@ -825,13 +825,6 @@
         <item quantity="one">%d day kept on this phone</item>
         <item quantity="other">%d days kept on this phone</item>
     </plurals>
-    <string name="mobile_about_tv_badge">NEW</string>
-    <string name="mobile_about_tv_title">OrviTube TV is here 📺</string>
-    <string name="mobile_about_tv_text">Everything you love here, now on the big screen. A glass sidebar, Shorts that glow in their own cards, and sign in with a code. Your couch is calling.</string>
-    <string name="mobile_about_tv_button">Install on my TV</string>
-    <string name="mobile_about_tv_repo">⭐ Star it on GitHub, or download the APK yourself</string>
-    <string name="mobile_about_tv_repo_url" translatable="false">github.com/yashoncode/meetube-tv</string>
-    <string name="mobile_about_tv_shot">OrviTube TV’s Home on a TV</string>
     <string name="mobile_about_reporters">Issue reporters</string>
     <string name="mobile_about_reporters_summary">Thanks to all issue reporters</string>
     <string name="mobile_about_reporters_note">Thank you to everyone who opened an issue. Every report and idea made OrviTube better.</string>
