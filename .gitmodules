@@ -3,4 +3,4 @@
 	url = https://github.com/guru-mandal/SharedModules
 [submodule "MediaServiceCore"]
 	path = MediaServiceCore
-	url = https://github.com/yashoncode/MediaServiceCore
+	url = https://github.com/guru-mandal/MediaServiceCore
