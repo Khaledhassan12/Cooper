@@ -5,17 +5,31 @@
 
 [![Get it on Orion Store](https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png)](https://rookieenough.github.io/Orion-Data/app/?id=orvitube-pro)
 
-*Orion Store listing is pending review; the link may not be active yet.*
+*Available on [Orion Store](https://rookieenough.github.io/Orion-Data/app/?id=orvitube-pro) and [GitHub Releases](https://github.com/guru-mandal/OrviTube-Pro/releases/latest).*
 
-**OrviTube • By Guru Mandal** is a free, independently maintained, open-source Android video and music client featuring OrviTune, Shorts, Hype discovery, background playback, a floating player, customizable playback controls and in-app updates. This repository contains the public source and signed Android releases.
+**OrviTube • By Guru Mandal** is a free, independently maintained, open-source Android video and music client built for speed, audio quality, and clean customization. It brings together ad-free video playback, Shorts, Hype discovery, and the **OrviTune** music experience with synced lyrics, downloads, background/floating playback, casting, Android Auto, and signed in-app updates.
 
 OrviTube is derived from an upstream open-source project; the original project and copyright information are documented in the [required attributions](THIRD_PARTY_NOTICES.md).
 
 ## Features
 
-- Video playback, Shorts, OrviTune music and background playback
-- Downloads, captions, equalizer and playback controls
-- Customizable interface, account support and casting
+### Video, Shorts & Discovery
+- Smooth video playback, **Shorts**, **Hype** discovery, trending charts, and a configurable Home feed
+- **Background playback**, **floating / PiP player**, Most Replayed markers, and seek filmstrip previews
+- **Dual captions**, transcripts, comment translation, and optional voice translation (disabled by default)
+- Local & account subscriptions with per-channel unwatched upload counters and notification history
+
+### OrviTune Music & Audio
+- Dedicated **OrviTune** music player with animated transport controls, crossfade, sleep timer, and home-screen widgets
+- **Synced lyrics**, romanization, **Karaoke** vocal separation, and **Canvas** visuals
+- **Equalizer**, headphone EQ profiles, bass boost, **Slowed + Reverb**, spatial/HRTF audio, and bit-perfect mode
+- **Android Auto** support with car media browsing and lyrics
+
+### Downloads, Performance & Customization
+- Fast parallel video & audio downloads with **partial-download playback**, smart offline recovery, clip ranges, subtitles, and embedded cover art/tags
+- **Battery Saver dashboard** with daily/7-day watch stats, storage manager, and lazy-loaded player panels
+- Customizable glass UI, themes, fonts, accents, progress colors, **app lock**, **casting** (Cast v2 / DIAL), and **Discord Presence**
+- Built-in signed **in-app updates** and settings backup/transfer
 
 ## Screenshots
 
@@ -38,7 +52,7 @@ OrviTube is derived from an upstream open-source project; the original project a
 - Package: `com.orvitube.guru`
 - Android 7.0 and later
 
-[APK test builds](https://github.com/guru-mandal/OrviTube-Pro/actions) · [Releases](https://github.com/guru-mandal/OrviTube-Pro/releases) · [Report an issue](https://github.com/guru-mandal/OrviTube-Pro/issues)
+[Get it on Orion Store](https://rookieenough.github.io/Orion-Data/app/?id=orvitube-pro) · [Releases](https://github.com/guru-mandal/OrviTube-Pro/releases) · [APK test builds](https://github.com/guru-mandal/OrviTube-Pro/actions) · [Report an issue](https://github.com/guru-mandal/OrviTube-Pro/issues)
 
 ## Build
 
