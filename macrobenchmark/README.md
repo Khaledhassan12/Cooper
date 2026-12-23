@@ -11,8 +11,8 @@ The separate `macrobenchmark` APK is the measuring process, not the app under te
 The test requires both a decoded first frame and `STATE_READY`, then at least 800ms position advance and 20 decoded output buffers without intervening buffering. It records:
 
 - `StartupTimingMetric`: process/activity initial draw and fully drawn playback. `reportFullyDrawn()` occurs only after both frame and READY.
-- `OrviTubeFixture.firstFrame`: activity `onCreate` to first decoded frame.
-- `OrviTubeFixture.ready`: activity `onCreate` to READY.
+- `CooperFixture.firstFrame`: activity `onCreate` to first decoded frame.
+- `CooperFixture.ready`: activity `onCreate` to READY.
 
 These are local decoder/startup measurements, not tap-to-network-picture measurements. The fixture does not exercise the real watch UI, service extraction, live networking, or next-item preloading. Use the separate playback/network rig for those and report its APK, network, selected track, frame, READY and sustained-playback evidence. A [non-debuggable, profileable target and an external measuring process](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview) remove debug-build measurement overhead but do not themselves establish a performance improvement.
 
@@ -26,12 +26,12 @@ Coordinate exclusive device and Gradle ownership first. The harness never builds
 
 Resolve the actual APKs from `mobile/build/outputs/apk/stmobile/benchmark/` and `macrobenchmark/build/outputs/apk/benchmark/`. Prefer the target arm64 APK for a Pixel. Inspect its package name, manifest (`debuggable=false`, shell profileable), signing certificate and SHA-256 before installing. Preserve an immutable copy of the previously installed APK if an exact rollback is needed. Install the target and test APK with `adb -s SERIAL install -r /absolute/path.apk`, one at a time; do not use a task that uninstalls the target or clears its data.
 
-On machines without `keystore.properties`, the target application ID is `io.github.aleixrodriala.arc.debug`; pass that explicitly below. The test application ID is always `io.github.aleixrodriala.arc.benchmark`.
+On machines without `keystore.properties`, the target application ID is `Cooper.debug`; pass that explicitly below. The test application ID is always `Cooper.benchmark`.
 
 With the chosen Pixel awake, unlocked and exclusively owned, run:
 
 ```sh
-python3 tools/benchmark-pixel.py --serial SERIAL --output /tmp/newtube-release-fixture-run --mode fixture --iterations 5 --compilation keep
+python3 tools/benchmark-pixel.py --serial SERIAL --output /tmp/cooper-release-fixture-run --mode fixture --iterations 5 --compilation keep
 ```
 
 The output must be a new directory. The tool verifies the installed target, captures its APK hash, saves/restores only `debug.arc.benchmark_fixture`, captures scoped fixture logs, and pulls AndroidX JSON/Perfetto artifacts. It does not change radios, proxy settings, media caches, credentials or server-client selectors. AndroidX's code-cache/profile effects are described above. It force-stops only the target and its own test process at cleanup. Review `run-state.json` for successful restoration. Private device-side artifacts are retained at the recorded unique path; remove only that exact run directory if no longer needed.
@@ -45,7 +45,7 @@ On an APK containing both dependency and app rules, this comparison measures the
 ## Generate, then validate an app-specific profile
 
 ```sh
-python3 tools/benchmark-pixel.py --serial SERIAL --output /tmp/newtube-release-profile-run --mode profile
+python3 tools/benchmark-pixel.py --serial SERIAL --output /tmp/cooper-release-profile-run --mode profile
 ```
 
 `BaselineProfileRule` collects the same offline journey, requires a stable rule set, and filters to mobile/common/player and the GoogleCommon/YouTube API namespaces while excluding the fixture activity. The filter also excludes the TV base `MainApplication` and sharedutils helpers; it does not represent complete app-startup coverage. It intentionally emits no startup profile: a fixture-only entry path is not the production launcher or deep-link journey. This is a reproducible [on-device generation workflow](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile), not a checked-in or validated optimization by itself. The direct rule avoids adding an AGP baseline-profile plugin before its AGP 9 compatibility is proven here.

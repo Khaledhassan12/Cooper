@@ -7,7 +7,7 @@ the child deletes the parent's key). Ids starting with "_" are abstract bases (n
 
 Field reference (see README.md for worked examples):
 
-  id               unique id; convention: nt-* (NewTube engine), ytdlp-* (yt-dlp), x-* (experiments)
+  id               unique id; convention: nt-* (Cooper engine), ytdlp-* (yt-dlp), x-* (experiments)
   description      free text
   tags             {client, identity, capability, context, transport, ...} - free-form taxonomy
                    used for --only-tags and to group report rows
@@ -112,7 +112,7 @@ def _load_file(path: pathlib.Path):
     return data.get('defaults') or {}, data.get('variants') or [], data.get('axes') or {}
 
 
-SEED_FIRST = ('newtube.yaml', 'ytdlp.yaml')
+SEED_FIRST = ('cooper.yaml', 'ytdlp.yaml')
 
 
 def _dir_files(d: pathlib.Path):

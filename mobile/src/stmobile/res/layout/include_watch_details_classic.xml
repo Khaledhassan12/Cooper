@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(watch-look): the classic watch page (Settings > Customization > Watch page): title, a
+<!-- COOPER(watch-look): the classic watch page (Settings > Customization > Watch page): title, a
      row of labelled pills, the channel row, the comments card. Inflated into
      mobile_watch_details; the compact one is include_watch_details_compact. Same ids in both. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
-    <!-- ORVITUBE: title and meta are one target - both open the description, so one
+    <!-- COOPER: title and meta are one target - both open the description, so one
          press feedback covers the pair instead of two separate highlights. -->
     <LinearLayout
         android:id="@+id/mobile_watch_header"
@@ -91,9 +91,9 @@
     <!-- Actions row: segmented Like|Dislike pill (YouTube-style) + Share + Save.
          Scrolls horizontally like YouTube's, so a fourth pill (or a wide count) can't
          push an action off a narrow screen. -->
-    <!-- NEWTUBE(touch): no top margin - the meta row above (48dp tall now) and the pills'
+    <!-- COOPER(touch): no top margin - the meta row above (48dp tall now) and the pills'
          own 6dp inset hold the old spacing. -->
-    <com.newtube.mobile.ui.common.ShadeScrollView
+    <banzema.productions.cooper.ui.common.ShadeScrollView
         android:id="@+id/mobile_watch_actions_scroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -253,7 +253,7 @@
 
         </LinearLayout>
 
-        <!-- ORVITUBE(ask): Ask about this video (AskSheet), Gemini with the person's own key. -->
+        <!-- COOPER(ask): Ask about this video (AskSheet), Gemini with the person's own key. -->
         <LinearLayout
             android:id="@+id/mobile_watch_ask"
             android:layout_width="wrap_content"
@@ -283,7 +283,7 @@
 
         </LinearLayout>
 
-        <!-- ORVITUBE(lyrics): the song's lyrics (LyricsSheet); shown only for videos YouTube Music has. -->
+        <!-- COOPER(lyrics): the song's lyrics (LyricsSheet); shown only for videos YouTube Music has. -->
         <LinearLayout
             android:id="@+id/mobile_watch_music"
             android:layout_width="wrap_content"
@@ -349,7 +349,7 @@
 
     </LinearLayout>
 
-    </com.newtube.mobile.ui.common.ShadeScrollView>
+    </banzema.productions.cooper.ui.common.ShadeScrollView>
 
     <!-- Channel row: avatar + name/subs + Subscribe. Sections separate by
          whitespace, not hairline dividers (matches current YouTube).
@@ -365,7 +365,7 @@
         android:paddingHorizontal="@dimen/mobile_watch_content_padding"
         android:paddingVertical="8dp">
 
-        <!-- ORVITUBE(issue #73): a live stream's channel gets the glowing red ring. -->
+        <!-- COOPER(issue #73): a live stream's channel gets the glowing red ring. -->
         <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content">
@@ -377,7 +377,7 @@
                 android:contentDescription="@null"
                 android:src="@drawable/ic_watch_channel_placeholder" />
 
-            <com.newtube.mobile.ui.common.LiveRingView
+            <banzema.productions.cooper.ui.common.LiveRingView
                 android:id="@+id/mobile_watch_avatar_live"
                 android:layout_width="@dimen/mobile_watch_avatar_size"
                 android:layout_height="@dimen/mobile_watch_avatar_size"
@@ -417,7 +417,7 @@
 
         </LinearLayout>
 
-        <!-- ORVITUBE(glass): a TextView, not a MaterialButton - Material re-tints its own
+        <!-- COOPER(glass): a TextView, not a MaterialButton - Material re-tints its own
              background, so the glass "Subscribed" pill (bg_watch_subscribe, selected =
              subscribed) would never show. -->
         <TextView
@@ -473,7 +473,7 @@
             android:textColor="@color/mobile_color_on_surface"
             android:textSize="14sp" />
 
-        <!-- NEWTUBE(comments-panel): the total from the same /next ("1.8K"). -->
+        <!-- COOPER(comments-panel): the total from the same /next ("1.8K"). -->
         <TextView
             android:id="@+id/mobile_watch_comments_count"
             android:layout_width="0dp"

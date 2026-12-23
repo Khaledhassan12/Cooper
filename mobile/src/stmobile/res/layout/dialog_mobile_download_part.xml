@@ -23,7 +23,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:strokeWidth="0dp">
 
-        <com.newtube.mobile.ui.playback.SeekFilmstrip
+        <banzema.productions.cooper.ui.playback.SeekFilmstrip
             android:id="@+id/download_part_start_frame"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
@@ -43,7 +43,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:strokeWidth="0dp">
 
-        <com.newtube.mobile.ui.playback.SeekFilmstrip
+        <banzema.productions.cooper.ui.playback.SeekFilmstrip
             android:id="@+id/download_part_end_frame"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
@@ -64,10 +64,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/download_part_start_card"
         app:minSeparation="0dp"
-        app:thumbColor="@color/orvitube_accent"
+        app:thumbColor="@color/cooper_accent"
         app:tickVisible="false"
-        app:trackColorActive="@color/orvitube_accent"
-        app:trackColorInactive="@color/orvitube_switch_off" />
+        app:trackColorActive="@color/cooper_accent"
+        app:trackColorInactive="@color/cooper_switch_off" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/download_part_start_layout"

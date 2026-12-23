@@ -12,8 +12,8 @@ import subprocess
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "mobile/src/stmobile/java/com/newtube/mobile/update/AppUpdates.java"
-TESTS = ROOT / "mobile/src/test/java/com/newtube/mobile/update/AutoUpdateCheckTest.java"
+SOURCE = ROOT / "mobile/src/stmobile/java/banzema/productions/cooper/update/AppUpdates.java"
+TESTS = ROOT / "mobile/src/test/java/banzema/productions/cooper/update/AutoUpdateCheckTest.java"
 
 
 def require_match(pattern, text):

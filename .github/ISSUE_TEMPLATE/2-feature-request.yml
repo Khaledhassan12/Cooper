@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something OrviTube should do
+description: Suggest something Cooper should do
 title: "[Feature]: "
 labels: [enhancement]
 
@@ -9,14 +9,14 @@ body:
     attributes:
       label: Which app?
       options:
-        - "OrviTube (phone or tablet)"
+        - "Cooper (phone or tablet)"
     validations:
       required: true
 
   - type: textarea
     id: what
     attributes:
-      label: What would you like OrviTube to do?
+      label: What would you like Cooper to do?
       placeholder: "Add 'Not interested' to the menu on a video in Home"
     validations:
       required: true

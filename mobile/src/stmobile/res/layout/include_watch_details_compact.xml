@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(watch-look): the compact watch page (the default; Settings > Customization > Watch
+<!-- COOPER(watch-look): the compact watch page (the default; Settings > Customization > Watch
      page): a two-line title, one line of channel and numbers, then avatar, Subscribe and the
      actions as glass icons on one row, and the comments card showing the top comments one at a
      time (MobilePlaybackActivity.showNextTopComment). Same ids as include_watch_details_classic. -->
@@ -136,7 +136,7 @@
                 android:contentDescription="@null"
                 android:src="@drawable/ic_watch_channel_placeholder" />
 
-            <com.newtube.mobile.ui.common.LiveRingView
+            <banzema.productions.cooper.ui.common.LiveRingView
                 android:id="@+id/mobile_watch_avatar_live"
                 android:layout_width="34dp"
                 android:layout_height="34dp"
@@ -179,7 +179,7 @@
 
         </FrameLayout>
 
-        <com.newtube.mobile.ui.common.ShadeScrollView
+        <banzema.productions.cooper.ui.common.ShadeScrollView
             android:id="@+id/mobile_watch_actions_scroll"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -313,7 +313,7 @@
 
                 </LinearLayout>
 
-                <!-- ORVITUBE(ask): Ask about this video (AskSheet). -->
+                <!-- COOPER(ask): Ask about this video (AskSheet). -->
                 <LinearLayout
                     android:id="@+id/mobile_watch_ask"
                     style="@style/MobileWatchIconPill">
@@ -366,12 +366,12 @@
 
             </LinearLayout>
 
-        </com.newtube.mobile.ui.common.ShadeScrollView>
+        </banzema.productions.cooper.ui.common.ShadeScrollView>
 
     </LinearLayout>
 
-    <!-- ORVITUBE(hype): comments and "Hype this video" share one spot; a sideways swipe pages between. -->
-    <com.newtube.mobile.ui.common.SwipeCards
+    <!-- COOPER(hype): comments and "Hype this video" share one spot; a sideways swipe pages between. -->
+    <banzema.productions.cooper.ui.common.SwipeCards
         android:id="@+id/mobile_watch_swipe_cards"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -459,7 +459,7 @@
 
     </LinearLayout>
 
-    <!-- ORVITUBE(hype): the video's hype points, for videos in their first week. -->
+    <!-- COOPER(hype): the video's hype points, for videos in their first week. -->
     <LinearLayout
         android:id="@+id/mobile_watch_hype_card"
         android:layout_width="match_parent"
@@ -523,6 +523,6 @@
 
     </LinearLayout>
 
-    </com.newtube.mobile.ui.common.SwipeCards>
+    </banzema.productions.cooper.ui.common.SwipeCards>
 
 </LinearLayout>

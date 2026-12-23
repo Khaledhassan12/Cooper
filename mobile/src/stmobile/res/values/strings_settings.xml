@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Phone Settings (issue #2): titles and one-line summaries of the settings tree
-     (com.newtube.mobile.ui.settings). Spanish in values-es. -->
+     (banzema.productions.cooper.ui.settings). Spanish in values-es. -->
 <resources>
     <!-- Shared -->
-    <string name="mobile_settings_restart_needed">Restart OrviTube to apply this change</string>
+    <string name="mobile_settings_restart_needed">Restart Cooper to apply this change</string>
     <string name="mobile_settings_restart">Restart</string>
     <string name="mobile_settings_off">Off</string>
     <string name="mobile_settings_more">More</string>
@@ -51,7 +51,7 @@
     <string name="mobile_settings_auto_watch_later">Watch later</string>
     <string name="mobile_settings_auto_quality">Auto download quality</string>
     <string name="mobile_settings_download_gallery">Show downloads in Gallery and Files</string>
-    <string name="mobile_settings_download_gallery_summary">Off, new downloads stay inside OrviTube, hidden from your gallery and file managers</string>
+    <string name="mobile_settings_download_gallery_summary">Off, new downloads stay inside Cooper, hidden from your gallery and file managers</string>
     <string name="mobile_settings_download_cover">Cover art in audio files</string>
     <string name="mobile_settings_download_cover_summary">Songs and audio you download carry their cover, title and artist, so other music apps show them</string>
     <string name="mobile_settings_download_wifi">Download on Wi-Fi only</string>
@@ -108,7 +108,7 @@
     <string name="mobile_settings_advanced">Advanced</string>
     <string name="mobile_settings_storage">Storage</string>
     <string name="mobile_settings_storage_summary">Phone space and the cache</string>
-    <!-- ORVITUBE(issue #93) -->
+    <!-- COOPER(issue #93) -->
     <string name="mobile_settings_battery">Battery Saver</string>
     <string name="mobile_settings_battery_manual">Battery saving mode</string>
     <string name="mobile_settings_battery_manual_summary">Effects off now, whether the phone\'s Battery Saver is on or not</string>
@@ -118,7 +118,7 @@
     <string name="mobile_settings_battery_light_desc">No animations, and plain glass instead of the frosted blur</string>
     <string name="mobile_settings_battery_keep">Keep effects</string>
     <string name="mobile_settings_battery_keep_desc">Everything looks and moves as usual</string>
-    <string name="mobile_settings_battery_note">Animations, the frosted glass and the liquid lens redraw the screen many times a second. With Battery Saver on in the phone settings, OrviTube can skip them to save power. They come back when Battery Saver goes off.</string>
+    <string name="mobile_settings_battery_note">Animations, the frosted glass and the liquid lens redraw the screen many times a second. With Battery Saver on in the phone settings, Cooper can skip them to save power. They come back when Battery Saver goes off.</string>
     <string name="mobile_battery_week_label">watched in the last 7 days</string>
     <string name="mobile_battery_week_used">%1$d%% battery used</string>
     <string name="mobile_battery_percent">%1$d%%</string>
@@ -159,7 +159,7 @@
     <string name="mobile_settings_storage_device">Device storage</string>
     <string name="mobile_settings_storage_used">%1$s used of %2$s</string>
     <string name="mobile_settings_storage_free">%1$s free</string>
-    <string name="mobile_settings_storage_app">Used by OrviTube</string>
+    <string name="mobile_settings_storage_app">Used by Cooper</string>
     <string name="mobile_settings_storage_total">Total: %1$s</string>
     <string name="mobile_settings_storage_app_size">App</string>
     <string name="mobile_settings_storage_cache">Video and image cache</string>
@@ -171,11 +171,11 @@
     <string name="mobile_settings_storage_cleared">Freed %1$s</string>
     <string name="mobile_settings_storage_auto_clear">Auto clear cache</string>
     <string name="mobile_settings_storage_auto_clear_off">Off</string>
-    <string name="mobile_settings_storage_auto_clear_note">When OrviTube opens and the cache is bigger than this, it is cleared. Downloads stay.</string>
+    <string name="mobile_settings_storage_auto_clear_note">When Cooper opens and the cache is bigger than this, it is cleared. Downloads stay.</string>
     <string name="mobile_settings_advanced_summary">Streaming, network and fixes</string>
     <string name="mobile_settings_about">About</string>
     <string name="mobile_settings_legal">Legal notices</string>
-    <string name="mobile_settings_legal_notice">OrviTube is a modified distribution of OrviTube. Original copyright notices and applicable open-source licenses remain in effect.</string>
+    <string name="mobile_settings_legal_notice">Cooper is a modified distribution of Cooper. Original copyright notices and applicable open-source licenses remain in effect.</string>
     <string name="mobile_settings_third_party_notices">Third-party notices</string>
     <string name="mobile_settings_coffee">Buy me a coffee</string>
     <string name="mobile_settings_coffee_summary">Support the original developer</string>
@@ -190,7 +190,7 @@
     <string name="mobile_settings_voice_search_summary">Opening Search starts listening</string>
     <string name="mobile_settings_new_uploads">Notify about new uploads</string>
     <string name="mobile_settings_new_uploads_summary">New videos from your subscriptions show up in the notification shade</string>
-    <!-- ORVITUBE(issue #239): Settings > Notifications -->
+    <!-- COOPER(issue #239): Settings > Notifications -->
     <string name="mobile_settings_notifications">Notifications</string>
     <string name="mobile_settings_notify_on">New uploads, checked every %1$s</string>
     <string name="mobile_settings_notify_off">Off</string>
@@ -210,13 +210,13 @@
         <item quantity="other">Every subscribed channel but %d</item>
     </plurals>
     <string name="mobile_settings_notify_no_channels">Sign in or subscribe to a channel first</string>
-    <string name="mobile_settings_notify_reliable">With OrviTube closed</string>
+    <string name="mobile_settings_notify_reliable">With Cooper closed</string>
     <string name="mobile_settings_notify_background">Run in the background</string>
-    <string name="mobile_settings_notify_background_on">Allowed: checks keep running with OrviTube closed</string>
-    <string name="mobile_settings_notify_background_off">Not allowed: your phone may stop the checks while OrviTube is closed. Tap to allow</string>
+    <string name="mobile_settings_notify_background_on">Allowed: checks keep running with Cooper closed</string>
+    <string name="mobile_settings_notify_background_off">Not allowed: your phone may stop the checks while Cooper is closed. Tap to allow</string>
     <string name="mobile_settings_notify_system">Sound and style</string>
-    <string name="mobile_settings_notify_system_summary">Notification settings for OrviTube on this phone</string>
-    <string name="mobile_settings_notify_note">New videos are checked on a schedule, not pushed: Android lets an app check every 15 minutes at most. Some phones (Infinix, Xiaomi, Oppo, Vivo and others) also stop background checks unless OrviTube may run in the background, so allow it above.</string>
+    <string name="mobile_settings_notify_system_summary">Notification settings for Cooper on this phone</string>
+    <string name="mobile_settings_notify_note">New videos are checked on a schedule, not pushed: Android lets an app check every 15 minutes at most. Some phones (Infinix, Xiaomi, Oppo, Vivo and others) also stop background checks unless Cooper may run in the background, so allow it above.</string>
     <string name="mobile_settings_24_hour">Use 24-hour time</string>
     <string name="mobile_settings_24_hour_summary">For the start times of premieres and live streams</string>
     <string name="mobile_settings_liquid_glass">Liquid glass</string>
@@ -231,7 +231,7 @@
     <string name="mobile_settings_nav_labels">Tab names</string>
     <string name="mobile_settings_nav_labels_summary">Show each tab\'s name under its icon in the bottom bar</string>
     <string name="mobile_settings_brand_name">App name in the top bar</string>
-    <string name="mobile_settings_brand_name_summary">Show OrviTube next to its icon at the top. Off, only the icon</string>
+    <string name="mobile_settings_brand_name_summary">Show Cooper next to its icon at the top. Off, only the icon</string>
     <string name="mobile_settings_brand_label">Custom app name</string>
     <string name="mobile_settings_brand_label_summary">%1$s. Tap to rename it, up to %2$d characters</string>
     <string name="mobile_settings_brand_label_body">The name in the top left corner, up to %1$d characters</string>
@@ -344,13 +344,13 @@
     <string name="mobile_settings_watch_history_auto">Follow my YouTube setting</string>
     <string name="mobile_settings_watch_history_auto_desc">Saved if your YouTube account keeps history</string>
     <string name="mobile_settings_watch_history_on">Always save</string>
-    <string name="mobile_settings_watch_history_on_desc">Turns your YouTube watch history back on each time OrviTube opens</string>
+    <string name="mobile_settings_watch_history_on_desc">Turns your YouTube watch history back on each time Cooper opens</string>
     <string name="mobile_settings_watch_history_off">Don\'t save or show</string>
     <string name="mobile_settings_watch_history_off_desc">Stops saving what you watch and hides History</string>
     <string name="mobile_settings_watch_history_off_shown">Don\'t save, keep showing</string>
     <string name="mobile_settings_watch_history_off_shown_desc">Stops saving what you watch; History keeps what it has</string>
     <string name="mobile_you_history_empty">No watch history</string>
-    <!-- ORVITUBE(recap, #487) -->
+    <!-- COOPER(recap, #487) -->
     <string name="mobile_recap">Recap</string>
     <string name="mobile_recap_share">Share</string>
     <string name="mobile_recap_hey">Hey %1$s,</string>
@@ -369,7 +369,7 @@
     <string name="mobile_settings_clear_search_history">Clear search history</string>
     <string name="mobile_settings_clear_search_history_summary">Deletes the searches saved on this phone</string>
     <string name="mobile_settings_clear_search_history_confirm">Clear search history?</string>
-    <string name="mobile_settings_clear_search_history_body">The searches OrviTube saved on this phone are deleted. This can\'t be undone.</string>
+    <string name="mobile_settings_clear_search_history_body">The searches Cooper saved on this phone are deleted. This can\'t be undone.</string>
 
     <!-- Backup -->
     <string name="mobile_settings_backup_now">Back up now</string>
@@ -379,12 +379,12 @@
     <string name="mobile_settings_restore_summary">From a backup in %1$s</string>
     <string name="mobile_settings_auto_backup">Automatic backup</string>
     <string name="mobile_settings_auto_backup_off">Never</string>
-    <string name="mobile_settings_backup_note">A backup holds everything you set up in OrviTube. What belongs to your YouTube account, like subscriptions and history, stays there. Android also saves your OrviTube settings to your Google account by itself and brings them back when you reinstall OrviTube with the same account.</string>
+    <string name="mobile_settings_backup_note">A backup holds everything you set up in Cooper. What belongs to your YouTube account, like subscriptions and history, stays there. Android also saves your Cooper settings to your Google account by itself and brings them back when you reinstall Cooper with the same account.</string>
 
-    <!-- ORVITUBE(home-rows): General > Home layout (issue #4). -->
+    <!-- COOPER(home-rows): General > Home layout (issue #4). -->
     <string name="mobile_settings_home_layout">Home layout</string>
     <string name="mobile_settings_app_icon">App icon</string>
-    <string name="mobile_app_icon_default">OrviTube (Default)</string>
+    <string name="mobile_app_icon_default">Cooper (Default)</string>
     <string name="mobile_app_icon_classic">Black Heart</string>
     <string name="mobile_app_icon_fantasy">Fantasy</string>
     <string name="mobile_app_icon_glass_heart">Glass Heart</string>
@@ -407,7 +407,7 @@
     <string name="mobile_settings_font_file">Your font file</string>
     <string name="mobile_settings_font_file_hint">Pick a TTF or OTF file</string>
     <string name="mobile_settings_bar_stretch">Bar stretch</string>
-    <string name="mobile_settings_bar_stretch_summary">Pull the tab bar past its ends, or up and down, and it stretches like rubber. OrviTube and OrviTune</string>
+    <string name="mobile_settings_bar_stretch_summary">Pull the tab bar past its ends, or up and down, and it stretches like rubber. Cooper and Cooper Music</string>
     <string name="mobile_settings_emoji">Emoji</string>
     <string name="mobile_settings_emoji_file">Your emoji font</string>
     <string name="mobile_settings_emoji_file_hint">Pick a TTF emoji font, like an iPhone one</string>
@@ -421,14 +421,14 @@
     <string name="mobile_loader_glass_orb">Glass orb</string>
     <string name="mobile_loader_morphing_blob">Liquid blob</string>
     <string name="mobile_loader_glass_orbit">Glass orbit</string>
-    <string name="mobile_app_icon_pending">Restart OrviTube to use the new icon everywhere, or it switches once you leave the app</string>
+    <string name="mobile_app_icon_pending">Restart Cooper to use the new icon everywhere, or it switches once you leave the app</string>
     <string name="mobile_settings_home_layout_feed">Feed</string>
     <string name="mobile_settings_home_layout_feed_desc">One list of videos, like YouTube</string>
     <string name="mobile_settings_home_layout_rows">Rows</string>
     <string name="mobile_settings_home_layout_rows_desc">A row you swipe sideways for each topic, like SmartTube</string>
     <string name="mobile_settings_home_shorts">Shorts on Home</string>
     <string name="mobile_settings_home_shorts_summary">A row of Shorts you swipe sideways, where YouTube puts one</string>
-    <!-- ORVITUBE(glass, issue #80; minimal buttons) -->
+    <!-- COOPER(glass, issue #80; minimal buttons) -->
     <string name="mobile_settings_chip_style">Chips style</string>
     <string name="mobile_settings_chip_style_segment">Segment bubble</string>
     <string name="mobile_settings_chip_style_segment_desc">Home topic chips and the search filters sit in one glass bar; press the pick and drag it like a lens</string>
@@ -446,18 +446,18 @@
     <string name="mobile_settings_player_buttons_frosted_desc">The discs blur the picture under them. Uses more battery, and can stutter on slower phones</string>
     <string name="mobile_settings_player_buttons_minimal">Minimal</string>
     <string name="mobile_settings_player_buttons_minimal_desc">No discs, just the icons with a soft shadow, like YouTube</string>
-    <!-- ORVITUBE(performance) -->
+    <!-- COOPER(performance) -->
     <string name="mobile_settings_performance">Performance</string>
-    <!-- ORVITUBE(issue #426) -->
+    <!-- COOPER(issue #426) -->
     <string name="mobile_settings_message_pills">Pop-up messages</string>
     <string name="mobile_settings_message_pills_summary">The short message at the bottom after you like, save or download something. Off hides them everywhere</string>
     <string name="mobile_settings_high_refresh">High performance mode</string>
     <string name="mobile_settings_high_refresh_summary">Keeps the app at %1$d Hz for the smoothest motion. Uses more battery; Android may lower it when the phone is hot or the battery saver is on</string>
-    <!-- ORVITUBE(nav lens, issue #46) -->
+    <!-- COOPER(nav lens, issue #46) -->
     <string name="mobile_settings_tab_motion">Tab switch animation</string>
     <string name="mobile_settings_nav_style">Navigation bar style</string>
-    <string name="mobile_settings_nav_style_summary">Also applies to OrviTune\'s navigation bar. Tap a tab in the preview to see it switch.</string>
-    <string name="mobile_settings_nav_style_orvitube">OrviTube</string>
+    <string name="mobile_settings_nav_style_summary">Also applies to Cooper Music\'s navigation bar. Tap a tab in the preview to see it switch.</string>
+    <string name="mobile_settings_nav_style_cooper">Cooper</string>
     <string name="mobile_settings_nav_style_glassy">Glassy glass</string>
     <string name="mobile_settings_nav_style_jelly">Minimal jelly</string>
     <string name="mobile_settings_nav_size">Size</string>
@@ -471,12 +471,12 @@
     <string name="mobile_settings_nav_lens_frost">Lens frost</string>
     <string name="mobile_settings_nav_lens_clear">Lens transparency</string>
     <string name="mobile_settings_tab_motion_summary">A glass lens glides to the tab and the bar wiggles. Off on slower phones until you turn it on</string>
-    <!-- ORVITUBE(bar reset) -->
+    <!-- COOPER(bar reset) -->
     <string name="mobile_settings_nav_reset">Reset navigation bar to default</string>
-    <string name="mobile_settings_nav_reset_summary">The default OrviTube bar: style, size, spacing, glass, lens, glow, tab names and hiding</string>
+    <string name="mobile_settings_nav_reset_summary">The default Cooper bar: style, size, spacing, glass, lens, glow, tab names and hiding</string>
     <string name="mobile_settings_tabs_reset">Reset bar to default</string>
     <string name="mobile_settings_tabs_reset_summary">Home, Shorts, Search, Subs, You</string>
-    <!-- ORVITUBE(list layout, issue #82) -->
+    <!-- COOPER(list layout, issue #82) -->
     <string name="mobile_settings_video_layout">Video layout</string>
     <string name="mobile_settings_video_layout_cards">Cards</string>
     <string name="mobile_settings_video_layout_cards_desc">A big thumbnail for each video</string>
@@ -484,10 +484,10 @@
     <string name="mobile_settings_video_layout_list_desc">A small thumbnail beside the title, more videos on screen</string>
 
     <!-- Playback -->
-    <!-- ORVITUBE(background): the battery-optimization exemption row (Playback). -->
+    <!-- COOPER(background): the battery-optimization exemption row (Playback). -->
     <string name="mobile_settings_screen_off">Keep playing with the screen off</string>
     <string name="mobile_settings_screen_off_on">Allowed: battery saver won\'t stop the audio</string>
-    <string name="mobile_settings_screen_off_off">Battery saver may stop the audio. Tap to allow OrviTube in the background</string>
+    <string name="mobile_settings_screen_off_off">Battery saver may stop the audio. Tap to allow Cooper in the background</string>
     <string name="mobile_settings_seek_thumb">Seek bar thumb</string>
     <string name="mobile_settings_seek_thumb_dot">Dot</string>
     <string name="mobile_settings_seek_thumb_picture">Your picture</string>
@@ -500,7 +500,7 @@
     <string name="mobile_settings_mini_type_minimal2">Minimal 2</string>
     <string name="mobile_settings_mini_type_disabled">Disabled</string>
     <string name="mobile_settings_mini_type_disabled_desc">Swiping the player down closes the video instead of shrinking it</string>
-    <!-- ORVITUBE(issue #528): the Default mini player's look -->
+    <!-- COOPER(issue #528): the Default mini player's look -->
     <string name="mobile_settings_mini_look">Mini player look</string>
     <string name="mobile_settings_mini_look_summary">The floating card while a video plays in the corner</string>
     <string name="mobile_settings_mini_corners">Corners</string>
@@ -515,7 +515,7 @@
     <string name="mobile_settings_shorts_pip">Picture-in-picture</string>
     <string name="mobile_settings_shorts_pip_summary">Leaving the app with a short playing shrinks it into a small window</string>
     <string name="mobile_settings_shorts_background">Background play</string>
-    <string name="mobile_settings_shorts_background_summary">The sound keeps playing when you leave OrviTube or lock the screen, and Audio only carries on into Shorts. Off, a short pauses and plays again when you come back</string>
+    <string name="mobile_settings_shorts_background_summary">The sound keeps playing when you leave Cooper or lock the screen, and Audio only carries on into Shorts. Off, a short pauses and plays again when you come back</string>
     <string name="mobile_settings_group_videos">Videos</string>
     <string name="mobile_settings_group_shorts">Shorts</string>
     <string name="mobile_settings_video_ends">When a video ends</string>
@@ -534,7 +534,7 @@
     <string name="mobile_settings_remember_speed_video">For each video</string>
     <string name="mobile_settings_remember_speed_all">The same for every video</string>
     <string name="mobile_settings_remember_speed_none">Don\'t remember</string>
-    <string name="mobile_settings_remember_speed_none_desc">Back to 1x each time OrviTube starts</string>
+    <string name="mobile_settings_remember_speed_none_desc">Back to 1x each time Cooper starts</string>
     <string name="mobile_settings_speed_list">Speeds under More speeds</string>
     <string name="mobile_settings_speed_list_basic">A short list</string>
     <string name="mobile_settings_speed_list_fine">Fine steps</string>
@@ -581,10 +581,10 @@
     <string name="mobile_settings_home_effect_sakura_desc">Cherry blossom petals tumble behind the cards</string>
     <string name="mobile_settings_home_effect_stars">Stars</string>
     <string name="mobile_settings_home_effect_stars_desc">A quiet starry sky that twinkles</string>
-    <string name="mobile_settings_home_effect_note">Shows behind your feeds, the You page and search results in OrviTube and OrviTune, or only on Home. It uses a little more battery and can make scrolling slightly less smooth on older phones. It stops while Battery Saver or the phone\'s animations are off, and OrviTune\'s cover glow rests meanwhile.</string>
+    <string name="mobile_settings_home_effect_note">Shows behind your feeds, the You page and search results in Cooper and Cooper Music, or only on Home. It uses a little more battery and can make scrolling slightly less smooth on older phones. It stops while Battery Saver or the phone\'s animations are off, and Cooper Music\'s cover glow rests meanwhile.</string>
     <string name="mobile_settings_home_effect_glow_rest">Resting while a background effect is on, to keep scrolling smooth</string>
     <string name="mobile_settings_home_effect_home_only">Only on Home</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Show it on OrviTube\'s and OrviTune\'s Home only, not on other pages</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Show it on Cooper\'s and Cooper Music\'s Home only, not on other pages</string>
     <string name="mobile_effects_hint">Try background effects</string>
     <string name="mobile_settings_shorts_sharp_ends">Sharp top and bottom on Shorts</string>
     <string name="mobile_settings_shorts_sharp_ends_summary">The top and bottom of a short get sharp rounded edges like its sides, instead of fading into the glow</string>
@@ -601,11 +601,11 @@
     <!-- Video quality -->
     <string name="mobile_settings_quality_intro">The quality videos start in. You can change it for one video from the player\'s settings.</string>
     <string name="mobile_settings_default_quality">Default quality</string>
-    <!-- ORVITUBE(quality-network): one default per network; "%1$s" are the two picks' labels. -->
+    <!-- COOPER(quality-network): one default per network; "%1$s" are the two picks' labels. -->
     <string name="mobile_settings_quality_wifi">On Wi-Fi</string>
     <string name="mobile_settings_quality_mobile">On mobile data</string>
     <string name="mobile_settings_quality_same">Same as Wi-Fi</string>
-    <!-- ORVITUBE(shorts-quality): issue #26. -->
+    <!-- COOPER(shorts-quality): issue #26. -->
     <string name="mobile_settings_quality_shorts">Shorts</string>
     <string name="mobile_settings_quality_both">Wi-Fi: %1$s · Mobile data: %2$s</string>
     <string name="mobile_settings_quality_auto">Auto (up to %1$dp)</string>
@@ -619,7 +619,7 @@
     <string name="mobile_settings_loudness">Even out loudness</string>
     <string name="mobile_settings_loudness_summary">Turns loud videos down to YouTube\'s normal level</string>
     <string name="mobile_settings_player_volume">Player volume</string>
-    <string name="mobile_settings_quality_data_saver_note">With Android\'s Data Saver on, OrviTube buffers less on mobile data.</string>
+    <string name="mobile_settings_quality_data_saver_note">With Android\'s Data Saver on, Cooper buffers less on mobile data.</string>
 
     <!-- Captions -->
     <string name="mobile_settings_caption_style">Style</string>
@@ -654,7 +654,7 @@
     <string name="mobile_settings_dearrow_note">DeArrow receives the IDs of the videos you see in lists.</string>
 
     <!-- Advanced -->
-    <string name="mobile_settings_advanced_note">Most people never need these. They change how OrviTube streams and connects.</string>
+    <string name="mobile_settings_advanced_note">Most people never need these. They change how Cooper streams and connects.</string>
     <string name="mobile_settings_streaming">Streaming</string>
     <string name="mobile_settings_buffer">Buffer</string>
     <string name="mobile_settings_buffer_low_desc">About 25 seconds ahead. Uses the least memory</string>
@@ -685,7 +685,7 @@
     <string name="mobile_settings_chapter_popup_summary">Shows each chapter\'s name as it starts. Tap it to go to the next one</string>
     <string name="mobile_settings_network">Network</string>
     <string name="mobile_settings_proxy">Web proxy</string>
-    <string name="mobile_settings_proxy_summary">Sends OrviTube\'s traffic through an HTTP or SOCKS proxy</string>
+    <string name="mobile_settings_proxy_summary">Sends Cooper\'s traffic through an HTTP or SOCKS proxy</string>
     <string name="mobile_settings_dns">Finding YouTube\'s servers</string>
     <string name="mobile_settings_dns_ipv4">IPv4 first</string>
     <string name="mobile_settings_dns_ipv4_desc">The default. Fixes networks with broken IPv6</string>
@@ -704,7 +704,7 @@
     <!-- About -->
     <string name="mobile_settings_version">Version</string>
     <string name="mobile_settings_update_notify_summary">Tells you when a new version is out, even with the app closed</string>
-    <!-- ORVITUBE(customize): the Customization page's groups and its tiles' short names -->
+    <!-- COOPER(customize): the Customization page's groups and its tiles' short names -->
     <string name="mobile_settings_customize_look">Look</string>
     <string name="mobile_settings_customize_layout">Layout</string>
     <string name="mobile_settings_customize_effects">Effects and feedback</string>
@@ -718,7 +718,7 @@
     <string name="mobile_settings_customize_bars">Top bar</string>
     <string name="mobile_settings_customize_bars_summary">Chips, app name, keep it shown</string>
     <string name="mobile_settings_customize_nav">Navigation bar</string>
-    <string name="mobile_settings_customize_nav_summary">Style, size, glass, tabs, glow, labels, also for OrviTune</string>
+    <string name="mobile_settings_customize_nav_summary">Style, size, glass, tabs, glow, labels, also for Cooper Music</string>
     <string name="mobile_settings_nav_og_note">OG Mode doesn\'t support navigation bar customization: its bar is docked and flat. The greyed out settings come back when OG Mode is off.</string>
     <string name="mobile_settings_video_layout_all">Video layout on all pages</string>
     <string name="mobile_settings_video_layout_follow">Same as all pages</string>
@@ -737,7 +737,7 @@
     <string name="mobile_settings_playlists_style_grid_short">Playlists</string>
     <string name="mobile_settings_playlists_style_rows_short">Videos</string>
     <string name="mobile_settings_interface_size_sample">How a video title looks at this size</string>
-    <string name="mobile_settings_interface_size_sample_meta">OrviTube · 1.2M views · 2 days ago</string>
+    <string name="mobile_settings_interface_size_sample_meta">Cooper · 1.2M views · 2 days ago</string>
     <string name="mobile_settings_tab_glow">Tab glow</string>
     <string name="mobile_settings_tab_glow_white">White</string>
     <string name="mobile_settings_tab_glow_white_desc">A plain white glow (grey in the light theme)</string>
@@ -746,7 +746,7 @@
     <string name="mobile_settings_tab_glow_tabs">Tab colors</string>
     <string name="mobile_settings_tab_glow_tabs_desc">Each tab glows in its own color</string>
     <string name="mobile_settings_tab_glow_accent">Accent</string>
-    <string name="mobile_settings_tab_glow_accent_desc">Every tab glows in OrviTube red</string>
+    <string name="mobile_settings_tab_glow_accent_desc">Every tab glows in Cooper red</string>
     <string name="mobile_settings_tab_glow_off">Off</string>
     <string name="mobile_settings_you_glow">You page glow</string>
     <string name="mobile_settings_you_glow_accent_desc">The light in the top corner of the You page takes your accent colour</string>
@@ -785,26 +785,26 @@
     <string name="mobile_settings_haptics_strong">Strong</string>
     <string name="mobile_settings_refresh_sound">Refresh sound</string>
     <string name="mobile_settings_refresh_sound_summary">A soft pop when you pull a page to refresh it</string>
-    <!-- ORVITUBE(settings-transfer): Backup > Share or move your settings. -->
+    <!-- COOPER(settings-transfer): Backup > Share or move your settings. -->
     <string name="mobile_settings_transfer">Share or move your settings</string>
     <string name="mobile_settings_transfer_export">Save settings to a file</string>
     <string name="mobile_settings_transfer_export_summary">Keep them for later or move them to another phone</string>
     <string name="mobile_settings_transfer_share">Share settings with a friend</string>
     <string name="mobile_settings_transfer_share_summary">Send your settings file in a chat or mail</string>
-    <string name="mobile_settings_transfer_share_text">My OrviTube settings. In OrviTube: Settings &gt; Backup &gt; Import settings from a file</string>
+    <string name="mobile_settings_transfer_share_text">My Cooper settings. In Cooper: Settings &gt; Backup &gt; Import settings from a file</string>
     <string name="mobile_settings_transfer_import">Import settings from a file</string>
     <string name="mobile_settings_transfer_import_summary">Load a settings file you saved or a friend sent</string>
-    <string name="mobile_settings_transfer_import_confirm">Your settings are replaced by the file\'s and OrviTube restarts. Your accounts, watch history, downloads and passwords stay as they are. OrviTune playlists in the file are added to yours.</string>
+    <string name="mobile_settings_transfer_import_confirm">Your settings are replaced by the file\'s and Cooper restarts. Your accounts, watch history, downloads and passwords stay as they are. Cooper Music playlists in the file are added to yours.</string>
     <string name="mobile_settings_transfer_import_button">Import</string>
     <string name="mobile_settings_transfer_include">What to include</string>
-    <string name="mobile_settings_transfer_orvitube">OrviTube settings</string>
-    <string name="mobile_settings_transfer_orvitune">OrviTune settings and playlists</string>
+    <string name="mobile_settings_transfer_cooper">Cooper settings</string>
+    <string name="mobile_settings_transfer_cooper_music">Cooper Music settings and playlists</string>
     <string name="mobile_settings_transfer_both">Both</string>
     <string name="mobile_settings_transfer_saved">Settings saved</string>
-    <string name="mobile_settings_transfer_imported">Settings imported. OrviTube is restarting</string>
+    <string name="mobile_settings_transfer_imported">Settings imported. Cooper is restarting</string>
     <string name="mobile_settings_transfer_failed">Couldn\'t save the settings file</string>
-    <string name="mobile_settings_transfer_not_settings">That isn\'t a OrviTube settings file</string>
-    <!-- ORVITUBE(issue #177): phone player audio. -->
+    <string name="mobile_settings_transfer_not_settings">That isn\'t a Cooper settings file</string>
+    <!-- COOPER(issue #177): phone player audio. -->
     <string name="mobile_settings_spatial_off_desc">Videos as they were recorded</string>
     <string name="mobile_settings_stable_volume">Stable volume</string>
     <string name="mobile_settings_stable_volume_summary">Allow YouTube\'s compressed audio to soften loud and quiet parts. Applies to the next video you open</string>
@@ -812,7 +812,7 @@
     <string name="mobile_settings_audio_language_original">Original</string>
     <string name="mobile_settings_audio_language_original_desc">The video\'s own language</string>
     <string name="mobile_settings_audio_language_app">App language</string>
-    <string name="mobile_settings_audio_language_app_desc">OrviTube\'s Language setting, or Android\'s languages when it follows the system</string>
+    <string name="mobile_settings_audio_language_app_desc">Cooper\'s Language setting, or Android\'s languages when it follows the system</string>
     <string name="mobile_settings_audio_language_system">System languages</string>
     <string name="mobile_settings_audio_language_system_desc">Android\'s preferred languages, in their order</string>
     <string name="mobile_settings_auto_dubs">Auto-dubbed audio</string>
@@ -860,9 +860,9 @@
     <string name="mobile_settings_preview_quality_4k_desc">Sharpest, uses the most data and battery</string>
     <string name="mobile_settings_home_preview_continue">Continue from Home preview</string>
     <string name="mobile_settings_home_preview_continue_summary">A video you tap while its preview plays opens where the preview got to</string>
-    <!-- ORVITUBE(coffee): a small thank-you, wherever you are sipping. -->
+    <!-- COOPER(coffee): a small thank-you, wherever you are sipping. -->
     <string name="mobile_settings_coffee_title">Support Yashwanth ☕</string>
-    <string name="mobile_settings_coffee_subtitle">Donations go to Yashwanth, the original OrviTube developer. Where are you donating from?</string>
+    <string name="mobile_settings_coffee_subtitle">Donations go to Yashwanth, the original Cooper developer. Where are you donating from?</string>
     <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
     <string name="mobile_settings_coffee_india">India</string>
     <string name="mobile_settings_coffee_india_summary">Pay over UPI · ₹</string>
@@ -877,7 +877,7 @@
     <string name="mobile_settings_coffee_scan">Or scan from another phone</string>
     <string name="mobile_settings_coffee_footer">Totally optional. A ⭐ on GitHub helps just as much ❤️</string>
 
-    <!-- ORVITUBE(tv install): the phone walks through an ADB install on the TV. -->
+    <!-- COOPER(tv install): the phone walks through an ADB install on the TV. -->
     <string name="mobile_settings_controls_corners">Controls at the screen corners</string>
     <string name="mobile_settings_controls_corners_summary">In landscape, the player buttons sit in the screen corners over the black bars instead of at the video edges</string>
     <string name="mobile_settings_seek_line">Progress line under the video</string>
@@ -940,7 +940,7 @@
     <string name="mobile_settings_shake_report">Shake to report a bug</string>
     <string name="mobile_settings_shake_report_summary">Shake the phone on any screen to send the diagnostic log</string>
     <string name="mobile_settings_parts">Parts of the app</string>
-    <string name="mobile_settings_orvitune_on_summary">Off, OrviTube shows no way into OrviTune: not the top bar switch, not Open in OrviTune in the player, not its shortcut, and music.youtube.com links play here</string>
+    <string name="mobile_settings_cooper_music_on_summary">Off, Cooper shows no way into Cooper Music: not the top bar switch, not Open in Cooper Music in the player, not its shortcut, and music.youtube.com links play here</string>
     <string name="mobile_settings_music_videos">Music videos</string>
     <string name="mobile_settings_music_videos_on_summary">Off, no music videos on Home or in search, and no Music chip</string>
     <string name="mobile_settings_shorts_on_summary">Off, no Shorts anywhere: no Shorts tab, Home shelf, Shorts chips or channel Shorts tab, and no Shorts in any list</string>
@@ -952,23 +952,23 @@
     <string name="mobile_settings_seek_preview_quality_default">Default</string>
     <string name="mobile_settings_seek_preview_quality_same">Same as video</string>
     <string name="mobile_settings_background_play">Background play</string>
-    <string name="mobile_settings_background_play_summary">The sound keeps playing when you leave OrviTube, lock the screen or swipe it away. Off, the video pauses instead (OrviTune songs still play)</string>
+    <string name="mobile_settings_background_play_summary">The sound keeps playing when you leave Cooper, lock the screen or swipe it away. Off, the video pauses instead (Cooper Music songs still play)</string>
     <string name="mobile_offline_mode">Offline</string>
     <string name="mobile_history_search_hint">Search history</string>
     <string name="mobile_history_search_empty">Nothing in your history matches “%1$s”</string>
-    <string name="orvi_home_keywords_header">Home feed</string>
-    <string name="orvi_home_keywords_title">Muted keywords</string>
-    <string name="orvi_home_keywords_none">No muted keywords</string>
-    <string name="orvi_home_keywords_hint">e.g. spoilers, prank, channel name</string>
-    <string name="orvi_home_keywords_note">Separate words or phrases with commas or new lines. Matching titles and channel names are hidden on Home only. Clear the list to show them again.</string>
-    <plurals name="orvi_home_keywords_count">
+    <string name="cooper_home_keywords_header">Home feed</string>
+    <string name="cooper_home_keywords_title">Muted keywords</string>
+    <string name="cooper_home_keywords_none">No muted keywords</string>
+    <string name="cooper_home_keywords_hint">e.g. spoilers, prank, channel name</string>
+    <string name="cooper_home_keywords_note">Separate words or phrases with commas or new lines. Matching titles and channel names are hidden on Home only. Clear the list to show them again.</string>
+    <plurals name="cooper_home_keywords_count">
         <item quantity="one">%d muted keyword</item>
         <item quantity="other">%d muted keywords</item>
     </plurals>
     <string name="mobile_settings_romanized_lyrics">Romanized lyrics</string>
     <string name="mobile_settings_romanized_lyrics_summary">Show a Latin-letter pronunciation guide below lyrics in supported languages</string>
 
-    <!-- Added from upstream OrviTube 3.8.3 -->
+    <!-- Added from upstream Cooper 3.8.3 -->
     <string name="mobile_settings_download_audio_format">Audio download format</string>
     <string name="mobile_settings_download_audio_m4a">M4A (YouTube\'s own)</string>
     <string name="mobile_settings_download_audio_m4a_desc">Saved as YouTube sends it, nothing lost, ready right away</string>
@@ -986,7 +986,7 @@
     <string name="mobile_settings_video_layout_grid">Grid</string>
     <string name="mobile_settings_video_layout_grid_desc">Two videos side by side, the title under each</string>
     <string name="mobile_settings_mini_type_pill">Pill</string>
-    <string name="mobile_settings_mini_type_pill_desc">Like OrviTune\u2019s: scroll down and it folds in between the Search and Home buttons</string>
+    <string name="mobile_settings_mini_type_pill_desc">Like Cooper Music\u2019s: scroll down and it folds in between the Search and Home buttons</string>
     <string name="mobile_settings_shorts_edge">Edge to edge</string>
     <string name="mobile_settings_shorts_edge_summary">A tall short fills the whole screen, under the status bar too, its sides cropped as needed</string>
     <string name="mobile_settings_shorts_smooth">Smoother scrolling</string>

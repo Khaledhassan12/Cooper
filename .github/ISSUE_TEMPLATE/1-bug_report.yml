@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in OrviTube doesn't work
+description: Something in Cooper doesn't work
 title: "[Bug]: "
 labels: [bug]
 
@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting an OrviTube bug. This tracker is for OrviTube, a phone and tablet app forked from SmartTube/MeeTube.
+        Thanks for reporting a Cooper bug. This tracker is for Cooper, a phone and tablet app forked from SmartTube/MeeTube.
         Bugs in SmartTube itself belong in [SmartTube's tracker](https://github.com/yuliskov/SmartTube/issues).
 
   - type: checkboxes
@@ -15,7 +15,7 @@ body:
     attributes:
       label: Checklist
       options:
-        - label: "I searched the [open and closed issues](https://github.com/guru-mandal/OrviTube-Pro/issues?q=is%3Aissue) and this isn't there yet."
+        - label: "I searched the [open and closed issues](https://github.com/Khaledhassan12/Cooper/issues?q=is%3Aissue) and this isn't there yet."
           required: true
         - label: "This issue is about one bug."
           required: true
@@ -25,14 +25,14 @@ body:
     attributes:
       label: Which app?
       options:
-        - "OrviTube (phone or tablet)"
+        - "Cooper (phone or tablet)"
     validations:
       required: true
 
   - type: input
     id: app-version
     attributes:
-      label: OrviTube version
+      label: Cooper version
       description: Settings → About.
       placeholder: "1.10.2"
     validations:

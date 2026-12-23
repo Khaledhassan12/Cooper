@@ -1,4 +1,6 @@
-# OrviTube — Status
+# Cooper — Status
+
+> **CURRENT RELEASE NOTICE (2026-12-22, verified from `mobile/build.gradle` + `CHANGELOG.md`):** The `v1.14.0 (11400)` line below is **historical evidence**; the current build is **`4.1.0` (`versionCode 40100`)**, `applicationId Cooper` (Gradle namespace `khaled.banzema.productions.cooper`), `origin` = `Khaledhassan12/Cooper.git` (`0b349df`). Dated sections below remain valid as historical engineering records; current status and evidence-backed architecture live in `.agent/Project Source.md`, `.agent/tracking/checkpoints/checkpoint-2026-12-22-001.md`.
 
 **v1.14.0 (versionCode 11400), Cruz y Raya Edition, 2026-10-01.** Older dated
 sections below remain historical evidence, not the current release verdict.
@@ -70,7 +72,7 @@ choice is one row showing its value that opens a radio dialog.
   start is reachable from the edge).
 - **Drag haptics:** minimize, mini swipe-away and pull to refresh click at the commit point and
   land on a spring.
-- **About:** "Star OrviTube on GitHub" and "Share OrviTube" rows. **Channel tabs** keep long names
+- **About:** "Star Cooper on GitHub" and "Share Cooper" rows. **Channel tabs** keep long names
   on one line.
 - Not user-facing: phone strings ready for Weblate (`TRANSLATING.md`, translation lint), F-Droid
   build switch (`-Pfdroid`), the 1.13 screenshot set, site and README demo clip.
@@ -127,7 +129,7 @@ related list under a video ends too; Notifications is empty. Details: HANDOFF §
 
 ## Player routes and time to first frame (2026-09-28/29, 1.11.0)
 
-The way OrviTube picks a YouTube source for a video was redesigned from
+The way Cooper picks a YouTube source for a video was redesigned from
 benchmarks: one planner for signed-out and signed-in playback, stop rules for
 videos that cannot play, account-route health instead of phone-only gates
 (HANDOFF §33). Measured on a Pixel 9 (LTE and Wi-Fi, signed out and in), a
@@ -144,7 +146,7 @@ Xiaomi Mi 8 (Snapdragon 845) and an emulator:
 
 The one-minute wall (the video plays a minute, then "Unknown source error") is
 fixed in the same release: googlevideo refuses media past 60 s for some anonymous
-identities; OrviTube now remembers the refusal, recovers through sources that keep
+identities; Cooper now remembers the refusal, recovers through sources that keep
 serving and rolls a fresh playback identity (HANDOFF §34, LANES §2.3). Verified
 on real walled identities (emulators) and with a synthetic wall on the Pixel and
 the Mi 8: recovery in about a second, no reload cap. Left: the ~6 s rewind at the
@@ -160,7 +162,7 @@ release notes per version and the size first, the download only when the user ta
 progress and Cancel), then Android's installer on its own - also after the one-time "Install
 unknown apps" permission, and from a notification when the download finished in the background.
 A known update shows as a dot on the You tab and a row at the top of You; after the update the app
-says "Updated to OrviTube X" with What's new. Replaces a flow that downloaded the APK silently,
+says "Updated to Cooper X" with What's new. Replaces a flow that downloaded the APK silently,
 showed nothing while doing it, and pinned a blank "Update" page. Details and the test recipe:
 [HANDOFF §32](HANDOFF.md#32-in-app-update-flow-2026-09-28-emulator). Not yet on the Pixel.
 
@@ -356,9 +358,9 @@ archived" banner: worth checking WhatsApp > Settings > Chats).
 20:13: a phone call arrived mid-run and the guard did not check the call state: it tapped the mini
 X and turned **mobile data and Wi-Fi off for ~30 s during the call** (the call held and ended
 normally). Everything now waits while a call is up. 14:59: a tap opened the chat list;
-the new focus guard stopped further input, then two BACK presses at OrviTube's task root returned to
+the new focus guard stopped further input, then two BACK presses at Cooper's task root returned to
 WhatsApp (no input went in); one text dump of the chat list was read (not saved), a screenshot taken
-and deleted. Input now needs OrviTube focused and no heads-up or shade on screen; BACK is never sent
+and deleted. Input now needs Cooper focused and no heads-up or shade on screen; BACK is never sent
 at our root, HOME never pressed; captures showing other apps were deleted.
 
 **Tests:** 620 mobile and 229 common unit tests pass on the final tree (0 failures, 1
@@ -569,7 +571,7 @@ and JSON-mapping ideas (tens of ms each).
 
 ## Downloads: a fifth tab, files that play like any other video (2026-09-11)
 
-OrviTube can now keep videos on the phone. The ask was NewPipe-shaped ("an option
+Cooper can now keep videos on the phone. The ask was NewPipe-shaped ("an option
 to download videos together with a downloads section"), then sharpened mid-way:
 the section is **a tab on the bottom bar**, not a You-page row, and downloading
 plus replaying "should feel part of the whole app". So there is no separate
@@ -899,7 +901,7 @@ HANDOFF §27.
 Build a phone APK:
 ```
 ANDROID_HOME=<sdk> ./gradlew :mobile:assembleStmobileDebug
-# -> mobile/build/outputs/renamed_apks/stmobileDebug/OrviTube_<ver>_universal.apk
+# -> mobile/build/outputs/renamed_apks/stmobileDebug/Cooper_<ver>_universal.apk
 ```
 
 ## Startup bandwidth, real preload, and release profiling (2026-09-08)
@@ -990,7 +992,7 @@ still disappears without its 120 ms fade. Local Pixel ABBA reached READY at a
 median 693 ms vs 1091 ms, with four clean 45 s soaks plus seek/pause/switch checks.
 These are decoder/readiness results, not newly measured YouTube TTFF.
 
-The server bot check still blocks OrviTube while the owner reports official
+The server bot check still blocks Cooper while the owner reports official
 YouTube works. Play-to-retry after pre-media denial is repaired and honors
 existing cooldown/cache; the benchmark now aborts at an unavailable phase.
 110 Android + 13 offline tests pass. Details and limitations:
@@ -1040,7 +1042,7 @@ gate reduced visible dense-resume latency in short shaped runs, but its longer
 test and the final normal-settings soak were blocked by an explicit server
 bot check before media preparation. Keep the 1000 ms default; all experimental
 device overrides were restored. The reported external PiP was traced to an
-adb quoting mistake; the subsequent OrviTube PiP-to-next-video test passed.
+adb quoting mistake; the subsequent Cooper PiP-to-next-video test passed.
 
 Full protocol, measured results, retained fixes, and limitations:
 [`PERFORMANCE-2026-09-07.md`](PERFORMANCE-2026-09-07.md).
@@ -1062,7 +1064,7 @@ Playback peaks ~500 MB, half of it decoder surfaces, all released on BACK.
 about two seconds at t+5s, exactly inside the warmup window, then collapses
 back. Invisible on the Pixel 9 (11.8 GB). It would matter on a 3–4 GB phone,
 where a 471 MB peak five seconds into every cold start is prime LMK territory;
-`isLowRamDevice()` gating is the mitigation if OrviTube ever targets those.
+`isLowRamDevice()` gating is the mitigation if Cooper ever targets those.
 Which allocation inside the window is responsible was not isolated. The later
 performance follow-up above distinguishes the speculative format fetch from
 eager startup setup; timing alone does not attribute the entire spike to one.
@@ -1838,7 +1840,7 @@ fed it, and both are now closed:
   Trade-off, deliberate: deliberately tapping a Mix card shows no card either (its
   videos still list under Up next), because at that point a Mix and an auto-radio
   are the same object with no signal left to separate them.
-- Emulator-verified (OrviTube_Verify, signed out): home-feed video → no card, Up
+- Emulator-verified (Cooper_Verify, signed out): home-feed video → no card, Up
   next = related only; real playlist (`Lofi Girl - Compilations & Mixes`) → card
   reads `Playing from ♪♪ Lofi Girl - Compilations & Mixes` / `3 / 51`, expands
   with one `Now playing` badge. Unit tests green.
@@ -2301,7 +2303,7 @@ open:
   libs as unaligned (`libcronet.105.0.5195.68.so` LOAD segment, plus libj2v8,
   libconscrypt_jni, libglide-webp). Runs fine on 4 KB-page devices today, but
   16 KB-only devices are coming; needs updated .so dependencies or repack.
-- Unstripped native libs (needs NDK 21); `newtube.json` update manifest for
+- Unstripped native libs (needs NDK 21); `cooper.json` update manifest for
   the in-app updater.
 - 77 of the 78 strings in `mobile/src/main/res/values/strings.xml` are TV
   leftovers nothing references any more (only `search_hint` survives). Dead
@@ -2310,6 +2312,6 @@ open:
   media3 DefaultPreloadManager.
 
 ## Pending decision
-`OrviTube_1.3.0_universal.apk` is built and unpublished — GitHub Releases +
+`Cooper_1.3.0_universal.apk` is built and unpublished — GitHub Releases +
 download page (see `docs/gtm/`) are the ready channels; publishing is Aleix's
 call.

@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: orvitube-release
+  group: cooper-release
   cancel-in-progress: false
 jobs:
   build:
@@ -54,7 +54,7 @@ jobs:
       - name: Permanent signing key
         if: steps.version.outputs.publish == 'true'
         env:
-          ORVITUBE_SIGNING_BUNDLE: ${{ secrets.ORVITUBE_SIGNING_BUNDLE }}
+          COOPER_SIGNING_BUNDLE: ${{ secrets.COOPER_SIGNING_BUNDLE }}
         run: bash .github/scripts/signing.sh
       - name: Test auto-check policy and verify release APKs
         if: steps.version.outputs.publish == 'true'
@@ -62,12 +62,12 @@ jobs:
           chmod +x gradlew
           python3 tools/test_auto_update_policy.py
           bash tools/test_home_keyword_rules.sh
-          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'com.newtube.mobile.ui.playback.LastwaveTest' --tests 'com.newtube.mobile.ui.playback.LyricsLayoutTest' --tests 'com.newtube.mobile.ui.playback.RomanizerTest' --tests 'com.newtube.mobile.PhoneSubsTest' --tests 'com.newtube.mobile.downloads.PartialPlayTest' --tests 'com.newtube.mobile.notify.NotifyHistoryTest' --tests 'com.newtube.mobile.ui.playback.CoveringScreensTest' --tests 'com.newtube.mobile.ui.playback.MiniCardSwipeTest' --tests 'com.newtube.mobile.ui.playback.SlowReportTest' --tests 'com.newtube.mobile.ui.playback.NotificationArtworkTest'
+          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'banzema.productions.cooper.ui.playback.LastwaveTest' --tests 'banzema.productions.cooper.ui.playback.LyricsLayoutTest' --tests 'banzema.productions.cooper.ui.playback.RomanizerTest' --tests 'banzema.productions.cooper.PhoneSubsTest' --tests 'banzema.productions.cooper.downloads.PartialPlayTest' --tests 'banzema.productions.cooper.notify.NotifyHistoryTest' --tests 'banzema.productions.cooper.ui.playback.CoveringScreensTest' --tests 'banzema.productions.cooper.ui.playback.MiniCardSwipeTest' --tests 'banzema.productions.cooper.ui.playback.SlowReportTest' --tests 'banzema.productions.cooper.ui.playback.NotificationArtworkTest'
           ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileRelease
           dir=mobile/build/outputs/renamed_apks/stmobileRelease
-          bash .github/scripts/verify_apks.sh "$dir" com.orvitube.guru "$(cat .github/scripts/orvitube-cert-sha256.txt)"
+          bash .github/scripts/verify_apks.sh "$dir" Cooper "$(cat .github/scripts/cooper-cert-sha256.txt)"
           mkdir dist
-          cp "$dir"/OrviTube_*.apk dist/
+          cp "$dir"/Cooper_*.apk dist/
       - name: Publish public release
         if: steps.version.outputs.publish == 'true'
         env:
@@ -76,17 +76,17 @@ jobs:
           NAME: ${{ steps.version.outputs.name }}
         run: |
           set -euo pipefail
-          python3 tools/update_manifest.py --tag "$TAG" --dist dist --out dist/orvitube.json --no-translate
+          python3 tools/update_manifest.py --tag "$TAG" --dist dist --out dist/cooper.json --no-translate
           awk -v h="## $NAME" '$0 == h {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
           test -s notes.md
-          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "OrviTube $NAME" --notes-file notes.md --target "$GITHUB_SHA" --latest
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "Cooper $NAME" --notes-file notes.md --target "$GITHUB_SHA" --latest
       - name: Verify public update feed without login
         if: steps.version.outputs.publish == 'true'
         run: |
           set -euo pipefail
-          url="https://github.com/$GITHUB_REPOSITORY/releases/latest/download/orvitube.json"
+          url="https://github.com/$GITHUB_REPOSITORY/releases/latest/download/cooper.json"
           for attempt in $(seq 1 12); do
-            if curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "$url" -o /tmp/orvitube-public.json && cmp -s dist/orvitube.json /tmp/orvitube-public.json; then
+            if curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "$url" -o /tmp/cooper-public.json && cmp -s dist/cooper.json /tmp/cooper-public.json; then
               echo "Public latest update manifest verified without authentication"
               exit 0
             fi
@@ -97,4 +97,4 @@ jobs:
           exit 1
       - name: Remove signing material
         if: always()
-        run: rm -f keystore.properties "$RUNNER_TEMP/orvitube-release.p12"
+        run: rm -f keystore.properties "$RUNNER_TEMP/cooper-release.p12"

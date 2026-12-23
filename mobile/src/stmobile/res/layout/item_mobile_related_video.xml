@@ -25,11 +25,11 @@
         android:layout_width="@dimen/mobile_watch_related_thumb_width"
         android:layout_height="@dimen/mobile_watch_related_thumb_height"
         app:cardBackgroundColor="@color/mobile_color_placeholder"
-        app:cardCornerRadius="?attr/orvitubeRelatedCorner"
+        app:cardCornerRadius="?attr/cooperRelatedCorner"
         app:cardElevation="0dp">
 
-        <!-- ORVITUBE(glass): what the badge frosts. -->
-        <com.newtube.mobile.ui.common.GlassSource
+        <!-- COOPER(glass): what the badge frosts. -->
+        <banzema.productions.cooper.ui.common.GlassSource
             android:id="@+id/related_thumbnail_glass"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -41,7 +41,7 @@
                 android:contentDescription="@null"
                 android:scaleType="centerCrop" />
 
-        </com.newtube.mobile.ui.common.GlassSource>
+        </banzema.productions.cooper.ui.common.GlassSource>
 
         <TextView
             android:id="@+id/related_badge"
@@ -59,7 +59,7 @@
             tools:text="12:34"
             tools:visibility="visible" />
 
-        <com.newtube.mobile.ui.common.GlowProgressBar
+        <banzema.productions.cooper.ui.common.GlowProgressBar
             android:id="@+id/related_watch_progress"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"

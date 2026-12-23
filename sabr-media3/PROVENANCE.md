@@ -1,7 +1,7 @@
 # Optional Media3 SABR VOD source
 
 This is an experimental production library, not the older debug delivery proof.
-OrviTube's preference defaults off. It uses stock Media3 1.10.1; it does not restore
+Cooper's preference defaults off. It uses stock Media3 1.10.1; it does not restore
 the vendored ExoPlayer fork or introduce a different decoder/client.
 
 ## Retained protocol definitions
@@ -9,7 +9,7 @@ the vendored ExoPlayer fork or introduce a different decoder/client.
 The schemas in `src/main/proto/sabr` derive from this repository's `tv-legacy`
 tag, commit `ccb01fc4ad6e573eec7c23bb0b590fa51947727d`, subtree
 `exoplayer-amzn-2.10.6/library/sabr/src/main/proto/sabr`. Their Java package is
-changed to `com.newtube.sabr.proto.*`; wire fields are preserved. The two context
+changed to `banzema.productions.cooper.sabr.proto.*`; wire fields are preserved. The two context
 policy schemas were checked against upstream and the same retained tag. Generated
 Java is a build artifact, using pinned protoc/protobuf-javalite 3.22.3.
 
@@ -18,7 +18,7 @@ The four `ump` Java classes adapt that tag's
 They use bounded ordinary InputStreams instead of the legacy ExtractorInput;
 truncated integers/parts, excessive controls and unknown framing fail closed.
 The upstream ExoPlayer Apache 2.0 license is preserved as `UPSTREAM-LICENSE` and
-included in the APK's `assets/newtube-sabr-legal/` directory.
+included in the APK's `assets/cooper-sabr-legal/` directory.
 
 `SabrProtocol` develops the initial request field mapping from the retained
 `manifest/SabrManifest.java:createVideoPlaybackAbrRequest` into an independent,

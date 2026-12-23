@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cooper_music_slowed">Spowolnione + pogłos</string>
+    <string name="cooper_music_slowed_speed">Prędkość</string>
+    <string name="cooper_music_slowed_reverb">Pogłos</string>
+    <string name="cooper_music_slowed_bass">Bas</string>
+    <string name="cooper_music_slowed_keep_pitch">Zachowaj oryginalną wysokość</string>
+    <string name="cooper_music_slowed_preset">Spowolnione</string>
+    <string name="cooper_music_slowed_nightcore">Nightcore</string>
+</resources>

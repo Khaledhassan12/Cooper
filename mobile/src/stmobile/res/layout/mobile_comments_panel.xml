@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  NEWTUBE(comments-panel): the comments panel (CommentsPanel + CommentsPanelLayout). It covers
+  COOPER(comments-panel): the comments panel (CommentsPanel + CommentsPanelLayout). It covers
   only the watch page under the video, so the video keeps playing and stays usable while you read.
   INVISIBLE while closed: laid out, so it opens on the frame after the tap, but it neither draws nor
   takes touches.
@@ -11,7 +11,7 @@
               the replies page, which slide past each other on Material's shared X axis, and the
               "Add a comment…" bar fixed under them.
 -->
-<com.newtube.mobile.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<banzema.productions.cooper.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_comments_panel"
@@ -36,7 +36,7 @@
         android:focusable="false"
         android:orientation="vertical">
 
-        <!-- ORVITUBE(issue #218): the drag handle, as on the sheets; part of the header's drag zone. -->
+        <!-- COOPER(issue #218): the drag handle, as on the sheets; part of the header's drag zone. -->
         <View
             android:layout_width="36dp"
             android:layout_height="4dp"
@@ -209,11 +209,11 @@
 
         </FrameLayout>
 
-        <!-- ORVITUBE: "Add a comment…" ("Add a reply…" on a replies page), fixed under the lists. -->
+        <!-- COOPER: "Add a comment…" ("Add a reply…" on a replies page), fixed under the lists. -->
         <include
             android:id="@+id/comments_compose_bar"
             layout="@layout/item_mobile_comment_compose" />
 
     </LinearLayout>
 
-</com.newtube.mobile.ui.playback.CommentsPanelLayout>
+</banzema.productions.cooper.ui.playback.CommentsPanelLayout>

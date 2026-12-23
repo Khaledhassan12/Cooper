@@ -2,7 +2,7 @@ apply from: gradle.ext.sharedModulesConstants
 apply plugin: 'com.android.test'
 
 android {
-    namespace = 'com.newtube.benchmark'
+    namespace = 'khaled.banzema.productions.cooper.benchmark'
     compileSdk = project.ext.compileSdkVersion
     targetProjectPath = ':mobile'
     experimentalProperties['android.experimental.self-instrumenting'] = true
@@ -12,11 +12,11 @@ android {
         // Requiring API 34+ prevents that fallback on a phone with an existing account.
         minSdk = 34
         targetSdk = project.ext.targetSdkVersion
-        testApplicationId = 'com.orvitube.guru.benchmark'
+        testApplicationId = 'Cooper.benchmark'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
         missingDimensionStrategy 'default', 'stmobile'
         testInstrumentationRunnerArguments['targetPackage'] = rootProject.file('keystore.properties').exists()
-                ? 'com.orvitube.guru' : 'com.orvitube.guru.debug'
+                ? 'Cooper' : 'Cooper.debug'
     }
 
     compileOptions {

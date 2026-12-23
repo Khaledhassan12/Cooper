@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Phone Settings (issue #2): titles and one-line summaries of the settings tree
-     (com.newtube.mobile.ui.settings). Spanish in values-es. -->
+     (banzema.productions.cooper.ui.settings). Spanish in values-es. -->
 <resources>
     <!-- Shared -->
-    <string name="mobile_settings_restart_needed">Khởi động lại OrviTube để áp dụng thay đổi này</string>
+    <string name="mobile_settings_restart_needed">Khởi động lại Cooper để áp dụng thay đổi này</string>
     <string name="mobile_settings_restart">Khởi động lại</string>
     <string name="mobile_settings_off">Tắt</string>
     <string name="mobile_settings_more">Thêm</string>
@@ -75,7 +75,7 @@
     <string name="mobile_settings_advanced">Nâng cao</string>
     <string name="mobile_settings_storage">Bộ nhớ</string>
     <string name="mobile_settings_storage_summary">Dung lượng máy và bộ nhớ đệm</string>
-    <!-- ORVITUBE(issue #93) -->
+    <!-- COOPER(issue #93) -->
     <string name="mobile_settings_battery">Tiết kiệm pin</string>
     <string name="mobile_settings_battery_manual">Chế độ tiết kiệm pin</string>
     <string name="mobile_settings_battery_manual_summary">Tắt hiệu ứng ngay lập tức, bất kể điện thoại có bật Tiết kiệm pin hay không</string>
@@ -85,13 +85,13 @@
     <string name="mobile_settings_battery_light_desc">Tắt hoạt ảnh và dùng kính thường thay cho hiệu ứng làm mờ</string>
     <string name="mobile_settings_battery_keep">Giữ hiệu ứng</string>
     <string name="mobile_settings_battery_keep_desc">Mọi thứ vẫn hiển thị và chuyển động bình thường</string>
-    <string name="mobile_settings_battery_note">Hoạt ảnh, kính mờ và thấu kính lỏng phải vẽ lại màn hình nhiều lần mỗi giây. Khi điện thoại bật Tiết kiệm pin, OrviTube có thể bỏ qua chúng để đỡ hao pin và tự bật lại khi bạn tắt chế độ đó.</string>
+    <string name="mobile_settings_battery_note">Hoạt ảnh, kính mờ và thấu kính lỏng phải vẽ lại màn hình nhiều lần mỗi giây. Khi điện thoại bật Tiết kiệm pin, Cooper có thể bỏ qua chúng để đỡ hao pin và tự bật lại khi bạn tắt chế độ đó.</string>
     <string name="mobile_battery_saver_ask">Trình tiết kiệm pin đang bật. Tắt hiệu ứng chuyển động và kính mờ trong lúc này nhé?</string>
     <string name="mobile_battery_saver_ask_action">Tắt đi</string>
     <string name="mobile_settings_storage_device">Bộ nhớ thiết bị</string>
     <string name="mobile_settings_storage_used">Đã dùng %1$s trên %2$s</string>
     <string name="mobile_settings_storage_free">Trống %1$s</string>
-    <string name="mobile_settings_storage_app">OrviTube đang dùng</string>
+    <string name="mobile_settings_storage_app">Cooper đang dùng</string>
     <string name="mobile_settings_storage_total">Tổng cộng: %1$s</string>
     <string name="mobile_settings_storage_app_size">Ứng dụng</string>
     <string name="mobile_settings_storage_cache">Bộ nhớ đệm video và ảnh</string>
@@ -115,7 +115,7 @@
     <string name="mobile_settings_voice_search_summary">Vừa mở Tìm kiếm là bắt đầu nghe giọng nói luôn</string>
     <string name="mobile_settings_new_uploads">Thông báo khi có video mới</string>
     <string name="mobile_settings_new_uploads_summary">Video mới từ các kênh đã đăng ký sẽ hiện trên thanh thông báo</string>
-    <!-- ORVITUBE(issue #239): Settings > Notifications -->
+    <!-- COOPER(issue #239): Settings > Notifications -->
     <string name="mobile_settings_notifications">Thông báo</string>
     <string name="mobile_settings_notify_on">Video mới, kiểm tra mỗi %1$s</string>
     <string name="mobile_settings_notify_off">Tắt</string>
@@ -135,13 +135,13 @@
         <item quantity="other">Tất cả kênh đã đăng ký, trừ %d kênh</item>
     </plurals>
     <string name="mobile_settings_notify_no_channels">Hãy đăng nhập hoặc đăng ký một kênh trước</string>
-    <string name="mobile_settings_notify_reliable">Khi đóng OrviTube</string>
+    <string name="mobile_settings_notify_reliable">Khi đóng Cooper</string>
     <string name="mobile_settings_notify_background">Chạy trong nền</string>
-    <string name="mobile_settings_notify_background_on">Đã cho phép: vẫn tiếp tục kiểm tra khi đóng OrviTube</string>
-    <string name="mobile_settings_notify_background_off">Chưa cho phép: điện thoại có thể dừng kiểm tra khi đóng OrviTube. Chạm để cho phép</string>
+    <string name="mobile_settings_notify_background_on">Đã cho phép: vẫn tiếp tục kiểm tra khi đóng Cooper</string>
+    <string name="mobile_settings_notify_background_off">Chưa cho phép: điện thoại có thể dừng kiểm tra khi đóng Cooper. Chạm để cho phép</string>
     <string name="mobile_settings_notify_system">Âm thanh và kiểu hiển thị</string>
-    <string name="mobile_settings_notify_system_summary">Cài đặt thông báo cho OrviTube trên điện thoại này</string>
-    <string name="mobile_settings_notify_note">Video mới được kiểm tra định kỳ chứ không đẩy tức thì: Android chỉ cho phép ứng dụng kiểm tra tối đa mỗi 15 phút một lần. Một số dòng máy (Infinix, Xiaomi, Oppo, Vivo, v.v.) cũng chặn kiểm tra nền nếu OrviTube không được phép chạy nền, vì vậy hãy cấp quyền ở mục trên nhé.</string>
+    <string name="mobile_settings_notify_system_summary">Cài đặt thông báo cho Cooper trên điện thoại này</string>
+    <string name="mobile_settings_notify_note">Video mới được kiểm tra định kỳ chứ không đẩy tức thì: Android chỉ cho phép ứng dụng kiểm tra tối đa mỗi 15 phút một lần. Một số dòng máy (Infinix, Xiaomi, Oppo, Vivo, v.v.) cũng chặn kiểm tra nền nếu Cooper không được phép chạy nền, vì vậy hãy cấp quyền ở mục trên nhé.</string>
     <string name="mobile_settings_24_hour">Dùng định dạng 24 giờ</string>
     <string name="mobile_settings_24_hour_summary">Cho thời gian bắt đầu của buổi công chiếu và phát trực tiếp</string>
     <string name="mobile_settings_liquid_glass">Kính lỏng</string>
@@ -156,7 +156,7 @@
     <string name="mobile_settings_nav_labels">Tên các thẻ</string>
     <string name="mobile_settings_nav_labels_summary">Hiện tên của từng thẻ bên dưới biểu tượng ở thanh dưới</string>
     <string name="mobile_settings_brand_name">Tên ứng dụng trên thanh trên</string>
-    <string name="mobile_settings_brand_name_summary">Hiện chữ OrviTube cạnh biểu tượng ở trên cùng. Tắt đi sẽ chỉ hiện biểu tượng</string>
+    <string name="mobile_settings_brand_name_summary">Hiện chữ Cooper cạnh biểu tượng ở trên cùng. Tắt đi sẽ chỉ hiện biểu tượng</string>
     <string name="mobile_settings_brand_label">Tên ứng dụng tùy chỉnh</string>
     <string name="mobile_settings_brand_label_summary">%1$s. Chạm để đổi tên, tối đa %2$d ký tự</string>
     <string name="mobile_settings_brand_label_body">Tên hiển thị ở góc trên bên trái, tối đa %1$d ký tự</string>
@@ -244,7 +244,7 @@
     <string name="mobile_settings_watch_history_auto">Theo cài đặt YouTube của tôi</string>
     <string name="mobile_settings_watch_history_auto_desc">Lưu lại nếu tài khoản YouTube của bạn có bật lịch sử</string>
     <string name="mobile_settings_watch_history_on">Luôn lưu</string>
-    <string name="mobile_settings_watch_history_on_desc">Tự bật lại lịch sử xem YouTube mỗi khi OrviTube khởi động</string>
+    <string name="mobile_settings_watch_history_on_desc">Tự bật lại lịch sử xem YouTube mỗi khi Cooper khởi động</string>
     <string name="mobile_settings_watch_history_off">Không lưu và không hiện</string>
     <string name="mobile_settings_watch_history_off_desc">Ngừng lưu nội dung bạn xem và ẩn nhật ký</string>
     <string name="mobile_settings_watch_history_off_shown">Không lưu, vẫn hiện</string>
@@ -259,7 +259,7 @@
     <string name="mobile_settings_clear_search_history">Xóa lịch sử tìm kiếm</string>
     <string name="mobile_settings_clear_search_history_summary">Xóa các từ khóa tìm kiếm đã lưu trên máy này</string>
     <string name="mobile_settings_clear_search_history_confirm">Xóa lịch sử tìm kiếm?</string>
-    <string name="mobile_settings_clear_search_history_body">Các nội dung tìm kiếm mà OrviTube đã lưu trên điện thoại này sẽ bị xóa vĩnh viễn và không thể hoàn tác.</string>
+    <string name="mobile_settings_clear_search_history_body">Các nội dung tìm kiếm mà Cooper đã lưu trên điện thoại này sẽ bị xóa vĩnh viễn và không thể hoàn tác.</string>
 
     <!-- Backup -->
     <string name="mobile_settings_backup_now">Sao lưu ngay</string>
@@ -269,9 +269,9 @@
     <string name="mobile_settings_restore_summary">Từ bản sao lưu trong %1$s</string>
     <string name="mobile_settings_auto_backup">Tự động sao lưu</string>
     <string name="mobile_settings_auto_backup_off">Không bao giờ</string>
-    <string name="mobile_settings_backup_note">Bản sao lưu lưu lại toàn bộ thiết lập của bạn trong OrviTube. Những dữ liệu thuộc về tài khoản YouTube như kênh đăng ký và lịch sử vẫn nằm trên tài khoản đó. Android cũng tự lưu thiết lập OrviTube vào tài khoản Google của bạn và khôi phục khi bạn cài lại OrviTube với cùng tài khoản.</string>
+    <string name="mobile_settings_backup_note">Bản sao lưu lưu lại toàn bộ thiết lập của bạn trong Cooper. Những dữ liệu thuộc về tài khoản YouTube như kênh đăng ký và lịch sử vẫn nằm trên tài khoản đó. Android cũng tự lưu thiết lập Cooper vào tài khoản Google của bạn và khôi phục khi bạn cài lại Cooper với cùng tài khoản.</string>
 
-    <!-- ORVITUBE(home-rows): General > Home layout (issue #4). -->
+    <!-- COOPER(home-rows): General > Home layout (issue #4). -->
     <string name="mobile_settings_home_layout">Bố cục Trang chủ</string>
     <string name="mobile_settings_app_icon">Biểu tượng ứng dụng</string>
     <string name="mobile_app_icon_default">Cổ điển (Mặc định)</string>
@@ -300,14 +300,14 @@
     <string name="mobile_loader_glass_orb">Quả cầu kính</string>
     <string name="mobile_loader_morphing_blob">Giọt lỏng</string>
     <string name="mobile_loader_glass_orbit">Quỹ đạo kính</string>
-    <string name="mobile_app_icon_pending">Khởi động lại OrviTube để áp dụng biểu tượng mới ở mọi nơi, hoặc biểu tượng sẽ tự đổi khi bạn thoát ứng dụng</string>
+    <string name="mobile_app_icon_pending">Khởi động lại Cooper để áp dụng biểu tượng mới ở mọi nơi, hoặc biểu tượng sẽ tự đổi khi bạn thoát ứng dụng</string>
     <string name="mobile_settings_home_layout_feed">Bảng tin</string>
     <string name="mobile_settings_home_layout_feed_desc">Một danh sách video cuộn dọc, giống YouTube</string>
     <string name="mobile_settings_home_layout_rows">Theo hàng</string>
     <string name="mobile_settings_home_layout_rows_desc">Mỗi chủ đề là một hàng vuốt ngang, giống SmartTube</string>
     <string name="mobile_settings_home_shorts">Shorts trên Trang chủ</string>
     <string name="mobile_settings_home_shorts_summary">Hiện hàng Shorts vuốt ngang tại những vị trí YouTube chèn vào</string>
-    <!-- ORVITUBE(glass, issue #80; minimal buttons) -->
+    <!-- COOPER(glass, issue #80; minimal buttons) -->
     <string name="mobile_settings_chip_style">Kiểu thẻ chọn</string>
     <string name="mobile_settings_chip_style_segment">Bong bóng trượt</string>
     <string name="mobile_settings_chip_style_segment_desc">Thẻ chủ đề Trang chủ và bộ lọc tìm kiếm nằm chung trong một thanh kính; nhấn giữ mục đang chọn và kéo như một thấu kính</string>
@@ -320,11 +320,11 @@
     <string name="mobile_settings_player_buttons_frosted_desc">Các nút tròn làm mờ hình ảnh phía dưới. Tốn pin hơn và có thể giật trên máy yếu</string>
     <string name="mobile_settings_player_buttons_minimal">Tối giản</string>
     <string name="mobile_settings_player_buttons_minimal_desc">Không có vòng tròn nền, chỉ hiện biểu tượng kèm bóng đổ nhẹ như YouTube</string>
-    <!-- ORVITUBE(performance) -->
+    <!-- COOPER(performance) -->
     <string name="mobile_settings_performance">Hiệu năng</string>
     <string name="mobile_settings_high_refresh">Chế độ hiệu năng cao</string>
     <string name="mobile_settings_high_refresh_summary">Giữ ứng dụng chạy ở %1$d Hz để chuyển động mượt nhất. Tốn pin hơn; Android có thể hạ xuống khi máy nóng hoặc bật tiết kiệm pin</string>
-    <!-- ORVITUBE(nav lens, issue #46) -->
+    <!-- COOPER(nav lens, issue #46) -->
     <string name="mobile_settings_tab_motion">Hiệu ứng chuyển thẻ</string>
     <string name="mobile_settings_nav_lens">Thấu kính chọn thẻ</string>
     <string name="mobile_settings_nav_lens_size">Kích thước thấu kính</string>
@@ -332,10 +332,10 @@
     <string name="mobile_settings_nav_lens_refraction">Độ khúc xạ của thấu kính</string>
     <string name="mobile_settings_nav_lens_frost">Độ mờ của thấu kính</string>
     <string name="mobile_settings_tab_motion_summary">Thấu kính thủy tinh trượt sang thẻ được chọn và thanh công cụ rung nhẹ. Mặc định tắt trên máy yếu</string>
-    <!-- ORVITUBE(bar reset) -->
+    <!-- COOPER(bar reset) -->
     <string name="mobile_settings_tabs_reset">Đặt lại thanh về mặc định</string>
     <string name="mobile_settings_tabs_reset_summary">Trang chủ, Shorts, Tìm kiếm, Đăng ký, Bạn</string>
-    <!-- ORVITUBE(list layout, issue #82) -->
+    <!-- COOPER(list layout, issue #82) -->
     <string name="mobile_settings_video_layout">Bố cục danh sách video</string>
     <string name="mobile_settings_video_layout_cards">Thẻ lớn</string>
     <string name="mobile_settings_video_layout_cards_desc">Ảnh thu nhỏ kích thước lớn cho mỗi video</string>
@@ -343,10 +343,10 @@
     <string name="mobile_settings_video_layout_list_desc">Ảnh thu nhỏ bên cạnh tiêu đề, hiển thị được nhiều video hơn trên màn hình</string>
 
     <!-- Playback -->
-    <!-- ORVITUBE(background): the battery-optimization exemption row (Playback). -->
+    <!-- COOPER(background): the battery-optimization exemption row (Playback). -->
     <string name="mobile_settings_screen_off">Tiếp tục phát khi tắt màn hình</string>
     <string name="mobile_settings_screen_off_on">Đã cho phép: trình tiết kiệm pin sẽ không ngắt âm thanh</string>
-    <string name="mobile_settings_screen_off_off">Trình tiết kiệm pin có thể ngắt âm thanh. Chạm để cho phép OrviTube chạy nền</string>
+    <string name="mobile_settings_screen_off_off">Trình tiết kiệm pin có thể ngắt âm thanh. Chạm để cho phép Cooper chạy nền</string>
     <string name="mobile_settings_seek_thumb">Con trỏ thanh tua</string>
     <string name="mobile_settings_seek_thumb_dot">Chấm tròn</string>
     <string name="mobile_settings_seek_thumb_picture">Ảnh của bạn</string>
@@ -364,7 +364,7 @@
     <string name="mobile_settings_shorts_pip">Hình trong hình (PiP)</string>
     <string name="mobile_settings_shorts_pip_summary">Khi rời ứng dụng lúc đang phát Short, Short sẽ thu nhỏ thành cửa sổ nổi</string>
     <string name="mobile_settings_shorts_background">Phát trong nền</string>
-    <string name="mobile_settings_shorts_background_summary">Âm thanh tiếp tục phát khi bạn rời OrviTube hoặc khóa màn hình, và chế độ chỉ âm thanh vẫn giữ trong Shorts. Khi tắt, Short tạm dừng và phát tiếp khi bạn quay lại</string>
+    <string name="mobile_settings_shorts_background_summary">Âm thanh tiếp tục phát khi bạn rời Cooper hoặc khóa màn hình, và chế độ chỉ âm thanh vẫn giữ trong Shorts. Khi tắt, Short tạm dừng và phát tiếp khi bạn quay lại</string>
     <string name="mobile_settings_group_videos">Video</string>
     <string name="mobile_settings_group_shorts">Shorts</string>
     <string name="mobile_settings_video_ends">Khi video kết thúc</string>
@@ -383,7 +383,7 @@
     <string name="mobile_settings_remember_speed_video">Riêng cho từng video</string>
     <string name="mobile_settings_remember_speed_all">Dùng chung cho mọi video</string>
     <string name="mobile_settings_remember_speed_none">Không nhớ</string>
-    <string name="mobile_settings_remember_speed_none_desc">Trở về 1x mỗi khi khởi động OrviTube</string>
+    <string name="mobile_settings_remember_speed_none_desc">Trở về 1x mỗi khi khởi động Cooper</string>
     <string name="mobile_settings_speed_list">Các mức trong Tốc độ khác</string>
     <string name="mobile_settings_speed_list_basic">Danh sách rút gọn</string>
     <string name="mobile_settings_speed_list_fine">Mức chi tiết</string>
@@ -414,11 +414,11 @@
     <!-- Video quality -->
     <string name="mobile_settings_quality_intro">Chất lượng mặc định khi bắt đầu video. Bạn vẫn có thể đổi cho từng video trong cài đặt trình phát.</string>
     <string name="mobile_settings_default_quality">Chất lượng mặc định</string>
-    <!-- ORVITUBE(quality-network): one default per network; "%1$s" are the two picks' labels. -->
+    <!-- COOPER(quality-network): one default per network; "%1$s" are the two picks' labels. -->
     <string name="mobile_settings_quality_wifi">Khi dùng Wi-Fi</string>
     <string name="mobile_settings_quality_mobile">Khi dùng dữ liệu di động</string>
     <string name="mobile_settings_quality_same">Giống như Wi-Fi</string>
-    <!-- ORVITUBE(shorts-quality): issue #26. -->
+    <!-- COOPER(shorts-quality): issue #26. -->
     <string name="mobile_settings_quality_shorts">Shorts</string>
     <string name="mobile_settings_quality_both">Wi-Fi: %1$s · Dữ liệu di động: %2$s</string>
     <string name="mobile_settings_quality_auto">Tự động (tối đa %1$dp)</string>
@@ -432,7 +432,7 @@
     <string name="mobile_settings_loudness">Cân bằng độ lớn âm lượng</string>
     <string name="mobile_settings_loudness_summary">Giảm âm lượng các video quá to về mức chuẩn của YouTube</string>
     <string name="mobile_settings_player_volume">Âm lượng trình phát</string>
-    <string name="mobile_settings_quality_data_saver_note">Khi bật Trình tiết kiệm dữ liệu của Android, OrviTube sẽ tải trước ít hơn trên mạng di động.</string>
+    <string name="mobile_settings_quality_data_saver_note">Khi bật Trình tiết kiệm dữ liệu của Android, Cooper sẽ tải trước ít hơn trên mạng di động.</string>
 
     <!-- Captions -->
     <string name="mobile_settings_caption_style">Kiểu dáng</string>
@@ -467,7 +467,7 @@
     <string name="mobile_settings_dearrow_note">DeArrow sẽ nhận ID của các video hiển thị trong danh sách của bạn.</string>
 
     <!-- Advanced -->
-    <string name="mobile_settings_advanced_note">Hầu hết mọi người không cần đến mục này. Chúng thay đổi cách OrviTube truyền tải và kết nối.</string>
+    <string name="mobile_settings_advanced_note">Hầu hết mọi người không cần đến mục này. Chúng thay đổi cách Cooper truyền tải và kết nối.</string>
     <string name="mobile_settings_streaming">Truyền phát</string>
     <string name="mobile_settings_buffer">Bộ nhớ đệm</string>
     <string name="mobile_settings_buffer_low_desc">Tải trước khoảng 25 giây. Tốn ít RAM nhất</string>
@@ -498,7 +498,7 @@
     <string name="mobile_settings_chapter_popup_summary">Hiện tên chương mỗi khi bắt đầu. Chạm vào để chuyển sang chương kế tiếp</string>
     <string name="mobile_settings_network">Mạng</string>
     <string name="mobile_settings_proxy">Web proxy</string>
-    <string name="mobile_settings_proxy_summary">Chuyển lưu lượng của OrviTube qua proxy HTTP hoặc SOCKS</string>
+    <string name="mobile_settings_proxy_summary">Chuyển lưu lượng của Cooper qua proxy HTTP hoặc SOCKS</string>
     <string name="mobile_settings_dns">Cách tìm máy chủ YouTube</string>
     <string name="mobile_settings_dns_ipv4">Ưu tiên IPv4</string>
     <string name="mobile_settings_dns_ipv4_desc">Mặc định. Khắc phục các mạng bị lỗi IPv6</string>
@@ -517,7 +517,7 @@
     <!-- About -->
     <string name="mobile_settings_version">Phiên bản</string>
     <string name="mobile_settings_update_notify_summary">Thông báo cho bạn khi có phiên bản mới, ngay cả khi đã đóng ứng dụng</string>
-    <!-- ORVITUBE(customize): the Customization page's groups and its tiles' short names -->
+    <!-- COOPER(customize): the Customization page's groups and its tiles' short names -->
     <string name="mobile_settings_customize_look">Giao diện</string>
     <string name="mobile_settings_customize_layout">Bố cục</string>
     <string name="mobile_settings_customize_effects">Hiệu ứng và phản hồi</string>
@@ -547,7 +547,7 @@
     <string name="mobile_settings_playlists_style_grid_short">Danh sách phát</string>
     <string name="mobile_settings_playlists_style_rows_short">Video</string>
     <string name="mobile_settings_interface_size_sample">Cách tiêu đề video hiển thị ở kích thước này</string>
-    <string name="mobile_settings_interface_size_sample_meta">OrviTube · 1,2 Tr lượt xem · 2 ngày trước</string>
+    <string name="mobile_settings_interface_size_sample_meta">Cooper · 1,2 Tr lượt xem · 2 ngày trước</string>
     <string name="mobile_settings_tab_glow">Ánh sáng thẻ</string>
     <string name="mobile_settings_tab_glow_white">Trắng</string>
     <string name="mobile_settings_tab_glow_white_desc">Ánh sáng màu trắng (xám trong giao diện sáng)</string>
@@ -556,7 +556,7 @@
     <string name="mobile_settings_tab_glow_tabs">Màu từng thẻ</string>
     <string name="mobile_settings_tab_glow_tabs_desc">Mỗi thẻ phát sáng theo màu riêng của nó</string>
     <string name="mobile_settings_tab_glow_accent">Màu nhấn</string>
-    <string name="mobile_settings_tab_glow_accent_desc">Mọi thẻ đều phát sáng màu đỏ OrviTube</string>
+    <string name="mobile_settings_tab_glow_accent_desc">Mọi thẻ đều phát sáng màu đỏ Cooper</string>
     <string name="mobile_settings_tab_glow_off">Tắt</string>
     <string name="mobile_settings_you_glow">Ánh sáng trang Bạn</string>
     <string name="mobile_settings_you_glow_accent_desc">Quầng sáng ở góc trên trang Bạn mang màu nhấn của bạn</string>
@@ -588,33 +588,33 @@
     <string name="mobile_settings_haptics_strong">Mạnh</string>
     <string name="mobile_settings_refresh_sound">Âm thanh làm mới</string>
     <string name="mobile_settings_refresh_sound_summary">Tiếng tách nhẹ khi bạn kéo trang xuống để làm mới</string>
-    <!-- ORVITUBE(settings-transfer): Backup > Share or move your settings. -->
+    <!-- COOPER(settings-transfer): Backup > Share or move your settings. -->
     <string name="mobile_settings_transfer">Chia sẻ hoặc chuyển cài đặt</string>
     <string name="mobile_settings_transfer_export">Lưu cài đặt ra tệp</string>
     <string name="mobile_settings_transfer_export_summary">Lưu lại dùng sau hoặc chuyển sang điện thoại khác</string>
     <string name="mobile_settings_transfer_share">Chia sẻ cài đặt cho bạn bè</string>
     <string name="mobile_settings_transfer_share_summary">Gửi tệp cài đặt qua tin nhắn hoặc email</string>
-    <string name="mobile_settings_transfer_share_text">Cài đặt OrviTube của tôi. Trong OrviTube: Cài đặt &gt; Sao lưu &gt; Nhập cài đặt từ tệp</string>
+    <string name="mobile_settings_transfer_share_text">Cài đặt Cooper của tôi. Trong Cooper: Cài đặt &gt; Sao lưu &gt; Nhập cài đặt từ tệp</string>
     <string name="mobile_settings_transfer_import">Nhập cài đặt từ tệp</string>
     <string name="mobile_settings_transfer_import_summary">Nạp tệp cài đặt bạn đã lưu hoặc được bạn bè gửi</string>
-    <string name="mobile_settings_transfer_import_confirm">Cài đặt hiện tại của bạn sẽ bị thay thế bằng nội dung trong tệp và OrviTube sẽ khởi động lại. Tài khoản, lịch sử xem, tệp tải xuống và mật khẩu vẫn giữ nguyên. Danh sách phát OrviTune trong tệp được thêm vào danh sách của bạn.</string>
+    <string name="mobile_settings_transfer_import_confirm">Cài đặt hiện tại của bạn sẽ bị thay thế bằng nội dung trong tệp và Cooper sẽ khởi động lại. Tài khoản, lịch sử xem, tệp tải xuống và mật khẩu vẫn giữ nguyên. Danh sách phát Cooper Music trong tệp được thêm vào danh sách của bạn.</string>
     <string name="mobile_settings_transfer_import_button">Nhập</string>
     <string name="mobile_settings_transfer_include">Nội dung đưa vào</string>
-    <string name="mobile_settings_transfer_orvitube">Thiết lập OrviTube</string>
-    <string name="mobile_settings_transfer_orvitune">Thiết lập và danh sách phát OrviTune</string>
+    <string name="mobile_settings_transfer_cooper">Thiết lập Cooper</string>
+    <string name="mobile_settings_transfer_cooper_music">Thiết lập và danh sách phát Cooper Music</string>
     <string name="mobile_settings_transfer_both">Cả hai</string>
     <string name="mobile_settings_transfer_saved">Đã lưu cài đặt</string>
-    <string name="mobile_settings_transfer_imported">Đã nhập cài đặt. OrviTube đang khởi động lại</string>
+    <string name="mobile_settings_transfer_imported">Đã nhập cài đặt. Cooper đang khởi động lại</string>
     <string name="mobile_settings_transfer_failed">Không thể lưu tệp cài đặt</string>
-    <string name="mobile_settings_transfer_not_settings">Đó không phải là tệp cài đặt của OrviTube</string>
-    <!-- ORVITUBE(issue #177): phone player audio. -->
+    <string name="mobile_settings_transfer_not_settings">Đó không phải là tệp cài đặt của Cooper</string>
+    <!-- COOPER(issue #177): phone player audio. -->
     <string name="mobile_settings_stable_volume">Âm lượng ổn định</string>
     <string name="mobile_settings_stable_volume_summary">Cho phép nén âm thanh của YouTube làm dịu bớt các đoạn quá to hoặc quá nhỏ. Áp dụng từ video tiếp theo</string>
     <string name="mobile_settings_audio_language">Ngôn ngữ âm thanh</string>
     <string name="mobile_settings_audio_language_original">Bản gốc</string>
     <string name="mobile_settings_audio_language_original_desc">Ngôn ngữ gốc của video</string>
     <string name="mobile_settings_audio_language_app">Ngôn ngữ ứng dụng</string>
-    <string name="mobile_settings_audio_language_app_desc">Theo cài đặt Ngôn ngữ của OrviTube, hoặc ngôn ngữ của Android khi đặt theo hệ thống</string>
+    <string name="mobile_settings_audio_language_app_desc">Theo cài đặt Ngôn ngữ của Cooper, hoặc ngôn ngữ của Android khi đặt theo hệ thống</string>
     <string name="mobile_settings_audio_language_system">Ngôn ngữ hệ thống</string>
     <string name="mobile_settings_audio_language_system_desc">Các ngôn ngữ ưu tiên trên Android, theo đúng thứ tự</string>
     <string name="mobile_settings_auto_dubs">Âm thanh lồng tiếng tự động</string>
@@ -651,9 +651,9 @@
     <string name="mobile_settings_feed_autoplay_off_desc">Các trang này chỉ hiện hình thu nhỏ</string>
     <string name="mobile_settings_home_preview_continue">Phát tiếp từ đoạn xem trước ở Trang chủ</string>
     <string name="mobile_settings_home_preview_continue_summary">Khi chạm vào video đang phát xem trước, trình phát sẽ mở ngay tại đoạn đang chiếu</string>
-    <!-- ORVITUBE(coffee): a small thank-you, wherever you are sipping. -->
+    <!-- COOPER(coffee): a small thank-you, wherever you are sipping. -->
     <string name="mobile_settings_coffee_title">Ủng hộ Yashwanth ☕</string>
-    <string name="mobile_settings_coffee_subtitle">Khoản ủng hộ được gửi tới Yashwanth, nhà phát triển OrviTube. Bạn đang ở đâu?</string>
+    <string name="mobile_settings_coffee_subtitle">Khoản ủng hộ được gửi tới Yashwanth, nhà phát triển Cooper. Bạn đang ở đâu?</string>
     <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
     <string name="mobile_settings_coffee_india">Ấn Độ</string>
     <string name="mobile_settings_coffee_india_summary">Thanh toán qua UPI · ₹</string>
@@ -667,7 +667,7 @@
     <string name="mobile_settings_coffee_scan">Hoặc quét từ điện thoại khác</string>
     <string name="mobile_settings_coffee_footer">Hoàn toàn tự nguyện. Một ⭐ trên GitHub cũng quý giá không kém ❤️</string>
 
-    <!-- ORVITUBE(tv install): the phone walks through an ADB install on the TV. -->
+    <!-- COOPER(tv install): the phone walks through an ADB install on the TV. -->
     <string name="mobile_settings_controls_corners">Nút điều khiển ở góc màn hình</string>
     <string name="mobile_settings_controls_corners_summary">Khi xoay ngang, các nút trình phát nằm ở góc màn hình trên phần viền đen thay vì sát mép video</string>
     <string name="mobile_settings_seek_line">Thanh tiến trình dưới video</string>
@@ -726,7 +726,7 @@
     <string name="mobile_settings_seek_preview_quality_default">Mặc định</string>
     <string name="mobile_settings_seek_preview_quality_same">Giống video</string>
     <string name="mobile_settings_background_play">Phát trong nền</string>
-    <string name="mobile_settings_background_play_summary">Âm thanh tiếp tục phát khi bạn rời OrviTube, khóa màn hình hoặc vuốt bỏ ứng dụng. Khi tắt, video sẽ tạm dừng (bài hát OrviTune vẫn phát)</string>
+    <string name="mobile_settings_background_play_summary">Âm thanh tiếp tục phát khi bạn rời Cooper, khóa màn hình hoặc vuốt bỏ ứng dụng. Khi tắt, video sẽ tạm dừng (bài hát Cooper Music vẫn phát)</string>
     <string name="mobile_settings_smart_offline">Smart Offline</string>
     <string name="mobile_settings_on">Bật</string>
     <string name="mobile_settings_smart_offline_summary">Lưu một đợt video từ Trang chủ, Shorts, kênh đăng ký hoặc danh sách phát qua Wi-Fi để xem khi không có mạng. Đợt tiếp theo chỉ đến khi bạn đã xem hoặc xóa mọi video của đợt này.</string>
@@ -766,13 +766,13 @@
     <string name="mobile_settings_home_effect_sakura_desc">Cánh hoa anh đào rơi phía sau các thẻ</string>
     <string name="mobile_settings_home_effect_stars">Sao</string>
     <string name="mobile_settings_home_effect_stars_desc">Bầu trời sao lặng lẽ lấp lánh</string>
-    <string name="mobile_settings_home_effect_note">Hiện phía sau các nguồn cấp, trang Bạn và kết quả tìm kiếm trong OrviTube và OrviTune, hoặc chỉ trên Trang chủ. Hiệu ứng tốn thêm một chút pin và trên điện thoại cũ, cuộn có thể kém mượt hơn một chút. Dừng khi bật Tiết kiệm pin hoặc tắt hiệu ứng chuyển động của điện thoại, và vầng sáng ảnh bìa của OrviTune tạm nghỉ trong lúc đó.</string>
+    <string name="mobile_settings_home_effect_note">Hiện phía sau các nguồn cấp, trang Bạn và kết quả tìm kiếm trong Cooper và Cooper Music, hoặc chỉ trên Trang chủ. Hiệu ứng tốn thêm một chút pin và trên điện thoại cũ, cuộn có thể kém mượt hơn một chút. Dừng khi bật Tiết kiệm pin hoặc tắt hiệu ứng chuyển động của điện thoại, và vầng sáng ảnh bìa của Cooper Music tạm nghỉ trong lúc đó.</string>
     <string name="mobile_settings_home_effect_glow_rest">Tạm nghỉ khi bật hiệu ứng nền, để cuộn luôn mượt</string>
     <string name="mobile_settings_home_effect_home_only">Chỉ trên Trang chủ</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Chỉ hiện trên Trang chủ của OrviTube và OrviTune, không hiện ở các trang khác</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Chỉ hiện trên Trang chủ của Cooper và Cooper Music, không hiện ở các trang khác</string>
     <string name="mobile_effects_hint">Thử hiệu ứng nền</string>
 
-    <!-- Added from upstream OrviTube 3.8.3 -->
+    <!-- Added from upstream Cooper 3.8.3 -->
     <string name="mobile_settings_download_audio_format">Định dạng âm thanh tải xuống</string>
     <string name="mobile_settings_download_audio_m4a">M4A (bản gốc của YouTube)</string>
     <string name="mobile_settings_download_audio_m4a_desc">Lưu đúng như YouTube gửi, không mất chất lượng, có ngay</string>

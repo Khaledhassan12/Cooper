@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(playlist page): Select videos' bar, frosted glass like the nav pill (PlaylistSelection fills the row). -->
-<com.newtube.mobile.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- COOPER(playlist page): Select videos' bar, frosted glass like the nav pill (PlaylistSelection fills the row). -->
+<banzema.productions.cooper.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -9,7 +9,7 @@
     android:layout_marginBottom="16dp"
     android:elevation="6dp"
     app:glassCornerRadius="34dp"
-    app:glassTint="@color/orvitube_glass_tint">
+    app:glassTint="@color/cooper_glass_tint">
 
     <LinearLayout
         android:id="@+id/mobile_playlist_select_row"
@@ -19,4 +19,4 @@
         android:orientation="horizontal"
         android:padding="6dp" />
 
-</com.newtube.mobile.ui.common.GlassView>
+</banzema.productions.cooper.ui.common.GlassView>

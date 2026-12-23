@@ -35,7 +35,6 @@ Thumbs.db
 build/
 
 # my other stuff
-/smartyoutubetv2/release
 /smarttube/release
 /mobile/release
 # gradle 6 fix

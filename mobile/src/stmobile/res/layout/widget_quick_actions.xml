@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(widget): Quick actions (QuickActionsWidget): Search and Voice, then four places to open. -->
+<!-- COOPER(widget): Quick actions (QuickActionsWidget): Search and Voice, then four places to open. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -40,7 +40,7 @@
                     android:id="@+id/widget_logo"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_orvitube_mark_default" />
+                    android:src="@drawable/ic_cooper_mark_default" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -113,18 +113,18 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/widget_orvitune"
+                android:id="@+id/widget_cooper_music"
                 style="@style/WidgetTile"
                 android:layout_marginStart="6dp">
 
                 <ImageView
                     style="@style/WidgetTileIcon"
-                    android:src="@drawable/ic_orvitune"
+                    android:src="@drawable/ic_cooper_music"
                     android:tint="@null" />
 
                 <TextView
                     style="@style/WidgetTileLabel"
-                    android:text="@string/orvitune_name" />
+                    android:text="@string/cooper_music_name" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

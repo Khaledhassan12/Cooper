@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- COOPER_MUSIC: Cooper's music side. One list shows the page (Home, Explore, Library, Search, or an
+     album/playlist/artist/mood opened from one); Cooper's floating glass bar, with Home / Explore /
+     Library / Search, switches them. Home's label goes back to Cooper; its corner has Settings. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cooper_music_root"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mobile_color_background">
+
+    <banzema.productions.cooper.ui.common.GlassSource
+        android:id="@+id/cooper_music_blur"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/mobile_color_background">
+
+        <!-- COOPER(issue #471): Cooper's Home effect, on Cooper Music's Home (the glass never frosts it). -->
+        <banzema.productions.cooper.ui.common.HomeEffect
+            android:id="@+id/cooper_music_home_effect"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- An album, playlist or artist page's cover, blurred and fading into the page behind its
+             head; it follows the head up as the list scrolls. -->
+        <banzema.productions.cooper.ui.common.GlassSource
+            android:id="@+id/cooper_music_cover_source"
+            android:layout_width="match_parent"
+            android:layout_height="480dp"
+            android:background="@color/mobile_color_background">
+
+            <view
+                class="banzema.productions.cooper.ui.playback.CooperMusicPlayerSkin$FadeImage"
+                android:id="@+id/cooper_music_backdrop"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.85"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
+        </banzema.productions.cooper.ui.common.GlassSource>
+
+        <!-- Home's pull to refresh: a new Home from YouTube Music (Cooper's own refresh, its haptics). -->
+        <banzema.productions.cooper.ui.common.HapticSwipeRefreshLayout
+            android:id="@+id/cooper_music_swipe"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/cooper_music_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="64dp"
+                android:paddingBottom="@dimen/cooper_music_bottom_clearance" />
+
+        </banzema.productions.cooper.ui.common.HapticSwipeRefreshLayout>
+
+        <ProgressBar
+            android:id="@+id/cooper_music_progress"
+            style="@style/Widget.Cooper.GlassSpinner"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/cooper_music_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="32dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/cooper_music_message_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/mobile_color_on_surface_secondary"
+                android:textSize="15sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cooper_music_message_action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/cooper_music_accent"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                app:cornerRadius="22dp" />
+
+        </LinearLayout>
+
+        <!-- Search's suggestions while the field is typed in, over the results: Cooper Search's rows. -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/cooper_music_suggestions"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/mobile_color_background"
+            android:clipToPadding="false"
+            android:paddingTop="64dp"
+            android:paddingBottom="@dimen/cooper_music_bottom_clearance"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    </banzema.productions.cooper.ui.common.GlassSource>
+
+    <!-- The top row's frost: comes in as the page scrolls under it, thinning out to nothing at its
+         bottom edge, as Cooper's Settings bar. -->
+    <banzema.productions.cooper.ui.common.GlassView
+        app:glassTopBar="true"
+        android:id="@+id/cooper_music_top_frost"
+        android:layout_width="match_parent"
+        android:layout_height="84dp"
+        android:alpha="0"
+        app:glassCornerRadius="0dp"
+        app:glassFadeBottom="40dp"
+        app:glassLiquid="false"
+        app:glassTint="@color/cooper_glass_tint" />
+    <!-- The top row: Back on a pushed page, the search field on Search, Settings and Cooper on Home. -->
+    <LinearLayout
+        android:id="@+id/cooper_music_top"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <banzema.productions.cooper.ui.common.GlassView
+            app:glassTopBar="true"
+            android:id="@+id/cooper_music_back"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="10dp"
+            android:clickable="true"
+            android:contentDescription="@string/cooper_music_back"
+            android:focusable="true"
+            android:visibility="gone"
+            app:glassCornerRadius="22dp"
+            app:glassOnGlass="true"
+            app:glassTint="@color/cooper_glass_tint">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_mobile_back_arrow"
+                android:tint="@color/mobile_color_on_surface" />
+
+        </banzema.productions.cooper.ui.common.GlassView>
+
+        <banzema.productions.cooper.ui.common.GlassView
+            app:glassTopBar="true"
+            android:id="@+id/cooper_music_search_glass"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            app:glassCornerRadius="22dp"
+            app:glassOnGlass="true"
+            app:glassTint="@color/cooper_glass_tint">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+            <banzema.productions.cooper.ui.search.GlowEditText
+                android:id="@+id/cooper_music_search_field"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:drawableStart="@drawable/ic_mobile_search"
+                android:drawableTint="@color/mobile_color_on_surface_secondary"
+                android:drawablePadding="10dp"
+                android:hint="@string/cooper_music_search_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingHorizontal="16dp"
+                android:textColor="@color/mobile_color_on_surface"
+                android:textColorHint="@color/mobile_color_on_surface_secondary"
+                android:textCursorDrawable="@drawable/cooper_search_cursor"
+                android:textSize="16sp" />
+
+            <ImageButton
+                android:id="@+id/cooper_music_search_clear"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cooper_music_clear"
+                android:padding="10dp"
+                android:src="@drawable/ic_sheet_close"
+                android:visibility="gone" />
+
+            <!-- Hum a song (#637): Cooper's HumSearch, Cooper Music's results. -->
+            <ImageButton
+                android:id="@+id/cooper_music_search_hum"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/mobile_search_hum"
+                android:padding="9dp"
+                android:src="@drawable/ic_mobile_hum" />
+
+            </LinearLayout>
+
+        </banzema.productions.cooper.ui.common.GlassView>
+
+        <!-- Home's brand pill, Cooper's own (mobile_brand_glass): Cooper Music's heart and name on
+             glass; a tap goes back to Cooper. -->
+        <banzema.productions.cooper.ui.common.GlassView
+            app:glassTopBar="true"
+            android:id="@+id/cooper_music_brand"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:clickable="true"
+            android:contentDescription="@string/cooper_music_to_cooper"
+            android:elevation="6dp"
+            android:focusable="true"
+            app:glassCornerRadius="22dp"
+            app:glassOnGlass="true"
+            app:glassTint="@color/cooper_glass_tint">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="16dp">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_marginEnd="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_cooper_music" />
+
+                <TextView
+                    android:id="@+id/cooper_music_brand_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="?attr/appFontMedium"
+                    android:maxLines="1"
+                    android:text="@string/cooper_music_name"
+                    android:textColor="@color/mobile_color_on_surface"
+                    android:textSize="15sp" />
+
+                <!-- COOPER(issue #301): the red Offline label the pill grows with no connection. -->
+                <TextView
+                    android:id="@+id/cooper_music_offline_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_mobile_offline_badge"
+                    android:fontFamily="?attr/appFontMedium"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    android:text="@string/mobile_offline_mode"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+        </banzema.productions.cooper.ui.common.GlassView>
+
+        <!-- Home's chips slid away on scroll: this arrow beside the brand brings them back (ChipBar). -->
+        <ImageView
+            android:id="@+id/cooper_music_chip_expand"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/mobile_feed_show_filters"
+            android:elevation="6dp"
+            android:scaleType="center"
+            android:src="@drawable/ic_chips_expand"
+            android:tint="@color/mobile_color_on_surface"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/cooper_music_title"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:ellipsize="end"
+            android:fontFamily="?attr/appFontMedium"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:textColor="@color/mobile_color_on_surface"
+            android:textSize="22sp" />
+
+        <!-- The Library's search, beside its heading so it stays while the cards scroll: narrows
+             the cards to the ones whose name has the words. -->
+        <banzema.productions.cooper.ui.common.GlassView
+            app:glassTopBar="true"
+            android:id="@+id/cooper_music_library_search"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:visibility="gone"
+            app:glassCornerRadius="22dp"
+            app:glassTint="@color/cooper_glass_tint">
+
+            <EditText
+                android:id="@+id/cooper_music_library_search_field"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:drawableStart="@drawable/ic_mobile_search"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/mobile_color_on_surface_secondary"
+                android:hint="@string/cooper_music_library_search"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/mobile_color_on_surface"
+                android:textColorHint="@color/mobile_color_on_surface_secondary"
+                android:textCursorDrawable="@drawable/cooper_search_cursor"
+                android:textSize="15sp" />
+
+        </banzema.productions.cooper.ui.common.GlassView>
+
+        <View
+            android:id="@+id/cooper_music_title_space"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <banzema.productions.cooper.ui.common.GlassView
+            app:glassTopBar="true"
+            android:id="@+id/cooper_music_sort"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="10dp"
+            android:clickable="true"
+            android:contentDescription="@string/cooper_music_sort"
+            android:focusable="true"
+            android:visibility="gone"
+            app:glassCornerRadius="22dp"
+            app:glassOnGlass="true"
+            app:glassTint="@color/cooper_glass_tint">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_cooper_music_sort"
+                android:tint="@color/mobile_color_on_surface" />
+
+        </banzema.productions.cooper.ui.common.GlassView>
+
+        <banzema.productions.cooper.ui.common.GlassView
+            app:glassTopBar="true"
+            android:id="@+id/cooper_music_settings"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="10dp"
+            android:clickable="true"
+            android:contentDescription="@string/cooper_music_account"
+            android:focusable="true"
+            app:glassCornerRadius="22dp"
+            app:glassOnGlass="true"
+            app:glassTint="@color/cooper_glass_tint">
+
+            <!-- The web (Google) account's avatar; its popup lists the accounts and Settings. -->
+            <ImageView
+                android:id="@+id/cooper_music_account_avatar"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null" />
+
+        </banzema.productions.cooper.ui.common.GlassView>
+
+    </LinearLayout>
+
+    <!-- Home's chips (All, Podcasts, Relax...), pinned under the top row as Cooper Home's tabs:
+         the shelves scroll under them. Placed and shown by CooperMusicActivity.syncTopChips. -->
+    <FrameLayout
+        android:id="@+id/cooper_music_top_chips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="64dp"
+        android:visibility="gone" />
+
+    <!-- "Tap the icon to switch to Cooper" under Home's brand pill, Cooper Home's twin
+         (mobile_cooper_music_hint); placed by Cooper Music.showSwitchHint. -->
+    <banzema.productions.cooper.ui.common.GlassView
+        android:id="@+id/cooper_music_cooper_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:elevation="8dp"
+        android:focusable="true"
+        android:visibility="gone"
+        app:glassCornerRadius="22dp"
+        app:glassTint="@color/cooper_glass_tint">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="44dp"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="4dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_cooper_mark_default" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:maxLines="1"
+                android:text="@string/cooper_music_cooper_hint"
+                android:textColor="@color/mobile_color_on_surface"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/cooper_music_cooper_hint_close"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@android:string/cancel"
+                android:padding="11dp"
+                android:src="@drawable/ic_sheet_close" />
+
+        </LinearLayout>
+
+    </banzema.productions.cooper.ui.common.GlassView>
+
+    <banzema.productions.cooper.ui.common.GlassView
+        android:id="@+id/cooper_music_nav_glass"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginHorizontal="?attr/cooperNavSideMargin"
+        android:layout_marginBottom="?attr/cooperNavBottomMargin"
+        android:elevation="6dp"
+        android:padding="6dp"
+        app:glassCornerRadius="?attr/cooperNavCorner"
+        app:glassLiquid="?attr/cooperNavLiquid"
+        app:glassTint="?attr/cooperNavTint">
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/cooper_music_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            app:elevation="0dp"
+            app:itemBackground="?attr/cooperNavItemBackground"
+            app:itemIconSize="24dp"
+            app:itemIconTint="@color/mobile_bottom_nav_item"
+            app:itemRippleColor="@android:color/transparent"
+            app:itemTextAppearanceActive="@style/MobileBottomNavText"
+            app:itemTextAppearanceActiveBoldEnabled="false"
+            app:itemTextAppearanceInactive="@style/MobileBottomNavText"
+            app:itemTextColor="@color/mobile_bottom_nav_item"
+            app:labelVisibilityMode="labeled"
+            app:paddingBottomSystemWindowInsets="false" />
+
+    </banzema.productions.cooper.ui.common.GlassView>
+
+    <!-- A song playing: Cooper Music's mini player, a glass pill above the bar. Scrolling down folds the
+         bar into the open tab's circle and Search's, the pill between them (CooperMusicMiniPill). -->
+    <banzema.productions.cooper.ui.common.GlassView
+        android:id="@+id/cooper_music_mini_tab"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|start"
+        android:alpha="0"
+        android:contentDescription="@string/cooper_music_home"
+        android:elevation="6dp"
+        android:visibility="gone"
+        app:glassCornerRadius="?attr/cooperNavCorner"
+        app:glassTint="?attr/cooperNavTint">
+
+        <ImageView
+            android:id="@+id/cooper_music_mini_tab_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:alpha="0"
+            android:contentDescription="@null"
+            android:tint="@color/mobile_color_on_surface" />
+
+    </banzema.productions.cooper.ui.common.GlassView>
+
+    <banzema.productions.cooper.ui.common.GlassView
+        android:id="@+id/cooper_music_mini_search"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|end"
+        android:alpha="0"
+        android:contentDescription="@string/cooper_music_search"
+        android:elevation="6dp"
+        android:visibility="gone"
+        app:glassCornerRadius="?attr/cooperNavCorner"
+        app:glassTint="?attr/cooperNavTint">
+
+        <ImageView
+            android:id="@+id/cooper_music_mini_search_icon"
+            android:alpha="0"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_mobile_search"
+            android:tint="@color/mobile_color_on_surface" />
+
+    </banzema.productions.cooper.ui.common.GlassView>
+
+    <banzema.productions.cooper.ui.common.GlassView
+        android:id="@+id/cooper_music_mini"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom"
+        android:elevation="6dp"
+        android:visibility="gone"
+        app:glassCornerRadius="28dp"
+        app:glassTint="?attr/cooperNavTint">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="6dp">
+
+            <ImageView
+                android:id="@+id/cooper_music_mini_art"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/cooper_music_mini_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="?attr/appFontMedium"
+                    android:maxLines="1"
+                    android:textColor="@color/mobile_color_on_surface"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <include
+                        android:id="@+id/cooper_music_mini_karaoke"
+                        layout="@layout/cooper_music_karaoke_chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="22dp"
+                        android:layout_marginEnd="4dp" />
+
+                    <TextView
+                        android:id="@+id/cooper_music_mini_artist"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/mobile_color_on_surface_secondary"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/cooper_music_mini_play"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cooper_music_play_pause"
+                android:padding="10dp"
+                android:src="@drawable/ic_cooper_music_pause"
+                android:tint="@color/mobile_color_on_surface" />
+
+            <ImageView
+                android:id="@+id/cooper_music_mini_next"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cooper_music_like"
+                android:padding="11dp"
+                android:src="@drawable/ic_cooper_music_heart"
+                android:tint="@color/mobile_color_on_surface" />
+
+        </LinearLayout>
+
+    </banzema.productions.cooper.ui.common.GlassView>
+
+    <!-- Cooper's tab-switch lens (NavLens), driven by GlassNavBar as on Cooper's bar. -->
+    <banzema.productions.cooper.ui.common.NavLens
+        android:id="@+id/cooper_music_nav_lens"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:elevation="8dp"
+        android:visibility="gone" />
+
+    <include layout="@layout/mobile_mini_player_overlay" />
+
+    <include layout="@layout/mobile_greet_overlay" />
+
+</FrameLayout>

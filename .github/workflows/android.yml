@@ -26,12 +26,12 @@ jobs:
       - name: Permanent signing key (main only)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
-          ORVITUBE_SIGNING_BUNDLE: ${{ secrets.ORVITUBE_SIGNING_BUNDLE }}
+          COOPER_SIGNING_BUNDLE: ${{ secrets.COOPER_SIGNING_BUNDLE }}
         run: bash .github/scripts/signing.sh
       - name: Test upstream regressions
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'com.newtube.mobile.PhoneSubsTest' --tests 'com.newtube.mobile.downloads.PartialPlayTest' --tests 'com.newtube.mobile.notify.NotifyHistoryTest' --tests 'com.newtube.mobile.ui.playback.CoveringScreensTest' --tests 'com.newtube.mobile.ui.playback.MiniCardSwipeTest' --tests 'com.newtube.mobile.ui.playback.SlowReportTest' --tests 'com.newtube.mobile.ui.playback.NotificationArtworkTest'
+          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'banzema.productions.cooper.PhoneSubsTest' --tests 'banzema.productions.cooper.downloads.PartialPlayTest' --tests 'banzema.productions.cooper.notify.NotifyHistoryTest' --tests 'banzema.productions.cooper.ui.playback.CoveringScreensTest' --tests 'banzema.productions.cooper.ui.playback.MiniCardSwipeTest' --tests 'banzema.productions.cooper.ui.playback.SlowReportTest' --tests 'banzema.productions.cooper.ui.playback.NotificationArtworkTest'
       - name: Build and verify APKs
         id: apk
         run: |
@@ -39,20 +39,20 @@ jobs:
           if [[ -f keystore.properties ]]; then
             ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileRelease
             dir=mobile/build/outputs/renamed_apks/stmobileRelease
-            bash .github/scripts/verify_apks.sh "$dir" com.orvitube.guru "$(cat .github/scripts/orvitube-cert-sha256.txt)"
+            bash .github/scripts/verify_apks.sh "$dir" Cooper "$(cat .github/scripts/cooper-cert-sha256.txt)"
           else
             ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileDebug
             dir=mobile/build/outputs/renamed_apks/stmobileDebug
-            bash .github/scripts/verify_apks.sh "$dir" com.orvitube.guru.debug
+            bash .github/scripts/verify_apks.sh "$dir" Cooper.debug
           fi
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
-      - name: Upload OrviTube APKs
+      - name: Upload Cooper APKs
         uses: actions/upload-artifact@v4
         with:
-          name: OrviTube-APKs
-          path: ${{ steps.apk.outputs.dir }}/OrviTube_*.apk
+          name: Cooper-APKs
+          path: ${{ steps.apk.outputs.dir }}/Cooper_*.apk
           if-no-files-found: error
           retention-days: 30
       - name: Remove signing material
         if: always()
-        run: rm -f keystore.properties "$RUNNER_TEMP/orvitube-release.p12"
+        run: rm -f keystore.properties "$RUNNER_TEMP/cooper-release.p12"

@@ -190,7 +190,7 @@ class Benchmark:
         browse_launch = None
         if browse:
             browse_launch = self.shell('am', 'start', '-W', '-n', self.pkg +
-                                      '/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity')
+                                      '/banzema.productions.cooper.tv.ui.main.SplashActivity')
             self.require_focus()
         launch = self.open_video(video)
         activity = re.search(r'^Activity:\s+(\S+)', launch, re.M)
@@ -332,7 +332,7 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--serial', required=True)
-    parser.add_argument('--package', default='io.github.aleixrodriala.arc')
+    parser.add_argument('--package', default='Cooper')
     parser.add_argument('--output', required=True)
     parser.add_argument('--videos', default='Fo89b8zAIE4,u_vnA6nlDvs,yi0PiY1i3XU')
     parser.add_argument('--mode', choices=['matrix', 'cold', 'switches', 'soak', 'browse'], default='matrix')

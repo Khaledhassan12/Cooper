@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(stats): the greeting's frosted card - today's time in OrviTube big, then today's watch
+<!-- COOPER(stats): the greeting's frosted card - today's time in Cooper big, then today's watch
      time, videos and the 7-day daily average; the last 7 days as bars, a tapped bar's day spelled
      out under them. Clickable, so a tap on it never reaches the overlay (which closes on a tap). -->
-<com.newtube.mobile.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
+<banzema.productions.cooper.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -10,7 +10,7 @@
     android:clickable="true"
     app:glassCornerRadius="24dp"
     app:glassOnGlass="true"
-    app:glassTint="@color/orvitube_greet_glass_tint">
+    app:glassTint="@color/cooper_greet_glass_tint">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -89,4 +89,4 @@
             android:textSize="11sp" />
     </LinearLayout>
 
-</com.newtube.mobile.ui.common.GlassView>
+</banzema.productions.cooper.ui.common.GlassView>

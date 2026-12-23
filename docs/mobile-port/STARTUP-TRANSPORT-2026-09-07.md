@@ -134,9 +134,9 @@ tests, four load-policy tests and two local playback-failure tests.
 ```sh
 ./gradlew :mobile:assembleStmobileDebug
 ./gradlew :mobile:testStmobileDebugUnitTest \
-  --tests 'com.newtube.mobile.player.*' \
+  --tests 'banzema.productions.cooper.player.*' \
   :common:testDebugUnitTest \
-  --tests com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.DefaultNetworkRecoveryCallbackTest \
+  --tests banzema.productions.cooper.common.app.models.playback.controllers.DefaultNetworkRecoveryCallbackTest \
   :youtubeapi:testDebugUnitTest \
   --tests com.liskovsoft.youtubeapi.common.helpers.PreconnectGateTest
 ```

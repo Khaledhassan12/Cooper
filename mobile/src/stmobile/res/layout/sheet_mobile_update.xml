@@ -61,7 +61,7 @@
                 android:layout_marginTop="2dp"
                 android:textColor="@color/mobile_color_on_surface_secondary"
                 android:textSize="14sp"
-                tools:text="NewTube 1.10.5 · 41 MB" />
+                tools:text="Cooper 1.10.5 · 41 MB" />
 
         </LinearLayout>
 
@@ -93,7 +93,7 @@
         tools:text="12 MB of 41 MB"
         tools:visibility="visible" />
 
-    <com.newtube.mobile.ui.update.MaxHeightScrollView
+    <banzema.productions.cooper.ui.update.MaxHeightScrollView
         android:id="@+id/update_sheet_scroll"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -142,7 +142,7 @@
 
         </LinearLayout>
 
-    </com.newtube.mobile.ui.update.MaxHeightScrollView>
+    </banzema.productions.cooper.ui.update.MaxHeightScrollView>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -152,7 +152,7 @@
         android:orientation="horizontal"
         android:paddingHorizontal="12dp">
 
-        <!-- ORVITUBE(update pop-up): only on a sheet that opened by itself. -->
+        <!-- COOPER(update pop-up): only on a sheet that opened by itself. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/update_sheet_dont_ask"
             style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -179,7 +179,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/update_sheet_primary"
-            style="@style/Widget.NewTube.Button.Pill"
+            style="@style/Widget.Cooper.Button.Pill"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"

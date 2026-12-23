@@ -5,7 +5,7 @@
   which trailing control (if any) is visible and whether the row is clickable per row type,
   instead of maintaining five near-identical layouts.
 
-  ORVITUBE(menu-sheet): an action leads with its icon (DialogRowAdapter.iconFor), and a press lights
+  COOPER(menu-sheet): an action leads with its icon (DialogRowAdapter.iconFor), and a press lights
   a rounded highlight inset from the sheet's edges, as in YouTube's own menus.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -83,7 +83,7 @@
             android:focusable="false"
             android:visibility="gone" />
 
-        <com.newtube.mobile.ui.common.GlassSwitch
+        <banzema.productions.cooper.ui.common.GlassSwitch
             android:id="@+id/dialog_row_switch"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

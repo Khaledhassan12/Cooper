@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- OrviTube branding: override SmartTube's app_name for the mobile flavor only -->
-    <string name="app_name" translatable="false">OrviTube</string>
+    <!-- Cooper branding: override SmartTube's app_name for the mobile flavor only -->
+    <string name="app_name" translatable="false">Cooper</string>
     <string name="mobile_player_back">Back</string>
     <string name="mobile_player_minimize">Minimize</string>
     <string name="mobile_player_audio_only">Audio only</string>
-    <string name="mobile_player_open_orvitune">Open in OrviTune</string>
+    <string name="mobile_player_open_cooper_music">Open in Cooper Music</string>
     <string name="mobile_player_audio_off">Video on</string>
     <string name="mobile_player_play">Play</string>
     <string name="mobile_player_pause">Pause</string>
@@ -18,7 +18,7 @@
     <string name="mobile_player_quality">Quality</string>
     <!-- Gear-sheet row and sheet title for choosing the audio language (dubbed videos only). -->
     <string name="mobile_player_audio_track">Audio track</string>
-    <!-- ORVITUBE(voice-over): Yandex voice translation (VoiceOver) -->
+    <!-- COOPER(voice-over): Yandex voice translation (VoiceOver) -->
     <string name="mobile_player_voice">Voice translation</string>
     <string name="mobile_voice_translate">Translate the voice</string>
     <string name="mobile_voice_stop">Stop the translation</string>
@@ -28,7 +28,7 @@
     <string name="mobile_voice_language_auto_found">Detect automatically (%1$s)</string>
     <string name="mobile_voice_volume">Translation volume</string>
     <string name="mobile_voice_original_volume">Original volume</string>
-    <string name="mobile_voice_note">Voices by Yandex. OrviTube talks to the same service the Yandex Browser uses (through the open source vot.js), so it can stop working if Yandex changes it. The video\'s address and sound go to Yandex.</string>
+    <string name="mobile_voice_note">Voices by Yandex. Cooper talks to the same service the Yandex Browser uses (through the open source vot.js), so it can stop working if Yandex changes it. The video\'s address and sound go to Yandex.</string>
     <string name="mobile_voice_status_off">Off</string>
     <string name="mobile_voice_status_asking">Asking Yandex…</string>
     <string name="mobile_voice_status_sending">Sending the video\'s sound to Yandex, %1$d%%</string>
@@ -45,12 +45,12 @@
     <string name="mobile_voice_error_network">Couldn\'t reach Yandex. Tap Translate to try again</string>
     <string name="mobile_player_subtitles">Subtitles</string>
     <string name="mobile_player_speed">Playback speed</string>
-    <!-- ORVITUBE(sleep-timer): gear-sheet row + sheet title, and its states. -->
+    <!-- COOPER(sleep-timer): gear-sheet row + sheet title, and its states. -->
     <string name="mobile_player_sleep_timer">Sleep timer</string>
-    <!-- ORVITUBE(feed-strip): the first chip on Home and the first avatar on Subscriptions. -->
+    <!-- COOPER(feed-strip): the first chip on Home and the first avatar on Subscriptions. -->
     <string name="mobile_feed_all">All</string>
     <string name="mobile_feed_show_filters">Show filters</string>
-    <!-- ORVITUBE(autoplay): gear-sheet switch over Settings > When a video ends (on = next, off = pause). -->
+    <!-- COOPER(autoplay): gear-sheet switch over Settings > When a video ends (on = next, off = pause). -->
     <string name="mobile_player_autoplay">Autoplay</string>
     <string name="mobile_sleep_end_of_video">End of video</string>
     <string name="mobile_sleep_left">%1$d min left</string>
@@ -59,7 +59,7 @@
     <string name="mobile_sleep_toast_off">Sleep timer off</string>
     <!-- Spoken for the current-chapter button above the seek bar (it opens the Chapters list). -->
     <string name="mobile_player_chapter_button">Chapter: %1$s. Show all chapters</string>
-    <!-- NEWTUBE(seek bar): the duration after the position ("1:10 / 4:26:52"), and the current
+    <!-- COOPER(seek bar): the duration after the position ("1:10 / 4:26:52"), and the current
          chapter's title after them ("· Introduction"). -->
     <string name="mobile_player_duration" translatable="false">\u0020/ %1$s</string>
     <string name="mobile_player_chapter_title" translatable="false">·\u0020%1$s</string>
@@ -111,7 +111,7 @@
     <string name="mobile_lyrics">Lyrics</string>
     <string name="mobile_lyrics_none">Lyrics aren\'t available for this song</string>
     <string name="mobile_lyrics_source">Source: %1$s</string>
-    <!-- ORVITUBE(lyrics): the lyrics provider chooser (LyricsSheet) -->
+    <!-- COOPER(lyrics): the lyrics provider chooser (LyricsSheet) -->
     <string name="mobile_lyrics_provider_description">Lyrics provider: %1$s</string>
     <string name="mobile_lyrics_provider_choose">Choose lyrics provider</string>
     <string name="mobile_lyrics_provider_current">Current provider</string>
@@ -196,10 +196,10 @@
     <!-- Comments panel (under the video: CommentsPanel) -->
     <string name="mobile_comments_entry">Comments</string>
     <string name="mobile_settings_card_style">Card style</string>
-    <string name="mobile_you_support">OrviTube • By Guru Mandal</string>
+    <string name="mobile_you_support">Cooper • By Guru Mandal</string>
     <string name="mobile_card_style_plain">Minimal</string>
     <string name="mobile_card_style_plain_desc">Faint glass on black with a glass edge, no accent</string>
-    <string name="mobile_card_style_minimal">OrviTube minimal</string>
+    <string name="mobile_card_style_minimal">Cooper minimal</string>
     <string name="mobile_card_style_minimal_desc">A soft accent glow in the top right, the edge warming at the bottom right</string>
     <string name="mobile_card_style_ember">Corner ember</string>
     <string name="mobile_card_style_ember_desc">Almost black, with one accent light pooled in the bottom right</string>
@@ -252,7 +252,7 @@
     <string name="mobile_comments_unlike">Remove like</string>
     <string name="mobile_comments_liked">Liked</string>
     <string name="mobile_comments_sign_in_to_like">Sign in to like comments</string>
-    <!-- NEWTUBE(write-comments) -->
+    <!-- COOPER(write-comments) -->
     <string name="mobile_comments_add_hint">Add a comment&#8230;</string>
     <string name="mobile_comments_reply_hint">Add a reply&#8230;</string>
     <string name="mobile_comments_reply">Reply</string>
@@ -365,7 +365,7 @@
 
     <!-- Bottom-nav "You" tab (account + extra sections + settings) -->
     <string name="mobile_nav_you">You</string>
-    <!-- ORVITUBE(issue #130): a held tab's hint over the bottom bar, and its confirmation. -->
+    <!-- COOPER(issue #130): a held tab's hint over the bottom bar, and its confirmation. -->
     <string name="mobile_nav_hint_tabs">Tabs customization  ›</string>
     <string name="mobile_nav_hint_change">Change</string>
     <string name="mobile_nav_hint_confirm_title">Customize tabs?</string>
@@ -386,7 +386,7 @@
     <string name="mobile_add_device_title">Pair a device</string>
     <string name="mobile_add_device_done">Done</string>
 
-    <!-- Device-code sign-in screen (com.newtube.mobile.ui.signin.MobileSignInActivity) -->
+    <!-- Device-code sign-in screen (banzema.productions.cooper.ui.signin.MobileSignInActivity) -->
     <string name="mobile_quality_title">Quality</string>
     <string name="mobile_quality_auto">Auto (recommended)</string>
     <string name="mobile_audio_default">Default</string>
@@ -419,7 +419,7 @@
     <string name="mobile_signin_step1_caption">Google\'s sign-in page opens right here.</string>
     <string name="mobile_signin_step2_title">Choose your account and allow access</string>
     <string name="mobile_signin_step2_caption">The page may mention a TV, that\'s normal. This one sign-in also covers live chat, posts and comments.</string>
-    <string name="mobile_signin_step3_title">Come back to OrviTube</string>
+    <string name="mobile_signin_step3_title">Come back to Cooper</string>
     <string name="mobile_signin_step3_caption">Sign-in finishes by itself \u2014 nothing else to do.</string>
     <string name="mobile_signin_code_label">Google will show this code \u2014 check it matches:</string>
     <string name="mobile_signin_copy_hint">Tap the code to copy it</string>
@@ -434,7 +434,7 @@
     <string name="mobile_signin_error">Couldn\'t complete sign-in. Check your connection and try again — you\'ll get a fresh code.</string>
     <string name="mobile_signin_retry_button">Try again</string>
 
-    <!-- Accounts sheet (com.newtube.mobile.ui.browse.AccountsSheet) -->
+    <!-- Accounts sheet (banzema.productions.cooper.ui.browse.AccountsSheet) -->
     <string name="mobile_accounts_title">Accounts</string>
     <string name="mobile_accounts_signed_out">Use without account</string>
     <string name="mobile_accounts_sign_out">Sign out</string>
@@ -442,7 +442,7 @@
     <string name="mobile_accounts_sign_in_again">Sign in again to use it everywhere</string>
     <string name="mobile_accounts_sign_in_first">Sign in to %1$s first</string>
     <string name="mobile_accounts_sign_in_again_title">Sign in again</string>
-    <string name="mobile_accounts_sign_in_again_why">For a better experience, OrviTube now has one sign-in instead of two. Sign in again once, and comments, live chat and OrviTune use your account too.</string>
+    <string name="mobile_accounts_sign_in_again_why">For a better experience, Cooper now has one sign-in instead of two. Sign in again once, and comments, live chat and Cooper Music use your account too.</string>
     <string name="mobile_accounts_sign_in_again_button">Sign in</string>
     <string name="mobile_accounts_close_in">Close (%1$d)</string>
     <string name="mobile_accounts_sign_out_title">Sign out?</string>
@@ -463,7 +463,7 @@
     <string name="mobile_empty_generic">Nothing to show here yet</string>
     <string name="mobile_empty_subscriptions">Videos from channels you subscribe to show up here</string>
     <string name="mobile_empty_home_history_off">YouTube shows no Home feed while watch history is off for your account. Turn it on in YouTube history settings, watch a few videos, then pull to refresh.</string>
-    <string name="mobile_empty_my_videos">Your public uploads show up here. YouTube keeps private and unlisted videos out of the TV sign-in OrviTube uses.</string>
+    <string name="mobile_empty_my_videos">Your public uploads show up here. YouTube keeps private and unlisted videos out of the TV sign-in Cooper uses.</string>
     <!-- Same empty state, but the device has no working network: say so instead of blaming the feed. -->
     <string name="mobile_empty_no_connection">No connection. Check your network and try again.</string>
     <!-- Channel / uploads / playlist pages (MobileChannel*Activity): the first page failed with a
@@ -476,10 +476,10 @@
 
     <!-- In-app mini-player bar (MobileBrowseActivity + MiniPlayerBridge) -->
     <string name="mobile_mini_play_pause">Play or pause</string>
-    <!-- NEWTUBE(a11y): what TalkBack says for the mini card, the player gear, a card's ⋮ and a
+    <!-- COOPER(a11y): what TalkBack says for the mini card, the player gear, a card's ⋮ and a
          comment's like count (was: nothing, "More options", 43 identical "More options", "12K"). -->
     <string name="mobile_mini_expand">Expand player</string>
-    <!-- NEWTUBE(menu): card-menu wording for the phone (overrides common's TV sidebar/channel
+    <!-- COOPER(menu): card-menu wording for the phone (overrides common's TV sidebar/channel
          phrasing). Pinned items live in the You tab, not a sidebar. -->
     <string name="pin_playlist">Save playlist to You</string>
     <string name="pin_channel">Pin channel to You</string>
@@ -500,7 +500,7 @@
     <string name="mobile_playlist_unsaved">Removed from saved playlists</string>
     <string name="pin_unpin_from_sidebar">Pin to You</string>
     <string name="mobile_settings_experimental">Experimental</string>
-    <!-- NEWTUBE(gestures): Settings > Player, the switches for the optional player swipes (#12). -->
+    <!-- COOPER(gestures): Settings > Player, the switches for the optional player swipes (#12). -->
     <string name="mobile_settings_gestures">Gestures</string>
     <string name="mobile_settings_gesture_brightness">Swipe for brightness</string>
     <string name="mobile_settings_gesture_brightness_summary">Up and down on the left of the fullscreen video</string>
@@ -534,7 +534,7 @@
     <!-- Cast-device row: the default mode's promise, nothing else. -->
     <string name="mobile_cast_subtitle_no_ads">Quality controls on your phone</string>
     <!-- Lounge-only row (saved screen / DIAL TV): plain statement of what will play. -->
-    <string name="mobile_cast_subtitle_youtube_app">YouTube or OrviTube TV on the TV</string>
+    <string name="mobile_cast_subtitle_youtube_app">YouTube or Cooper TV on the TV</string>
     <!-- Chooser header for a Cast device offering both modes; tapping it goes back to the list. -->
     <string name="mobile_cast_chooser_title">Cast to %1$s</string>
     <!-- Chooser option 1 (default, listed first): Route A. Subtitle carries the one real cost. -->
@@ -546,28 +546,28 @@
     <!-- mdx shim in flight: launching the TV's YouTube app and reading its Lounge screenId. -->
     <string name="mobile_cast_connecting_youtube_app">Connecting to the YouTube app on the TV…</string>
     <!-- Route A load refusals: the session stays up, only this video can't be direct-cast. -->
-    <string name="mobile_cast_direct_live_unsupported">Live streams need YouTube or OrviTube TV on the TV</string>
+    <string name="mobile_cast_direct_live_unsupported">Live streams need YouTube or Cooper TV on the TV</string>
     <string name="mobile_cast_direct_incompatible">This video can\'t be direct-cast (no format the TV can play)</string>
     <string name="mobile_cast_direct_load_failed">Couldn\'t prepare this video for direct cast</string>
     <string name="mobile_cast_direct_no_wifi">Direct cast needs the phone and TV on the same Wi-Fi</string>
     <string name="mobile_cast_link_code">Link with TV code</string>
     <string name="mobile_cast_car">Car</string>
-    <string name="mobile_cast_car_subtitle">OrviTune carries on in the car</string>
+    <string name="mobile_cast_car_subtitle">Cooper Music carries on in the car</string>
     <string name="mobile_cast_car_playing">Playing in the car</string>
-    <string name="mobile_cast_link_code_subtitle">Works with YouTube and OrviTube TV</string>
+    <string name="mobile_cast_link_code_subtitle">Works with YouTube and Cooper TV</string>
     <string name="mobile_cast_code_hint">12-digit code</string>
     <string name="mobile_cast_code_title">Link TV</string>
     <string name="mobile_cast_code_app_label">TV app</string>
     <string name="mobile_cast_code_choose_app">Choose the app open on your TV.</string>
-    <string name="mobile_cast_code_open_smarttube">In OrviTube TV on your TV, open:</string>
+    <string name="mobile_cast_code_open_smarttube">In Cooper TV on your TV, open:</string>
     <string name="mobile_cast_code_open_youtube">In YouTube on your TV, open:</string>
     <string name="mobile_cast_code_find">Find the code in either TV app:</string>
     <string name="mobile_cast_code_youtube" translatable="false">YouTube</string>
     <string name="mobile_cast_code_youtube_path">Settings → Link with TV code</string>
-    <string name="mobile_cast_code_smarttube" translatable="false">OrviTube TV</string>
+    <string name="mobile_cast_code_smarttube" translatable="false">Cooper TV</string>
     <string name="mobile_cast_code_smarttube_path">Settings → Remote control</string>
     <string name="mobile_cast_code_helper">Dashes and spaces are okay</string>
-    <string name="mobile_cast_code_smarttube_benefit">Tip: with OrviTube TV you get quality and subtitle controls on the TV.</string>
+    <string name="mobile_cast_code_smarttube_benefit">Tip: with Cooper TV you get quality and subtitle controls on the TV.</string>
     <string name="mobile_cast_code_positive">Link</string>
     <string name="mobile_cast_code_invalid">The code should have 12 digits</string>
     <string name="mobile_cast_pairing">Linking with the TV…</string>
@@ -583,20 +583,20 @@
     <string name="mobile_cast_channel_desc">Controls for the TV casting session</string>
     <!-- Volume-key routing while a session is connected: lightweight toast indicator. -->
     <string name="mobile_cast_fallback_switching">Trying YouTube on the TV…</string>
-    <string name="mobile_cast_trying_smarttube">Trying OrviTube TV on the TV…</string>
+    <string name="mobile_cast_trying_smarttube">Trying Cooper TV on the TV…</string>
     <string name="mobile_cast_trying_direct">Trying direct cast…</string>
     <string name="mobile_cast_trying_saved">Trying the saved TV app…</string>
     <string name="mobile_cast_checking_ad_free">Checking the TV…</string>
-    <string name="mobile_cast_smarttube_title">OrviTube TV</string>
-    <string name="mobile_cast_smarttube_subtitle">OrviTube TV · your phone can leave</string>
+    <string name="mobile_cast_smarttube_title">Cooper TV</string>
+    <string name="mobile_cast_smarttube_subtitle">Cooper TV · your phone can leave</string>
     <string name="mobile_cast_youtube_title">YouTube</string>
     <string name="mobile_cast_youtube_subtitle">YouTube · fallback</string>
     <string name="mobile_cast_unknown_title">Saved TV app</string>
     <string name="mobile_cast_unknown_subtitle">TV app not identified · choose ⋮ to set it</string>
     <string name="mobile_cast_identify_app">Which TV app is this code from?</string>
-    <string name="mobile_cast_onboarding_title">OrviTube TV on your TV?</string>
-    <string name="mobile_cast_onboarding_body">Pair it once and the videos you cast open in OrviTube TV.</string>
-    <string name="mobile_cast_pair_smarttube">Pair OrviTube TV</string>
+    <string name="mobile_cast_onboarding_title">Cooper TV on your TV?</string>
+    <string name="mobile_cast_onboarding_body">Pair it once and the videos you cast open in Cooper TV.</string>
+    <string name="mobile_cast_pair_smarttube">Pair Cooper TV</string>
     <string name="mobile_cast_receiver_no_playback">The TV app did not start playback</string>
     <string name="mobile_cast_switching_tv_app">Opening YouTube controls on the TV…</string>
     <string name="mobile_cast_choose_method">Choose casting method</string>
@@ -612,7 +612,7 @@
     <string name="mobile_cast_subtitles_sent">Subtitle selection sent to the TV</string>
     <string name="mobile_cast_subtitles_failed">Couldn\'t change subtitles on this receiver</string>
     <string name="mobile_cast_switch_subtitles_title">Use the TV app for subtitles?</string>
-    <string name="mobile_cast_switch_subtitles_message">The TV app supports subtitles and controls quality with the TV remote. We try paired OrviTube TV first, then YouTube.</string>
+    <string name="mobile_cast_switch_subtitles_message">The TV app supports subtitles and controls quality with the TV remote. We try paired Cooper TV first, then YouTube.</string>
     <string name="mobile_cast_switch_subtitles_positive">Switch</string>
     <string name="mobile_cast_tv_volume_label">TV volume</string>
 
@@ -695,23 +695,23 @@
     <string name="mobile_download_channel_name">Downloads</string>
     <string name="mobile_download_channel_desc">Progress of video downloads</string>
 
-    <!-- NEWTUBE(update-flow): the update sheet (Settings > About > Check for updates, the You tab's
+    <!-- COOPER(update-flow): the update sheet (Settings > About > Check for updates, the You tab's
          update row) and the notices around it. -->
     <string name="mobile_update_checking">Checking for updates…</string>
-    <string name="mobile_update_up_to_date">OrviTube is up to date</string>
+    <string name="mobile_update_up_to_date">Cooper is up to date</string>
     <string name="mobile_update_version">Version %1$s</string>
     <string name="mobile_update_check_failed_title">Couldn\'t check for updates</string>
     <string name="mobile_update_check_failed_body">Check your connection and try again.</string>
-    <string name="mobile_update_private_title">Connect to OrviTube updates</string>
-    <string name="mobile_update_private_body">OrviTube releases are private. Connect your GitHub read-only token to check for updates, or check your token and try again.</string>
+    <string name="mobile_update_private_title">Connect to Cooper updates</string>
+    <string name="mobile_update_private_body">Cooper releases are private. Connect your GitHub read-only token to check for updates, or check your token and try again.</string>
     <string name="mobile_update_private_access">GitHub access</string>
     <string name="mobile_update_private_create">Create token</string>
     <string name="mobile_update_private_save">Save and check</string>
     <string name="mobile_update_private_invalid">Enter a fine-grained GitHub token, or wait until the current check finishes.</string>
-    <string name="mobile_update_private_token_help">Create a fine-grained personal access token for guru-mandal/OrviTube-Pro only, with Contents: Read-only. Do not grant write access. Paste it here; it is encrypted on this phone. To disconnect, save an empty field.</string>
+    <string name="mobile_update_private_token_help">Create a fine-grained personal access token for Khaledhassan12/Cooper only, with Contents: Read-only. Do not grant write access. Paste it here; it is encrypted on this phone. To disconnect, save an empty field.</string>
     <string name="mobile_update_available_title">Update available</string>
-    <string name="mobile_update_app_version">OrviTube %1$s</string>
-    <string name="mobile_update_app_version_size">OrviTube %1$s · %2$s</string>
+    <string name="mobile_update_app_version">Cooper %1$s</string>
+    <string name="mobile_update_app_version_size">Cooper %1$s · %2$s</string>
     <string name="mobile_update_metered">You\'re on mobile data.</string>
     <string name="mobile_update_whats_new_in">What\'s new in %1$s</string>
     <string name="mobile_update_release_notes">Full release notes</string>
@@ -725,33 +725,33 @@
     <string name="mobile_update_progress">%1$s of %2$s</string>
     <string name="mobile_update_cancel">Cancel</string>
     <string name="mobile_update_download_failed_title">The download didn\'t finish</string>
-    <string name="mobile_update_download_failed_body">Try again, or get OrviTube %1$s from GitHub.</string>
+    <string name="mobile_update_download_failed_body">Try again, or get Cooper %1$s from GitHub.</string>
     <string name="mobile_update_install_failed_title">Couldn\'t open the installer</string>
     <string name="mobile_update_github">Open GitHub</string>
     <string name="mobile_update_try_again">Try again</string>
     <string name="mobile_update_ready_title">Ready to install</string>
     <string name="mobile_update_install">Install</string>
-    <string name="mobile_update_permission_title">Allow OrviTube to install updates</string>
+    <string name="mobile_update_permission_title">Allow Cooper to install updates</string>
     <string name="mobile_update_permission_body">Android asks this once. On the next screen, turn on “Allow from this source”, then come back: the update installs right away.</string>
     <string name="mobile_update_open_settings">Open settings</string>
     <string name="mobile_update_not_now">Not now</string>
     <string name="mobile_update_done">Done</string>
     <string name="mobile_update_whats_new">What\'s new</string>
-    <string name="mobile_update_updated">Updated to OrviTube %1$s</string>
+    <string name="mobile_update_updated">Updated to Cooper %1$s</string>
     <string name="mobile_update_downloaded">Update downloaded</string>
     <string name="mobile_update_row_available">Update available</string>
     <string name="mobile_update_row_downloading">Downloading update</string>
-    <string name="mobile_update_row_downloading_percent">OrviTube %1$s · %2$d%%</string>
+    <string name="mobile_update_row_downloading_percent">Cooper %1$s · %2$d%%</string>
     <string name="mobile_update_row_ready">Update ready to install</string>
     <string name="mobile_update_channel_name">App updates</string>
-    <string name="mobile_update_channel_desc">Downloading a OrviTube update</string>
+    <string name="mobile_update_channel_desc">Downloading a Cooper update</string>
     <string name="mobile_new_uploads_channel">New uploads</string>
     <string name="mobile_new_uploads_channel_desc">New videos from the channels you subscribe to</string>
     <plurals name="mobile_new_uploads_summary">
         <item quantity="one">%d new video today</item>
         <item quantity="other">%d new videos today</item>
     </plurals>
-    <!-- ORVITUBE(issue #239): the bell beside Subscribed on a channel page -->
+    <!-- COOPER(issue #239): the bell beside Subscribed on a channel page -->
     <string name="mobile_subs_on_phone">On phone</string>
     <string name="mobile_channel_bell">Notifications for this channel</string>
     <string name="mobile_channel_bell_on">Notifications on for this channel</string>
@@ -761,25 +761,25 @@
     <string name="mobile_channel_bell_on_master_off">New-upload notifications are off in Settings</string>
     <string name="mobile_channel_bell_turn_on">Turn on</string>
     <string name="mobile_update_notify_channel">New versions</string>
-    <string name="mobile_update_notify_channel_desc">When a new OrviTube version is out</string>
+    <string name="mobile_update_notify_channel_desc">When a new Cooper version is out</string>
     <string name="mobile_update_notify_title">New update available ✨</string>
-    <string name="mobile_update_notify_text">OrviTube %1$s is here. Tap to see what\'s new</string>
-    <string name="mobile_update_notify_love">Enjoying OrviTube? You can optionally support Yashwanth, the original developer. ☕</string>
-    <!-- NEWTUBE(theme): Settings > User interface > Theme. -->
+    <string name="mobile_update_notify_text">Cooper %1$s is here. Tap to see what\'s new</string>
+    <string name="mobile_update_notify_love">Enjoying Cooper? You can optionally support Yashwanth, the original developer. ☕</string>
+    <!-- COOPER(theme): Settings > User interface > Theme. -->
     <string name="mobile_theme">Theme</string>
     <string name="mobile_theme_system">System default</string>
     <string name="mobile_theme_light">Light</string>
     <string name="mobile_theme_dark">Dark</string>
 
-    <!-- NEWTUBE(about-growth): the last two rows of Settings > About. Tap-only: no prompt, badge
+    <!-- COOPER(about-growth): the last two rows of Settings > About. Tap-only: no prompt, badge
          or counter. Never "ad-free" wording. -->
-    <string name="mobile_about_star">Star OrviTube on GitHub</string>
+    <string name="mobile_about_star">Star Cooper on GitHub</string>
     <string name="mobile_about_star_desc">Free and open source. A star helps others find it</string>
-    <string name="mobile_about_share">Share OrviTube</string>
+    <string name="mobile_about_share">Share Cooper</string>
     <string name="mobile_about_share_desc">Send the link to someone who\'d like it</string>
-    <string name="mobile_about_share_text">OrviTube — a YouTube client for phones, built on SmartTube: %1$s</string>
-    <string name="mobile_about_repo_url" translatable="false">https://github.com/guru-mandal/OrviTube-Pro</string>
-    <!-- ORVITUBE(about): the card at the top of About. -->
+    <string name="mobile_about_share_text">Cooper — a YouTube client for phones, built on SmartTube: %1$s</string>
+    <string name="mobile_about_repo_url" translatable="false">https://github.com/Khaledhassan12/Cooper</string>
+    <!-- COOPER(about): the card at the top of About. -->
     <string name="mobile_about_dev_name" translatable="false">Yashwanth</string>
     <string name="mobile_about_dev_handle" translatable="false">github.com/yashoncode</string>
     <string name="mobile_about_dev_url" translatable="false">https://github.com/yashoncode</string>
@@ -787,12 +787,12 @@
     <string name="mobile_about_star_short">Star</string>
     <string name="mobile_about_share_short">Share</string>
     <string name="mobile_about_log_short">Send log</string>
-    <string name="mobile_report_heading">Report to OrviTube</string>
+    <string name="mobile_report_heading">Report to Cooper</string>
     <string name="mobile_report_bug">Bug</string>
     <string name="mobile_report_idea">Idea</string>
     <string name="mobile_report_title">Title (optional)</string>
     <string name="mobile_report_what_happened">What happened?</string>
-    <string name="mobile_report_what_idea">What would you like OrviTube to do?</string>
+    <string name="mobile_report_what_idea">What would you like Cooper to do?</string>
     <string name="mobile_report_video">Video link (optional)</string>
     <string name="mobile_report_how_use">How would you use it? (optional)</string>
     <string name="mobile_report_phone">Include phone details</string>
@@ -804,22 +804,22 @@
     <string name="mobile_report_copy">Copy</string>
     <string name="mobile_report_copied">Report copied</string>
     <string name="mobile_report_no_browser">No browser to open GitHub</string>
-    <string name="mobile_about_creator">Original OrviTube creator</string>
-    <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> orvitube --thank-you<br><font color="#E6EDF3">&#160;&#160;ads: 0 | sponsors: skipped</font><br><font color="#8B949E">// built at 3am on pure caffeine<br>// refill? totally optional :)</font>]]></string>
+    <string name="mobile_about_creator">Original Cooper creator</string>
+    <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> cooper --thank-you<br><font color="#E6EDF3">&#160;&#160;ads: 0 | sponsors: skipped</font><br><font color="#8B949E">// built at 3am on pure caffeine<br>// refill? totally optional :)</font>]]></string>
     <string name="mobile_about_coffee_cta" translatable="false">sudo brew coffee</string>
     <string name="mobile_stats_today">Today</string>
-    <string name="mobile_stats_hero_label">in OrviTube today</string>
+    <string name="mobile_stats_hero_label">in Cooper today</string>
     <string name="mobile_stats_videos">Videos</string>
     <string name="mobile_stats_week_title">Last 7 days · %1$s</string>
     <string name="mobile_stats_tap">Tap a bar to see that day</string>
     <string name="mobile_stats_avg">Daily average</string>
     <string name="mobile_stats_watched">Watched</string>
-    <string name="mobile_stats_day">%1$s: %2$s in OrviTube, %3$s watched, %4$s videos</string>
+    <string name="mobile_stats_day">%1$s: %2$s in Cooper, %3$s watched, %4$s videos</string>
     <string name="mobile_stats_storage_header">Your stats</string>
     <string name="mobile_stats_delete">Delete my stats</string>
     <string name="mobile_stats_delete_confirm">Delete your stats?</string>
     <string name="mobile_stats_delete_body">Time spent, watch time and videos counted, for every day. They start again from zero.</string>
-    <string name="mobile_stats_private">Your stats (time in OrviTube, watch time, videos started) are kept only on this phone. They are never uploaded or shared: no data leaves your device.</string>
+    <string name="mobile_stats_private">Your stats (time in Cooper, watch time, videos started) are kept only on this phone. They are never uploaded or shared: no data leaves your device.</string>
     <string name="mobile_stats_on_device">🔒 Only on this phone. Nothing leaves your device.</string>
     <plurals name="mobile_stats_delete_summary">
         <item quantity="one">%d day kept on this phone</item>
@@ -827,7 +827,7 @@
     </plurals>
     <string name="mobile_about_reporters">Issue reporters</string>
     <string name="mobile_about_reporters_summary">Thanks to all issue reporters</string>
-    <string name="mobile_about_reporters_note">Thank you to everyone who opened an issue. Every report and idea made OrviTube better.</string>
+    <string name="mobile_about_reporters_note">Thank you to everyone who opened an issue. Every report and idea made Cooper better.</string>
     <string name="mobile_about_reporters_loading">Loading from GitHub…</string>
     <string name="mobile_about_reporters_failed">Couldn\'t load the list from GitHub. Check your connection and open this page again.</string>
     <plurals name="mobile_about_reporters_count">
@@ -835,7 +835,7 @@
         <item quantity="other">%d issues</item>
     </plurals>
     <string name="mobile_about_contributors">Contributors</string>
-    <string name="mobile_about_contributors_summary">Who helped build OrviTube, and what they did</string>
+    <string name="mobile_about_contributors_summary">Who helped build Cooper, and what they did</string>
     <string name="mobile_about_contributors_code">Code and translations</string>
     <string name="mobile_about_contributors_built_on">Built on</string>
     <string name="mobile_about_credit_zh_tw">Traditional Chinese translation (#14)</string>
@@ -844,26 +844,26 @@
     <string name="mobile_about_credit_signin">Web account sign-in fix for regions YouTube refuses (#422)</string>
     <string name="mobile_about_credit_storage">Smaller caches on phones low on storage or memory (#434)</string>
     <string name="mobile_about_credit_icons">Red CRT, Chrome Play, Pixel Play, Starry Night and GTA VI app icons (#193)</string>
-    <string name="mobile_about_credit_smarttube">SmartTube: the player and the YouTube backend OrviTube runs on</string>
-    <string name="mobile_about_credit_newtube">NewTube: the phone app OrviTube grew from</string>
+    <string name="mobile_about_credit_smarttube">SmartTube: the player and the YouTube backend Cooper runs on</string>
+    <string name="mobile_about_credit_cooper">NewTube: the phone app Cooper grew from</string>
     <string name="mobile_about_credit_backdrop">Backdrop: the liquid glass lens on the bars</string>
     <string name="mobile_about_credit_autoeq">AutoEq: the headphone correction profiles</string>
-    <string name="mobile_about_site_url" translatable="false">https://github.com/guru-mandal/OrviTube-Pro</string>
+    <string name="mobile_about_site_url" translatable="false">https://github.com/Khaledhassan12/Cooper</string>
     <!-- Experimental SABR playback (was strings_sabr.xml) -->
     <string name="sabr_vod_option">Prefer SABR even when links work (experimental; next VOD)</string>
     <string name="sabr_vod_stopped">Experimental SABR playback stopped. Tap play to retry, or disable SABR in Settings.</string>
-    <!-- ORVITUBE(up-next): the countdown card over an ended video. %1$d = seconds left. -->
+    <!-- COOPER(up-next): the countdown card over an ended video. %1$d = seconds left. -->
     <string name="mobile_next_in">Up next in %1$d</string>
     <string name="mobile_next_play">Play now</string>
     <string name="mobile_next_cancel">Cancel</string>
     <string name="mobile_shorts_mute">Mute</string>
     <string name="mobile_shorts_unmute">Unmute</string>
-    <!-- ORVITUBE(greeting): the held brand pill's greeting, by the time of day. -->
+    <!-- COOPER(greeting): the held brand pill's greeting, by the time of day. -->
     <string name="mobile_greet_morning">Good morning</string>
     <string name="mobile_greet_afternoon">Good afternoon</string>
     <string name="mobile_greet_evening">Good evening</string>
     <string name="mobile_greet_night">Good night</string>
-    <!-- ORVITUBE(greeting): a classic quote under the greeting, a different one on every open. -->
+    <!-- COOPER(greeting): a classic quote under the greeting, a different one on every open. -->
     <string-array name="mobile_greet_quotes">
         <item>“The secret of getting ahead is getting started.”\nMark Twain</item>
         <item>“Well done is better than well said.”\nBenjamin Franklin</item>
@@ -918,7 +918,7 @@
     <string name="mobile_download_subtitles">Subtitles</string>
     <string name="mobile_download_subtitles_off">Off</string>
     <string name="mobile_download_subtitles_current">Chosen</string>
-    <!-- ORVITUBE(widget): the home screen's Now playing. -->
+    <!-- COOPER(widget): the home screen's Now playing. -->
     <string name="mobile_widget_now_playing">Now playing</string>
     <string name="widget_now_playing_desc">What is playing, with its controls</string>
     <string name="widget_nothing_playing">Nothing playing. Tap to open</string>
@@ -926,14 +926,14 @@
     <string name="widget_play_pause">Play or pause</string>
     <string name="widget_next">Next</string>
     <string name="mobile_widget_quick_actions">Quick actions</string>
-    <string name="widget_quick_actions_desc">The fastest way to search and open OrviTube</string>
-    <string name="widget_search_hint">Search OrviTube</string>
+    <string name="widget_quick_actions_desc">The fastest way to search and open Cooper</string>
+    <string name="widget_search_hint">Search Cooper</string>
     <string name="widget_voice">Voice search</string>
     <string name="mobile_settings_you_nav_avatar">Profile picture on the You tab</string>
     <string name="mobile_settings_you_nav_avatar_summary">The bottom bar shows your account picture in place of the You icon</string>
     <string name="mobile_settings_you_hide_email">Hide email</string>
     <string name="mobile_settings_you_hide_email_summary">Only your name shows at the top of You</string>
-    <!-- ORVITUBE(ask): Ask about this video (AskSheet), answered by Gemini with the person's own key. -->
+    <!-- COOPER(ask): Ask about this video (AskSheet), answered by Gemini with the person's own key. -->
     <string name="mobile_ask">Ask</string>
     <string name="mobile_ask_title">Ask about this video</string>
     <string name="mobile_ask_note">AI can make mistakes, so double check it.</string>
@@ -969,14 +969,14 @@
     <string name="mobile_notifications_new_videos">New Videos</string>
     <string name="mobile_notifications_history_clear">Delete all</string>
     <string name="mobile_notifications_history_clear_confirm">Delete all notification history?</string>
-    <string name="mobile_notifications_history_empty">No missed notifications. New uploads OrviTube notified you about stay here for a day.</string>
+    <string name="mobile_notifications_history_empty">No missed notifications. New uploads Cooper notified you about stay here for a day.</string>
     <string name="mobile_notifications_history_deleted">Removed from history</string>
     <string name="mobile_mini_needs_keep_activities">The mini player needs Don\'t keep activities turned off in Developer options</string>
     <string name="mobile_feed_new_uploads">%1$d new uploads in the loaded feed</string>
     <string name="mobile_search_no_voice">No voice input app on this phone. Install Google or another voice typing app to search by voice.</string>
     <string name="mobile_notice_title">Notice</string>
     <string name="mobile_notice_row">Remote notice</string>
-    <string name="mobile_notice_row_summary">Check for announcements from OrviTube</string>
+    <string name="mobile_notice_row_summary">Check for announcements from Cooper</string>
     <string name="mobile_notice_got_it">Got it</string>
     <string name="mobile_notice_report">Report</string>
     <string name="mobile_notice_none">No active notice right now</string>

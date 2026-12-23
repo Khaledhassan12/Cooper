@@ -18,12 +18,12 @@ import time
 import uuid
 
 
-TEST_PACKAGE = 'io.github.aleixrodriala.arc.benchmark'
+TEST_PACKAGE = 'Cooper.benchmark'
 FIXTURE_PROPERTY = 'debug.arc.benchmark_fixture'
-FIXTURE_ACTIVITY = 'com.newtube.mobile.player.BenchmarkPlaybackActivity'
+FIXTURE_ACTIVITY = 'banzema.productions.cooper.player.BenchmarkPlaybackActivity'
 CLASSES = {
-    'fixture': 'com.newtube.benchmark.PlaybackStartupBenchmark',
-    'profile': 'com.newtube.benchmark.PlaybackBaselineProfileGenerator',
+    'fixture': 'banzema.productions.cooper.benchmark.PlaybackStartupBenchmark',
+    'profile': 'banzema.productions.cooper.benchmark.PlaybackBaselineProfileGenerator',
 }
 
 
@@ -49,9 +49,9 @@ def main():
     parser.add_argument('--mode', choices=CLASSES, default='fixture')
     parser.add_argument('--compilation', choices=('keep', 'none', 'baseline'), default='keep')
     parser.add_argument('--iterations', type=int, default=5)
-    parser.add_argument('--package', choices=('io.github.aleixrodriala.arc',
-                                            'io.github.aleixrodriala.arc.debug'),
-                        default='io.github.aleixrodriala.arc')
+    parser.add_argument('--package', choices=('Cooper',
+                                            'Cooper.debug'),
+                        default='Cooper')
     args = parser.parse_args()
     if not 1 <= args.iterations <= 30:
         parser.error('iterations must be between 1 and 30')
@@ -140,7 +140,7 @@ def main():
                 if not rules or any('BenchmarkPlaybackActivity' in rule for rule in rules):
                     raise RuntimeError('Generated profile is empty or contains fixture-only classes')
                 app_methods = sum('->' in rule and re.search(
-                    r'Lcom/(?:newtube/mobile|liskovsoft/(?:smartyoutubetv2/common|googlecommon|youtubeapi))/',
+                    r'Lcom/(?:banzema/productions/cooper(?:/common)?|liskovsoft/(?:googlecommon|youtubeapi))/',
                     rule) is not None for rule in rules)
                 if app_methods == 0:
                     raise RuntimeError('Generated profile contains no app-specific methods')

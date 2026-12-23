@@ -58,7 +58,7 @@
             android:padding="24dp">
             <ProgressBar
                 android:id="@+id/web_signin_progress"
-                style="@style/Widget.OrviTube.GlassSpinner" />
+                style="@style/Widget.Cooper.GlassSpinner" />
             <TextView
                 android:id="@+id/web_signin_message"
                 android:layout_width="match_parent"
@@ -69,7 +69,7 @@
                 android:textSize="16sp" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/web_signin_retry"
-                style="@style/Widget.NewTube.Button.Pill"
+                style="@style/Widget.Cooper.Button.Pill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/mobile_web_signin_retry"

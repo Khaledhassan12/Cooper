@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(shorts): the vertical player's overlay (ShortsOverlay), laid out like YouTube's Shorts:
+<!-- COOPER(shorts): the vertical player's overlay (ShortsOverlay), laid out like YouTube's Shorts:
      channel row (avatar, name, Subscribe), title and views bottom-left; like / dislike / comments /
      share bottom-right; a thin progress line at the very bottom; the play/pause flash and the
      double-tap heart in the middle. Text carries shadows over a light scrim; the buttons and the
-     flash are frosted discs of the video (ORVITUBE(glass), set in ShortsOverlay). The actions
+     flash are frosted discs of the video (COOPER(glass), set in ShortsOverlay). The actions
      forward to the watch page's own buttons. The peek is the next (or previous) short's portrait
      thumbnail that follows a swipe in from the edge, outside this box (clipChildren off). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -25,7 +25,7 @@
         android:scaleType="centerCrop"
         android:visibility="gone" />
 
-    <!-- ORVITUBE(shorts peek): the next short's real first frame (ShortsPeekPlayer), over the
+    <!-- COOPER(shorts peek): the next short's real first frame (ShortsPeekPlayer), over the
          thumbnail. Always laid out (a TextureView only gets its surface by drawing), parked a
          screen below while unused; transparent until it holds a frame. -->
     <TextureView
@@ -34,7 +34,7 @@
         android:layout_height="match_parent"
         android:importantForAccessibility="no" />
 
-    <!-- ORVITUBE(issue #173): all but the peek, so hiding the buttons (setClean) leaves the next
+    <!-- COOPER(issue #173): all but the peek, so hiding the buttons (setClean) leaves the next
          short's picture to swipe in; it was black then. -->
     <FrameLayout
         android:id="@+id/mobile_shorts_chrome"
@@ -42,7 +42,7 @@
         android:layout_height="match_parent"
         android:clipChildren="false">
 
-    <!-- ORVITUBE(shorts): the status bar's strip, plain black as YouTube's, in OG Mode only
+    <!-- COOPER(shorts): the status bar's strip, plain black as YouTube's, in OG Mode only
          (insetShortsOverlay grows it by the bar); elsewhere the ambient glow shows there. -->
     <View
         android:id="@+id/mobile_shorts_status_strip"
@@ -79,7 +79,7 @@
             android:src="@drawable/ic_mobile_back_arrow"
             android:tint="@android:color/white" />
 
-        <!-- ORVITUBE(shorts pause): YouTube's heading, shown only while the short is paused. -->
+        <!-- COOPER(shorts pause): YouTube's heading, shown only while the short is paused. -->
         <TextView
             android:id="@+id/mobile_shorts_heading"
             android:layout_width="wrap_content"
@@ -137,8 +137,8 @@
 
     </LinearLayout>
 
-    <!-- ORVITUBE(shorts): a gradient blur over the short's foot, clear above, frosted at the nav bar. -->
-    <com.newtube.mobile.ui.common.GlassView
+    <!-- COOPER(shorts): a gradient blur over the short's foot, clear above, frosted at the nav bar. -->
+    <banzema.productions.cooper.ui.common.GlassView
         android:id="@+id/mobile_shorts_foot_blur"
         android:layout_width="match_parent"
         android:layout_height="140dp"
@@ -172,7 +172,7 @@
         android:layout_gravity="center"
         android:alpha="0"
         android:importantForAccessibility="no"
-        android:src="@drawable/ic_orvitune_heart_filled"
+        android:src="@drawable/ic_cooper_music_heart_filled"
         android:tint="@android:color/white" />
 
     <LinearLayout
@@ -272,60 +272,60 @@
 
         <ImageButton
             android:id="@+id/mobile_shorts_like"
-            style="@style/OrviTubeShortsAction"
+            style="@style/CooperShortsAction"
             android:contentDescription="@string/mobile_watch_like"
-            android:src="@drawable/ic_orvitune_heart" />
+            android:src="@drawable/ic_cooper_music_heart" />
 
         <TextView
             android:id="@+id/mobile_shorts_like_count"
-            style="@style/OrviTubeShortsActionLabel"
+            style="@style/CooperShortsActionLabel"
             android:text="@string/mobile_watch_like" />
 
         <ImageButton
             android:id="@+id/mobile_shorts_dislike"
-            style="@style/OrviTubeShortsAction"
+            style="@style/CooperShortsAction"
             android:contentDescription="@string/mobile_watch_dislike"
-            android:src="@drawable/ic_orvitune_heart_broken" />
+            android:src="@drawable/ic_cooper_music_heart_broken" />
 
         <TextView
-            style="@style/OrviTubeShortsActionLabel"
+            style="@style/CooperShortsActionLabel"
             android:text="@string/mobile_watch_dislike" />
 
         <ImageButton
             android:id="@+id/mobile_shorts_comments"
-            style="@style/OrviTubeShortsAction"
+            style="@style/CooperShortsAction"
             android:contentDescription="@string/mobile_comments_title"
             android:src="@drawable/ic_shorts_comment" />
 
         <TextView
             android:id="@+id/mobile_shorts_comments_count"
-            style="@style/OrviTubeShortsActionLabel"
+            style="@style/CooperShortsActionLabel"
             android:text="@string/mobile_comments_title" />
 
         <ImageButton
             android:id="@+id/mobile_shorts_share"
-            style="@style/OrviTubeShortsAction"
+            style="@style/CooperShortsAction"
             android:contentDescription="@string/mobile_watch_share"
             android:src="@drawable/ic_watch_share" />
 
         <TextView
-            style="@style/OrviTubeShortsActionLabel"
+            style="@style/CooperShortsActionLabel"
             android:text="@string/mobile_watch_share" />
 
         <!-- Save to a playlist, as YouTube's Shorts (#393): the watch page's Save. -->
         <ImageButton
             android:id="@+id/mobile_shorts_save"
-            style="@style/OrviTubeShortsAction"
+            style="@style/CooperShortsAction"
             android:contentDescription="@string/mobile_watch_save"
             android:src="@drawable/ic_shorts_save" />
 
         <TextView
-            style="@style/OrviTubeShortsActionLabel"
+            style="@style/CooperShortsActionLabel"
             android:text="@string/mobile_watch_save" />
 
         <ImageButton
             android:id="@+id/mobile_shorts_more"
-            style="@style/OrviTubeShortsAction"
+            style="@style/CooperShortsAction"
             android:contentDescription="@string/mobile_menu_more"
             android:src="@drawable/ic_mobile_more_vert" />
 
@@ -348,7 +348,7 @@
         tools:visibility="visible" />
 
     <!-- A thin line that scrubs: the thumb shows while a finger holds it, the seek lands on release. -->
-    <view class="com.newtube.mobile.ui.common.GlowProgressBar$Seek"
+    <view class="banzema.productions.cooper.ui.common.GlowProgressBar$Seek"
         android:id="@+id/mobile_shorts_progress"
         android:layout_width="match_parent"
         android:layout_height="24dp"
@@ -359,27 +359,27 @@
         android:minHeight="3dp"
         android:paddingStart="0dp"
         android:paddingEnd="0dp"
-        android:progressDrawable="@drawable/orvitube_shorts_seek"
+        android:progressDrawable="@drawable/cooper_shorts_seek"
         android:splitTrack="false"
-        android:thumb="@drawable/orvitube_shorts_seek_thumb"
+        android:thumb="@drawable/cooper_shorts_seek_thumb"
         android:thumbOffset="0dp" />
 
-    <!-- ORVITUBE(shorts nav): Browse's floating nav pill under the short, Shorts lit
+    <!-- COOPER(shorts nav): Browse's floating nav pill under the short, Shorts lit
          (MobilePlaybackActivity.setupShortsNav); a tap closes the short onto that tab. -->
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         android:id="@+id/mobile_shorts_nav_glass"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginHorizontal="?attr/orvitubeNavSideMargin"
-        android:layout_marginBottom="?attr/orvitubeNavBottomMargin"
+        android:layout_marginHorizontal="?attr/cooperNavSideMargin"
+        android:layout_marginBottom="?attr/cooperNavBottomMargin"
         android:elevation="6dp"
         android:padding="6dp"
         android:visibility="gone"
-        app:glassCornerRadius="?attr/orvitubeNavCorner"
-        app:glassMaxWidth="?attr/orvitubeNavMaxWidth"
-        app:glassLiquid="?attr/orvitubeNavLiquid"
-        app:glassTint="?attr/orvitubeNavTint">
+        app:glassCornerRadius="?attr/cooperNavCorner"
+        app:glassMaxWidth="?attr/cooperNavMaxWidth"
+        app:glassLiquid="?attr/cooperNavLiquid"
+        app:glassTint="?attr/cooperNavTint">
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/mobile_shorts_bottom_nav"
@@ -387,7 +387,7 @@
             android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             app:elevation="0dp"
-            app:itemBackground="?attr/orvitubeNavItemBackground"
+            app:itemBackground="?attr/cooperNavItemBackground"
             app:itemIconSize="24dp"
             app:itemIconTint="@color/mobile_bottom_nav_item"
             app:itemRippleColor="@android:color/transparent"
@@ -398,7 +398,7 @@
             app:labelVisibilityMode="labeled"
             app:paddingBottomSystemWindowInsets="false" />
 
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
     </FrameLayout>
 

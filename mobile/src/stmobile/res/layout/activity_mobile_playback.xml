@@ -20,7 +20,7 @@
 <!-- No android:keepScreenOn here (#50): a view that always holds it keeps the window awake
      forever, overriding the player listener that sets it on the PlayerView only while playing
      or buffering - so an ended or paused video never let the screen turn off. -->
-<com.newtube.mobile.ui.playback.PlayerContainerLayout
+<banzema.productions.cooper.ui.playback.PlayerContainerLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -29,7 +29,7 @@
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
 
-    <com.newtube.mobile.ui.playback.WatchRootLayout
+    <banzema.productions.cooper.ui.playback.WatchRootLayout
         android:id="@+id/mobile_watch_root"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -38,16 +38,16 @@
 
         <!-- Video area: 16:9 in portrait (set in code), match_parent in landscape.
              PinchZoomLayout adds the YouTube pinch gesture (fill <-> original) over all of it.
-             NEWTUBE(theme): the player stays dark in both themes - PlayerChrome gives everything
+             COOPER(theme): the player stays dark in both themes - PlayerChrome gives everything
              in here the dark theme's ripples and control colours, and the glyphs that are shared
              with the (themed) pages are tinted mobile_player_on_video. -->
-        <com.newtube.mobile.ui.playback.PinchZoomLayout
+        <banzema.productions.cooper.ui.playback.PinchZoomLayout
             android:id="@+id/mobile_video_area"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:background="@android:color/black"
             android:clipChildren="false"
-            android:theme="@style/ThemeOverlay.NewTube.PlayerChrome"
+            android:theme="@style/ThemeOverlay.Cooper.PlayerChrome"
             tools:ignore="Suspicious0dp">
 
             <!-- surface_type=none: the video renders on a code-managed TextureView with a
@@ -61,9 +61,9 @@
                  the texture is simply re-parented between this view and the Browse mini card
                  (same technique as the YouTube app). PlayerView still does aspect-ratio,
                  subtitles and the double-tap layer. -->
-            <!-- ORVITUBE(glass): the video, recorded so the player's glass buttons (GlassDrawable)
+            <!-- COOPER(glass): the video, recorded so the player's glass buttons (GlassDrawable)
                  frost it. Shorts margins and the edge fade apply to this box (applyShortsLayout). -->
-            <com.newtube.mobile.ui.common.GlassSource
+            <banzema.productions.cooper.ui.common.GlassSource
                 android:id="@+id/mobile_player_glass"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
@@ -74,15 +74,15 @@
                     android:layout_height="match_parent"
                     android:layout_gravity="center" />
 
-                <!-- ORVITUBE(shorts seek preview): the storyboard over the short's picture while a
+                <!-- COOPER(shorts seek preview): the storyboard over the short's picture while a
                      drag's own frame is still loading; under the shorts buttons. -->
-                <com.newtube.mobile.ui.playback.SeekFilmstrip
+                <banzema.productions.cooper.ui.playback.SeekFilmstrip
                     android:id="@+id/mobile_shorts_seek_filmstrip"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:visibility="gone" />
 
-            </com.newtube.mobile.ui.common.GlassSource>
+            </banzema.productions.cooper.ui.common.GlassSource>
 
             <com.github.vkay94.dtpv3.youtube.YouTubeOverlay
                 android:id="@+id/mobile_player_yt_overlay"
@@ -92,7 +92,7 @@
                 app:yt_animationDuration="600"
                 app:yt_seekSeconds="10" />
 
-            <!-- ORVITUBE(shorts): vertical-player overlay, under the controls. -->
+            <!-- COOPER(shorts): vertical-player overlay, under the controls. -->
             <include layout="@layout/mobile_shorts_overlay" />
 
             <!-- Custom controls overlay. clickable so taps on empty space hide it. -->
@@ -136,9 +136,9 @@
                     android:src="@drawable/ic_player_minimize"
                     android:tint="@color/mobile_player_on_video" />
 
-                <!-- ORVITUBE(audio-only): headphones - play the sound alone (the video track is dropped,
+                <!-- COOPER(audio-only): headphones - play the sound alone (the video track is dropped,
                      the thumbnail stays), and Home keeps the audio going instead of a PiP window. -->
-                <com.newtube.mobile.ui.playback.PlayerButton
+                <banzema.productions.cooper.ui.playback.PlayerButton
                     android:id="@+id/mobile_player_audio"
                     android:layout_width="@dimen/mobile_player_icon_button"
                     android:layout_height="@dimen/mobile_player_icon_button"
@@ -155,7 +155,7 @@
                 <!-- paddingEnd must clear the full top-right options row (mobile_player_options):
                      3 icon buttons * 48dp (no end margin) = 144dp. Otherwise the wrapped
                      title runs under the leftmost option (cast) icon. -->
-                <!-- ORVITUBE(fullscreen): the title, and in the vertical fullscreen the channel under it
+                <!-- COOPER(fullscreen): the title, and in the vertical fullscreen the channel under it
                      (placeTitle moves them below the top row there, YouTube's). -->
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -163,7 +163,7 @@
                     android:layout_gravity="top"
                     android:orientation="vertical">
 
-                <!-- ORVITUBE(issue #165): in landscape, centred on the top row's 48dp buttons; margins,
+                <!-- COOPER(issue #165): in landscape, centred on the top row's 48dp buttons; margins,
                      not padding, so the tappable title (issue #164: it opens the description)
                      never covers the buttons beside it. -->
                 <TextView
@@ -220,23 +220,23 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <!-- ORVITUBE(issue #417): a song YouTube Music has goes on in OrviTune from where it
-                         is (continueInOrviTune); shown only for those (updateMusicPill). -->
-                    <com.newtube.mobile.ui.playback.PlayerButton
-                        android:id="@+id/mobile_player_orvitune"
+                    <!-- COOPER(issue #417): a song YouTube Music has goes on in Cooper Music from where it
+                         is (continueInCooper Music); shown only for those (updateMusicPill). -->
+                    <banzema.productions.cooper.ui.playback.PlayerButton
+                        android:id="@+id/mobile_player_cooper_music"
                         android:layout_width="@dimen/mobile_player_icon_button"
                         android:layout_height="@dimen/mobile_player_icon_button"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/mobile_player_open_orvitune"
+                        android:contentDescription="@string/mobile_player_open_cooper_music"
                         android:padding="13dp"
                         android:scaleType="fitCenter"
-                        android:src="@drawable/ic_orvitune_mark"
+                        android:src="@drawable/ic_cooper_music_mark"
                         android:tint="@color/mobile_player_on_video"
                         android:visibility="gone" />
 
                     <!-- Speed: hidden unless Settings > Player buttons > Speed button puts it in place of
                          Cast, Subtitles or Audio only (moved into that spot by placeSpeedButton). -->
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_speed"
                         android:layout_width="@dimen/mobile_player_icon_button"
                         android:layout_height="@dimen/mobile_player_icon_button"
@@ -248,8 +248,8 @@
                         android:tint="@color/mobile_player_on_video" />
 
                     <!-- Cast picker (casting wave): lists DIAL-discovered TVs + paired screens.
-                         Route B only for now; see com.newtube.mobile.casting. -->
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                         Route B only for now; see banzema.productions.cooper.casting. -->
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_cast"
                         android:layout_width="@dimen/mobile_player_icon_button"
                         android:layout_height="@dimen/mobile_player_icon_button"
@@ -260,7 +260,7 @@
                         android:src="@drawable/ic_mobile_cast"
                         android:tint="@color/mobile_player_on_video" />
 
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_subtitles"
                         android:layout_width="@dimen/mobile_player_icon_button"
                         android:layout_height="@dimen/mobile_player_icon_button"
@@ -298,7 +298,7 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_previous"
                         android:layout_width="@dimen/mobile_player_icon_button"
                         android:layout_height="@dimen/mobile_player_icon_button"
@@ -318,7 +318,7 @@
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_player_pause" />
 
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_next"
                         android:layout_width="@dimen/mobile_player_icon_button"
                         android:layout_height="@dimen/mobile_player_icon_button"
@@ -331,7 +331,7 @@
 
                 </LinearLayout>
 
-                <!-- NEWTUBE(seek bar): the bottom row sits on the seek bar (PlayerTimeBar, outside this
+                <!-- COOPER(seek bar): the bottom row sits on the seek bar (PlayerTimeBar, outside this
                      overlay, so that it can stay on the video's edge as a line while the controls
                      are hidden): the time, the current chapter (YouTube's "· Title >"; tap = the
                      Chapters list; gone without chapters) and fullscreen. Its bottom margin clears
@@ -347,7 +347,7 @@
                     android:paddingStart="8dp"
                     android:paddingEnd="4dp">
 
-                    <!-- ORVITUBE(glass): position / duration on one glass pill. -->
+                    <!-- COOPER(glass): position / duration on one glass pill. -->
                     <LinearLayout
                         android:id="@+id/mobile_player_time"
                         android:layout_width="wrap_content"
@@ -427,7 +427,7 @@
 
                     </FrameLayout>
 
-                    <!-- ORVITUBE(issue #271): fullscreen and the normal player - the speed and the playing quality on
+                    <!-- COOPER(issue #271): fullscreen and the normal player - the speed and the playing quality on
                          glass pills the time pill's size; a tap opens their sheets. Each can be switched off in Customize >
                          Player buttons (applySeekBarLayout). -->
                     <TextView
@@ -480,7 +480,7 @@
                         android:visibility="gone"
                         tools:text="EN" />
 
-                    <!-- ORVITUBE(voice-over): Yandex voice translation (VoiceOver); the translate icon,
+                    <!-- COOPER(voice-over): Yandex voice translation (VoiceOver); the translate icon,
                          plus the language it speaks while on. -->
                     <TextView
                         android:id="@+id/mobile_player_voice_pill"
@@ -498,7 +498,7 @@
                         android:textSize="12sp"
                         android:visibility="gone" />
 
-                    <!-- ORVITUBE(fullscreen-actions): fullscreen only - hides (chevron down) or brings
+                    <!-- COOPER(fullscreen-actions): fullscreen only - hides (chevron down) or brings
                          back (chevron up) the row of actions under the seek bar. -->
                     <ImageButton
                         android:id="@+id/mobile_player_actions_toggle"
@@ -523,7 +523,7 @@
 
                 </LinearLayout>
 
-                <!-- ORVITUBE(fullscreen-actions): the watch page's actions, small, on one glass pill
+                <!-- COOPER(fullscreen-actions): the watch page's actions, small, on one glass pill
                      under the seek bar in fullscreen (YouTube's, with Download for Save). Each one
                      taps its watch-page twin; applySeekBarLayout places the row and lifts the bar. -->
                 <LinearLayout
@@ -536,13 +536,13 @@
                     android:paddingHorizontal="4dp"
                     android:visibility="gone">
 
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_like"
                         style="@style/MobilePlayerAction"
                         android:contentDescription="@string/mobile_watch_like"
                         android:src="@drawable/ic_watch_thumb_up_outline" />
 
-                    <!-- ORVITUBE(issue #230): the watch page's count, beside its button. -->
+                    <!-- COOPER(issue #230): the watch page's count, beside its button. -->
                     <TextView
                         android:id="@+id/mobile_player_like_count"
                         android:layout_width="wrap_content"
@@ -553,13 +553,13 @@
                         android:textSize="13sp"
                         android:visibility="gone" />
 
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_dislike"
                         style="@style/MobilePlayerAction"
                         android:contentDescription="@string/mobile_watch_dislike"
                         android:src="@drawable/ic_watch_thumb_down_outline" />
 
-                    <!-- ORVITUBE(issue #230): the watch page's count, beside its button. -->
+                    <!-- COOPER(issue #230): the watch page's count, beside its button. -->
                     <TextView
                         android:id="@+id/mobile_player_dislike_count"
                         android:layout_width="wrap_content"
@@ -570,34 +570,34 @@
                         android:textSize="13sp"
                         android:visibility="gone" />
 
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_comments"
                         style="@style/MobilePlayerAction"
                         android:contentDescription="@string/mobile_comments_entry"
                         android:src="@drawable/ic_watch_comment" />
 
-                    <!-- ORVITUBE(live chat, issue #32): a live stream's chat, from fullscreen too. -->
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <!-- COOPER(live chat, issue #32): a live stream's chat, from fullscreen too. -->
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_chat"
                         style="@style/MobilePlayerAction"
                         android:contentDescription="@string/mobile_live_chat_entry"
                         android:src="@drawable/ic_watch_chat"
                         android:visibility="gone" />
 
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_download"
                         style="@style/MobilePlayerAction"
                         android:contentDescription="@string/dialog_download"
                         android:src="@drawable/ic_watch_download" />
 
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_share"
                         style="@style/MobilePlayerAction"
                         android:contentDescription="@string/mobile_watch_share"
                         android:src="@drawable/ic_watch_share" />
 
-                    <!-- ORVITUBE(ask): Ask about this video from fullscreen too (AskSheet). -->
-                    <com.newtube.mobile.ui.playback.PlayerButton
+                    <!-- COOPER(ask): Ask about this video from fullscreen too (AskSheet). -->
+                    <banzema.productions.cooper.ui.playback.PlayerButton
                         android:id="@+id/mobile_player_ask"
                         style="@style/MobilePlayerAction"
                         android:contentDescription="@string/mobile_ask"
@@ -605,7 +605,7 @@
 
                 </LinearLayout>
 
-                <!-- ORVITUBE(more videos, issue #196): bottom right of the landscape controls, a tap
+                <!-- COOPER(more videos, issue #196): bottom right of the landscape controls, a tap
                      raises the same panel the swipe up does. -->
                 <TextView
                     android:id="@+id/mobile_player_more_hint"
@@ -628,10 +628,10 @@
                     android:textSize="13sp"
                     android:visibility="gone" />
 
-                <!-- ORVITUBE(lock, issue #98): fullscreen only (applyControlsInsets); locks out every
+                <!-- COOPER(lock, issue #98): fullscreen only (applyControlsInsets); locks out every
                      gesture until mobile_player_unlock is tapped. Hideable in Player buttons.
                      Top-left: FloatingLock moves it to wherever it was dragged (issue #124). -->
-                <com.newtube.mobile.ui.playback.PlayerButton
+                <banzema.productions.cooper.ui.playback.PlayerButton
                     android:id="@+id/mobile_player_lock"
                     style="@style/MobilePlayerLock"
                     android:layout_gravity="top|left"
@@ -640,10 +640,10 @@
 
             </FrameLayout>
 
-            <!-- ORVITUBE(lock): the one thing a locked player answers; a tap anywhere shows it. Icon
+            <!-- COOPER(lock): the one thing a locked player answers; a tap anywhere shows it. Icon
                  only: the lock button's open padlock turns into this shut one, and a tap unlocks.
                  Placed by FloatingLock too. -->
-            <com.newtube.mobile.ui.playback.PlayerButton
+            <banzema.productions.cooper.ui.playback.PlayerButton
                 android:id="@+id/mobile_player_unlock"
                 style="@style/MobilePlayerLock"
                 android:layout_gravity="top|left"
@@ -653,18 +653,18 @@
 
             <!-- While the bar is dragged: the frame under the finger fills the video, the time in a
                  pill. Before the bar, so the bar and its most replayed wave draw over it. -->
-            <com.newtube.mobile.ui.playback.SeekFilmstrip
+            <banzema.productions.cooper.ui.playback.SeekFilmstrip
                 android:id="@+id/mobile_player_seek_filmstrip"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:visibility="gone" />
 
-            <!-- NEWTUBE(seek bar): the seek bar, YouTube-style - outside the controls overlay so that
+            <!-- COOPER(seek bar): the seek bar, YouTube-style - outside the controls overlay so that
                  in portrait it stays on the video's bottom edge as a thin progress line while the
                  controls are hidden. Its dot hangs over the watch page below the video, which is
                  why this box and mobile_watch_root draw their children unclipped (WatchRootLayout
                  draws the video box last). Only the shown bar takes touches. -->
-            <com.newtube.mobile.ui.playback.PlayerTimeBar
+            <banzema.productions.cooper.ui.playback.PlayerTimeBar
                 android:id="@+id/mobile_player_time_bar"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/mobile_player_bar_height"
@@ -680,7 +680,7 @@
                 android:visibility="gone"
                 tools:text="2:10:42   Dictionaries" />
 
-            <!-- ORVITUBE(issue #223): Chapter pop-ups - the chapter that just started, for a few
+            <!-- COOPER(issue #223): Chapter pop-ups - the chapter that just started, for a few
                  seconds over the hidden controls; a tap goes to the next one. -->
             <TextView
                 android:id="@+id/mobile_player_chapter_pill"
@@ -701,7 +701,7 @@
                 android:visibility="gone"
                 tools:text="Release to cancel" />
 
-            <!-- NEWTUBE(gestures): brightness or volume while a swipe on the side of the fullscreen
+            <!-- COOPER(gestures): brightness or volume while a swipe on the side of the fullscreen
                  video sets it (SwipeLevels), in the top pill's place - the finger is on the side. -->
             <LinearLayout
                 android:id="@+id/mobile_player_level_pill"
@@ -726,13 +726,13 @@
                     android:importantForAccessibility="no"
                     tools:src="@drawable/ic_player_volume_up" />
 
-                <com.newtube.mobile.ui.playback.LevelBar
+                <banzema.productions.cooper.ui.playback.LevelBar
                     android:id="@+id/mobile_player_level_bar"
                     android:layout_width="120dp"
                     android:layout_height="4dp"
                     android:layout_marginStart="12dp" />
 
-                <!-- ORVITUBE(issue #420): the level as a percentage; one width for 0% to 100%, so
+                <!-- COOPER(issue #420): the level as a percentage; one width for 0% to 100%, so
                      the pill holds still while the number changes. -->
                 <TextView
                     android:id="@+id/mobile_player_level_percent"
@@ -760,13 +760,13 @@
                 android:gravity="center_horizontal"
                 android:orientation="vertical">
 
-                <!-- ORVITUBE(issue #77): a frosted glass disc with a thin white arc, like the
+                <!-- COOPER(issue #77): a frosted glass disc with a thin white arc, like the
                      player's other glass, instead of a bare red spinner. -->
                 <ProgressBar
-                    style="@style/Widget.OrviTube.GlassSpinner"
+                    style="@style/Widget.Cooper.GlassSpinner"
                     android:id="@+id/mobile_player_progress" />
 
-                <!-- ORVITUBE(seek pill): during a double-tap burst the spinner's place shows where
+                <!-- COOPER(seek pill): during a double-tap burst the spinner's place shows where
                      the video lands (MobilePlaybackActivity.showSeekTime). -->
                 <TextView
                     android:id="@+id/mobile_player_seek_time"
@@ -812,7 +812,7 @@
                 android:textSize="14sp"
                 android:visibility="gone" />
 
-            <!-- ORVITUBE(sponsorblock): "Skip Sponsor" left of the fullscreen button while a segment
+            <!-- COOPER(sponsorblock): "Skip Sponsor" left of the fullscreen button while a segment
                  that asks first plays; stays up with the controls hidden (applySeekBarLayout). -->
             <TextView
                 android:id="@+id/mobile_player_skip_segment"
@@ -999,7 +999,7 @@
 
             <include layout="@layout/mobile_next_countdown" />
 
-            <!-- ORVITUBE(more videos, issue #24): swiped up over the fullscreen video (MoreVideosPanel).
+            <!-- COOPER(more videos, issue #24): swiped up over the fullscreen video (MoreVideosPanel).
                  INVISIBLE, not GONE: measured from the start, so the first swipe knows its height. -->
             <LinearLayout
                 android:id="@+id/mobile_more_videos"
@@ -1033,18 +1033,18 @@
 
             </LinearLayout>
 
-        </com.newtube.mobile.ui.playback.PinchZoomLayout>
+        </banzema.productions.cooper.ui.playback.PinchZoomLayout>
 
         <!-- Everything under the video: the watch content, and the comments panel that slides
-             up over it (mobile_comments_panel, NEWTUBE(comments-panel)). -->
+             up over it (mobile_comments_panel, COOPER(comments-panel)). -->
         <FrameLayout
             android:id="@+id/mobile_watch_area"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1">
 
-        <!-- ORVITUBE(glass): the page the floating fullscreen button frosts. -->
-        <com.newtube.mobile.ui.common.GlassSource
+        <!-- COOPER(glass): the page the floating fullscreen button frosts. -->
+        <banzema.productions.cooper.ui.common.GlassSource
             android:id="@+id/mobile_watch_glass"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -1065,7 +1065,7 @@
                 android:orientation="vertical"
                 android:paddingBottom="24dp">
 
-                <!-- ORVITUBE(watch-look): title, actions, channel and comments - compact or classic
+                <!-- COOPER(watch-look): title, actions, channel and comments - compact or classic
                      (WatchLook), inflated before the views are found (MobilePlaybackActivity). -->
                 <ViewStub
                     android:id="@+id/mobile_watch_details"
@@ -1181,7 +1181,7 @@
 
                         </LinearLayout>
 
-                        <!-- ORVITUBE(#345): shuffle this playlist (lit while on); Next and autoplay pick at random. -->
+                        <!-- COOPER(#345): shuffle this playlist (lit while on); Next and autoplay pick at random. -->
                         <ImageView
                             android:id="@+id/mobile_watch_queue_shuffle"
                             android:layout_width="40dp"
@@ -1203,7 +1203,7 @@
 
                     </LinearLayout>
 
-                    <com.newtube.mobile.ui.dialog.MaxHeightRecyclerView
+                    <banzema.productions.cooper.ui.dialog.MaxHeightRecyclerView
                         android:id="@+id/mobile_watch_queue_list"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -1226,7 +1226,7 @@
                     android:textSize="16sp"
                     android:fontFamily="?attr/appFontMedium" />
 
-                <!-- ORVITUBE(issue #74): All / From <channel> over the related list. -->
+                <!-- COOPER(issue #74): All / From <channel> over the related list. -->
                 <HorizontalScrollView
                     android:id="@+id/mobile_watch_related_chips"
                     android:layout_width="match_parent"
@@ -1236,7 +1236,7 @@
                     android:scrollbars="none"
                     android:visibility="gone">
 
-                    <!-- ORVITUBE(issue #105): glass pills, as Search's chips (GlassDrawable, set from
+                    <!-- COOPER(issue #105): glass pills, as Search's chips (GlassDrawable, set from
                          code with the picked one filled: syncRelatedChips). A Material Chip keeps its
                          own background, so these are the search chip's TextView. -->
                     <LinearLayout
@@ -1268,8 +1268,8 @@
 
                 </HorizontalScrollView>
 
-                <!-- ORVITUBE(glass segmented): the same chips as one glass bar, when Chips style is Segment. -->
-                <com.newtube.mobile.ui.common.GlassChipTrack
+                <!-- COOPER(glass segmented): the same chips as one glass bar, when Chips style is Segment. -->
+                <banzema.productions.cooper.ui.common.GlassChipTrack
                     android:id="@+id/mobile_watch_related_track"
                     android:layout_width="match_parent"
                     android:layout_height="44dp"
@@ -1292,14 +1292,14 @@
 
         </androidx.core.widget.NestedScrollView>
 
-        </com.newtube.mobile.ui.common.GlassSource>
+        </banzema.productions.cooper.ui.common.GlassSource>
 
-        <!-- ORVITUBE(fullscreen): a floating glass button, bottom-right over the page, that takes the
+        <!-- COOPER(fullscreen): a floating glass button, bottom-right over the page, that takes the
              playing video fullscreen. Under the comments panel, which covers it when open; the
              page (and with it this button) has no height in fullscreen and Shorts.
              Tinted, not frosted (glassOnGlass): its elevation floats it over the open comments
              panel too, where a frost of the page under the panel showed as a solid black disc. -->
-        <com.newtube.mobile.ui.common.GlassView
+        <banzema.productions.cooper.ui.common.GlassView
             android:id="@+id/mobile_watch_fullscreen_fab"
             android:layout_width="52dp"
             android:layout_height="52dp"
@@ -1324,7 +1324,7 @@
                 android:src="@drawable/ic_player_fullscreen"
                 app:tint="@color/mobile_player_on_video" />
 
-        </com.newtube.mobile.ui.common.GlassView>
+        </banzema.productions.cooper.ui.common.GlassView>
 
         <include layout="@layout/mobile_comments_panel" />
         <!-- Inflated on first open (MobilePlaybackActivity.sidePanel): built eagerly, these hidden
@@ -1362,9 +1362,9 @@
 
         </FrameLayout>
 
-    </com.newtube.mobile.ui.playback.WatchRootLayout>
+    </banzema.productions.cooper.ui.playback.WatchRootLayout>
 
-    <!-- ORVITUBE(issue #230): a wide landscape window's right column, YouTube's tablet page. The
+    <!-- COOPER(issue #230): a wide landscape window's right column, YouTube's tablet page. The
          related views move in here from mobile_watch_content while it shows, and the comments,
          description, lyrics and transcript panels from mobile_watch_area, so they open full height
          over Up next (applyWatchSide). -->
@@ -1394,4 +1394,4 @@
 
     </FrameLayout>
 
-</com.newtube.mobile.ui.playback.PlayerContainerLayout>
+</banzema.productions.cooper.ui.playback.PlayerContainerLayout>

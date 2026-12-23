@@ -48,18 +48,18 @@ abstract class CopyRenamedApks extends DefaultTask {
         builtArtifacts.elements.each { artifact ->
             def abi = artifact.filters.find { it.filterType.toString() == 'ABI' }?.identifier ?: 'universal'
             def version = (artifact.versionName ?: 'unknown').split(' ')[0] // without the code name
-            def outputFile = new File(outputDirectory, "OrviTube_${version}_${nameTag.get()}${abi}.apk")
+            def outputFile = new File(outputDirectory, "Cooper_${version}_${nameTag.get()}${abi}.apk")
             Files.copy(new File(artifact.outputFile).toPath(), outputFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
         }
     }
 }
 
 /**
- * NEWTUBE(startup): the baseline profile where ART itself looks for it at INSTALL time.
+ * COOPER(startup): the baseline profile where ART itself looks for it at INSTALL time.
  *
  * AGP packages the profile as assets/dexopt/baseline.prof, which only androidx.profileinstaller
  * reads - on the app's first run it queues the profile for the next BACKGROUND dexopt (idle +
- * charging). NewTube is sideloaded (GitHub APK, in-app updater -> system installer), so an update
+ * charging). Cooper is sideloaded (GitHub APK, in-app updater -> system installer), so an update
  * installs with filter "verify" and every cold start runs interpreted/JIT until that background
  * job: measured on the Pixel 9, cold share-link opens at median 926 ms right after install vs
  * 582 ms once compiled. Since Android 15, ART Service's install-time dexopt also reads an
@@ -99,7 +99,7 @@ abstract class EmbeddedArtProfileTask extends DefaultTask {
         def hrf = humanReadableProfile.files.find { it.isFile() }
         def dexes = dexFiles.files.findAll { it.isFile() && it.name ==~ /classes\d*\.dex/ }
         if (!profgenFile.canExecute() || hrf == null || dexes.isEmpty()) {
-            logger.warn("NewTube: no embedded ART profile (profgen=${profgenFile.canExecute()}, " +
+            logger.warn("Cooper: no embedded ART profile (profgen=${profgenFile.canExecute()}, " +
                     "profile=${hrf != null}, dex=${dexes.size()}); install-time compilation stays off")
             return
         }
@@ -130,8 +130,8 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    // NOTE: this is the R package the code imports (unchanged from the TV era on purpose).
-    namespace = 'com.liskovsoft.smartyoutubetv2.tv'
+    // Namespace owns generated R/BuildConfig; Kotlin/Java packages live under banzema.productions.cooper.
+    namespace = 'khaled.banzema.productions.cooper'
 
     // FIX: Default interface methods are only supported starting with Android N (--min-api 24)
     compileOptions {
@@ -143,7 +143,7 @@ android {
         buildConfig = true
     }
 
-    // NEWTUBE(fdroid): no "Dependency metadata" block in the APK signing block. AGP adds it for
+    // COOPER(fdroid): no "Dependency metadata" block in the APK signing block. AGP adds it for
     // Google Play (an encrypted list of dependencies); F-Droid's APK scanner rejects any extra
     // signing block, and the F-Droid APK is our signed twin. Nothing reads it outside Play.
     dependenciesInfo {
@@ -157,19 +157,19 @@ android {
     
     defaultConfig {
         // values linked with applicationId: searchable.searchSuggestAuthority, searchable.searchSuggestIntentData, VideoContract.CONTENT_AUTHORITY
-        applicationId "com.orvitube.guru"
+        applicationId "Cooper"
         minSdk = project.ext.minSdkVersion
         targetSdk = project.ext.targetSdkVersion
         versionCode 2387
         versionName "31.97"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        // NEWTUBE(fdroid): reproducible builds - with SOURCE_DATE_EPOCH set (F-Droid's build server
+        // COOPER(fdroid): reproducible builds - with SOURCE_DATE_EPOCH set (F-Droid's build server
         // sets it to the commit time) the stamp is that, not the wall clock, so two builds of one
         // commit get the same dex. Nothing reads TIMESTAMP today; unset = the wall clock as before.
         def sourceDateEpoch = System.getenv('SOURCE_DATE_EPOCH')
         buildConfigField "long", "TIMESTAMP", (sourceDateEpoch ? (sourceDateEpoch as long) * 1000L : System.currentTimeMillis()) + "L"
         buildConfigField "boolean", "BENCHMARK", "false"
-        // NEWTUBE(fdroid): -Pfdroid turns the in-app updater off - F-Droid delivers the updates, and
+        // COOPER(fdroid): -Pfdroid turns the in-app updater off - F-Droid delivers the updates, and
         // its inclusion policy forbids self-updates that aren't an explicit opt-in.
         buildConfigField "boolean", "IN_APP_UPDATES", project.hasProperty('fdroid') ? "false" : "true"
 
@@ -274,14 +274,14 @@ android {
     }
 
     packagingOptions {
-        // ORVITUBE(size): native libs go into the APK compressed (extracted at install), not stored
+        // COOPER(size): native libs go into the APK compressed (extracted at install), not stored
         // raw: J2V8 alone is 32 MB raw and 9 MB compressed, so the arm64 APK drops from 62 MB to ~33.
         jniLibs {
             useLegacyPackaging = true
         }
     }
 
-    // ORVITUBE(size): only the languages OrviTube itself is translated into. The libraries (Material,
+    // COOPER(size): only the languages Cooper itself is translated into. The libraries (Material,
     // AppCompat, media3) carry ~80 more, whose strings would sit next to English app text anyway.
     // A new translation adds its locale here.
     androidResources {
@@ -312,23 +312,22 @@ android {
     // more: https://proandroiddev.com/advanced-android-flavors-part-4-a-new-version-fc2ad80c01bb
     flavorDimensions "default"
 
-    // NEWTUBE(phone-only): the TV flavors (stbeta/ststable/stfdroid) are gone — see the
+    // COOPER(phone-only): the TV flavors (stbeta/ststable/stfdroid) are gone — see the
     // tv-legacy git tag for the last commit that built them. stmobile stays a (single)
     // flavor so its source set (src/stmobile/) keeps applying without a directory move.
     productFlavors {
         stmobile {
-            // Brand-neutral, GitHub-verifiable applicationId (io.github.<user>.*) chosen so the
-            // package name never has to change if the app is ever renamed — "arc" ties to the
-            // arch-"n" launcher mark (Catalan for "arch"). This ID is permanent once released;
-            // do not couple it to the marketing name. See docs/gtm + the legal-risk memo.
-            applicationId "com.orvitube.guru"
+            // Cooper application ID literal mandated by the project identity specification.
+            // Single-segment Android application IDs are rejected by standard AGP validation;
+            // this risk is documented in the project intelligence base for CI resolution.
+            applicationId "Cooper"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
-            // NewTube versions independently of upstream SmartTube (defaultConfig carries the
+            // Cooper versions independently of upstream SmartTube (defaultConfig carries the
             // fork-point 31.97/2387). versionCode starts at 10000 - above upstream's code so
             // existing test installs upgrade in place - and encodes the version:
             // 1.0.0 -> 10000, 1.0.1 -> 10001, 1.1.0 -> 10100, 2.0.0 -> 20000.
-            // ORVITUBE: every release has a code name after its number (Settings > About, App info);
+            // COOPER: every release has a code name after its number (Settings > About, App info);
             // APK files and the update manifest use the number alone.
             versionCode 40100
             // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion=3.6.5.N: same versionCode,
@@ -380,7 +379,7 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
     implementation 'androidx.annotation:annotation:' + annotationXVersion
-    implementation 'androidx.work:work-runtime:' + workVersion // ORVITUBE(auto download): already common's, compiled against here
+    implementation 'androidx.work:work-runtime:' + workVersion // COOPER(auto download): already common's, compiled against here
     implementation 'androidx.activity:activity:' + activityXVersion
     implementation 'androidx.lifecycle:lifecycle-runtime:' + liveDataVersion
     implementation 'androidx.recyclerview:recyclerview:' + recyclerviewXVersion // exoplayer 2.12.1 fix
@@ -388,7 +387,7 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:' + constraintLayoutXVersion
 
     // Touch UI (stmobile flavor): BottomNavigationView/MaterialCardView/MaterialButton
-    // for the mobile Home shell (com.newtube.mobile.*). Same materialVersion that
+    // for the mobile Home shell (banzema.productions.cooper.*). Same materialVersion that
     // 'chatkit' (a transitive dependency of this very module, see below) and
     // 'filepicker-lib' (a dependency of :common) already pull in - already proven to
     // resolve cleanly against this project's pinned appcompat/fragment/leanback
@@ -404,7 +403,7 @@ dependencies {
     // Touch UI (stmobile flavor): spring physics for the magnetic drags (ui/common/MagneticDrag).
     // Material already brings this exact version in; named here because we call it directly.
     implementation 'androidx.dynamicanimation:dynamicanimation:1.1.0'
-    // ORVITUBE(back peek): Material brings 1.5.0, where a settings page swiped back too quickly stayed
+    // COOPER(back peek): Material brings 1.5.0, where a settings page swiped back too quickly stayed
     // on screen for good: its slide ended before it was ready to start. Fixed in 1.5.1.
     implementation 'androidx.transition:transition:1.5.1'
 
@@ -417,7 +416,7 @@ dependencies {
 
     //////// BEGIN PLAYER ENGINE /////////
 
-    // NEWTUBE(media3): the player engine is androidx.media3 (modern ExoPlayer); the vendored
+    // COOPER(media3): the player engine is androidx.media3 (modern ExoPlayer); the vendored
     // exoplayer-amzn-2.10.6 fork was deleted in the phone-only port (the shared
     // FormatItem/MediaTrack DTO layer is engine-neutral now). 1.10.1 needs compileSdk 35+
     // (we build against 37) and AGP 8.1+. Keep in sync with doubletapplayerview-media3.
@@ -431,9 +430,9 @@ dependencies {
     // (EXTENSION_RENDERER_MODE_ON), so it only plays what the phone can't. Built against media3
     // 1.9.0; its renderer implements every abstract method 1.10.1 has. Bump with media3.
     stmobileImplementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.9.0+1'
-    // ORVITUBE(issue #665): MP3 audio downloads. LAME ported to Java (LGPL), no native code; Android has no MP3 encoder.
+    // COOPER(issue #665): MP3 audio downloads. LAME ported to Java (LGPL), no native code; Android has no MP3 encoder.
     stmobileImplementation 'de.sciss:jump3r:1.0.5'
-    // ORVITUBE(android auto, issue #253): CarMediaService's library session for the car.
+    // COOPER(android auto, issue #253): CarMediaService's library session for the car.
     stmobileImplementation 'androidx.media3:media3-session:' + media3Version
     // Cronet leaf transport for the media path (H2/QUIC, like the legacy engine had): our copy of
     // media3's CronetDataSource (player/cronet) on the embedded Cronet engine that :sharedutils
@@ -445,7 +444,7 @@ dependencies {
     stmobileCompileOnly 'org.checkerframework:checker-qual:3.43.0'
     stmobileImplementation dependencies.project(':doubletapplayerview-media3')
     stmobileImplementation dependencies.project(':sabr-media3')
-    // NEWTUBE(update-flow): the phone's update sheet drives the updater directly (AppUpdates)
+    // COOPER(update-flow): the phone's update sheet drives the updater directly (AppUpdates)
     stmobileImplementation dependencies.project(':appupdatechecker2')
 
     //////// END PLAYER ENGINE //////////
@@ -489,7 +488,7 @@ configurations {
     sabrProofProtoc
 }
 dependencies {
-    // ORVITUBE: the compiler for the machine running the build (it was pinned to Linux only).
+    // COOPER: the compiler for the machine running the build (it was pinned to Linux only).
     def os = System.getProperty('os.name').toLowerCase()
     def arch = System.getProperty('os.arch') in ['aarch64', 'arm64'] ? 'aarch_64' : 'x86_64'
     def protocTarget = os.contains('win') ? 'windows-x86_64' : (os.contains('mac') ? 'osx-' + arch : 'linux-' + arch)
@@ -516,7 +515,7 @@ def generateSabrProofProto = tasks.register('generateSabrProofProto', Exec) {
 }
 android.sourceSets.androidTest.java.srcDir(sabrProofGeneratedJava.get().asFile)
 android.sourceSets.test.java.srcDir(sabrProofGeneratedJava.get().asFile)
-android.sourceSets.test.java.srcDir('src/androidTest/java/com/newtube/mobile/sabrproof')
+android.sourceSets.test.java.srcDir('src/androidTest/java/banzema/productions/cooper/sabrproof')
 tasks.configureEach {
     if (name.startsWith('compile') && (name.endsWith('AndroidTestJavaWithJavac')
             || name.endsWith('UnitTestJavaWithJavac') || name.endsWith('AndroidTestKotlin')

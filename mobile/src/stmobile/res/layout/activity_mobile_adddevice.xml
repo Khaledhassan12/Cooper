@@ -60,7 +60,7 @@
             android:layout_height="wrap_content">
 
             <ProgressBar
-                style="@style/Widget.OrviTube.GlassSpinner"
+                style="@style/Widget.Cooper.GlassSpinner"
                 android:id="@+id/mobile_add_device_progress"
                 android:layout_gravity="center"
                 android:layout_marginTop="64dp" />
@@ -113,7 +113,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/mobile_add_device_done"
-                    style="@style/Widget.NewTube.Button.Pill"
+                    style="@style/Widget.Cooper.Button.Pill"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="32dp"

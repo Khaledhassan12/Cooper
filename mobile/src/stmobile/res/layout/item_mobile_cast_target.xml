@@ -52,7 +52,7 @@
     </LinearLayout>
 
     <ProgressBar
-        style="@style/Widget.OrviTube.GlassSpinner.Small"
+        style="@style/Widget.Cooper.GlassSpinner.Small"
         android:id="@+id/cast_target_progress"
         android:layout_marginStart="8dp"
         android:visibility="gone" />

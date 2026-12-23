@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ORVITUBE(launch): the routing screen's theme; its Android 12+ splash is Theme.NewTube's (the
+    <!-- COOPER(launch): the routing screen's theme; its Android 12+ splash is Theme.Cooper's (the
          first frame: LaunchSplash animates in-app). -->
-    <style name="Theme.OrviTube.Splash" parent="Theme.NewTube" />
+    <style name="Theme.Cooper.Splash" parent="Theme.Cooper" />
 </resources>

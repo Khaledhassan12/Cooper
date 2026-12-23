@@ -33,7 +33,7 @@
     <!-- More info: https://stackoverflow.com/questions/63364476/requestlegacyexternalstorage-is-not-working-in-android-11-api-30 -->
     <application android:requestLegacyExternalStorage="true">
         <receiver
-            android:name="com.liskovsoft.smartyoutubetv2.common.misc.RemoteControlReceiver"
+            android:name="banzema.productions.cooper.common.misc.RemoteControlReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
@@ -58,11 +58,11 @@
         <!-- NOTE: Starting from Android 12 (api 31) foreground service with type 'connectedDevice' not supported -->
         <!-- Use 'mediaPlayback' type instead -->
         <service
-            android:name="com.liskovsoft.smartyoutubetv2.common.misc.RemoteControlService"
+            android:name="banzema.productions.cooper.common.misc.RemoteControlService"
             android:enabled="true"
             android:foregroundServiceType="mediaPlayback"/>
         <service
-            android:name="com.liskovsoft.smartyoutubetv2.common.misc.BackgroundPlaybackService"
+            android:name="banzema.productions.cooper.common.misc.BackgroundPlaybackService"
             android:enabled="true"/>
 
         <activity android:name=".misc.BackupReceiverActivity"

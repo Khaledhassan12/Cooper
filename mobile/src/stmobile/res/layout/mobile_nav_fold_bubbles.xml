@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(issue #511): the Search and Home bubbles a copy of the bar (a channel, Search) folds into
+<!-- COOPER(issue #511): the Search and Home bubbles a copy of the bar (a channel, Search) folds into
      on a scroll down, as Browse's do (NavFold). Included in a FrameLayout root after the bar. -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         android:id="@+id/mobile_search_fab"
         android:layout_width="56dp"
         android:layout_height="56dp"
@@ -17,7 +17,7 @@
         android:focusable="true"
         android:visibility="invisible"
         app:glassCornerRadius="999dp"
-        app:glassTint="@color/orvitube_glass_tint">
+        app:glassTint="@color/cooper_glass_tint">
 
         <ImageView
             android:layout_width="24dp"
@@ -27,9 +27,9 @@
             android:src="@drawable/ic_mobile_search"
             android:tint="@color/mobile_color_on_surface" />
 
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         android:id="@+id/mobile_tab_fab"
         android:layout_width="56dp"
         android:layout_height="56dp"
@@ -41,7 +41,7 @@
         android:focusable="true"
         android:visibility="invisible"
         app:glassCornerRadius="999dp"
-        app:glassTint="@color/orvitube_glass_tint">
+        app:glassTint="@color/cooper_glass_tint">
 
         <ImageView
             android:layout_width="24dp"
@@ -50,6 +50,6 @@
             android:contentDescription="@null"
             android:tint="@color/mobile_color_on_surface" />
 
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
 </merge>

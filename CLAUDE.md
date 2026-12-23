@@ -1,7 +1,9 @@
 # MeeTube — Claude Code context
 
+> **CURRENT REPOSITORY NOTICE (2026-12-22, verified from source/build/git):** This clone is **Cooper**, Gradle namespace `khaled.banzema.productions.cooper`, applicationId literal `Cooper` (single-segment ID build risk documented in `.agent`), flavor `stmobile`, `versionCode 40100` / `versionName 4.1.0`, `origin` = `https://github.com/Khaledhassan12/Cooper.git` at `0b349df`. The MeeTube name/`io.yash.meetube`, `yashoncode/meetube` remote, `tv-legacy` tag and `upstream/master` remote mentioned in the original body below are **historical** and do not exist in this clone. The **"Hard-won rules"** section below remains technically valuable and has been mirrored into `.agent/knowledge/technical-constraints.md` §2A and `.agent/Project Memory.md` MEM-014; those rules take precedence over stale identity/remote references. See `.agent/Project Source.md` and `.agent/Project Instructions.md` as the primary knowledge entry points.
+
 MeeTube is a **phone-only fork of SmartTube** ("SmartTube for phones"): package
-`io.yash.meetube` (Java sources still live under `com.newtube.*`), single product flavor `stmobile`,
+`io.yash.meetube` (Java sources still live under `banzema.productions.cooper.*`), single product flavor `stmobile`,
 touch UI in
 `mobile/src/stmobile/`, playback on **androidx.media3 1.10.1** (Cronet media
 path). The TV flavors and the vendored ExoPlayer fork were deleted in the
@@ -19,10 +21,10 @@ screen in `ui/settings/`: a new setting is a row there (design and per-row audit
 ## Repos & commit order
 - Main: `origin` = github.com/yashoncode/meetube, branch `main` (pushed from local `meetube-root`).
 - Submodules, branch `master`, `upstream` = yuliskov/<name>. `MediaServiceCore`:
-  `origin` = yashoncode/MediaServiceCore (our fork, made 2026-10-18), `newtube` =
+  `origin` = yashoncode/MediaServiceCore (our fork, made 2026-10-18), `cooper` =
   aleixrodriala/MediaServiceCore (NewTube's, pull its fixes from there).
   `SharedModules`: the same, `origin` = yashoncode/SharedModules (our fork, made
-  2026-11-03), `newtube` = aleixrodriala/SharedModules. HTTPS only. Commit INSIDE the
+  2026-11-03), `cooper` = aleixrodriala/SharedModules. HTTPS only. Commit INSIDE the
   submodule first, push `origin master`, then commit the pointer bump in main.
 - **MeeTube TV** (`io.yash.meetube.tv`) has its own repo since 2026-11-14:
   github.com/yashoncode/meetube-tv, local `C:\Users\Yashwanth\meetube-tv`, with its own CLAUDE.md.

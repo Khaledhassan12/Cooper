@@ -36,14 +36,14 @@ open class DoubleTapPlayerViewImpl @JvmOverloads constructor(
     private val gestureListener: DoubleTapGestureListener = DoubleTapGestureListener(this)
 
     /**
-     * NEWTUBE(motion): a single tap acts when the finger lifts, not once the double-tap timeout
+     * COOPER(motion): a single tap acts when the finger lifts, not once the double-tap timeout
      * has ruled out a second tap (~300 ms of "the tap did nothing"). A second tap then turns the
      * pair into a double tap after all: [doubleTapBeganListener] is told first, so the owner can
      * undo what the first tap did.
      */
     var isInstantSingleTap = false
 
-    /** ORVITUBE(issue #368): where the instant single tap just handled landed, for the click listener. */
+    /** COOPER(issue #368): where the instant single tap just handled landed, for the click listener. */
     var lastTapX = 0f
 
     fun interface DoubleTapBeganListener {
@@ -53,7 +53,7 @@ open class DoubleTapPlayerViewImpl @JvmOverloads constructor(
     var doubleTapBeganListener: DoubleTapBeganListener? = null
 
     /**
-     * NEWTUBE(hold-speed): press-and-hold on the video (YouTube's 2x). [onHoldStart] is asked when
+     * COOPER(hold-speed): press-and-hold on the video (YouTube's 2x). [onHoldStart] is asked when
      * a still finger passes the long-press timeout - not during a double-tap seek - and answers
      * whether it took the hold; [onHoldEnd] follows when that finger lifts or the touch is taken.
      */
@@ -94,7 +94,7 @@ open class DoubleTapPlayerViewImpl @JvmOverloads constructor(
         addView(contentFrame, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
             .apply { gravity = Gravity.CENTER })
 
-        // ORVITUBE(issue #138): subtitles sit over the content frame, not in it - a fill (resize
+        // COOPER(issue #138): subtitles sit over the content frame, not in it - a fill (resize
         // ZOOM) or a pinch zoom makes the frame bigger than this view and carried their bottom line
         // off the screen. Padded to the part of the picture that shows, they still track the video
         // box where it is letterboxed, and stop at this view's edge where it is cropped.
@@ -224,7 +224,7 @@ open class DoubleTapPlayerViewImpl @JvmOverloads constructor(
         }
         if (isDoubleTapEnabled) {
             gestureDetector.onTouchEvent(ev)
-            // NEWTUBE(motion): a parent took the touch (drag, pinch) - the detector forgets its
+            // COOPER(motion): a parent took the touch (drag, pinch) - the detector forgets its
             // taps, and the double-tap mode must not outlive them to swallow the next tap.
             if (ev.actionMasked == MotionEvent.ACTION_CANCEL && gestureListener.isDoubleTapping) {
                 gestureListener.cancelInDoubleTapMode()

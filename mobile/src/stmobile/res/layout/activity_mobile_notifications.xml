@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(notifications): the bell's inbox (MobileNotificationsActivity), YouTube's notifications
+<!-- COOPER(notifications): the bell's inbox (MobileNotificationsActivity), YouTube's notifications
      read with the web sign-in: All / Comments / Mentions pills over the list. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -7,14 +7,14 @@
     android:layout_height="match_parent"
     android:background="@color/mobile_color_background">
 
-    <!-- ORVITUBE(glass): the list runs the whole page; the top bar and the chips frost it. -->
-    <com.newtube.mobile.ui.common.GlassSource
+    <!-- COOPER(glass): the list runs the whole page; the top bar and the chips frost it. -->
+    <banzema.productions.cooper.ui.common.GlassSource
         android:id="@+id/mobile_notif_source"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/mobile_color_background">
 
-        <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
+        <banzema.productions.cooper.ui.common.HapticSwipeRefreshLayout
             android:id="@+id/mobile_notif_swipe"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -27,12 +27,12 @@
                 android:paddingTop="108dp"
                 android:paddingBottom="96dp"
                 android:scrollbars="none" />
-        </com.newtube.mobile.ui.common.HapticSwipeRefreshLayout>
-    </com.newtube.mobile.ui.common.GlassSource>
+        </banzema.productions.cooper.ui.common.HapticSwipeRefreshLayout>
+    </banzema.productions.cooper.ui.common.GlassSource>
 
     <!-- The top bar: frosted over the list, thinning out at its bottom edge like Settings', behind
          the title and the chips (128dp = bar 56 + chips 52 + fade 20; the history page has no chips). -->
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         app:glassTopBar="true"
         android:id="@+id/mobile_notif_bar"
         android:layout_width="match_parent"
@@ -40,7 +40,7 @@
         app:glassCornerRadius="0dp"
         app:glassFadeBottom="72dp"
         app:glassLiquid="false"
-        app:glassTint="@color/orvitube_glass_tint">
+        app:glassTint="@color/cooper_glass_tint">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -71,7 +71,7 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <!-- Notification history: OrviTube's own new-upload alerts of the last day. -->
+            <!-- Notification history: Cooper's own new-upload alerts of the last day. -->
             <TextView
                 android:id="@+id/mobile_notif_history"
                 android:layout_width="wrap_content"
@@ -115,10 +115,10 @@
                 android:contentDescription="@string/mobile_web_signin_choose"
                 android:padding="10dp" />
         </LinearLayout>
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
     <!-- Chips style setting: a glass segment, or glass pills. -->
-    <com.newtube.mobile.ui.common.GlassChipTrack
+    <banzema.productions.cooper.ui.common.GlassChipTrack
         android:id="@+id/mobile_notif_chip_track"
         android:layout_width="match_parent"
         android:layout_height="44dp"
@@ -148,7 +148,7 @@
 
     <ProgressBar
         android:id="@+id/mobile_notif_progress"
-        style="@style/Widget.OrviTube.GlassSpinner"
+        style="@style/Widget.Cooper.GlassSpinner"
         android:layout_gravity="center"
         android:visibility="gone" />
 

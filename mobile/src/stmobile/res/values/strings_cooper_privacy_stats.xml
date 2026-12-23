@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cooper_app_lock">App launch lock</string>
+    <string name="cooper_app_lock_summary">Require your phone screen lock when Cooper starts from a closed process. No prompt after minimizing.</string>
+    <string name="cooper_lock_title">Cooper is locked</string>
+    <string name="cooper_lock_message">Confirm your phone screen lock to continue.</string>
+    <string name="cooper_lock_setup_first">Set up a secure screen lock in Android Settings first.</string>
+    <string name="cooper_lock_retry">Not unlocked. Tap Unlock to try again.</string>
+    <string name="cooper_unlock">Unlock</string>
+    <string name="cooper_lock_settings">Open security settings</string>
+    <string name="cooper_stats_week_switch">Last 7 days · %1$s · View 30 days</string>
+    <string name="cooper_stats_month_switch">Last 30 days · View 7 days</string>
+    <string name="cooper_stats_app_time">App time</string>
+    <string name="cooper_stats_month_avg">Daily average: %1$s</string>
+</resources>

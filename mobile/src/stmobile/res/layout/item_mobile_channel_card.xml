@@ -17,7 +17,7 @@
     android:orientation="horizontal"
     android:padding="14dp">
 
-    <!-- ORVITUBE(issue #73): a channel seen live gets the glowing red ring. -->
+    <!-- COOPER(issue #73): a channel seen live gets the glowing red ring. -->
     <FrameLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content">
@@ -29,7 +29,7 @@
             android:contentDescription="@null"
             android:src="@drawable/ic_watch_channel_placeholder" />
 
-        <com.newtube.mobile.ui.common.LiveRingView
+        <banzema.productions.cooper.ui.common.LiveRingView
             android:id="@+id/channel_avatar_live"
             android:layout_width="64dp"
             android:layout_height="64dp"

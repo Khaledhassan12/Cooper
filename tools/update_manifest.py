@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write orvitube.json, the manifest the in-app updater reads (Settings -> About -> Check for updates).
+"""Write cooper.json, the manifest the in-app updater reads (Settings -> About -> Check for updates).
 
 Format (SharedModules appupdatechecker2, UpdateManifest): a "package" object with the download
 links, one list per ABI ("downloadUrlList_<Build.SUPPORTED_ABIS[0]>") plus "downloadUrlList" for any
@@ -14,7 +14,7 @@ in every language the app ships (issue #324). A CHANGELOG.<language>.md (CHANGEL
 language its own lines; the others get CHANGELOG.md through Google Translate, and a language the
 translator fails falls back to English in the app. Usage (release.yml runs it on the built APKs):
 
-    tools/update_manifest.py --tag v1.10.3 --dist dist --out dist/orvitube.json
+    tools/update_manifest.py --tag v1.10.3 --dist dist --out dist/cooper.json
 """
 import argparse
 import json
@@ -25,7 +25,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REPO = "guru-mandal/OrviTube-Pro"
+REPO = "Khaledhassan12/Cooper"
 # x86_64 and anything else get the universal APK (arm64-v8a + armeabi-v7a), the README's "not sure"
 # file: x86_64 devices run it through ARM translation. One without translation had no release APK
 # to install in the first place (the x86 one runs only where 32-bit x86 is also supported).
@@ -33,11 +33,11 @@ ABIS = ["arm64-v8a", "armeabi-v7a", "x86"]
 SKIP_SECTIONS = re.compile(r"still limited|behind the scenes|todav[ií]a limitad|sigue limitad|entre bastidores",
                            re.IGNORECASE)
 MAX_LINES_PER_VERSION = 6
-BRAND = re.compile(r"\b(?:Mee(?:Tune|Tube)|OrviTube|OrviTune)\w*")  # Preserve app and companion names.
+BRAND = re.compile(r"\b(?:Mee(?:Tune|Tube)|Cooper|Cooper Music)\w*")  # Preserve app and companion names.
 # The last line of the newest version's notes in the update sheet and "What's new".
 SUPPORT_LINES = {
-    "en": "Thanks for using OrviTube! ❤️",
-    "es": "¡Gracias por usar OrviTube! ❤️",
+    "en": "Thanks for using Cooper! ❤️",
+    "es": "¡Gracias por usar Cooper! ❤️",
 }
 
 
@@ -60,7 +60,7 @@ def app_languages():
 
 def translate(lines, target):
     """lines in target, one for one, or None when Google Translate fails or merges lines."""
-    # The names go through as __0__, __1__: translated, OrviTune came back "MeetTune" in Spanish and
+    # The names go through as __0__, __1__: translated, Cooper Music came back "MeetTune" in Spanish and
     # "PoznajTuneMix" in Polish.
     names = []
 
@@ -115,8 +115,8 @@ def lead(bullet):
 
 
 def display_brand(text):
-    text = re.sub(r"\bOrviTune", "OrviTune", text)
-    return re.sub(r"\bOrviTube(?!\s+TV\b)", "OrviTube", text)
+    text = re.sub(r"\bCooper Music", "Cooper Music", text)
+    return re.sub(r"\bCooper(?!\s+TV\b)", "Cooper", text)
 
 
 def parse_changelog(path):
@@ -179,11 +179,11 @@ def main():
     base = f"https://github.com/{REPO}/releases/download/{args.tag}"
     package = {}
     for abi in ABIS:
-        apk = f"OrviTube_{name}_{abi}.apk"
+        apk = f"Cooper_{name}_{abi}.apk"
         if (dist / apk).is_file():
             package[f"downloadUrlList_{abi}"] = [f"{base}/{apk}"]
             package[f"downloadSize_{abi}"] = (dist / apk).stat().st_size
-    universal = f"OrviTube_{name}_universal.apk"
+    universal = f"Cooper_{name}_universal.apk"
     if not (dist / universal).is_file():
         sys.exit(f"{universal} is missing from {dist}")
     package["downloadUrlList"] = [f"{base}/{universal}"]

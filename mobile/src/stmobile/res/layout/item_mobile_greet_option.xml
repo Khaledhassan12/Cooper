@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(greeting): one shortcut on the greeting overlay, a frosted glass pill (its own heavier blur, GreetingOverlay) on the frosted screen. -->
-<com.newtube.mobile.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- COOPER(greeting): one shortcut on the greeting overlay, a frosted glass pill (its own heavier blur, GreetingOverlay) on the frosted screen. -->
+<banzema.productions.cooper.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="230dp"
@@ -12,7 +12,7 @@
     android:foreground="?attr/selectableItemBackground"
     app:glassCornerRadius="26dp"
     app:glassOnGlass="true"
-    app:glassTint="@color/orvitube_greet_glass_tint">
+    app:glassTint="@color/cooper_greet_glass_tint">
 
     <TextView
         android:id="@+id/mobile_greet_option_label"
@@ -27,4 +27,4 @@
         tools:drawableStart="@drawable/ic_mobile_settings"
         tools:text="Settings" />
 
-</com.newtube.mobile.ui.common.GlassView>
+</banzema.productions.cooper.ui.common.GlassView>

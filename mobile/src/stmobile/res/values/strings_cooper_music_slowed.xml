@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cooper_music_slowed">Slowed + reverb</string>
+    <string name="cooper_music_slowed_speed">Speed</string>
+    <string name="cooper_music_slowed_reverb">Reverb</string>
+    <string name="cooper_music_slowed_bass">Bass</string>
+    <string name="cooper_music_slowed_keep_pitch">Keep original pitch</string>
+    <string name="cooper_music_slowed_preset">Slowed</string>
+    <string name="cooper_music_slowed_nightcore">Nightcore</string>
+</resources>

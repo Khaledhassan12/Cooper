@@ -1,8 +1,8 @@
 <div align="center">
 
-# OrviTube Changelog
+# Cooper Changelog
 
-OrviTube changes, followed by the original MeeTube release history.<br>
+Cooper changes, followed by the original MeeTube release history.<br>
 ✨ New &nbsp;·&nbsp; 🛠️ Changed &nbsp;·&nbsp; 🐛 Fixed
 
 </div>
@@ -11,8 +11,8 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 ### What's New
 - **Faster feedback & bug reporting:** Report bugs or share feature ideas directly from **Settings → About**, with automatic device details included for faster troubleshooting.
-- **OrviTune AI Karaoke downloads:** Improved reliability for downloading AI Karaoke vocal-removal packs inside OrviTune.
-- **Spotify integration:** More reliable syncing for Spotify Canvas and playlist imports in OrviTune.
+- **Cooper Music AI Karaoke downloads:** Improved reliability for downloading AI Karaoke vocal-removal packs inside Cooper Music.
+- **Spotify integration:** More reliable syncing for Spotify Canvas and playlist imports in Cooper Music.
 
 ### Bug Fixes
 - **Watch history accuracy:** Fixed an issue where History showed an earlier timestamp than where you actually watched. Progress now saves on seek, syncs every minute during playback, saves immediately on pause, and flushes when minimizing or closing the player.
@@ -21,34 +21,34 @@ OrviTube changes, followed by the original MeeTube release history.<br>
 
 ### Improvements
 - **Lighter, cleaner app:** Removed unused add-ons and legacy components for a smaller APK and cleaner Settings experience.
-- **Consistent OrviTube & OrviTune experience:** Unified branding and labels across the app interface and translations.
+- **Consistent Cooper & Cooper Music experience:** Unified branding and labels across the app interface and translations.
 
-> **Upgrade note:** Due to internal cleanup in this release, updating from an older version may reset your saved preferences, home-screen widgets, and local OrviTune library once.
+> **Upgrade note:** Due to internal cleanup in this release, updating from an older version may reset your saved preferences, home-screen widgets, and local Cooper Music library once.
 
 ## 4.0.11
 
 ### Features & upstream compatibility update
-- **Hum to search:** Hum, whistle, or sing a tune from the search bar to identify songs in OrviTube and OrviTune.
-- **OrviTune add-ons & Minimal player:** Support for link-based music add-ons (BitChord-compatible), a new Minimal player style, Player appearance options (Immersive, Card, Vinyl, Vinyl Legacy), and live music-reactive equalizer bars.
+- **Hum to search:** Hum, whistle, or sing a tune from the search bar to identify songs in Cooper and Cooper Music.
+- **Cooper Music add-ons & Minimal player:** Support for link-based music add-ons (BitChord-compatible), a new Minimal player style, Player appearance options (Immersive, Card, Vinyl, Vinyl Legacy), and live music-reactive equalizer bars.
 - **Audio & downloads:** Volume boost toggle (Settings > Audio and quick player/Shorts/song menu switches, off by default), improved self-leveling Stable volume, Equalizer audio-session fix, and MP3 audio downloads (128/192/320 kbps).
 - **Shorts & playback:** Edge-to-edge Shorts option, Smoother scrolling mode, card drop-down close animation, Dim screen when paused, Smart Offline night/charger schedule, manual quality persistence, exact view count, DeArrow in Up next, and inline switches in player menus.
 - **Fixes & stability:** Home feed pagination & account-switch separation, Android 7 Shorts swipe crash, Shorts tab spin fix, released video-texture resume crash, watch history queueing, Android Auto picked app icon, full Turkish translation, and `androidx.transition:1.5.1`.
 
-Preserves existing OrviTube branding, Hype discovery, Home feed API, OrviTune transport animations, v4.0.10 bitmap/download fixes, PR #4 file renames, `com.orvitube.guru`, and permanent signing identity. Adapted GPL-3.0 upstream improvements; original copyright and third-party notices are preserved in `THIRD_PARTY_NOTICES.md`.
+Preserves existing Cooper branding, Hype discovery, Home feed API, Cooper Music transport animations, v4.0.10 bitmap/download fixes, PR #4 file renames, the `Cooper` application ID, and permanent signing identity. Adapted GPL-3.0 upstream improvements; original copyright and third-party notices are preserved in `THIRD_PARTY_NOTICES.md`.
 
 ## 4.0.10
 
 ### Bug fixes & stability
 - Fixed recycled-bitmap crash paths in playback notifications, MediaSession metadata, Ambient Glow, and home-screen widgets (`NowPlayingWidget` and `MeeTuneWidget`), reloading artwork cleanly if a cached bitmap becomes invalid.
 - Fixed a native bitmap memory leak when embedding cover art into audio-only downloads (`DownloadJob`) and guarded against zero-dimension cover bitmaps.
-- Fixed OrviTune transport slide-direction reset races and cleaned up pending play/skip callbacks when hiding the player.
+- Fixed Cooper Music transport slide-direction reset races and cleaned up pending play/skip callbacks when hiding the player.
 - Added `NotificationArtworkTest` to both Android APK and Release CI test runs.
 
-Preserves the existing application ID (`com.orvitube.guru`), permanent signing identity, and styling.
+Preserves the existing application ID (`Cooper`), permanent signing identity, and styling.
 
 ## 4.0.9
 
-### OrviTune
+### Cooper Music
 - Advanced next and previous animations: transport controls gather in the center, the selected icon moves in its direction, and all three controls reappear together with a soft bounce.
 - Play and pause morph with a subtle ripple and spring-like return. Playback commands remain immediate and system animation settings are respected.
 
@@ -66,7 +66,7 @@ Includes the 4.0.8 improvements; preserves the existing application ID, permanen
 - Local channel subscriptions, notification counter, configurable Home feed, partial download playback, download persistence, metadata and cover art.
 - Additional fonts, transparency and progress color options, plus tablet and older Android improvements.
 
-Preserves existing OrviTube branding, Hype, OrviTune, application ID and signed update identity. Adapted GPL-3.0 upstream improvements from MeeTube 3.8.2; upstream attribution and notices retained.
+Preserves existing Cooper branding, Hype, Cooper Music, application ID and signed update identity. Adapted GPL-3.0 upstream improvements from MeeTube 3.8.2; upstream attribution and notices retained.
 
 ## 4.0.7
 
@@ -83,7 +83,7 @@ Includes selected GPL-3.0 upstream improvements and a subscription-counter regre
 ## 4.0.6
 
 ### Music and lyrics
-- Added optional romanized lyrics in OrviTune and the video lyrics sheet on Android 10 and later, with original-script lyrics retained.
+- Added optional romanized lyrics in Cooper Music and the video lyrics sheet on Android 10 and later, with original-script lyrics retained.
 - Improved lyric readability by wrapping long lines within the player and restoring chronological order for out-of-order Lastwave lyrics while preserving word timing.
 
 ### Playback, downloads and notifications
@@ -95,11 +95,11 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 
 ## 4.0.5
 
-- New matching Neon Orbit launcher/OrviTune shortcut artwork.
+- New matching Neon Orbit launcher/Cooper Music shortcut artwork.
 - Home channel shortcuts now use the most recently watched distinct channels and refresh on return, manual refresh and account changes. Topic filters stay first.
 - Updated Hype layout with coral category pills, clearer ranked cards, actual Hype counts when available, and no introductory paragraph.
 - Removed the Hype shortcut from You; Home remains the entry point.
-- Static OrviTube • By Guru Mandal credit without embedded social links.
+- Static Cooper • By Guru Mandal credit without embedded social links.
 - Same application ID, signing certificate and update feed.
 
 ## 4.0.4
@@ -110,14 +110,14 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 
 ## 4.0.3
 
-- Migrated public OrviTube releases to the OrviTube-Pro repository.
-- Restored the OrviTube app name and original com.orvitube.guru application ID.
+- Migrated public Cooper releases to the Cooper repository.
+- Restored the Cooper app name and application ID.
 - Restored the original permanent signing certificate verification and public in-app update feed.
-- Existing OrviTube users need to install this migration release once; future updates use the new release feed.
+- Existing Cooper users need to install this migration release once; future updates use the new release feed.
 
 ## 4.0.2
 
-- Renamed OrviXTune to OrviTune, including settings, library exports and Android Auto.
+- Renamed Cooper Music to Cooper Music, including settings, library exports and Android Auto.
 - Updated Cast display labels; existing third-party receiver discovery and pairing protocols remain unchanged.
 - Removed unused legacy donation/payment details and links from the updated settings resources and release notes. Original credits and license remain.
 - No redesign of the music player controls.
@@ -131,12 +131,12 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 ## 4.0.0
 
 - Added optional Home keyword mute in Settings → Feeds → Hidden videos. Hide titles or channel names containing your saved words or phrases, including individual Home Shorts shelf clips. Matches are case-insensitive, local, reversible, and included in the existing settings backup.
-- Existing Hype, player gestures, OrviXTune video hand-off, equalizer, bass boost, sleep timer, search filters, download retry/resume, customization, backup and signed updater are retained without redesign.
+- Existing Hype, player gestures, Cooper Music video hand-off, equalizer, bass boost, sleep timer, search filters, download retry/resume, customization, backup and signed updater are retained without redesign.
 
 ## 3.9.6
 
 - Frosted Aurora's violet capsule tracks the finger continuously during horizontal navigation drags. The nearest tab is highlighted; releasing selects it and cancelling restores the original tab.
-- Keep the lightweight resting capsule: no bar stretch, spring bounce, live blur or repeated glow drawing on Aurora. Applies to both OrviTube and OrviXTune.
+- Keep the lightweight resting capsule: no bar stretch, spring bounce, live blur or repeated glow drawing on Aurora. Applies to both Cooper and Cooper Music.
 
 ## 3.9.5
 
@@ -152,7 +152,7 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 
 - Redesigned Charts with dark music carousels, country selection, daily and weekly charts, and a dedicated Hype tab with provider-category filtering and ranked video cards.
 - Chart thumbnails/counts use returned entries; unavailable charts retain the in-app official page fallback. Language shortcuts open country charts, not language-only rankings.
-- Search and overflow actions, real video durations when supplied, and playback within OrviTube.
+- Search and overflow actions, real video durations when supplied, and playback within Cooper.
 
 ## 3.9.2
 
@@ -161,9 +161,9 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 
 ## 3.9.1
 
-- Country Charts now automatically opens the official public chart inside OrviTube when the native chart request is unavailable. No external browser transfer.
+- Country Charts now automatically opens the official public chart inside Cooper when the native chart request is unavailable. No external browser transfer.
 - Added the original native Hyped/Trending feed as a quick option; it uses the app's Location setting, independently of the official chart country selector.
-- Supported video links from the in-app chart open in the OrviTube player.
+- Supported video links from the in-app chart open in the Cooper player.
 
 ## 3.9.0
 
@@ -175,7 +175,7 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 ## 3.8.9
 
 - Added optional launch lock using the Android device screen lock. Unlock once per app process; minimizing and returning does not prompt again.
-- Added a 30-day statistics view for OrviTube and OrviXTune, including app time, playback/listening time, and videos/songs started. All statistics stay on the device.
+- Added a 30-day statistics view for Cooper and Cooper Music, including app time, playback/listening time, and videos/songs started. All statistics stay on the device.
 
 ## 3.8.8
 
@@ -208,7 +208,7 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 
 ## 3.8.2 Orvi
 
-- **Public in-app updates:** detect new signed OrviTube releases automatically, without GitHub access tokens.
+- **Public in-app updates:** detect new signed Cooper releases automatically, without GitHub access tokens.
 - Retain the original animated update sheet, release notes, download progress and Android installation flow.
 
 ## 3.8.1 Orvi
@@ -224,14 +224,14 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 
 ## 3.7.9 Orvi
 
-- **Back to Video:** return from OrvixTune to the exact source video at the current playback position.
+- **Back to Video:** return from Cooper Music to the exact source video at the current playback position.
 - **Private in-app updates:** the original animated updater can read this private repository with a device-local, encrypted, read-only GitHub token.
-- **Permanent APK signing:** releases and main-branch builds use the same independent OrviTube signing certificate; downloaded updates require the matching package, version and signature.
+- **Permanent APK signing:** releases and main-branch builds use the same independent Cooper signing certificate; downloaded updates require the matching package, version and signature.
 
-## OrviTube — 2026-12-13
+## Cooper — 2026-12-13
 
-- Renamed the in-app music experience to **OrvixTune**, including settings, widgets, shortcuts and Android Auto.
-- Updated the profile support pill to **OrvixTube by Guru Mandal**. Original developer credits and donation recipients remain unchanged.
+- Renamed the in-app music experience to **Cooper Music**, including settings, widgets, shortcuts and Android Auto.
+- Updated the profile support pill to **Cooper by Guru Mandal**. Original developer credits and donation recipients remain unchanged.
 - Retained the original app behavior, data and package ID.
 
 

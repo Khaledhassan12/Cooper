@@ -3,7 +3,7 @@
      item_video_card's geometry (16:9 thumb, avatar, title and meta line) so the two can
      dissolve into each other in place (SkeletonReveal). Shown only while a section loads into an
      EMPTY grid - never over content (returning to already-loaded content stays instant). -->
-<com.newtube.mobile.ui.common.ShimmerLinearLayout
+<banzema.productions.cooper.ui.common.ShimmerLinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_feed_skeleton"
@@ -47,4 +47,4 @@
         </LinearLayout>
     </LinearLayout>
 
-</com.newtube.mobile.ui.common.ShimmerLinearLayout>
+</banzema.productions.cooper.ui.common.ShimmerLinearLayout>

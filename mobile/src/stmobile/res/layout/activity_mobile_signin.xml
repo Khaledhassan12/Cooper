@@ -70,7 +70,7 @@
             android:layout_height="match_parent">
 
             <ProgressBar
-                style="@style/Widget.OrviTube.GlassSpinner"
+                style="@style/Widget.Cooper.GlassSpinner"
                 android:id="@+id/mobile_signin_progress"
                 android:layout_gravity="center" />
 
@@ -114,7 +114,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/mobile_signin_retry_button"
-                    style="@style/Widget.NewTube.Button.Pill"
+                    style="@style/Widget.Cooper.Button.Pill"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
@@ -330,12 +330,12 @@
                     android:textColor="@color/mobile_color_on_surface_secondary"
                     android:textSize="11sp" />
 
-                <!-- NEWTUBE(buttons): the app's main-action pill (Widget.NewTube.Button.Pill),
+                <!-- COOPER(buttons): the app's main-action pill (Widget.Cooper.Button.Pill),
                      full width and a step taller here as the screen's one action. Was a red
                      all-caps box, the only red button in the app. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/mobile_signin_open_button"
-                    style="@style/Widget.NewTube.Button.Pill"
+                    style="@style/Widget.Cooper.Button.Pill"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="28dp"
@@ -384,7 +384,7 @@
                 tools:visibility="gone">
 
                 <ProgressBar
-                    style="@style/Widget.OrviTube.GlassSpinner" />
+                    style="@style/Widget.Cooper.GlassSpinner" />
 
                 <TextView
                     android:layout_width="wrap_content"

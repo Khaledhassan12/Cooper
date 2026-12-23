@@ -66,7 +66,7 @@ separately from their code, and MeeTube uses it under those terms:
 
 - **Kyant backdrop** (github.com/Kyant0/backdrop v2.0.0) — © 2025 Kyant,
   **Apache-2.0**. The rounded-rect refraction-with-dispersion and highlight AGSL
-  shaders in `mobile/src/stmobile/java/com/newtube/mobile/ui/common/GlassView.java`
+  shaders in `mobile/src/stmobile/java/banzema/productions/cooper/ui/common/GlassView.java`
   are ported from it (as vendored by BitChord, github.com/kushagrasinghx/BitChord).
 - **MIT KEMAR HRTF measurements** (compact set): © 1994 MIT Media Laboratory,
   Bill Gardner and Keith Martin; free to use with credit. MeeTune's Spatial sound
@@ -111,7 +111,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Original project and community credits
 
-The former in-app contributor list is preserved here as part of OrviTube's source distribution.
+The former in-app contributor list is preserved here as part of Cooper's source distribution.
 
 - **yashoncode (Yashwanth)** — original MeeTube creator.
 - **Capricornus007** — Traditional Chinese translation (#14).

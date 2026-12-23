@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(issue #238): the chapters slide over the watch page, under the video, as the transcript:
+<!-- COOPER(issue #238): the chapters slide over the watch page, under the video, as the transcript:
      the video above takes taps as usual and the seek bar's dot draws over the panel's edge. -->
-<com.newtube.mobile.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<banzema.productions.cooper.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_chapters_panel"
     android:layout_width="match_parent"
@@ -71,4 +71,4 @@
 
     </LinearLayout>
 
-</com.newtube.mobile.ui.playback.CommentsPanelLayout>
+</banzema.productions.cooper.ui.playback.CommentsPanelLayout>

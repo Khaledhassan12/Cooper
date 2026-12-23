@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(glass press): the watch page cards (description, comments), lit on a press. -->
+<!-- COOPER(glass press): the watch page cards (description, comments), lit on a press. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/orvitube_watch_card"/>
-            <stroke android:width="0.5dp" android:color="@color/orvitube_glass_stroke"/>
+            <solid android:color="@color/cooper_watch_card"/>
+            <stroke android:width="0.5dp" android:color="@color/cooper_glass_stroke"/>
             <corners android:radius="22dp"/>
         </shape>
     </item>

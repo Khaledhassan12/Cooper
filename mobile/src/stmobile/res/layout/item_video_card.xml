@@ -17,14 +17,14 @@
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
     app:cardBackgroundColor="@android:color/transparent"
-    app:cardCornerRadius="?attr/orvitubeCardCorner"
+    app:cardCornerRadius="?attr/cooperCardCorner"
     app:cardElevation="0dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- ORVITUBE(mix stack): a Mix or playlist is a stack of cards, two peeking above its
+        <!-- COOPER(mix stack): a Mix or playlist is a stack of cards, two peeking above its
              thumbnail, as on YouTube. Before the thumbnail so it draws over them. -->
         <View
             android:id="@+id/video_stack_back"
@@ -57,15 +57,15 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             app:cardBackgroundColor="@color/mobile_color_placeholder"
-            app:cardCornerRadius="?attr/orvitubeCardCorner"
+            app:cardCornerRadius="?attr/cooperCardCorner"
             app:cardElevation="0dp"
             app:layout_constraintDimensionRatio="16:9"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- ORVITUBE(glass): what the badge frosts. -->
-            <com.newtube.mobile.ui.common.GlassSource
+            <!-- COOPER(glass): what the badge frosts. -->
+            <banzema.productions.cooper.ui.common.GlassSource
                 android:id="@+id/video_thumbnail_glass"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
@@ -77,9 +77,9 @@
                     android:contentDescription="@null"
                     android:scaleType="centerCrop" />
 
-            </com.newtube.mobile.ui.common.GlassSource>
+            </banzema.productions.cooper.ui.common.GlassSource>
 
-            <!-- ORVITUBE(shorts): a search Short's title sits on its thumbnail, as on YouTube. -->
+            <!-- COOPER(shorts): a search Short's title sits on its thumbnail, as on YouTube. -->
             <TextView
                 android:id="@+id/video_short_title"
                 android:layout_width="match_parent"
@@ -96,7 +96,7 @@
                 android:textSize="14sp"
                 android:visibility="gone" />
 
-            <!-- ORVITUBE(hyped): the card's place in a chart. -->
+            <!-- COOPER(hyped): the card's place in a chart. -->
             <TextView
                 android:id="@+id/video_rank"
                 android:layout_width="wrap_content"
@@ -115,7 +115,7 @@
                 android:visibility="gone"
                 tools:text="1" />
 
-            <!-- ORVITUBE(downloads): a download still coming: how far and how fast, frosted over its blurred thumbnail. -->
+            <!-- COOPER(downloads): a download still coming: how far and how fast, frosted over its blurred thumbnail. -->
 
             <TextView
 
@@ -153,7 +153,7 @@
                 android:visibility="gone"
                 tools:text="12:34" />
 
-            <com.newtube.mobile.ui.common.GlowProgressBar
+            <banzema.productions.cooper.ui.common.GlowProgressBar
                 android:id="@+id/video_watch_progress"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
@@ -168,7 +168,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ORVITUBE(card avatars, issue #6): the channel, like YouTube; a tap opens it. Shown only
+        <!-- COOPER(card avatars, issue #6): the channel, like YouTube; a tap opens it. Shown only
              where the adapter asks for it (feeds and search, not a channel's own page). -->
         <ImageView
             android:id="@+id/video_avatar"
@@ -180,7 +180,7 @@
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/video_thumbnail_frame" />
-        <!-- ORVITUBE(collab avatars): a collab's second channel, overlapping the first (shrunk). -->
+        <!-- COOPER(collab avatars): a collab's second channel, overlapping the first (shrunk). -->
         <ImageView
             android:id="@+id/video_avatar_2"
             android:layout_width="26dp"
@@ -192,8 +192,8 @@
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="@id/video_avatar"
             app:layout_constraintTop_toTopOf="@id/video_avatar" />
-        <!-- ORVITUBE(issue #73): a live video's channel avatar gets the glowing red ring. -->
-        <com.newtube.mobile.ui.common.LiveRingView
+        <!-- COOPER(issue #73): a live video's channel avatar gets the glowing red ring. -->
+        <banzema.productions.cooper.ui.common.LiveRingView
             android:id="@+id/video_avatar_live"
             android:layout_width="36dp"
             android:layout_height="36dp"

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(accent): switches and radios: the accent, deep enough on white, the accent palette picked in Settings > Customization (Accent). -->
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="?attr/orvitubeAccentDeep" />
-</selector>

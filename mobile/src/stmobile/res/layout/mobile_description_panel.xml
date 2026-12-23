@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(description-panel): the description slides over the watch page, under the video. -->
-<com.newtube.mobile.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- COOPER(description-panel): the description slides over the watch page, under the video. -->
+<banzema.productions.cooper.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_description_panel"
     android:layout_width="match_parent"
@@ -24,7 +24,7 @@
         android:focusable="false"
         android:orientation="vertical">
 
-        <!-- ORVITUBE(issue #218): the drag handle, as on the sheets; part of the header's drag zone. -->
+        <!-- COOPER(issue #218): the drag handle, as on the sheets; part of the header's drag zone. -->
         <View
             android:layout_width="36dp"
             android:layout_height="4dp"
@@ -70,4 +70,4 @@
 
     </LinearLayout>
 
-</com.newtube.mobile.ui.playback.CommentsPanelLayout>
+</banzema.productions.cooper.ui.playback.CommentsPanelLayout>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- COOPER(font): the picked font (ui.common.AppFont) for regular, medium and black text; the
+     system's sans-serif families in Theme.Cooper, a font resource in ThemeOverlay.Cooper.Font.*. -->
+    <attr name="appFontRegular" format="reference|string" />
+    <attr name="appFontMedium" format="reference|string" />
+    <attr name="appFontBlack" format="reference|string" />
+    <!-- COOPER(loader): the picked loader drawable (Widget.Cooper.GlassSpinner, Widget.Cooper.Loader). -->
+    <attr name="cooperLoader" format="reference" />
+    <!-- COOPER(accent): the picked accent (ui.common.Accent), bright and a deeper one for a light page. -->
+    <attr name="cooperAccent" format="color" />
+    <attr name="cooperAccentDeep" format="color" />
+    <!-- COOPER(youtube mode): video card corners and the bottom bar's shape; all 0 in
+         ThemeOverlay.Cooper.YouTubeMode (ui.common.YouTubeMode). -->
+    <attr name="cooperCardCorner" format="dimension" />
+    <attr name="cooperRowCorner" format="dimension" />
+    <attr name="cooperRelatedCorner" format="dimension" />
+    <attr name="cooperNavCorner" format="dimension" />
+    <attr name="cooperNavSideMargin" format="dimension" />
+    <attr name="cooperNavBottomMargin" format="dimension" />
+    <attr name="cooperNavMaxWidth" format="dimension" />
+    <attr name="cooperNavTint" format="color" />
+    <attr name="cooperNavItemBackground" format="reference" />
+    <attr name="cooperNavLiquid" format="boolean" />
+    <!-- COOPER(glass): GlassView's shape and tint. -->
+    <declare-styleable name="GlassView">
+        <attr name="glassCornerRadius" format="dimension" />
+        <attr name="glassTint" format="color" />
+        <attr name="glassLiquid" format="boolean" />
+        <!-- On a surface that is already glass (a frosted sheet): no backdrop of its own, and the
+             tint stays see-through instead of the near-opaque no-backdrop fallback. -->
+        <attr name="glassOnGlass" format="boolean" />
+        <!-- COOPER(issue #118): the widest it grows; centre it with its layout gravity. -->
+        <attr name="glassMaxWidth" format="dimension" />
+        <!-- A flat bar's frost thins out to nothing over this much of its bottom (Settings' top bar). -->
+        <attr name="glassFadeBottom" format="dimension" />
+        <!-- A screen's top bar (or a pill on it): on a low-end phone its tint alone, no live blur. -->
+        <attr name="glassTopBar" format="boolean" />
+    </declare-styleable>
+</resources>

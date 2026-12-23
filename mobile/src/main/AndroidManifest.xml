@@ -27,7 +27,7 @@
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
-    <!-- NEWTUBE(phone-only): kept as the tools:replace target for stmobile's overlay
+    <!-- COOPER(phone-only): kept as the tools:replace target for stmobile's overlay
          (which forces required=false). Value here is already false. -->
     <uses-feature
         android:name="android.software.leanback"
@@ -36,7 +36,7 @@
     <!-- android:usesCleartextTraffic - allow HTTP traffic -->
     <!-- Alt cleartext options: https://stackoverflow.com/questions/45940861/android-8-cleartext-http-traffic-not-permitted -->
     <application
-        android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.MainApplication"
+        android:name="banzema.productions.cooper.tv.ui.main.MainApplication"
         android:usesCleartextTraffic="true"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
@@ -46,7 +46,7 @@
         android:largeHeap="true"
         android:icon="@mipmap/app_icon"
         android:label="@string/app_name"
-        android:theme="@style/Theme.NewTube"
+        android:theme="@style/Theme.Cooper"
         tools:node="merge"
         tools:replace="android:theme"
         tools:ignore="GoogleAppIndexingWarning,LockedOrientationActivity,UnusedAttribute,DiscouragedApi">
@@ -54,7 +54,7 @@
         <!-- This activity's name used inside atv channels -->
         <!-- More info: com.liskovsoft.leanbackassistant.utils.AppUtil -->
         <activity
-            android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:name="banzema.productions.cooper.tv.ui.main.SplashActivity"
             android:exported="true"
             android:launchMode="singleInstance"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
@@ -77,7 +77,7 @@
              excludeFromRecents task evaporates, leaving no record to dedupe against.
              ViewManager adds FLAG_ACTIVITY_NEW_TASK, so routed views land in the main task. -->
         <activity
-            android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.IntentRouterActivity"
+            android:name="banzema.productions.cooper.tv.ui.main.IntentRouterActivity"
             android:exported="true"
             android:taskAffinity=":router"
             android:excludeFromRecents="true"

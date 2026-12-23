@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(you page): a Library or Pinned row on the You tab, a full-width glass pill: bare icon,
+<!-- COOPER(you page): a Library or Pinned row on the You tab, a full-width glass pill: bare icon,
      label, chevron. Wired in MobileBrowseActivity.youSectionRow(). -->
-<com.newtube.mobile.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
+<banzema.productions.cooper.ui.common.GlassView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/mobile_you_row_glass"
     android:layout_width="match_parent"
@@ -10,7 +10,7 @@
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
     app:glassCornerRadius="24dp"
-    app:glassTint="@color/orvitube_glass_button">
+    app:glassTint="@color/cooper_glass_button">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -49,4 +49,4 @@
 
     </LinearLayout>
 
-</com.newtube.mobile.ui.common.GlassView>
+</banzema.productions.cooper.ui.common.GlassView>

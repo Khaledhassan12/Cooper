@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cat > "$tmp/HomeKeywordRulesTest.java" <<'JAVA'
-import com.newtube.mobile.ui.common.HomeKeywordRules;
+import banzema.productions.cooper.ui.common.HomeKeywordRules;
 
 public final class HomeKeywordRulesTest {
     static int checks;
@@ -34,8 +34,8 @@ public final class HomeKeywordRulesTest {
 }
 JAVA
 if command -v javac >/dev/null; then
-    javac -d "$tmp" mobile/src/stmobile/java/com/newtube/mobile/ui/common/HomeKeywordRules.java "$tmp/HomeKeywordRulesTest.java"
+    javac -d "$tmp" mobile/src/stmobile/java/banzema/productions/cooper/ui/common/HomeKeywordRules.java "$tmp/HomeKeywordRulesTest.java"
 else
-    java -m jdk.compiler/com.sun.tools.javac.Main -d "$tmp" mobile/src/stmobile/java/com/newtube/mobile/ui/common/HomeKeywordRules.java "$tmp/HomeKeywordRulesTest.java"
+    java -m jdk.compiler/com.sun.tools.javac.Main -d "$tmp" mobile/src/stmobile/java/banzema/productions/cooper/ui/common/HomeKeywordRules.java "$tmp/HomeKeywordRulesTest.java"
 fi
 java -cp "$tmp" HomeKeywordRulesTest

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(issue #177): the phone sheet theme supplies the surface. Only the controls scroll. -->
+<!-- COOPER(issue #177): the phone sheet theme supplies the surface. Only the controls scroll. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -60,7 +60,7 @@
                     android:textColor="@color/mobile_color_on_surface"
                     android:textSize="15sp" />
 
-                <com.newtube.mobile.ui.common.GlassSwitch
+                <banzema.productions.cooper.ui.common.GlassSwitch
                     android:id="@+id/equalizer_enabled"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -68,7 +68,7 @@
                     android:contentDescription="@string/mobile_settings_equalizer_enable" />
             </LinearLayout>
 
-            <!-- ORVITUBE(autoeq): headphone correction, independent of the switch above -->
+            <!-- COOPER(autoeq): headphone correction, independent of the switch above -->
             <LinearLayout
                 android:id="@+id/equalizer_autoeq_row"
                 android:layout_width="match_parent"
@@ -104,7 +104,7 @@
                 app:chipSpacingHorizontal="8dp"
                 app:chipSpacingVertical="8dp" />
 
-            <!-- ORVITUBE(eq bands): the rotate button turns the bands upright, side by side. -->
+            <!-- COOPER(eq bands): the rotate button turns the bands upright, side by side. -->
             <LinearLayout
                 android:id="@+id/equalizer_bands_header"
                 android:layout_width="match_parent"

@@ -1,4 +1,4 @@
-# OrviTube — Deep handoff (engine, network, verification)
+# Cooper — Deep handoff (engine, network, verification)
 
 Written 2026-07-12 after the live-DVR round + a 4-iteration improvement loop.
 Audience: a future working session (any device) picking this codebase up cold.
@@ -13,7 +13,7 @@ Companion: `STATUS.md` (current state + backlog), root `CLAUDE.md` (hard rules).
   breakage are merged into these forks; the main repo never merges upstream.
 - `tv-legacy` tag + `upstream/master` remote = pre-port history: the vendored
   `exoplayer-amzn-2.10.6` fork, the TV UI, and the ORIGINAL
-  `LiveDashManifestParser` (`git show tv-legacy:common/src/main/java/com/liskovsoft/smartyoutubetv2/common/exoplayer/LiveDashManifestParser.java`).
+  `LiveDashManifestParser` (`git show tv-legacy:common/src/main/java/banzema/productions/cooper/common/exoplayer/LiveDashManifestParser.java`).
 - `minifyEnabled` is off. Reflection over media3 internals (live parser, via
   `Helpers.setField/getField`) and pref plumbing depend on that.
 
@@ -66,7 +66,7 @@ no-op seam, `NetPath` (common/.../misc) logging.
   `OkHttpCommons.enableProfiler` AND the no-arg `OkHttpManager.instance()`
   overload that overwrote it.
 - **Downloads (2026-09-11)** fetch googlevideo outside the player
-  (`com.newtube.mobile.downloads.StreamFetcher`): `MediaHttpClient` transport, 10 MiB
+  (`banzema.productions.cooper.downloads.StreamFetcher`): `MediaHttpClient` transport, 10 MiB
   `Range:` chunks, and the player's own media-403 recovery
   (`markCurrentPlaybackRouteForbidden` + `applyNoPlaybackFix` + re-resolve the same
   itags, up to 4 routes) - the first client's links were refused for the very video
@@ -212,7 +212,7 @@ never did, so none of this was visible before.
 
 **Debugging pitfalls that cost real time tonight (all reusable):**
 - `adb install -r` can print "Success" while installing a DIFFERENT package —
-  the appId was renamed mid-session (`301a936`, com.newtube.app →
+  the appId was renamed mid-session (`301a936`, banzema.productions.cooper.app →
   io.github.aleixrodriala.arc) and every install/launch/dumpsys kept targeting
   the old id, silently testing a stale build twice. ALWAYS verify
   `dumpsys package <id> | grep lastUpdateTime` (and md5 of `pm path` base.apk
@@ -425,7 +425,7 @@ automatic resume with `first-frame +4047` at the exact position it died
 `recovery-auto-retry trigger=timer|network`, `recovery-auto-retry-exhausted`,
 `recovery-recovered`, `recovery-retry-now user=`.
 
-## 12. Bad-network round (2026-08-06, emulator `OrviTube_Network_Test`)
+## 12. Bad-network round (2026-08-06, emulator `Cooper_Network_Test`)
 
 Field report: on LTE with poor signal the app is slow and fragile. Five parallel
 read-only audits were run (InnerTube/OkHttp path, media3 byte path, recovery
@@ -667,7 +667,7 @@ OkHttp `result=ok` means transport completion; inspect HTTP status for 403.
 [`BOT-CHECK-2026-09-07.md`](BOT-CHECK-2026-09-07.md) records the preserved Pixel
 screen and HTTP200/LOGIN_REQUIRED response for Rusowsky. No media preparation
 occurred. The owner confirmed the video plays in the official YouTube app;
-that does not establish the cause of OrviTube's denial. The existing challenge
+that does not establish the cause of Cooper's denial. The existing challenge
 cooldown stays intact. No fingerprint/client-identity changes or external-player
 flow were added.
 
@@ -939,7 +939,7 @@ describes a multi-MB parse, but treat that as unconfirmed.
 On this device (11.8 GB) it is invisible and self-correcting. It matters only
 on a low-RAM phone, where a 471 MB peak at second five of every cold start -
 before the user has touched anything - lands exactly when the LMK is most
-willing to kill a young process. If OrviTube ever targets 3-4 GB devices, gating
+willing to kill a young process. If Cooper ever targets 3-4 GB devices, gating
 the warmup on `ActivityManager.isLowRamDevice()` is the cheap mitigation. Not
 done: no low-RAM device to measure on, and guessing at the threshold is how you
 ship a regression to the machines you cannot test.
@@ -1039,7 +1039,7 @@ about a second of first-play latency on this Pixel.
 The apparent second PiP belonged to ReVanced, opened by an incorrectly quoted
 ad-hoc adb URL; the owner dismissed it. The harness now quotes and verifies the
 target package, refuses existing PiP, and tests the quoting regression. The
-later OrviTube PiP → different video test left one activity and no pinned task.
+later Cooper PiP → different video test left one activity and no pinned task.
 Further rapid-card/lifecycle and normal sustained validation is pending server
 playback availability, not a license to change credentials or client behavior.
 
@@ -1321,7 +1321,7 @@ return zero formats with URLs — they are SABR-only today. `VISIONOS` and
 keeps playback possible when VISIONOS follows them.
 
 **Shipped as a second source in 1.8.1** (versionCode 10801, signed with the
-OrviTube release key, `releases/1.8.1/`). DASH stays the default and the toggle
+Cooper release key, `releases/1.8.1/`). DASH stays the default and the toggle
 stays off until the user turns it on; the SABR module's runtime classes are in
 the release DEX and its proof/fixture code is not. This supersedes the 1.8.0
 `sabr-experimental` candidate under `releases/experimental-sabr-2026-09-08/`,
@@ -1540,9 +1540,9 @@ the method, the traps, and the NetPath lines to grep.
   by up to ~400 ms in activity bring-up alone.
 - The AVD clock ran ~32 s behind WSL's. When correlating netshape actions with
   logcat, poll the device log for the trigger line instead of comparing clocks.
-- `OrviTube_Network_Test` (emulator-5558) had an unvalidated Wi-Fi where every
+- `Cooper_Network_Test` (emulator-5558) had an unvalidated Wi-Fi where every
   app request hung; it was shut down. `emulator-5554` (Medium_Phone) and
-  `emulator-5556` (OrviTube_Verify) were used. Scratch harnesses (card taps, cold
+  `emulator-5556` (Cooper_Verify) were used. Scratch harnesses (card taps, cold
   deep links, fresh-data Home paint, per-UID bytes) are session-local; the
   logic is simple enough to rebuild from the NetPath lines below.
 
@@ -2021,11 +2021,11 @@ With `botwall anon` a signed-in walk has one anonymous hit (VISIONOS -> TV_TIZEN
 - **The link router has its own task** (`IntentRouterActivity`, `taskAffinity ":router"`): starting
   it leaves a playing player with auto-enter PiP armed, so the system enters PiP first.
 - **Harness incidents on the owner's phone (three).** A heads-up can reach y~650, so a scripted tap there opens
-  WhatsApp through SystemUI and later taps land inside it; BACK at OrviTube's task root hands the
-  screen to the previous app. The harness now checks before every tap, swipe or key that OrviTube
+  WhatsApp through SystemUI and later taps land inside it; BACK at Cooper's task root hands the
+  screen to the previous app. The harness now checks before every tap, swipe or key that Cooper
   has focus and no `StatusBar`/`NotificationShade` input window reaches below y=180 (`dumpsys
   input`), waits otherwise, never sends BACK at our root or HOME (launcher by intent), collapses an
-  idle shade, checks `mCallState` before each open, and only dumps/screenshots with OrviTube in front.
+  idle shade, checks `mCallState` before each open, and only dumps/screenshots with Cooper in front.
   Third, 20:13 (r3e): an incoming call arrived mid-run; the guard checked focus and banners only,
   so once the call banner left it tapped the mini X and turned **mobile data and Wi-Fi off for ~30 s
   during the call** (the call held; it ended normally at 20:32). Every input, intent and network
@@ -2041,7 +2041,7 @@ them human-paced; `psum.py runs/base runs/<label>` gives median/p90 and deltas; 
 frame -> READY, and whether the title was opened before, i.e. a resume); `benchlib.py` holds the
 device helpers and the input guard. r3d checks: `r3dlte.py`, `resume.py`; wall: `botwall_pixel.py`.
 ```bash
-px install -r 'C:\Temp\newtube\<dir>\<apk>'; px shell cmd package compile -m speed-profile -f io.github.aleixrodriala.arc
+px install -r 'C:\Temp\cooper\<dir>\<apk>'; px shell cmd package compile -m speed-profile -f io.github.aleixrodriala.arc
 ./runall.sh candA; python3 pbench.py --suite chain --label candA --hops 16 --fresh     # Wi-Fi
 px shell svc wifi disable; ./runall.sh candA; px shell svc wifi enable                 # LTE
 python3 psum.py runs/base runs/candA
@@ -2081,7 +2081,7 @@ python3 psum.py runs/base runs/candA
 whole APK in silence (69 MB for 1.10.4), then pinned a TV-style "Update" section that the phone put
 under You -> Explore and rendered as a blank page. Settings -> About -> Check for updates gave no
 feedback at all while it downloaded the APK (`LoadingManager` has no case for the settings screen),
-then opened a settings level titled "OrviTube 1.10.4" with the changelog as checkbox rows. Android's
+then opened a settings level titled "Cooper 1.10.4" with the changelog as checkbox rows. Android's
 "Install unknown apps" detour returned to that page without installing, and after the update nothing
 said it had happened.
 
@@ -2101,7 +2101,7 @@ said it had happened.
   is in the background it posts "Update ready to install", which opens the installer.
 - A known update puts a dot on the You tab (until its sheet is opened) and a row at the top of You;
   both persist across launches (prefs `newtube_app_updates`) while automatic checks are on.
-- The first launch at the version handed to the installer shows "Updated to OrviTube X · What's new".
+- The first launch at the version handed to the installer shows "Updated to Cooper X · What's new".
 - The manifest now carries `downloadSize_<abi>` / `downloadSize` inside `package`
   (`tools/update_manifest.py`); the sheet shows the size when present. Every top-level key but
   `package` is read as a version by 1.10.3 and older, so new fields must stay inside `package`.
@@ -2109,7 +2109,7 @@ said it had happened.
 **Test recipe (no release needed):** build the new code twice from a scratch edit of the stmobile
 `versionCode`/`versionName` (e.g. 11003 and 11005; debug is release-signed when `keystore.properties`
 is present, so one replaces the other), serve a manifest plus the higher APK from the host, and point
-the lower build at it: `adb shell setprop debug.arc.update_manifest http://10.0.2.2:8765/newtube.json`,
+the lower build at it: `adb shell setprop debug.arc.update_manifest http://10.0.2.2:8765/cooper.json`,
 then force-stop. x86_64 AVDs cannot install the real release APKs (no x86_64 libs in the universal
 one): the system installer answers "App not installed as app isn't compatible with your phone".
 Verified on the API 35 AVD: every sheet state, cancel, a download cut by the server, Home during the
@@ -2118,7 +2118,7 @@ Cancel returning to "Ready to install", install -> "App installed / Open" -> "Up
 What's new.
 
 On a real phone (Pixel 9, 2026-09-29, 1.10.5 -> 1.10.6 on the owner's signed-in app, `adb reverse
-tcp:8765 tcp:8765` and `http://127.0.0.1:8765/newtube.json`): every step worked, but the install
+tcp:8765 tcp:8765` and `http://127.0.0.1:8765/cooper.json`): every step worked, but the install
 opened Android's "Open with" chooser, because three apps on that phone also claim APK files. Fixed in
 `bfabdb2c` (`AppUpdates.systemInstaller`: the system app declaring `ACTION_INSTALL_PACKAGE`, plus
 `<queries>` in the stmobile manifest) and re-verified 1.10.7 -> 1.10.8. The launch check has a minimum
@@ -2354,7 +2354,7 @@ touches these next:
   flight (< 30 s) instead of a second request; offline (the same `NetworkInfo` test as
   `DownloadManager`) there is no automatic check, because the shared checker toasts "Internet
   connection not available!". Emulator test: `setprop debug.arc.update_manifest
-  http://10.0.2.2:8765/newtube.json` (debug builds), a local manifest one version higher,
+  http://10.0.2.2:8765/cooper.json` (debug builds), a local manifest one version higher,
   `adb root` + `date` two hours ahead with the process kept alive, then back to the app.
 
 ## 37. Writing comments; chapters, the YouTube seek bar and hold for 2x (2026-09-30, 1.13.0)

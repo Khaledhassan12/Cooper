@@ -1,0 +1,11 @@
+package banzema.productions.cooper.common.app.models.playback.ui;
+
+import com.liskovsoft.mediaserviceinterfaces.data.ChatItem;
+
+public interface ChatReceiver {
+    interface Callback {
+        void onChatItem(ChatItem chatItem);
+    }
+    void addChatItem(ChatItem chatItem);
+    void setCallback(Callback callback);
+}

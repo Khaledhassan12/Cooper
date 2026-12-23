@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-: "${ORVITUBE_SIGNING_BUNDLE:?Missing permanent OrviTube signing secret}"
+: "${COOPER_SIGNING_BUNDLE:?Missing permanent Cooper signing secret}"
 python3 - <<'PY'
 import os,json,base64,pathlib
-bundle=json.loads(os.environ['ORVITUBE_SIGNING_BUNDLE'])
-path=pathlib.Path(os.environ['RUNNER_TEMP'])/'orvitube-release.p12'
+bundle=json.loads(os.environ['COOPER_SIGNING_BUNDLE'])
+path=pathlib.Path(os.environ['RUNNER_TEMP'])/'cooper-release.p12'
 path.write_bytes(base64.b64decode(bundle['keystore'],validate=True))
 # All values are generated alphanumeric strings; refuse unexpected property/file injection.
 for key in ['password','alias']:

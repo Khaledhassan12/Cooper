@@ -6,7 +6,7 @@
   ordinary touchscreen phones/tablets:
     * android.software.leanback  -> NOT required (TV manifest + leanbackassistant
       both declare it required=true; tools:replace forces the merged value false).
-    * android.hardware.touchscreen -> NOT required either (ORVITUBE(tv), issue #21): Android TV and
+    * android.hardware.touchscreen -> NOT required either (COOPER(tv), issue #21): Android TV and
       TV boxes have none, and the app is used there with the remote.
 
   SplashActivity already carries the normal LAUNCHER category in the main manifest,
@@ -47,9 +47,9 @@
          primitives, which only the Vibrator plays - View.performHapticFeedback has no way to ask
          for them. Normal, auto-granted permission. -->
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- OrviTune's Phone music (issue #383): the songs already on the phone. -->
+    <!-- Cooper Music's Phone music (issue #383): the songs already on the phone. -->
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <!-- ORVITUBE(tv install): finding and reaching the TV on the Wi-Fi (asked for on Android 17+). -->
+    <!-- COOPER(tv install): finding and reaching the TV on the Wi-Fi (asked for on Android 17+). -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <!-- The in-app updater hands its APK straight to Android's installer (AppUpdates.systemInstaller):
@@ -81,7 +81,7 @@
 
     <!-- TV leftovers the phone never uses, dropped from the merged manifest: Play Protect scored
          "draw over other apps + record audio + uninstall apps + autostart on boot/screen on/charger"
-         as a banking trojan (3.2.5), and banking apps then refused to open while OrviTube was
+         as a banking trojan (3.2.5), and banking apps then refused to open while Cooper was
          installed. Overlay was only for TV remote control (device link is forced off on the phone),
          uninstall was the TV bridge. RECEIVE_BOOT_COMPLETED stays: WorkManager's reschedule receiver
          needs it. RECORD_AUDIO is back for hum search (#637), asked for only when the hum button is
@@ -100,163 +100,163 @@
          Instance reuse (what singleInstance used to provide) comes from
          FLAG_ACTIVITY_REORDER_TO_FRONT, added by ViewManager on the touch flavor
          (setReorderToFrontEnabled in MobileMainApplication) and by the notification intent. -->
-    <!-- NEWTUBE(ui-mode): every touch activity also lists uiMode in configChanges. A light/dark switch
+    <!-- COOPER(ui-mode): every touch activity also lists uiMode in configChanges. A light/dark switch
          - which a scheduled dark mode or battery saver does unattended - used to recreate them,
          which reloaded the playing video. With the Theme setting (System default / Light / Dark,
          ThemeMode) the app decides itself when a screen changes side: MobileActivity.checkTheme
          recreates an ordinary screen (Browse and Settings keep their state across it), and the
          player re-colours its watch page in place so the video never stops. -->
     <application
-        android:name="com.newtube.mobile.MobileMainApplication"
+        android:name="banzema.productions.cooper.MobileMainApplication"
         android:enableOnBackInvokedCallback="true"
         tools:targetApi="33"
-        android:banner="@drawable/orvitube_tv_banner"
-        android:theme="@style/Theme.NewTube"
-        android:icon="@drawable/ic_orvitube_mark_default"
+        android:banner="@drawable/cooper_tv_banner"
+        android:theme="@style/Theme.Cooper"
+        android:icon="@drawable/ic_cooper_mark_default"
         tools:replace="android:name,android:theme,android:icon">
 
         <!-- TV autostart (boot, screen on, charger, shutdown...) for the remote control service,
              which the phone keeps off: an exported wake-on-everything receiver reads as malware. -->
         <receiver
-            android:name="com.liskovsoft.smartyoutubetv2.common.misc.RemoteControlReceiver"
+            android:name="banzema.productions.cooper.common.misc.RemoteControlReceiver"
             tools:node="remove" />
 
         <!-- The TV manifest makes Splash singleInstance, which puts it in a separate task and
              forces Android's non-overridable cross-task slide when it routes into mobile Home.
              Keep the launcher and Home in the same normal phone task. -->
-        <!-- NEWTUBE(theme): uiMode too - the first launch after the Theme setting's migration applies
+        <!-- COOPER(theme): uiMode too - the first launch after the Theme setting's migration applies
              the app's night mode (ThemeMode, setApplicationNightMode on Android 12+) while this
              routing screen may still be starting; it draws nothing, so it must not be relaunched. -->
         <activity
-            android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
+            android:name="banzema.productions.cooper.tv.ui.main.SplashActivity"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|uiMode"
-            android:theme="@style/Theme.OrviTube.Splash"
+            android:theme="@style/Theme.Cooper.Splash"
             tools:replace="android:launchMode,android:configChanges">
-            <!-- ORVITUBE(app icon): the launcher entries are the aliases below, one per icon. -->
+            <!-- COOPER(app icon): the launcher entries are the aliases below, one per icon. -->
             <intent-filter tools:node="removeAll" />
         </activity>
 
-        <!-- ORVITUBE(app icon): Settings > Customization > App icon enables exactly one (AppIcon). -->
+        <!-- COOPER(app icon): Settings > Customization > App icon enables exactly one (AppIcon). -->
         <activity-alias
-            android:name="com.newtube.mobile.icon.Default"
+            android:name="banzema.productions.cooper.icon.Default"
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/app_icon"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- COOPER(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.Classic"
+            android:name="banzema.productions.cooper.icon.Classic"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_classic"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- COOPER(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.Fantasy"
+            android:name="banzema.productions.cooper.icon.Fantasy"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_fantasy"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- COOPER(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.GlassHeart"
+            android:name="banzema.productions.cooper.icon.GlassHeart"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass_heart"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- COOPER(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.Ruby"
+            android:name="banzema.productions.cooper.icon.Ruby"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_ruby"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- COOPER(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.Play"
+            android:name="banzema.productions.cooper.icon.Play"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- COOPER(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.PlayDark"
+            android:name="banzema.productions.cooper.icon.PlayDark"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_dark"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- COOPER(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.Blaze"
+            android:name="banzema.productions.cooper.icon.Blaze"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_blaze"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <!-- ORVITUBE(tv): the TV home screen's entry (the application's banner). -->
+                <!-- COOPER(tv): the TV home screen's entry (the application's banner). -->
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity-alias>
-        <!-- ORVITUBE(app icon): the icons above on the White, Red and Glass icon backgrounds (AppIcon). -->
+        <!-- COOPER(app icon): the icons above on the White, Red and Glass icon backgrounds (AppIcon). -->
         <activity-alias
-            android:name="com.newtube.mobile.icon.DefaultWhite"
+            android:name="banzema.productions.cooper.icon.DefaultWhite"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -265,11 +265,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.DefaultRed"
+            android:name="banzema.productions.cooper.icon.DefaultRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -278,11 +278,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.DefaultGlass"
+            android:name="banzema.productions.cooper.icon.DefaultGlass"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -291,11 +291,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.ClassicWhite"
+            android:name="banzema.productions.cooper.icon.ClassicWhite"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_classic_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -304,11 +304,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.ClassicRed"
+            android:name="banzema.productions.cooper.icon.ClassicRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_classic_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -317,11 +317,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.ClassicGlass"
+            android:name="banzema.productions.cooper.icon.ClassicGlass"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_classic_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -330,11 +330,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.FantasyWhite"
+            android:name="banzema.productions.cooper.icon.FantasyWhite"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_fantasy_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -343,11 +343,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.FantasyRed"
+            android:name="banzema.productions.cooper.icon.FantasyRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_fantasy_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -356,11 +356,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.FantasyGlass"
+            android:name="banzema.productions.cooper.icon.FantasyGlass"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_fantasy_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -369,11 +369,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.GlassHeartWhite"
+            android:name="banzema.productions.cooper.icon.GlassHeartWhite"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass_heart_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -382,11 +382,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.GlassHeartRed"
+            android:name="banzema.productions.cooper.icon.GlassHeartRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass_heart_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -395,11 +395,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.GlassHeartGlass"
+            android:name="banzema.productions.cooper.icon.GlassHeartGlass"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_glass_heart_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -408,11 +408,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.RubyWhite"
+            android:name="banzema.productions.cooper.icon.RubyWhite"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_ruby_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -421,11 +421,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.RubyRed"
+            android:name="banzema.productions.cooper.icon.RubyRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_ruby_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -434,11 +434,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.RubyGlass"
+            android:name="banzema.productions.cooper.icon.RubyGlass"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_ruby_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -447,11 +447,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.PlayWhite"
+            android:name="banzema.productions.cooper.icon.PlayWhite"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -460,11 +460,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.PlayRed"
+            android:name="banzema.productions.cooper.icon.PlayRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -473,11 +473,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.PlayGlass"
+            android:name="banzema.productions.cooper.icon.PlayGlass"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -486,11 +486,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.PlayDarkWhite"
+            android:name="banzema.productions.cooper.icon.PlayDarkWhite"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_dark_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -499,11 +499,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.PlayDarkRed"
+            android:name="banzema.productions.cooper.icon.PlayDarkRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_dark_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -512,11 +512,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.PlayDarkGlass"
+            android:name="banzema.productions.cooper.icon.PlayDarkGlass"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_play_dark_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -525,11 +525,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.BlazeWhite"
+            android:name="banzema.productions.cooper.icon.BlazeWhite"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_blaze_white"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -538,11 +538,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.BlazeRed"
+            android:name="banzema.productions.cooper.icon.BlazeRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_blaze_red"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -551,11 +551,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.BlazeGlass"
+            android:name="banzema.productions.cooper.icon.BlazeGlass"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_blaze_glass"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -564,11 +564,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.Chrome"
+            android:name="banzema.productions.cooper.icon.Chrome"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_chrome"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -577,11 +577,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.RedCrt"
+            android:name="banzema.productions.cooper.icon.RedCrt"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_red_crt"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -590,11 +590,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.PixelPlay"
+            android:name="banzema.productions.cooper.icon.PixelPlay"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_pixel_play"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -603,11 +603,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.StarryNight"
+            android:name="banzema.productions.cooper.icon.StarryNight"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_starry_night"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -616,11 +616,11 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.newtube.mobile.icon.ViceCity"
+            android:name="banzema.productions.cooper.icon.ViceCity"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/app_icon_gta_vi"
-            android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            android:targetActivity="banzema.productions.cooper.tv.ui.main.SplashActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -630,24 +630,24 @@
         </activity-alias>
 
         <activity
-            android:name="com.newtube.mobile.ui.common.AppUnlockActivity"
+            android:name="banzema.productions.cooper.ui.common.AppUnlockActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:theme="@android:style/Theme.Material.NoActionBar" />
 
         <activity
-            android:name="com.newtube.mobile.ui.browse.CountryChartsActivity"
+            android:name="banzema.productions.cooper.ui.browse.CountryChartsActivity"
             android:exported="false"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
         <activity
-            android:name="com.newtube.mobile.ui.browse.MobileBrowseActivity"
+            android:name="banzema.productions.cooper.ui.browse.MobileBrowseActivity"
             android:exported="false"
             android:supportsPictureInPicture="true"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
         <!--
           Touch player (Wave 2). configChanges covers orientation/screenSize/keyboardHidden so
@@ -661,7 +661,7 @@
           (portrait-only on Pixel) never rotated. MobilePlaybackActivity.FREE_ORIENTATION.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.playback.MobilePlaybackActivity"
+            android:name="banzema.productions.cooper.ui.playback.MobilePlaybackActivity"
             android:enableOnBackInvokedCallback="true"
             tools:targetApi="33"
             android:exported="false"
@@ -669,10 +669,10 @@
             android:supportsPictureInPicture="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="user"
-            android:theme="@style/Theme.NewTube.Player" />
+            android:theme="@style/Theme.Cooper.Player" />
 
         <activity
-            android:name="com.newtube.mobile.ui.playback.TaskRootFix"
+            android:name="banzema.productions.cooper.ui.playback.TaskRootFix"
             android:exported="false"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.NoDisplay" />
@@ -685,20 +685,20 @@
           survives backgrounding / screen-off on API 34+.
         -->
         <service
-            android:name="com.newtube.mobile.ui.playback.MobilePlaybackService"
+            android:name="banzema.productions.cooper.ui.playback.MobilePlaybackService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
-        <!-- ORVITUBE(lock screen): the playback session's media button receiver (vivo's lock screen card needs one). -->
+        <!-- COOPER(lock screen): the playback session's media button receiver (vivo's lock screen card needs one). -->
         <receiver
-            android:name="com.newtube.mobile.ui.playback.MobilePlaybackService$MediaButtons"
+            android:name="banzema.productions.cooper.ui.playback.MobilePlaybackService$MediaButtons"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </receiver>
-        <!-- ORVITUBE(widget): Quick actions (QuickActionsWidget), like the app icon's menu. -->
+        <!-- COOPER(widget): Quick actions (QuickActionsWidget), like the app icon's menu. -->
         <receiver
-            android:name="com.newtube.mobile.ui.common.QuickActionsWidget"
+            android:name="banzema.productions.cooper.ui.common.QuickActionsWidget"
             android:label="@string/mobile_widget_quick_actions"
             android:exported="true">
             <intent-filter>
@@ -708,9 +708,9 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_quick_actions_info" />
         </receiver>
-        <!-- ORVITUBE(widget): the home screen's Now playing (NowPlayingWidget). -->
+        <!-- COOPER(widget): the home screen's Now playing (NowPlayingWidget). -->
         <receiver
-            android:name="com.newtube.mobile.ui.playback.NowPlayingWidget"
+            android:name="banzema.productions.cooper.ui.playback.NowPlayingWidget"
             android:label="@string/mobile_widget_now_playing"
             android:exported="true">
             <intent-filter>
@@ -720,28 +720,28 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_now_playing_info" />
         </receiver>
-        <!-- ORVITUNE(widgets): OrviTune's cover card and glass pill (OrviTuneWidget). -->
+        <!-- COOPER_MUSIC(widgets): Cooper Music's cover card and glass pill (CooperMusicWidget). -->
         <receiver
-            android:name="com.newtube.mobile.ui.orvitune.OrviTuneWidget$Square"
-            android:label="@string/orvitune_widget_square"
+            android:name="banzema.productions.cooper.ui.cooper_music.CooperMusicWidget$Square"
+            android:label="@string/cooper_music_widget_square"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_orvitune_square_info" />
+                android:resource="@xml/widget_cooper_music_square_info" />
         </receiver>
         <receiver
-            android:name="com.newtube.mobile.ui.orvitune.OrviTuneWidget$Pill"
-            android:label="@string/orvitune_widget_pill"
+            android:name="banzema.productions.cooper.ui.cooper_music.CooperMusicWidget$Pill"
+            android:label="@string/cooper_music_widget_pill"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_orvitune_pill_info" />
+                android:resource="@xml/widget_cooper_music_pill_info" />
         </receiver>
 
         <!--
@@ -752,7 +752,7 @@
           (first startForeground reached from the foreground; API 31+ rejection tolerated).
         -->
         <service
-            android:name="com.newtube.mobile.casting.CastSessionService"
+            android:name="banzema.productions.cooper.casting.CastSessionService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
@@ -763,38 +763,38 @@
           onStartCommand, stopped when the queue is empty.
         -->
         <service
-            android:name="com.newtube.mobile.downloads.MobileDownloadService"
+            android:name="banzema.productions.cooper.downloads.MobileDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- NEWTUBE(update-flow): holds the app in the foreground while an update APK downloads,
+        <!-- COOPER(update-flow): holds the app in the foreground while an update APK downloads,
              so leaving the app doesn't cut the transfer (UpdateDownloadService). -->
         <service
-            android:name="com.newtube.mobile.update.UpdateDownloadService"
+            android:name="banzema.productions.cooper.update.UpdateDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- ORVITUBE(settings-transfer): invisible host for the settings file's save / open pickers. -->
+        <!-- COOPER(settings-transfer): invisible host for the settings file's save / open pickers. -->
         <activity
-            android:name="com.newtube.mobile.ui.settings.SettingsTransferActivity"
+            android:name="banzema.productions.cooper.ui.settings.SettingsTransferActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- ORVITUBE(download-folder): invisible host for the system folder picker. -->
+        <!-- COOPER(download-folder): invisible host for the system folder picker. -->
         <activity
-            android:name="com.newtube.mobile.downloads.DownloadFolderActivity"
+            android:name="banzema.productions.cooper.downloads.DownloadFolderActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- ORVITUBE(font): invisible host for the file picker of Settings > Font > Your font file. -->
+        <!-- COOPER(font): invisible host for the file picker of Settings > Font > Your font file. -->
         <activity
-            android:name="com.newtube.mobile.ui.common.AppFont$Picker"
+            android:name="banzema.productions.cooper.ui.common.AppFont$Picker"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
-        <!-- ORVITUBE(seek thumb): invisible host for the image picker of the seek bar's picture. -->
+        <!-- COOPER(seek thumb): invisible host for the image picker of the seek bar's picture. -->
         <activity
-            android:name="com.newtube.mobile.ui.playback.SeekThumb"
+            android:name="banzema.productions.cooper.ui.playback.SeekThumb"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
@@ -806,26 +806,26 @@
           closures captured by it) would otherwise be lost on a config change.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.dialog.MobileAppDialogActivity"
+            android:name="banzema.productions.cooper.ui.dialog.MobileAppDialogActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.Cooper.Dialog" />
 
         <!--
-          Update sheet (NEWTUBE update-flow): a transparent host for one bottom sheet, so About's
+          Update sheet (COOPER update-flow): a transparent host for one bottom sheet, so About's
           Check for updates, the You tab's update row and the update snackbars all open it, and it
           is still there to resume the install after Android's "Install unknown apps" screen.
           configChanges: a rotation keeps the sheet (the download state lives in AppUpdates).
         -->
         <activity
-            android:name="com.newtube.mobile.ui.update.MobileUpdateActivity"
+            android:name="banzema.productions.cooper.ui.update.MobileUpdateActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.Cooper.Dialog" />
 
         <!--
           Touch Channel-Uploads list + Channel page (Wave 4a). Same singleInstance +
@@ -834,57 +834,57 @@
           content (and the presenter's in-flight Rx load) instead of recreating the screen.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.channel.MobileChannelUploadsActivity"
+            android:name="banzema.productions.cooper.ui.channel.MobileChannelUploadsActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
         <activity
-            android:name="com.newtube.mobile.ui.notifications.MobileNotificationsActivity"
+            android:name="banzema.productions.cooper.ui.notifications.MobileNotificationsActivity"
             android:exported="false"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
         <activity
-            android:name="com.newtube.mobile.ui.channel.MobileChannelPostsActivity"
+            android:name="banzema.productions.cooper.ui.channel.MobileChannelPostsActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
-        <!-- ORVITUNE: the music screen (Home / Explore / Library / Search). -->
+        <!-- COOPER_MUSIC: the music screen (Home / Explore / Library / Search). -->
         <activity
-            android:name="com.newtube.mobile.ui.orvitune.OrviTuneActivity"
+            android:name="banzema.productions.cooper.ui.cooper_music.CooperMusicActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustNothing"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
-        <!-- ORVITUNE: Explore's Discover feed, one song a screen (#410). -->
+        <!-- COOPER_MUSIC: Explore's Discover feed, one song a screen (#410). -->
         <activity
-            android:name="com.newtube.mobile.ui.orvitune.OrviTuneDiscover"
+            android:name="banzema.productions.cooper.ui.cooper_music.CooperMusicDiscover"
             android:exported="false"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
-        <!-- ORVITUBE(issue #432): Discover's song keeps playing in the background. -->
+            android:theme="@style/Theme.Cooper" />
+        <!-- COOPER(issue #432): Discover's song keeps playing in the background. -->
         <service
-            android:name="com.newtube.mobile.ui.orvitune.OrviTuneDiscoverService"
+            android:name="banzema.productions.cooper.ui.cooper_music.CooperMusicDiscoverService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
         <activity
-            android:name="com.newtube.mobile.ui.channel.MobileChannelActivity"
+            android:name="banzema.productions.cooper.ui.channel.MobileChannelActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
         <!--
           Touch Search screen (Wave 4b). Same singleInstance + configChanges pattern as the
@@ -894,13 +894,13 @@
           keyboard is up while typing a query.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.search.MobileSearchActivity"
+            android:name="banzema.productions.cooper.ui.search.MobileSearchActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
         <!--
           Touch device-code sign-in screen (Wave 5, ARCHITECTURE.md section 7). Same
@@ -910,26 +910,26 @@
           and the already-rendered code/QR instead of restarting the whole sign-in flow.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.signin.MobileSignInActivity"
+            android:name="banzema.productions.cooper.ui.signin.MobileSignInActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
-        <!-- ORVITUBE(recap, #487): YouTube's Recap, full screen like a story. -->
+        <!-- COOPER(recap, #487): YouTube's Recap, full screen like a story. -->
         <activity
-            android:name="com.newtube.mobile.ui.signin.MobileRecapActivity"
+            android:name="banzema.productions.cooper.ui.signin.MobileRecapActivity"
             android:exported="false"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.Cooper.Dialog" />
 
         <activity
-            android:name="com.newtube.mobile.ui.signin.MobileWebSignInActivity"
+            android:name="banzema.productions.cooper.ui.signin.MobileWebSignInActivity"
             android:exported="false"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
         <!--
           Sign-in keep-alive (shortService): keeps the device-code token poll's network alive
@@ -937,7 +937,7 @@
           behind the tab. Started on approval hand-off, stopped on success/error/exit.
         -->
         <service
-            android:name="com.newtube.mobile.ui.signin.MobileSignInKeepaliveService"
+            android:name="banzema.productions.cooper.ui.signin.MobileSignInKeepaliveService"
             android:exported="false"
             android:foregroundServiceType="shortService" />
 
@@ -948,12 +948,12 @@
           web page. Translucent dialog theme avoids a black flash on this finish-in-onCreate screen.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.webbrowser.MobileWebBrowserActivity"
+            android:name="banzema.productions.cooper.ui.webbrowser.MobileWebBrowserActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.Cooper.Dialog" />
 
         <!--
           Companion-device / remote-control pairing (parity gap). Touch replacement for the Leanback
@@ -962,34 +962,34 @@
           pairing-code Rx subscription and the already-rendered code.
         -->
         <!--
-          Phone Settings (issue #2): the settings tree of com.newtube.mobile.ui.settings, one page
+          Phone Settings (issue #2): the settings tree of banzema.productions.cooper.ui.settings, one page
           at a time. Same shared task and configChanges as the other touch screens (a theme switch
           recreates it through MobileActivity.checkTheme, landing on the same page).
         -->
         <activity
-            android:name="com.newtube.mobile.ui.settings.MobileSettingsActivity"
+            android:name="banzema.productions.cooper.ui.settings.MobileSettingsActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
         <activity
-            android:name="com.newtube.mobile.ui.adddevice.MobileAddDeviceActivity"
+            android:name="banzema.productions.cooper.ui.adddevice.MobileAddDeviceActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.Cooper" />
 
-        <!-- ORVITUBE(android auto, issue #253): OrviTune in the car, sound only, on its own player
-             (CarMediaService). The phone's player and screens never use it. The car shows it as OrviTune,
-             with OrviTune's icon: it plays only music. -->
+        <!-- COOPER(android auto, issue #253): Cooper Music in the car, sound only, on its own player
+             (CarMediaService). The phone's player and screens never use it. The car shows it as Cooper Music,
+             with Cooper Music's icon: it plays only music. -->
         <service
-            android:name="com.newtube.mobile.car.CarMediaService"
-            android:icon="@drawable/ic_orvitune"
-            android:label="@string/orvitune_name"
+            android:name="banzema.productions.cooper.car.CarMediaService"
+            android:icon="@drawable/ic_cooper_music"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1002,21 +1002,21 @@
         </service>
         <!-- The update APK alone is shared with Android's package installer, using a temporary URI grant. -->
         <provider
-            android:name="com.newtube.mobile.update.UpdateApkProvider"
+            android:name="banzema.productions.cooper.update.UpdateApkProvider"
             android:authorities="${applicationId}.updates"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/orvitube_update_paths" />
+                android:resource="@xml/cooper_update_paths" />
         </provider>
 
         <!-- The same service with the other app icons: AppIcon enables exactly one, so the car shows
              the icon picked in Settings. -->
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$Classic"
+            android:name="banzema.productions.cooper.car.CarMediaService$Classic"
             android:enabled="false"
             android:icon="@mipmap/app_icon_classic"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1026,10 +1026,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$Fantasy"
+            android:name="banzema.productions.cooper.car.CarMediaService$Fantasy"
             android:enabled="false"
             android:icon="@mipmap/app_icon_fantasy"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1039,10 +1039,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$GlassHeart"
+            android:name="banzema.productions.cooper.car.CarMediaService$GlassHeart"
             android:enabled="false"
             android:icon="@mipmap/app_icon_glass_heart"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1052,10 +1052,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$Ruby"
+            android:name="banzema.productions.cooper.car.CarMediaService$Ruby"
             android:enabled="false"
             android:icon="@mipmap/app_icon_ruby"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1065,10 +1065,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$Play"
+            android:name="banzema.productions.cooper.car.CarMediaService$Play"
             android:enabled="false"
             android:icon="@mipmap/app_icon_play"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1078,10 +1078,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$PlayDark"
+            android:name="banzema.productions.cooper.car.CarMediaService$PlayDark"
             android:enabled="false"
             android:icon="@mipmap/app_icon_play_dark"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1091,10 +1091,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$Blaze"
+            android:name="banzema.productions.cooper.car.CarMediaService$Blaze"
             android:enabled="false"
             android:icon="@mipmap/app_icon_blaze"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1104,10 +1104,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$RedCrt"
+            android:name="banzema.productions.cooper.car.CarMediaService$RedCrt"
             android:enabled="false"
             android:icon="@mipmap/app_icon_red_crt"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1117,10 +1117,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$Chrome"
+            android:name="banzema.productions.cooper.car.CarMediaService$Chrome"
             android:enabled="false"
             android:icon="@mipmap/app_icon_chrome"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1130,10 +1130,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$PixelPlay"
+            android:name="banzema.productions.cooper.car.CarMediaService$PixelPlay"
             android:enabled="false"
             android:icon="@mipmap/app_icon_pixel_play"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1143,10 +1143,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$StarryNight"
+            android:name="banzema.productions.cooper.car.CarMediaService$StarryNight"
             android:enabled="false"
             android:icon="@mipmap/app_icon_starry_night"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1156,10 +1156,10 @@
             <meta-data android:name="androidx.car.app.launchable" android:value="true" />
         </service>
         <service
-            android:name="com.newtube.mobile.car.CarMediaService$ViceCity"
+            android:name="banzema.productions.cooper.car.CarMediaService$ViceCity"
             android:enabled="false"
             android:icon="@mipmap/app_icon_gta_vi"
-            android:label="@string/orvitune_name"
+            android:label="@string/cooper_music_name"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -1170,7 +1170,7 @@
         </service>
         <!-- Cover art for the car: serves only YouTube image hosts (CarArtProvider). -->
         <provider
-            android:name="com.newtube.mobile.car.CarArtProvider"
+            android:name="banzema.productions.cooper.car.CarArtProvider"
             android:authorities="${applicationId}.carart"
             android:exported="true" />
         <meta-data
@@ -1178,7 +1178,7 @@
             android:resource="@xml/automotive_app_desc" />
         <meta-data
             android:name="com.google.android.gms.car.application.theme"
-            android:resource="@style/Theme.OrviTube.Car" />
+            android:resource="@style/Theme.Cooper.Car" />
         <!-- The same opt-in for cars that run Android themselves (Android Automotive OS). -->
         <meta-data
             android:name="com.android.automotive"

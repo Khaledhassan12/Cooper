@@ -12,21 +12,21 @@
     android:layout_height="match_parent"
     android:background="@color/mobile_color_background">
 
-    <!-- ORVITUBE(glass): everything the floating glass blurs. The nav pill and mini player sit
+    <!-- COOPER(glass): everything the floating glass blurs. The nav pill and mini player sit
          outside it (a GlassSource may not hold the GlassView that samples it). -->
-    <com.newtube.mobile.ui.common.GlassSource
+    <banzema.productions.cooper.ui.common.GlassSource
         android:id="@+id/mobile_blur_target"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/mobile_color_background">
 
-    <!-- ORVITUBE(issue #471): snow, sakura or stars behind Home's cards (the glass never frosts it). -->
-    <com.newtube.mobile.ui.common.HomeEffect
+    <!-- COOPER(issue #471): snow, sakura or stars behind Home's cards (the glass never frosts it). -->
+    <banzema.productions.cooper.ui.common.HomeEffect
         android:id="@+id/mobile_home_effect"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <com.newtube.mobile.ui.common.PanelLayout
+    <banzema.productions.cooper.ui.common.PanelLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
     <!--
@@ -37,7 +37,7 @@
         <!-- Pull-to-refresh drives BrowsePresenter.refresh() - also the natural retry
              gesture when a section shows the error placeholder (the error overlay doesn't
              consume touches, so the pull still reaches this layout). -->
-        <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
+        <banzema.productions.cooper.ui.common.HapticSwipeRefreshLayout
             android:id="@+id/mobile_content_swipe"
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -52,11 +52,11 @@
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
                 android:paddingHorizontal="@dimen/mobile_card_spacing"
-                android:paddingBottom="@dimen/orvitube_nav_clearance"
+                android:paddingBottom="@dimen/cooper_nav_clearance"
                 android:scrollbars="none"
                 tools:listitem="@layout/item_video_card" />
 
-        </com.newtube.mobile.ui.common.HapticSwipeRefreshLayout>
+        </banzema.productions.cooper.ui.common.HapticSwipeRefreshLayout>
 
         <include
             layout="@layout/mobile_feed_skeleton"
@@ -84,20 +84,20 @@
             android:gravity="center"
             android:orientation="vertical"
             android:padding="24dp"
-            android:paddingBottom="@dimen/orvitube_nav_clearance"
+            android:paddingBottom="@dimen/cooper_nav_clearance"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- ORVITUBE(glass): the empty glyph in a frosted glass bubble (the You page's icon glass). -->
-            <com.newtube.mobile.ui.common.GlassView
+            <!-- COOPER(glass): the empty glyph in a frosted glass bubble (the You page's icon glass). -->
+            <banzema.productions.cooper.ui.common.GlassView
                 android:layout_width="96dp"
                 android:layout_height="96dp"
                 android:layout_marginBottom="16dp"
                 app:glassCornerRadius="48dp"
-                app:glassTint="@color/orvitube_glass_button">
+                app:glassTint="@color/cooper_glass_button">
 
                 <ImageView
                     android:id="@+id/mobile_error_icon"
@@ -108,7 +108,7 @@
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_mobile_empty"
                     android:tint="@color/mobile_color_on_surface" />
-            </com.newtube.mobile.ui.common.GlassView>
+            </banzema.productions.cooper.ui.common.GlassView>
 
             <TextView
                 android:id="@+id/mobile_error_message"
@@ -120,7 +120,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/mobile_error_action"
-                style="@style/Widget.NewTube.Button.Pill"
+                style="@style/Widget.Cooper.Button.Pill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -147,28 +147,28 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-            <!-- ORVITUBE(rgb glow): the RGB light in the top left, behind the header and the top pills
+            <!-- COOPER(rgb glow): the RGB light in the top left, behind the header and the top pills
                  (the rows below are padded by padUnderTopBar). Its own glass source: the Accounts and
                  Settings pills frost it (they sit inside mobile_blur_target, so can't sample that). -->
-            <com.newtube.mobile.ui.common.GlassSource
+            <banzema.productions.cooper.ui.common.GlassSource
                 android:id="@+id/mobile_you_glow_source"
                 android:layout_width="match_parent"
                 android:layout_height="360dp"
                 android:background="@color/mobile_color_background">
 
-                <com.newtube.mobile.ui.common.RgbGlow
+                <banzema.productions.cooper.ui.common.RgbGlow
                     android:id="@+id/mobile_you_glow"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 
-            </com.newtube.mobile.ui.common.GlassSource>
+            </banzema.productions.cooper.ui.common.GlassSource>
 
             <LinearLayout
                 android:id="@+id/mobile_you_content"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingBottom="@dimen/orvitube_nav_clearance">
+                android:paddingBottom="@dimen/cooper_nav_clearance">
 
                 <!-- Account header, as YouTube's You page has it: a big avatar, the name and the
                      email, then the Accounts and Settings pills. A tap on the header or on Accounts
@@ -186,13 +186,13 @@
                     android:paddingTop="16dp"
                     android:paddingBottom="12dp">
 
-                    <!-- ORVITUBE(glass): the avatar sits in a frosted disc; signed out, the disc is the avatar. -->
-                    <com.newtube.mobile.ui.common.GlassView
+                    <!-- COOPER(glass): the avatar sits in a frosted disc; signed out, the disc is the avatar. -->
+                    <banzema.productions.cooper.ui.common.GlassView
                         android:id="@+id/mobile_you_avatar_glass"
                         android:layout_width="96dp"
                         android:layout_height="96dp"
                         app:glassCornerRadius="48dp"
-                        app:glassTint="@color/orvitube_glass_button">
+                        app:glassTint="@color/cooper_glass_button">
 
                         <ImageView
                             android:id="@+id/mobile_you_avatar"
@@ -202,7 +202,7 @@
                             android:contentDescription="@null"
                             android:src="@drawable/ic_you_avatar" />
 
-                    </com.newtube.mobile.ui.common.GlassView>
+                    </banzema.productions.cooper.ui.common.GlassView>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -211,7 +211,7 @@
                         android:layout_weight="1"
                         android:orientation="vertical">
 
-                        <!-- ORVITUBE(recap, #487): in December the year's Recap sits beside the name. -->
+                        <!-- COOPER(recap, #487): in December the year's Recap sits beside the name. -->
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -262,7 +262,7 @@
 
                 </LinearLayout>
 
-                <!-- ORVITUBE(you page): Accounts / Settings as two tiles on an accent glass card, like Library's
+                <!-- COOPER(you page): Accounts / Settings as two tiles on an accent glass card, like Library's
                      (the card is set in MobileBrowseActivity.setupYouPanel). -->
                 <LinearLayout
                     android:id="@+id/mobile_you_actions"
@@ -384,7 +384,7 @@
         </ScrollView>
 
 
-        <!-- ORVITUBE(shorts): the Shorts tab shows only this while its player opens. -->
+        <!-- COOPER(shorts): the Shorts tab shows only this while its player opens. -->
         <FrameLayout
             android:id="@+id/mobile_shorts_loading"
             android:layout_width="0dp"
@@ -398,16 +398,16 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <ProgressBar
-                style="@style/Widget.OrviTube.GlassSpinner"
+                style="@style/Widget.Cooper.GlassSpinner"
                 android:layout_gravity="center" />
 
         </FrameLayout>
 
-    </com.newtube.mobile.ui.common.PanelLayout>
+    </banzema.productions.cooper.ui.common.PanelLayout>
 
-    </com.newtube.mobile.ui.common.GlassSource>
+    </banzema.productions.cooper.ui.common.GlassSource>
 
-    <!-- ORVITUBE(you top fade): on the You page, the page colour fading down to nothing behind the
+    <!-- COOPER(you top fade): on the You page, the page colour fading down to nothing behind the
          top pills, coming in as the page scrolls, so the rows melt away under them - no bar edge,
          no blur (a full-width live frost made scrolling lag). Gradient and alpha: MobileBrowseActivity. -->
     <View
@@ -420,10 +420,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ORVITUBE(youtube mode): YouTube's top bar - one flat frost behind the brand, the buttons and
+    <!-- COOPER(youtube mode): YouTube's top bar - one flat frost behind the brand, the buttons and
          the tabs, full width, down to the tabs' foot (the top row alone when there are none). Gone
          unless YouTube mode is on; MobileBrowseActivity slides it with them. -->
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         app:glassTopBar="true"
         android:id="@+id/mobile_top_frost"
         android:layout_width="0dp"
@@ -431,13 +431,13 @@
         android:visibility="gone"
         app:glassCornerRadius="0dp"
         app:glassLiquid="false"
-        app:glassTint="?attr/orvitubeNavTint"
+        app:glassTint="?attr/cooperNavTint"
         app:layout_constraintBottom_toBottomOf="@id/mobile_chip_track"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ORVITUBE(glass): no top bar - two floating liquid-glass pills, the same glass as the nav
+    <!-- COOPER(glass): no top bar - two floating liquid-glass pills, the same glass as the nav
          capsule (Glass.blur): the brand on the left (a You sub-screen swaps it for a back arrow and
          the section's name - BrowseTopBar), cast and search on the right. The page scrolls under
          both; MobileBrowseActivity pads the lists by this row's height. -->
@@ -455,7 +455,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <com.newtube.mobile.ui.common.GlassView
+        <banzema.productions.cooper.ui.common.GlassView
             app:glassTopBar="true"
             android:id="@+id/mobile_brand_glass"
             android:layout_width="wrap_content"
@@ -463,7 +463,7 @@
             android:layout_marginEnd="12dp"
             android:elevation="6dp"
             app:glassCornerRadius="22dp"
-            app:glassTint="@color/orvitube_glass_tint">
+            app:glassTint="@color/cooper_glass_tint">
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -473,7 +473,7 @@
                 android:paddingStart="14dp"
                 android:paddingEnd="16dp">
 
-                <!-- NEWTUBE(you-subscreen): only on a section opened from a You row - BrowseTopBar. -->
+                <!-- COOPER(you-subscreen): only on a section opened from a You row - BrowseTopBar. -->
                 <ImageButton
                     android:id="@+id/mobile_title_back"
                     android:layout_width="36dp"
@@ -492,7 +492,7 @@
                     android:layout_height="22dp"
                     android:layout_marginEnd="8dp"
                     android:importantForAccessibility="no"
-                    android:src="@drawable/ic_orvitube_mark_default" />
+                    android:src="@drawable/ic_cooper_mark_default" />
 
                 <TextView
                     android:id="@+id/mobile_title_bar"
@@ -506,7 +506,7 @@
                     android:textColor="@color/mobile_color_on_surface"
                     android:textSize="15sp" />
 
-                <!-- ORVITUBE(issue #301): while the phone has no working connection the pill grows
+                <!-- COOPER(issue #301): while the phone has no working connection the pill grows
                      this red label; Home is then Smart Offline's saved batch. -->
                 <TextView
                     android:id="@+id/mobile_offline_badge"
@@ -524,9 +524,9 @@
 
             </LinearLayout>
 
-        </com.newtube.mobile.ui.common.GlassView>
+        </banzema.productions.cooper.ui.common.GlassView>
 
-        <!-- ORVITUBE(feed-strip): what Home's chips fold into while the feed scrolls back up, beside
+        <!-- COOPER(feed-strip): what Home's chips fold into while the feed scrolls back up, beside
              the brand pill (ChipBar); a tap brings the chips back. -->
         <ImageView
             android:id="@+id/mobile_chip_expand"
@@ -545,14 +545,14 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <com.newtube.mobile.ui.common.GlassView
+        <banzema.productions.cooper.ui.common.GlassView
             app:glassTopBar="true"
             android:id="@+id/mobile_actions_glass"
             android:layout_width="wrap_content"
             android:layout_height="44dp"
             android:elevation="6dp"
             app:glassCornerRadius="22dp"
-            app:glassTint="@color/orvitube_glass_tint">
+            app:glassTint="@color/cooper_glass_tint">
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -571,7 +571,7 @@
                     android:padding="11dp"
                     android:src="@drawable/ic_mobile_cast" />
 
-                <!-- ORVITUBE(issue #326): Notifications, when Settings > Customization turns it on. -->
+                <!-- COOPER(issue #326): Notifications, when Settings > Customization turns it on. -->
                 <FrameLayout
                     android:layout_width="wrap_content"
                     android:layout_height="44dp">
@@ -586,7 +586,7 @@
                         android:padding="11dp"
                         android:src="@drawable/ic_menu_bell" />
 
-                    <!-- ORVITUBE(issue #541): new videos since the bell was last opened; the bell says it aloud. -->
+                    <!-- COOPER(issue #541): new videos since the bell was last opened; the bell says it aloud. -->
                     <TextView
                         android:id="@+id/mobile_bell_badge"
                         android:layout_width="wrap_content"
@@ -618,13 +618,13 @@
 
             </LinearLayout>
 
-        </com.newtube.mobile.ui.common.GlassView>
+        </banzema.productions.cooper.ui.common.GlassView>
 
     </LinearLayout>
 
-    <!-- ORVITUBE(feed-strip): Home's topic chips, liquid-glass pills floating under the top pills;
+    <!-- COOPER(feed-strip): Home's topic chips, liquid-glass pills floating under the top pills;
          the feed scrolls under them (FeedStrip, the page padded by this row too).
-         ORVITUBE(issue #161): 4dp of headroom laid over the top row, so the chips' shadows aren't
+         COOPER(issue #161): 4dp of headroom laid over the top row, so the chips' shadows aren't
          cut flat on top; refreshTopPadding takes it back off. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/mobile_chip_row"
@@ -641,9 +641,9 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/mobile_top_glass" />
 
-    <!-- ORVITUBE(glass segmented): the same chips as one glass segment (Settings > Customization > Chips
+    <!-- COOPER(glass segmented): the same chips as one glass segment (Settings > Customization > Chips
          style); ChipBar floats whichever is picked. -->
-    <com.newtube.mobile.ui.common.GlassChipTrack
+    <banzema.productions.cooper.ui.common.GlassChipTrack
         android:id="@+id/mobile_chip_track"
         android:layout_width="0dp"
         android:layout_height="44dp"
@@ -665,8 +665,8 @@
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/mobile_mini_player"
         android:contentDescription="@string/mobile_mini_expand"
-        android:layout_width="@dimen/orvitube_mini_width"
-        android:layout_height="@dimen/orvitube_mini_height"
+        android:layout_width="@dimen/cooper_mini_width"
+        android:layout_height="@dimen/cooper_mini_height"
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="10dp"
         android:clickable="true"
@@ -675,7 +675,7 @@
         app:cardBackgroundColor="@android:color/black"
         app:cardCornerRadius="18dp"
         app:cardElevation="8dp"
-        app:strokeColor="@color/orvitube_glass_stroke"
+        app:strokeColor="@color/cooper_glass_stroke"
         app:strokeWidth="1dp"
         app:layout_constraintBottom_toTopOf="@id/mobile_nav_glass"
         app:layout_constraintEnd_toEndOf="parent"
@@ -685,7 +685,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <!-- NEWTUBE(issue #9): an AspectRatioFrameLayout (FIT), given the video's shape by
+            <!-- COOPER(issue #9): an AspectRatioFrameLayout (FIT), given the video's shape by
                  MiniPlayerBridge.fitToVideo: other shapes are letterboxed, not stretched. -->
             <androidx.media3.ui.AspectRatioFrameLayout
                 android:id="@+id/mobile_mini_player_frame"
@@ -703,7 +703,7 @@
 
             </androidx.media3.ui.AspectRatioFrameLayout>
 
-            <!-- ORVITUBE(issue #233): compact corner controls on the Default card. -->
+            <!-- COOPER(issue #233): compact corner controls on the Default card. -->
             <ImageButton
                 android:id="@+id/mobile_mini_play_pause"
                 android:layout_width="36dp"
@@ -764,7 +764,7 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <com.newtube.mobile.ui.common.GlowProgressBar
+            <banzema.productions.cooper.ui.common.GlowProgressBar
                 android:id="@+id/mobile_mini_progress"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
@@ -779,24 +779,24 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- ORVITUBE(glass): the bottom nav floats as a blurred glass capsule over the page (Glass.blur).
+    <!-- COOPER(glass): the bottom nav floats as a blurred glass capsule over the page (Glass.blur).
          The screen's content already stops above the system navigation bar (MobileActivity insets),
          so the 12dp margin is measured from there. -->
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         android:id="@+id/mobile_nav_glass"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="?attr/orvitubeNavSideMargin"
-        android:layout_marginBottom="?attr/orvitubeNavBottomMargin"
+        android:layout_marginHorizontal="?attr/cooperNavSideMargin"
+        android:layout_marginBottom="?attr/cooperNavBottomMargin"
         android:elevation="6dp"
         android:padding="6dp"
-        app:glassCornerRadius="?attr/orvitubeNavCorner"
-        app:glassLiquid="?attr/orvitubeNavLiquid"
-        app:glassTint="?attr/orvitubeNavTint"
+        app:glassCornerRadius="?attr/cooperNavCorner"
+        app:glassLiquid="?attr/cooperNavLiquid"
+        app:glassTint="?attr/cooperNavTint"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintWidth_max="?attr/orvitubeNavMaxWidth">
+        app:layout_constraintWidth_max="?attr/cooperNavMaxWidth">
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/mobile_bottom_nav"
@@ -804,7 +804,7 @@
             android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             app:elevation="0dp"
-            app:itemBackground="?attr/orvitubeNavItemBackground"
+            app:itemBackground="?attr/cooperNavItemBackground"
             app:itemIconSize="24dp"
             app:itemIconTint="@color/mobile_bottom_nav_item"
             app:itemRippleColor="@android:color/transparent"
@@ -815,12 +815,12 @@
             app:labelVisibilityMode="labeled"
             app:paddingBottomSystemWindowInsets="false" />
 
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
-    <!-- ORVITUBE(search fab): a scroll down shrinks the nav bar into this Search bubble in a bottom
+    <!-- COOPER(search fab): a scroll down shrinks the nav bar into this Search bubble in a bottom
          corner, a scroll up stretches it back into the bar (MobileBrowseActivity.morphSearch; the
          corner is Settings > Customization's, set in code). Corners always round: a capsule at any size. -->
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         android:id="@+id/mobile_search_fab"
         android:layout_width="56dp"
         android:layout_height="56dp"
@@ -832,7 +832,7 @@
         android:focusable="true"
         android:visibility="invisible"
         app:glassCornerRadius="999dp"
-        app:glassTint="@color/orvitube_glass_tint"
+        app:glassTint="@color/cooper_glass_tint"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -844,11 +844,11 @@
             android:src="@drawable/ic_mobile_search"
             android:tint="@color/mobile_color_on_surface" />
 
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
-    <!-- ORVITUBE(issue #511): the open tab's bubble, in the corner Search's doesn't take, when
+    <!-- COOPER(issue #511): the open tab's bubble, in the corner Search's doesn't take, when
          Settings > Customization folds the bar into the tab too. Its icon is set in code; a tap opens the bar. -->
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         android:id="@+id/mobile_tab_fab"
         android:layout_width="56dp"
         android:layout_height="56dp"
@@ -859,7 +859,7 @@
         android:focusable="true"
         android:visibility="invisible"
         app:glassCornerRadius="999dp"
-        app:glassTint="@color/orvitube_glass_tint"
+        app:glassTint="@color/cooper_glass_tint"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
@@ -870,11 +870,11 @@
             android:contentDescription="@null"
             android:tint="@color/mobile_color_on_surface" />
 
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
-    <!-- ORVITUBE(nav lens, issue #46): the liquid glass lens a tab switch glides across the bar;
+    <!-- COOPER(nav lens, issue #46): the liquid glass lens a tab switch glides across the bar;
          sized and placed in code (NavLens.play), there only while it moves. -->
-    <com.newtube.mobile.ui.common.NavLens
+    <banzema.productions.cooper.ui.common.NavLens
         android:id="@+id/mobile_nav_lens"
         android:layout_width="1dp"
         android:layout_height="1dp"
@@ -883,10 +883,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ORVITUBE(issue #130): a held tab's glass hint above the bar - "Tabs customization" with the
+    <!-- COOPER(issue #130): a held tab's glass hint above the bar - "Tabs customization" with the
          tab names on; with them off the tab's name, and "Change" on a tab Settings can swap.
          Placed in code (showNavHint). -->
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         android:id="@+id/mobile_nav_hint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -895,7 +895,7 @@
         android:focusable="true"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
-        app:glassTint="@color/orvitube_glass_tint"
+        app:glassTint="@color/cooper_glass_tint"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -928,12 +928,12 @@
 
         </LinearLayout>
 
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
-    <!-- ORVITUNE: "Tap here to switch to OrviTune" under the brand pill on Home, each time until its X
-         closes it (MobileBrowseActivity.showOrviTuneHint). Placed in code. -->
-    <com.newtube.mobile.ui.common.GlassView
-        android:id="@+id/mobile_orvitune_hint"
+    <!-- COOPER_MUSIC: "Tap here to switch to Cooper Music" under the brand pill on Home, each time until its X
+         closes it (MobileBrowseActivity.showCooperMusicHint). Placed in code. -->
+    <banzema.productions.cooper.ui.common.GlassView
+        android:id="@+id/mobile_cooper_music_hint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:clickable="true"
@@ -941,7 +941,7 @@
         android:focusable="true"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
-        app:glassTint="@color/orvitube_glass_tint"
+        app:glassTint="@color/cooper_glass_tint"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -958,19 +958,19 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_orvitune" />
+                android:src="@drawable/ic_cooper_music" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:maxLines="1"
-                android:text="@string/orvitune_home_hint"
+                android:text="@string/cooper_music_home_hint"
                 android:textColor="@color/mobile_color_on_surface"
                 android:textSize="15sp" />
 
             <ImageView
-                android:id="@+id/mobile_orvitune_hint_close"
+                android:id="@+id/mobile_cooper_music_hint_close"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_marginStart="4dp"
@@ -981,11 +981,11 @@
 
         </LinearLayout>
 
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
-    <!-- ORVITUBE(issue #471): once, after the update: background effects are in Settings. Tap opens
+    <!-- COOPER(issue #471): once, after the update: background effects are in Settings. Tap opens
          Customize > Effects, the X closes it (MobileBrowseActivity.syncEffectsHint). Placed in code. -->
-    <com.newtube.mobile.ui.common.GlassView
+    <banzema.productions.cooper.ui.common.GlassView
         android:id="@+id/mobile_effects_hint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -994,7 +994,7 @@
         android:focusable="true"
         android:visibility="gone"
         app:glassCornerRadius="22dp"
-        app:glassTint="@color/orvitube_glass_tint"
+        app:glassTint="@color/cooper_glass_tint"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -1035,7 +1035,7 @@
 
         </LinearLayout>
 
-    </com.newtube.mobile.ui.common.GlassView>
+    </banzema.productions.cooper.ui.common.GlassView>
 
     <include
         layout="@layout/mobile_greet_overlay"

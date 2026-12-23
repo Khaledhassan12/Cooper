@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ORVITUBE(ask-panel): Ask slides over the watch page under the video, as the comments and the
+<!-- COOPER(ask-panel): Ask slides over the watch page under the video, as the comments and the
      transcript do (same drag, minimize and Back); AskSheet.bindPanel fills it. -->
-<com.newtube.mobile.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<banzema.productions.cooper.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_ask_panel"
@@ -115,7 +115,7 @@
         </androidx.core.widget.NestedScrollView>
 
         <!-- The comments' compose pill: a tap opens the same composer above the keyboard. -->
-        <com.newtube.mobile.ui.common.GlassView
+        <banzema.productions.cooper.ui.common.GlassView
             android:id="@+id/ask_sheet_pill"
             android:layout_width="match_parent"
             android:layout_height="44dp"
@@ -124,7 +124,7 @@
             android:layout_marginBottom="12dp"
             app:glassCornerRadius="22dp"
             app:glassOnGlass="true"
-            app:glassTint="@color/orvitube_glass_pill_tint">
+            app:glassTint="@color/cooper_glass_pill_tint">
 
             <TextView
                 android:id="@+id/ask_sheet_input"
@@ -140,8 +140,8 @@
                 android:textColorHint="@color/mobile_color_on_surface_secondary"
                 android:textSize="15sp" />
 
-        </com.newtube.mobile.ui.common.GlassView>
+        </banzema.productions.cooper.ui.common.GlassView>
 
     </LinearLayout>
 
-</com.newtube.mobile.ui.playback.CommentsPanelLayout>
+</banzema.productions.cooper.ui.playback.CommentsPanelLayout>

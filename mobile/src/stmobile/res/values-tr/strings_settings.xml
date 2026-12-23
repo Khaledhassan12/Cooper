@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_settings_restart_needed">Değişikliği uygulamak için OrviTube’u yeniden başlatın</string>
+    <string name="mobile_settings_restart_needed">Değişikliği uygulamak için Cooper’u yeniden başlatın</string>
     <string name="mobile_settings_restart">Yeniden başlat</string>
     <string name="mobile_settings_off">Kapalı</string>
     <string name="mobile_settings_more">Diğer</string>
@@ -82,13 +82,13 @@
     <string name="mobile_settings_battery_light_desc">Animasyonlar kapatılır, buzlu cam yerine düz cam kullanılır</string>
     <string name="mobile_settings_battery_keep">Efektleri koru</string>
     <string name="mobile_settings_battery_keep_desc">Görünüm ve animasyonlar her zamanki gibi kalır</string>
-    <string name="mobile_settings_battery_note">Animasyonlar, buzlu cam ve mercek efektleri ekranın saniyede birçok kez yeniden çizilmesini gerektirir. OrviTube, telefonun pil tasarrufu açıkken güç tasarrufu için bu efektleri kapatabilir. Pil tasarrufu kapandığında efektler geri gelir.</string>
+    <string name="mobile_settings_battery_note">Animasyonlar, buzlu cam ve mercek efektleri ekranın saniyede birçok kez yeniden çizilmesini gerektirir. Cooper, telefonun pil tasarrufu açıkken güç tasarrufu için bu efektleri kapatabilir. Pil tasarrufu kapandığında efektler geri gelir.</string>
     <string name="mobile_battery_saver_ask">Pil tasarrufu açık. Bu süre boyunca animasyonlar ve buzlu cam kapatılsın mı?</string>
     <string name="mobile_battery_saver_ask_action">Kapat</string>
     <string name="mobile_settings_storage_device">Cihaz depolama alanı</string>
     <string name="mobile_settings_storage_used">Toplam %2$s alanın %1$s kadarı kullanılıyor</string>
     <string name="mobile_settings_storage_free">%1$s boş</string>
-    <string name="mobile_settings_storage_app">OrviTube’un kullandığı alan</string>
+    <string name="mobile_settings_storage_app">Cooper’un kullandığı alan</string>
     <string name="mobile_settings_storage_total">Toplam: %1$s</string>
     <string name="mobile_settings_storage_app_size">Uygulama</string>
     <string name="mobile_settings_storage_cache">Video ve resim önbelleği</string>
@@ -131,13 +131,13 @@
         <item quantity="other">%d kanal dışında tüm abonelikler</item>
     </plurals>
     <string name="mobile_settings_notify_no_channels">Önce oturum açın veya bir kanala abone olun</string>
-    <string name="mobile_settings_notify_reliable">OrviTube kapalıyken</string>
+    <string name="mobile_settings_notify_reliable">Cooper kapalıyken</string>
     <string name="mobile_settings_notify_background">Arka planda çalış</string>
-    <string name="mobile_settings_notify_background_on">İzin verildi. OrviTube kapalıyken de kontroller sürer.</string>
-    <string name="mobile_settings_notify_background_off">İzin verilmedi. Telefonunuz OrviTube kapalıyken kontrolleri durdurabilir. İzin vermek için dokunun.</string>
+    <string name="mobile_settings_notify_background_on">İzin verildi. Cooper kapalıyken de kontroller sürer.</string>
+    <string name="mobile_settings_notify_background_off">İzin verilmedi. Telefonunuz Cooper kapalıyken kontrolleri durdurabilir. İzin vermek için dokunun.</string>
     <string name="mobile_settings_notify_system">Ses ve görünüm</string>
-    <string name="mobile_settings_notify_system_summary">Bu telefonda OrviTube için bildirim ayarları</string>
-    <string name="mobile_settings_notify_note">OrviTube yeni videoları belirli aralıklarla kontrol eder. Android buna en sık 15 dakikada bir izin verir. Infinix, Xiaomi, Oppo ve Vivo gibi bazı telefonlar, uygulamanın arka planda çalışma izni yoksa kontrolleri de durdurur. Bu izni yukarıdan verebilirsiniz.</string>
+    <string name="mobile_settings_notify_system_summary">Bu telefonda Cooper için bildirim ayarları</string>
+    <string name="mobile_settings_notify_note">Cooper yeni videoları belirli aralıklarla kontrol eder. Android buna en sık 15 dakikada bir izin verir. Infinix, Xiaomi, Oppo ve Vivo gibi bazı telefonlar, uygulamanın arka planda çalışma izni yoksa kontrolleri de durdurur. Bu izni yukarıdan verebilirsiniz.</string>
     <string name="mobile_settings_24_hour">24 saat biçimini kullan</string>
     <string name="mobile_settings_24_hour_summary">İlk gösterimlerin ve canlı yayınların başlangıç saatleri için</string>
     <string name="mobile_settings_liquid_glass">Sıvı cam</string>
@@ -151,7 +151,7 @@
     <string name="mobile_settings_nav_labels">Sekme adları</string>
     <string name="mobile_settings_nav_labels_summary">Alt çubuktaki her sekmenin adını simgesinin altında göster</string>
     <string name="mobile_settings_brand_name">Üst çubukta uygulama adı</string>
-    <string name="mobile_settings_brand_name_summary">Üstte simgenin yanında OrviTube adı görünür. Kapalıyken yalnızca simge görünür.</string>
+    <string name="mobile_settings_brand_name_summary">Üstte simgenin yanında Cooper adı görünür. Kapalıyken yalnızca simge görünür.</string>
     <string name="mobile_settings_brand_label">Özel uygulama adı</string>
     <string name="mobile_settings_brand_label_summary">%1$s. Değiştirmek için dokunun (en fazla %2$d karakter).</string>
     <string name="mobile_settings_brand_label_body">Sol üst köşede görünecek ad (en fazla %1$d karakter)</string>
@@ -241,7 +241,7 @@
     <string name="mobile_settings_watch_history_auto">YouTube ayarımı kullan</string>
     <string name="mobile_settings_watch_history_auto_desc">YouTube hesabınızda izleme geçmişi açıksa kaydedilir</string>
     <string name="mobile_settings_watch_history_on">Her zaman kaydet</string>
-    <string name="mobile_settings_watch_history_on_desc">OrviTube her açıldığında YouTube izleme geçmişini yeniden etkinleştirir</string>
+    <string name="mobile_settings_watch_history_on_desc">Cooper her açıldığında YouTube izleme geçmişini yeniden etkinleştirir</string>
     <string name="mobile_settings_watch_history_off">Kaydetme ve gösterme</string>
     <string name="mobile_settings_watch_history_off_desc">İzlediklerin kaydedilmez ve geçmiş gizlenir</string>
     <string name="mobile_settings_watch_history_off_shown">Kaydetme, göstermeye devam et</string>
@@ -256,7 +256,7 @@
     <string name="mobile_settings_clear_search_history">Arama geçmişini temizle</string>
     <string name="mobile_settings_clear_search_history_summary">Bu telefonda kayıtlı aramaları siler</string>
     <string name="mobile_settings_clear_search_history_confirm">Arama geçmişi temizlensin mi?</string>
-    <string name="mobile_settings_clear_search_history_body">OrviTube’un bu telefona kaydettiği aramalar silinecek. Bu işlem geri alınamaz.</string>
+    <string name="mobile_settings_clear_search_history_body">Cooper’un bu telefona kaydettiği aramalar silinecek. Bu işlem geri alınamaz.</string>
 
     <string name="mobile_settings_backup_now">Şimdi yedekle</string>
     <string name="mobile_settings_backup_now_summary">Ayarlarınızı şu konuma kaydeder: %1$s</string>
@@ -265,7 +265,7 @@
     <string name="mobile_settings_restore_summary">Yedek konumu: %1$s</string>
     <string name="mobile_settings_auto_backup">Otomatik yedekleme</string>
     <string name="mobile_settings_auto_backup_off">Hiçbir zaman</string>
-    <string name="mobile_settings_backup_note">Yedek, OrviTube’da yaptığınız tüm ayarları içerir. Abonelikleriniz ve izleme geçmişiniz gibi YouTube hesabınıza ait bilgiler hesabınızda kalır. Android ayrıca OrviTube ayarlarınızı Google hesabınıza kendiliğinden yedekler ve OrviTube’u aynı hesapla yeniden yüklediğinizde geri getirir.</string>
+    <string name="mobile_settings_backup_note">Yedek, Cooper’da yaptığınız tüm ayarları içerir. Abonelikleriniz ve izleme geçmişiniz gibi YouTube hesabınıza ait bilgiler hesabınızda kalır. Android ayrıca Cooper ayarlarınızı Google hesabınıza kendiliğinden yedekler ve Cooper’u aynı hesapla yeniden yüklediğinizde geri getirir.</string>
 
     <string name="mobile_settings_home_layout">Ana Sayfa düzeni</string>
     <string name="mobile_settings_app_icon">Uygulama simgesi</string>
@@ -295,7 +295,7 @@
     <string name="mobile_loader_glass_orb">Cam küre</string>
     <string name="mobile_loader_morphing_blob">Sıvı damla</string>
     <string name="mobile_loader_glass_orbit">Cam yörünge</string>
-    <string name="mobile_app_icon_pending">Yeni simgeyi hemen her yerde kullanmak için OrviTube’u yeniden başlatın. Aksi hâlde simge uygulamadan çıktığınızda değişir.</string>
+    <string name="mobile_app_icon_pending">Yeni simgeyi hemen her yerde kullanmak için Cooper’u yeniden başlatın. Aksi hâlde simge uygulamadan çıktığınızda değişir.</string>
     <string name="mobile_settings_home_layout_feed">Akış</string>
     <string name="mobile_settings_home_layout_feed_desc">YouTube’daki gibi tek bir video listesi</string>
     <string name="mobile_settings_home_layout_rows">Satırlar</string>
@@ -337,7 +337,7 @@
 
     <string name="mobile_settings_screen_off">Ekran kapalıyken oynatmaya devam et</string>
     <string name="mobile_settings_screen_off_on">İzin verildi. Pil tasarrufu sesi durdurmaz.</string>
-    <string name="mobile_settings_screen_off_off">Pil tasarrufu sesi durdurabilir. OrviTube’un arka planda çalışmasına izin vermek için dokunun.</string>
+    <string name="mobile_settings_screen_off_off">Pil tasarrufu sesi durdurabilir. Cooper’un arka planda çalışmasına izin vermek için dokunun.</string>
     <string name="mobile_settings_seek_thumb">İlerleme çubuğu tutamacı</string>
     <string name="mobile_settings_seek_thumb_dot">Nokta</string>
     <string name="mobile_settings_seek_thumb_picture">Kendi resminiz</string>
@@ -355,7 +355,7 @@
     <string name="mobile_settings_shorts_pip">Pencere içinde pencere</string>
     <string name="mobile_settings_shorts_pip_summary">Short oynarken uygulamadan çıkınca küçük bir pencereye küçülür</string>
     <string name="mobile_settings_shorts_background">Arka planda oynatma</string>
-    <string name="mobile_settings_shorts_background_summary">OrviTube\'dan çıkınca veya ekranı kilitleyince ses çalmaya devam eder ve yalnızca ses Shorts\'ta da sürer. Kapalıysa Short duraklar ve geri döndüğünüzde devam eder</string>
+    <string name="mobile_settings_shorts_background_summary">Cooper\'dan çıkınca veya ekranı kilitleyince ses çalmaya devam eder ve yalnızca ses Shorts\'ta da sürer. Kapalıysa Short duraklar ve geri döndüğünüzde devam eder</string>
     <string name="mobile_settings_group_videos">Videolar</string>
     <string name="mobile_settings_group_shorts">Shorts</string>
     <string name="mobile_settings_video_ends">Video bittiğinde</string>
@@ -374,7 +374,7 @@
     <string name="mobile_settings_remember_speed_video">Her video için ayrı</string>
     <string name="mobile_settings_remember_speed_all">Tüm videolar için aynı</string>
     <string name="mobile_settings_remember_speed_none">Hatırlama</string>
-    <string name="mobile_settings_remember_speed_none_desc">OrviTube her açıldığında 1x hıza döner</string>
+    <string name="mobile_settings_remember_speed_none_desc">Cooper her açıldığında 1x hıza döner</string>
     <string name="mobile_settings_speed_list">Diğer hızlar menüsündeki seçenekler</string>
     <string name="mobile_settings_speed_list_basic">Kısa liste</string>
     <string name="mobile_settings_speed_list_fine">Küçük adımlar</string>
@@ -420,7 +420,7 @@
     <string name="mobile_settings_loudness">Ses düzeyini dengele</string>
     <string name="mobile_settings_loudness_summary">Yüksek sesli videoları YouTube’un normal ses düzeyine indirir</string>
     <string name="mobile_settings_player_volume">Oynatıcı ses düzeyi</string>
-    <string name="mobile_settings_quality_data_saver_note">Android’in Veri Tasarrufu açıkken OrviTube, mobil veri kullanırken videonun daha kısa bir bölümünü önceden yükler.</string>
+    <string name="mobile_settings_quality_data_saver_note">Android’in Veri Tasarrufu açıkken Cooper, mobil veri kullanırken videonun daha kısa bir bölümünü önceden yükler.</string>
 
     <string name="mobile_settings_caption_style">Stil</string>
     <string name="mobile_settings_caption_size">Boyut</string>
@@ -451,7 +451,7 @@
     <string name="mobile_settings_dearrow_thumbnails_summary">Küçük resimler yerine topluluğun seçtiği video karelerini gösterir</string>
     <string name="mobile_settings_dearrow_note">Listelerde gördüğünüz videoların kimlikleri DeArrow’a gönderilir.</string>
 
-    <string name="mobile_settings_advanced_note">Bu ayarlar OrviTube’un video akışını ve ağ bağlantısını yönetir. Çoğu kullanıcının bunları değiştirmesi gerekmez.</string>
+    <string name="mobile_settings_advanced_note">Bu ayarlar Cooper’un video akışını ve ağ bağlantısını yönetir. Çoğu kullanıcının bunları değiştirmesi gerekmez.</string>
     <string name="mobile_settings_streaming">Video akışı</string>
     <string name="mobile_settings_buffer">Arabellek</string>
     <string name="mobile_settings_buffer_low_desc">Yaklaşık 25 saniye önceden yükler. En az belleği kullanır.</string>
@@ -482,7 +482,7 @@
     <string name="mobile_settings_chapter_popup_summary">Her bölüm başladığında adını gösterir. Sonraki bölüme geçmek için bildirime dokunun.</string>
     <string name="mobile_settings_network">Ağ</string>
     <string name="mobile_settings_proxy">Web proxy’si</string>
-    <string name="mobile_settings_proxy_summary">OrviTube trafiğini bir HTTP veya SOCKS proxy sunucusu üzerinden yönlendirir</string>
+    <string name="mobile_settings_proxy_summary">Cooper trafiğini bir HTTP veya SOCKS proxy sunucusu üzerinden yönlendirir</string>
     <string name="mobile_settings_dns">YouTube sunucularını bulma yöntemi</string>
     <string name="mobile_settings_dns_ipv4">Önce IPv4</string>
     <string name="mobile_settings_dns_ipv4_desc">Varsayılan. IPv6’nın düzgün çalışmadığı ağlarda bağlantı sorununu giderir.</string>
@@ -530,7 +530,7 @@
     <string name="mobile_settings_playlists_style_grid_short">Oynatma listeleri</string>
     <string name="mobile_settings_playlists_style_rows_short">Videolar</string>
     <string name="mobile_settings_interface_size_sample">Video başlığı bu boyutta böyle görünür</string>
-    <string name="mobile_settings_interface_size_sample_meta">OrviTube · 1,2 milyon görüntüleme · 2 gün önce</string>
+    <string name="mobile_settings_interface_size_sample_meta">Cooper · 1,2 milyon görüntüleme · 2 gün önce</string>
     <string name="mobile_settings_tab_glow">Sekme parıltısı</string>
     <string name="mobile_settings_tab_glow_white">Beyaz</string>
     <string name="mobile_settings_tab_glow_white_desc">Sade beyaz bir parıltı (açık temada gri)</string>
@@ -539,7 +539,7 @@
     <string name="mobile_settings_tab_glow_tabs">Sekme renkleri</string>
     <string name="mobile_settings_tab_glow_tabs_desc">Her sekme kendi renginde parlar</string>
     <string name="mobile_settings_tab_glow_accent">Vurgu rengi</string>
-    <string name="mobile_settings_tab_glow_accent_desc">Tüm sekmeler OrviTube kırmızısıyla parlar</string>
+    <string name="mobile_settings_tab_glow_accent_desc">Tüm sekmeler Cooper kırmızısıyla parlar</string>
     <string name="mobile_settings_tab_glow_off">Kapalı</string>
     <string name="mobile_settings_you_glow">Siz sayfasında parıltı</string>
     <string name="mobile_settings_you_glow_accent_desc">Siz sayfasının üst köşesindeki ışık seçtiğiniz vurgu rengini alır</string>
@@ -580,19 +580,19 @@
     <string name="mobile_settings_transfer_export_summary">Ayarlarınızı saklayın veya başka bir telefona taşıyın</string>
     <string name="mobile_settings_transfer_share">Ayarları bir arkadaşla paylaş</string>
     <string name="mobile_settings_transfer_share_summary">Ayar dosyanızı mesajla veya e-postayla gönderin</string>
-    <string name="mobile_settings_transfer_share_text">OrviTube ayarlarım. OrviTube’da Ayarlar &gt; Yedekleme ve geri yükleme &gt; Ayarları dosyadan içe aktar yolunu izleyin.</string>
+    <string name="mobile_settings_transfer_share_text">Cooper ayarlarım. Cooper’da Ayarlar &gt; Yedekleme ve geri yükleme &gt; Ayarları dosyadan içe aktar yolunu izleyin.</string>
     <string name="mobile_settings_transfer_import">Ayarları dosyadan içe aktar</string>
     <string name="mobile_settings_transfer_import_summary">Kaydettiğiniz veya bir arkadaşınızın gönderdiği ayar dosyasını yükleyin</string>
-    <string name="mobile_settings_transfer_import_confirm">Mevcut ayarlarınızın yerini dosyadaki ayarlar alacak ve OrviTube yeniden başlayacak. Hesaplarınız, izleme geçmişiniz, indirmeleriniz ve şifreleriniz korunacak. Dosyadaki OrviTune çalma listeleri sizinkilere eklenir.</string>
+    <string name="mobile_settings_transfer_import_confirm">Mevcut ayarlarınızın yerini dosyadaki ayarlar alacak ve Cooper yeniden başlayacak. Hesaplarınız, izleme geçmişiniz, indirmeleriniz ve şifreleriniz korunacak. Dosyadaki Cooper Music çalma listeleri sizinkilere eklenir.</string>
     <string name="mobile_settings_transfer_import_button">İçe aktar</string>
     <string name="mobile_settings_transfer_include">Neler dahil edilsin</string>
-    <string name="mobile_settings_transfer_orvitube">OrviTube ayarları</string>
-    <string name="mobile_settings_transfer_orvitune">OrviTune ayarları ve çalma listeleri</string>
+    <string name="mobile_settings_transfer_cooper">Cooper ayarları</string>
+    <string name="mobile_settings_transfer_cooper_music">Cooper Music ayarları ve çalma listeleri</string>
     <string name="mobile_settings_transfer_both">İkisi de</string>
     <string name="mobile_settings_transfer_saved">Ayarlar kaydedildi</string>
-    <string name="mobile_settings_transfer_imported">Ayarlar içe aktarıldı. OrviTube yeniden başlatılıyor.</string>
+    <string name="mobile_settings_transfer_imported">Ayarlar içe aktarıldı. Cooper yeniden başlatılıyor.</string>
     <string name="mobile_settings_transfer_failed">Ayar dosyası kaydedilemedi</string>
-    <string name="mobile_settings_transfer_not_settings">Bu bir OrviTube ayar dosyası değil</string>
+    <string name="mobile_settings_transfer_not_settings">Bu bir Cooper ayar dosyası değil</string>
 
     <string name="mobile_settings_stable_volume">Sabit ses düzeyi</string>
     <string name="mobile_settings_stable_volume_summary">YouTube’un sıkıştırılmış sesiyle yüksek ve düşük sesler arasındaki farkı azaltır. Açacağınız sonraki videodan itibaren geçerlidir.</string>
@@ -600,7 +600,7 @@
     <string name="mobile_settings_audio_language_original">Orijinal</string>
     <string name="mobile_settings_audio_language_original_desc">Videonun orijinal dili</string>
     <string name="mobile_settings_audio_language_app">Uygulama dili</string>
-    <string name="mobile_settings_audio_language_app_desc">OrviTube’un dil ayarını kullanır. Sistem dili seçiliyse Android’in dil tercihleri kullanılır.</string>
+    <string name="mobile_settings_audio_language_app_desc">Cooper’un dil ayarını kullanır. Sistem dili seçiliyse Android’in dil tercihleri kullanılır.</string>
     <string name="mobile_settings_audio_language_system">Sistem dilleri</string>
     <string name="mobile_settings_audio_language_system_desc">Android’de tercih ettiğiniz diller, belirlediğiniz sırayla</string>
     <string name="mobile_settings_auto_dubs">Otomatik dublaj</string>
@@ -639,7 +639,7 @@
     <string name="mobile_settings_home_preview_continue_summary">Önizlemesi oynayan bir videoya dokunduğunuzda video kaldığı yerden açılır</string>
 
     <string name="mobile_settings_coffee_title">Yashwanth’ı destekleyin ☕</string>
-    <string name="mobile_settings_coffee_subtitle">Bağışlar OrviTube’un geliştiricisi Yashwanth’a gider. Nereden bağış yapıyorsunuz?</string>
+    <string name="mobile_settings_coffee_subtitle">Bağışlar Cooper’un geliştiricisi Yashwanth’a gider. Nereden bağış yapıyorsunuz?</string>
     <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
     <string name="mobile_settings_coffee_india">Hindistan</string>
     <string name="mobile_settings_coffee_india_summary">UPI ile öde · ₹</string>
@@ -709,7 +709,7 @@
     <string name="mobile_settings_seek_preview_quality_default">Varsayılan</string>
     <string name="mobile_settings_seek_preview_quality_same">Videoyla aynı</string>
     <string name="mobile_settings_background_play">Arka planda oynatma</string>
-    <string name="mobile_settings_background_play_summary">OrviTube\'dan çıkınca, ekranı kilitleyince veya son uygulamalardan kaldırınca ses çalmaya devam eder. Kapalıysa video duraklar (OrviTune şarkıları çalmaya devam eder)</string>
+    <string name="mobile_settings_background_play_summary">Cooper\'dan çıkınca, ekranı kilitleyince veya son uygulamalardan kaldırınca ses çalmaya devam eder. Kapalıysa video duraklar (Cooper Music şarkıları çalmaya devam eder)</string>
     <string name="mobile_settings_smart_offline">Smart Offline</string>
     <string name="mobile_settings_on">Açık</string>
     <string name="mobile_settings_smart_offline_summary">Ana sayfa, Shorts, abonelikler veya oynatma listelerinden bir grubu bağlantısız izlemek için Wi-Fi ile kaydeder. Sonraki grup, ancak bu gruptaki her videoyu izlediğinizde veya sildiğinizde gelir.</string>
@@ -750,13 +750,13 @@
     <string name="mobile_settings_home_effect_sakura_desc">Kiraz çiçeği yaprakları kartların arkasından savrulur</string>
     <string name="mobile_settings_home_effect_stars">Yıldızlar</string>
     <string name="mobile_settings_home_effect_stars_desc">Parıldayan sakin bir yıldızlı gökyüzü</string>
-    <string name="mobile_settings_home_effect_note">OrviTube ve OrviTune\'da akışlarınızın, Siz sayfasının ve arama sonuçlarının arkasında ya da yalnızca Ana Sayfada görünür. Biraz daha fazla pil kullanır ve eski telefonlarda kaydırma biraz daha az akıcı olabilir. Pil tasarrufunda veya telefonun animasyonları kapalıyken durur, bu sırada OrviTune kapak parıltısı dinlenir.</string>
+    <string name="mobile_settings_home_effect_note">Cooper ve Cooper Music\'da akışlarınızın, Siz sayfasının ve arama sonuçlarının arkasında ya da yalnızca Ana Sayfada görünür. Biraz daha fazla pil kullanır ve eski telefonlarda kaydırma biraz daha az akıcı olabilir. Pil tasarrufunda veya telefonun animasyonları kapalıyken durur, bu sırada Cooper Music kapak parıltısı dinlenir.</string>
     <string name="mobile_settings_home_effect_glow_rest">Bir arka plan efekti açıkken kaydırma akıcı kalsın diye duraklatılır</string>
     <string name="mobile_settings_home_effect_home_only">Yalnızca Ana Sayfada</string>
-    <string name="mobile_settings_home_effect_home_only_summary">Yalnızca OrviTube ve OrviTune Ana Sayfasında göster, diğer sayfalarda değil</string>
+    <string name="mobile_settings_home_effect_home_only_summary">Yalnızca Cooper ve Cooper Music Ana Sayfasında göster, diğer sayfalarda değil</string>
     <string name="mobile_effects_hint">Arka plan efektlerini deneyin</string>
 
-    <!-- Added from upstream OrviTube 3.8.3 -->
+    <!-- Added from upstream Cooper 3.8.3 -->
     <string name="mobile_settings_download_audio_format">İndirilen ses biçimi</string>
     <string name="mobile_settings_download_audio_m4a">M4A (YouTube\'un kendisi)</string>
     <string name="mobile_settings_download_audio_m4a_desc">YouTube\'un gönderdiği gibi kaydedilir, kayıp yok, hemen hazır</string>
@@ -815,7 +815,7 @@
     <string name="mobile_settings_new_ring_accent">Vurgu rengi</string>
     <string name="mobile_settings_new_ring_google">Google gökkuşağı</string>
     <string name="mobile_settings_download_gallery">İndirilenleri Galeri ve Dosyalar uygulamalarında göster</string>
-    <string name="mobile_settings_download_gallery_summary">Kapalıyken yeni indirmeler OrviTube içinde kalır. Galeride ve dosya yöneticilerinde görünmez.</string>
+    <string name="mobile_settings_download_gallery_summary">Kapalıyken yeni indirmeler Cooper içinde kalır. Galeride ve dosya yöneticilerinde görünmez.</string>
     <string name="mobile_battery_week_label">son 7 gündeki izleme süresi</string>
     <string name="mobile_battery_week_used">Pil tüketimi: %%%1$d</string>
     <string name="mobile_battery_percent">%%%1$d</string>
@@ -853,7 +853,7 @@
     <string name="mobile_battery_effects_header">Efektler</string>
     <string name="mobile_settings_storage_auto_clear">Önbelleği otomatik temizle</string>
     <string name="mobile_settings_storage_auto_clear_off">Kapalı</string>
-    <string name="mobile_settings_storage_auto_clear_note">OrviTube açıldığında önbellek bu sınırı aşıyorsa temizlenir. İndirilenler korunur.</string>
+    <string name="mobile_settings_storage_auto_clear_note">Cooper açıldığında önbellek bu sınırı aşıyorsa temizlenir. İndirilenler korunur.</string>
     <string name="mobile_settings_brand_font">Uygulama adının yazı stili</string>
     <string name="mobile_settings_brand_opacity">Uygulama adının opaklığı</string>
     <string name="mobile_settings_brand_font_default">Varsayılan</string>
@@ -889,7 +889,7 @@
     <string name="mobile_icon_background_red">Kırmızı</string>
     <string name="mobile_icon_background_glass">Cam</string>
     <string name="mobile_settings_bar_stretch">Çubuğu esnet</string>
-    <string name="mobile_settings_bar_stretch_summary">OrviTube ve OrviTune\'da sekme çubuğunu uçlarından dışa doğru ya da yukarı aşağı çektiğinizde lastik gibi esner</string>
+    <string name="mobile_settings_bar_stretch_summary">Cooper ve Cooper Music\'da sekme çubuğunu uçlarından dışa doğru ya da yukarı aşağı çektiğinizde lastik gibi esner</string>
     <string name="mobile_settings_emoji">Emoji</string>
     <string name="mobile_settings_emoji_file">Emoji yazı tipiniz</string>
     <string name="mobile_settings_emoji_file_hint">TTF biçiminde bir emoji yazı tipi seçin (örneğin iPhone emoji yazı tipi)</string>
@@ -902,8 +902,8 @@
     <string name="mobile_settings_message_pills">Açılır mesajlar</string>
     <string name="mobile_settings_message_pills_summary">Bir içeriği beğendiğinizde, kaydettiğinizde veya indirdiğinizde altta kısa bir mesaj görünür. Kapatırsanız bu mesajlar hiçbir yerde görünmez</string>
     <string name="mobile_settings_nav_style">Gezinme çubuğu stili</string>
-    <string name="mobile_settings_nav_style_summary">OrviTune gezinme çubuğu için de geçerlidir. Sekme geçişini görmek için önizlemede bir sekmeye dokunun.</string>
-    <string name="mobile_settings_nav_style_orvitube">OrviTube</string>
+    <string name="mobile_settings_nav_style_summary">Cooper Music gezinme çubuğu için de geçerlidir. Sekme geçişini görmek için önizlemede bir sekmeye dokunun.</string>
+    <string name="mobile_settings_nav_style_cooper">Cooper</string>
     <string name="mobile_settings_nav_style_glassy">Parlak cam</string>
     <string name="mobile_settings_nav_style_jelly">Sade jöle</string>
     <string name="mobile_settings_nav_size">Boyut</string>
@@ -912,9 +912,9 @@
     <string name="mobile_settings_nav_blur">Bulanıklık</string>
     <string name="mobile_settings_nav_lens_clear">Mercek saydamlığı</string>
     <string name="mobile_settings_nav_reset">Varsayılan gezinme çubuğuna dön</string>
-    <string name="mobile_settings_nav_reset_summary">OrviTube çubuğunun stili, boyutu, kenar boşlukları, camı, merceği, parıltısı, sekme adları ve gizlenme davranışı sıfırlanır</string>
+    <string name="mobile_settings_nav_reset_summary">Cooper çubuğunun stili, boyutu, kenar boşlukları, camı, merceği, parıltısı, sekme adları ve gizlenme davranışı sıfırlanır</string>
     <string name="mobile_settings_mini_type_pill">Kapsül</string>
-    <string name="mobile_settings_mini_type_pill_desc">OrviTune\'daki gibi, aşağı kaydırdığınızda küçülüp Arama ve Ana Sayfa düğmelerinin arasına yerleşir</string>
+    <string name="mobile_settings_mini_type_pill_desc">Cooper Music\'daki gibi, aşağı kaydırdığınızda küçülüp Arama ve Ana Sayfa düğmelerinin arasına yerleşir</string>
     <string name="mobile_settings_mini_look">Mini oynatıcı görünümü</string>
     <string name="mobile_settings_mini_look_summary">Video köşede oynarken görünen yüzen kart</string>
     <string name="mobile_settings_mini_corners">Köşeler</string>
@@ -948,7 +948,7 @@
     <string name="mobile_settings_shorts_sharp_ends">Shorts videolarında belirgin üst ve alt kenarlar</string>
     <string name="mobile_settings_shorts_sharp_ends_summary">Kısa videonun üst ve alt kenarları parıltıya karışmaz. Yan kenarlar gibi belirgin ve yuvarlatılmış görünür</string>
     <string name="mobile_settings_customize_nav">Gezinme çubuğu</string>
-    <string name="mobile_settings_customize_nav_summary">Stil, boyut, cam, sekmeler, parıltı ve sekme adları. OrviTune için de geçerlidir</string>
+    <string name="mobile_settings_customize_nav_summary">Stil, boyut, cam, sekmeler, parıltı ve sekme adları. Cooper Music için de geçerlidir</string>
     <string name="mobile_settings_nav_og_note">Orijinal modda gezinme çubuğu düz ve sabittir. Çubuğu özelleştirmek için Orijinal modu kapatın. Gri görünen ayarlar yeniden kullanılabilir.</string>
     <string name="mobile_settings_seek_tap">Dokunarak sarma ve titreşim</string>
     <string name="mobile_settings_seek_tap_summary">İlerleme çubuğuna dokununca video o noktaya atlar. Çubuğa dokunduğunuzda ve çubuğu sürüklerken telefon titrer</string>
@@ -982,7 +982,7 @@
     <string name="mobile_settings_gemini_key_save">Kaydet</string>
     <string name="mobile_settings_gemini_key_clear">Kaldır</string>
     <string name="mobile_settings_parts">Uygulama bölümleri</string>
-    <string name="mobile_settings_orvitune_on_summary">Kapalıyken OrviTube\'da OrviTune\'a geçiş seçenekleri gizlenir: üst çubuktaki düğme, oynatıcıdaki \"OrviTune\'da aç\" seçeneği ve OrviTune kısayolu. music.youtube.com bağlantıları OrviTube\'da oynatılır</string>
+    <string name="mobile_settings_cooper_music_on_summary">Kapalıyken Cooper\'da Cooper Music\'a geçiş seçenekleri gizlenir: üst çubuktaki düğme, oynatıcıdaki \"Cooper Music\'da aç\" seçeneği ve Cooper Music kısayolu. music.youtube.com bağlantıları Cooper\'da oynatılır</string>
     <string name="mobile_settings_music_videos">Müzik videoları</string>
     <string name="mobile_settings_music_videos_on_summary">Kapalıyken müzik videoları Ana Sayfada ve arama sonuçlarında görünmez. Müzik filtresi de gizlenir</string>
     <string name="mobile_settings_shorts_on_summary">Kapalıyken Shorts sekmesi, Ana Sayfadaki Shorts bölümü, Shorts filtreleri ve kanalların Shorts sekmesi gizlenir. Listelerde de Shorts videosu görünmez</string>
