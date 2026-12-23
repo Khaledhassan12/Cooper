@@ -39,11 +39,11 @@ jobs:
           if [[ -f keystore.properties ]]; then
             ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileRelease
             dir=mobile/build/outputs/renamed_apks/stmobileRelease
-            bash .github/scripts/verify_apks.sh "$dir" Cooper "$(cat .github/scripts/cooper-cert-sha256.txt)"
+            bash .github/scripts/verify_apks.sh "$dir" khaled.banzema.productions.cooper "$(cat .github/scripts/cooper-cert-sha256.txt)"
           else
             ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileDebug
             dir=mobile/build/outputs/renamed_apks/stmobileDebug
-            bash .github/scripts/verify_apks.sh "$dir" Cooper.debug
+            bash .github/scripts/verify_apks.sh "$dir" khaled.banzema.productions.cooper.debug
           fi
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
       - name: Upload Cooper APKs

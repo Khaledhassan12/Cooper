@@ -13,15 +13,15 @@ SPEC.loader.exec_module(BENCHMARK)
 
 class BenchmarkParsersTest(unittest.TestCase):
     def test_target_uid_is_exact_not_first_prefix_match(self):
-        packages = ('package:Cooper.benchmark uid:10790\r\n'
-                    'package:Cooper.test uid:10789\r\n'
-                    'package:Cooper uid:10707\r\n')
-        self.assertEqual(10707, BENCHMARK.package_uid(packages, 'Cooper'))
+        packages = ('package:khaled.banzema.productions.cooper.benchmark uid:10790\r\n'
+                    'package:khaled.banzema.productions.cooper.test uid:10789\r\n'
+                    'package:khaled.banzema.productions.cooper uid:10707\r\n')
+        self.assertEqual(10707, BENCHMARK.package_uid(packages, 'khaled.banzema.productions.cooper'))
 
     def test_missing_target_does_not_use_test_or_other_variant(self):
-        packages = ('package:Cooper.test uid:10789\n'
-                    'package:Cooper.debug uid:10790\n')
-        self.assertIsNone(BENCHMARK.package_uid(packages, 'Cooper'))
+        packages = ('package:khaled.banzema.productions.cooper.test uid:10789\n'
+                    'package:khaled.banzema.productions.cooper.debug uid:10790\n')
+        self.assertIsNone(BENCHMARK.package_uid(packages, 'khaled.banzema.productions.cooper'))
 
     def test_uid_bytes_use_final_map_not_health_summary(self):
         netstats = ('mAppUidStatsMap: OK\nother health output\n'

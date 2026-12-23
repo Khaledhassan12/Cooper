@@ -49,7 +49,7 @@ Cooper is derived from an upstream open-source project; the original project and
 ## Android app
 
 - App name: **Cooper**
-- Application ID: `Cooper`
+- Application ID: `khaled.banzema.productions.cooper`
 - Android 7.0 and later
 
 [Get it on Orion Store](https://rookieenough.github.io/Orion-Data/app/?id=orvitube-pro) · [Releases](https://github.com/Khaledhassan12/Cooper/releases) · [APK test builds](https://github.com/Khaledhassan12/Cooper/actions) · [Report an issue](https://github.com/Khaledhassan12/Cooper/issues)

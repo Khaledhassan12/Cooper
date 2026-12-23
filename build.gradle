@@ -3,7 +3,7 @@ apply from: gradle.ext.sharedModulesConstants
 
 // Public Android package identity for repository metadata and app-store discovery.
 // The mobile application module uses this same permanent application ID.
-ext.applicationId = "Cooper"
+ext.applicationId = "khaled.banzema.productions.cooper"
 
 // NOT working
 // Running 'gradle wrapper' will generate gradlew

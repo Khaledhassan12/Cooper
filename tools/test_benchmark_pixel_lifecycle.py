@@ -23,7 +23,7 @@ BENCHMARK = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(BENCHMARK)
 
 SERIAL = 'host-only-no-device'
-TARGET = 'Cooper'
+TARGET = 'khaled.banzema.productions.cooper'
 APK_HASH = '7' * 64
 PROFILE = ('HSPLbanzema/productions/cooper/player/Media3PlayerController;->getPositionMs()J\n'
            'Landroidx/media3/exoplayer/ExoPlayer;\n')

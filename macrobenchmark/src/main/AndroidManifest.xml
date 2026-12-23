@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <queries>
-        <package android:name="Cooper" />
-        <package android:name="Cooper.debug" />
+        <package android:name="khaled.banzema.productions.cooper" />
+        <package android:name="khaled.banzema.productions.cooper.debug" />
     </queries>
 </manifest>

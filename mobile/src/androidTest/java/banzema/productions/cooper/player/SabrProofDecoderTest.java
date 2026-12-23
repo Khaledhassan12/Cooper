@@ -27,7 +27,7 @@ public final class SabrProofDecoderTest {
     @Test
     public void localFixtureDecodesVideoAndAudioToBuffers() throws IOException {
         Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertEquals("Cooper", target.getPackageName());
+        assertEquals("khaled.banzema.productions.cooper", target.getPackageName());
         byte[] data = readFixture(target);
 
         verifyAndReport(SabrProofDecoder.decode(data, true), true);

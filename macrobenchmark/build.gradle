@@ -12,11 +12,11 @@ android {
         // Requiring API 34+ prevents that fallback on a phone with an existing account.
         minSdk = 34
         targetSdk = project.ext.targetSdkVersion
-        testApplicationId = 'Cooper.benchmark'
+        testApplicationId = 'khaled.banzema.productions.cooper.benchmark'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
         missingDimensionStrategy 'default', 'stmobile'
         testInstrumentationRunnerArguments['targetPackage'] = rootProject.file('keystore.properties').exists()
-                ? 'Cooper' : 'Cooper.debug'
+                ? 'khaled.banzema.productions.cooper' : 'khaled.banzema.productions.cooper.debug'
     }
 
     compileOptions {

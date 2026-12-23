@@ -157,7 +157,7 @@ android {
     
     defaultConfig {
         // values linked with applicationId: searchable.searchSuggestAuthority, searchable.searchSuggestIntentData, VideoContract.CONTENT_AUTHORITY
-        applicationId "Cooper"
+        applicationId "khaled.banzema.productions.cooper"
         minSdk = project.ext.minSdkVersion
         targetSdk = project.ext.targetSdkVersion
         versionCode 2387
@@ -317,10 +317,9 @@ android {
     // flavor so its source set (src/stmobile/) keeps applying without a directory move.
     productFlavors {
         stmobile {
-            // Cooper application ID literal mandated by the project identity specification.
-            // Single-segment Android application IDs are rejected by standard AGP validation;
-            // this risk is documented in the project intelligence base for CI resolution.
-            applicationId "Cooper"
+            // Android Manifest Merger requires a dotted application ID; derived from the
+            // Cooper namespace (single-segment "Cooper" fails release manifest merging).
+            applicationId "khaled.banzema.productions.cooper"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
             // Cooper versions independently of upstream SmartTube (defaultConfig carries the

@@ -65,7 +65,7 @@ jobs:
           ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'banzema.productions.cooper.ui.playback.LastwaveTest' --tests 'banzema.productions.cooper.ui.playback.LyricsLayoutTest' --tests 'banzema.productions.cooper.ui.playback.RomanizerTest' --tests 'banzema.productions.cooper.PhoneSubsTest' --tests 'banzema.productions.cooper.downloads.PartialPlayTest' --tests 'banzema.productions.cooper.notify.NotifyHistoryTest' --tests 'banzema.productions.cooper.ui.playback.CoveringScreensTest' --tests 'banzema.productions.cooper.ui.playback.MiniCardSwipeTest' --tests 'banzema.productions.cooper.ui.playback.SlowReportTest' --tests 'banzema.productions.cooper.ui.playback.NotificationArtworkTest'
           ./gradlew --no-daemon --stacktrace :mobile:assembleStmobileRelease
           dir=mobile/build/outputs/renamed_apks/stmobileRelease
-          bash .github/scripts/verify_apks.sh "$dir" Cooper "$(cat .github/scripts/cooper-cert-sha256.txt)"
+          bash .github/scripts/verify_apks.sh "$dir" khaled.banzema.productions.cooper "$(cat .github/scripts/cooper-cert-sha256.txt)"
           mkdir dist
           cp "$dir"/Cooper_*.apk dist/
       - name: Publish public release

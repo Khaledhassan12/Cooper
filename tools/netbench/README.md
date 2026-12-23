@@ -107,7 +107,7 @@ cap), `-idle`, `-quiet`.
 ANDROID_HOME=<sdk> ./gradlew :mobile:assembleStmobileBenchmark -PsideBySide
 adb -s "$NETBENCH_SERIAL" install -r mobile/build/outputs/apk/stmobile/benchmark/<apk>
 ```
-It is release code with `BENCHMARK=true`, installed as `Cooper.check` next to
+It is release code with `BENCHMARK=true`, installed as `khaled.banzema.productions.cooper.check` next to
 the normal app (the `.check` id needs release signing, `keystore.properties`; without it the build
 gets `.debug`, which appbench does not drive). appbench sets these `debug.arc.*` properties, which
 only debug and benchmark builds read at process start:

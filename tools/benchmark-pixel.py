@@ -18,7 +18,7 @@ import time
 import uuid
 
 
-TEST_PACKAGE = 'Cooper.benchmark'
+TEST_PACKAGE = 'khaled.banzema.productions.cooper.benchmark'
 FIXTURE_PROPERTY = 'debug.arc.benchmark_fixture'
 FIXTURE_ACTIVITY = 'banzema.productions.cooper.player.BenchmarkPlaybackActivity'
 CLASSES = {
@@ -49,9 +49,9 @@ def main():
     parser.add_argument('--mode', choices=CLASSES, default='fixture')
     parser.add_argument('--compilation', choices=('keep', 'none', 'baseline'), default='keep')
     parser.add_argument('--iterations', type=int, default=5)
-    parser.add_argument('--package', choices=('Cooper',
-                                            'Cooper.debug'),
-                        default='Cooper')
+    parser.add_argument('--package', choices=('khaled.banzema.productions.cooper',
+                                            'khaled.banzema.productions.cooper.debug'),
+                        default='khaled.banzema.productions.cooper')
     args = parser.parse_args()
     if not 1 <= args.iterations <= 30:
         parser.error('iterations must be between 1 and 30')

@@ -14,7 +14,7 @@ internal object FixtureWorkload {
     private const val ACTIVITY = "banzema.productions.cooper.player.BenchmarkPlaybackActivity"
     val arguments get() = InstrumentationRegistry.getArguments()
     val packageName: String
-        get() = arguments.getString("targetPackage") ?: "Cooper"
+        get() = arguments.getString("targetPackage") ?: "khaled.banzema.productions.cooper"
     val device: UiDevice
         get() = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
 
@@ -22,8 +22,8 @@ internal object FixtureWorkload {
         check(Build.VERSION.SDK_INT >= 34) {
             "API 34+ is required so compilation resets cannot reinstall the user's app"
         }
-        check(packageName == "Cooper"
-            || packageName == "Cooper.debug")
+        check(packageName == "khaled.banzema.productions.cooper"
+            || packageName == "khaled.banzema.productions.cooper.debug")
         val info = InstrumentationRegistry.getInstrumentation().context.packageManager
             .getApplicationInfo(packageName, 0)
         check(info.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) {
