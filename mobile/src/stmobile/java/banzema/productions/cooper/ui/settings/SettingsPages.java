@@ -249,7 +249,7 @@ public final class SettingsPages {
 
     private static Page about(Context context) {
         List<SettingsRow> rows = new ArrayList<>();
-        rows.add(SettingsRow.header("Cooper by Guru Mandal"));
+        rows.add(SettingsRow.header("Cooper by Khaled Banzema"));
         rows.add(SettingsRow.note("Stay connected with Cooper for updates and announcements."));
         rows.add(icon(R.drawable.ic_about_share, SettingsRow.action("Instagram", "@riuz_321", page -> Utils.openLinkExt(page.requireContext(), "https://www.instagram.com/riuz_321/"))));
         rows.add(icon(R.drawable.ic_about_share, SettingsRow.action("Telegram", "@luffy_looters", page -> Utils.openLinkExt(page.requireContext(), "https://t.me/luffy_looters"))));

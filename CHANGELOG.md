@@ -99,7 +99,7 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 - Home channel shortcuts now use the most recently watched distinct channels and refresh on return, manual refresh and account changes. Topic filters stay first.
 - Updated Hype layout with coral category pills, clearer ranked cards, actual Hype counts when available, and no introductory paragraph.
 - Removed the Hype shortcut from You; Home remains the entry point.
-- Static Cooper • By Guru Mandal credit without embedded social links.
+- Static Cooper • By Khaled Banzema credit without embedded social links.
 - Same application ID, signing certificate and update feed.
 
 ## 4.0.4
@@ -231,7 +231,7 @@ Includes GPL-3.0 upstream improvements and regression test coverage.
 ## Cooper — 2026-12-13
 
 - Renamed the in-app music experience to **Cooper Music**, including settings, widgets, shortcuts and Android Auto.
-- Updated the profile support pill to **Cooper by Guru Mandal**. Original developer credits and donation recipients remain unchanged.
+- Updated the profile support pill to **Cooper by Khaled Banzema**. Original developer credits and donation recipients remain unchanged.
 - Retained the original app behavior, data and package ID.
 
 

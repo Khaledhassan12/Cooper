@@ -7,7 +7,7 @@
 
 *Available on [Orion Store](https://rookieenough.github.io/Orion-Data/app/?id=orvitube-pro) and [GitHub Releases](https://github.com/Khaledhassan12/Cooper/releases/latest).*
 
-**Cooper • By Guru Mandal** is a free, independently maintained, open-source Android video and music client built for speed, audio quality, and clean customization. It brings together ad-free video playback, Shorts, Hype discovery, and the **Cooper Music** music experience with synced lyrics, downloads, background/floating playback, casting, Android Auto, and signed in-app updates.
+**Cooper • By Khaled Banzema** is a free, independently maintained, open-source Android video and music client built for speed, audio quality, and clean customization. It brings together ad-free video playback, Shorts, Hype discovery, and the **Cooper Music** music experience with synced lyrics, downloads, background/floating playback, casting, Android Auto, and signed in-app updates.
 
 Cooper is derived from an upstream open-source project; the original project and copyright information are documented in the [required attributions](THIRD_PARTY_NOTICES.md).
 
