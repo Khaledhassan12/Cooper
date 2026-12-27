@@ -31,11 +31,11 @@ public final class MostReplayed {
     }
 
     public static boolean isOn(Context context) {
-        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("most_replayed", true);
+        return context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getBoolean("most_replayed", true);
     }
 
     public static void setOn(Context context, boolean on) {
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("most_replayed", on).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putBoolean("most_replayed", on).apply();
     }
 
     /** The scores, evenly spaced over the video, on a background thread; null when there are none. */

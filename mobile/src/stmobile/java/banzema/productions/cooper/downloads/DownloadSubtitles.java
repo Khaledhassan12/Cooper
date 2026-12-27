@@ -22,7 +22,7 @@ import okhttp3.Response;
  * app's files; a downloaded video's playback merges it in (Media3PlayerController.openUrlList).
  */
 public final class DownloadSubtitles {
-    private static final String PREFS = "orvitube_downloads";
+    private static final String PREFS = "cooper_downloads";
     private static final String KEY_LANG = "subtitle_lang"; // "" = off
 
     private DownloadSubtitles() {

@@ -89,20 +89,20 @@ public final class Haptics {
 
     /** COOPER(haptics): Settings > App > Haptics. Every vibration of the app asks this first. */
     public static boolean isOn(@NonNull Context context) {
-        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("haptics", true);
+        return context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getBoolean("haptics", true);
     }
 
     public static void setOn(@NonNull Context context, boolean on) {
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("haptics", on).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putBoolean("haptics", on).apply();
     }
 
     /** A tick as a swipe pages to the next or previous short; on by default, its own switch under Haptics. */
     public static boolean shortsSwipe(@NonNull Context context) {
-        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("haptics_shorts", true);
+        return context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getBoolean("haptics_shorts", true);
     }
 
     public static void setShortsSwipe(@NonNull Context context, boolean on) {
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("haptics_shorts", on).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putBoolean("haptics_shorts", on).apply();
     }
 
     /**
@@ -116,11 +116,11 @@ public final class Haptics {
     public static final int STRONG = 2;
 
     public static int strength(@NonNull Context context) {
-        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getInt("haptics_strength", LIGHT);
+        return context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getInt("haptics_strength", LIGHT);
     }
 
     public static void setStrength(@NonNull Context context, int strength) {
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putInt("haptics_strength", strength).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putInt("haptics_strength", strength).apply();
     }
 
     private static float scale(Context context) {

@@ -21,7 +21,7 @@ import khaled.banzema.productions.cooper.R;
  * while Cooper was away asks on the next screen that comes up.
  */
 public final class FocusTimer {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_END = "focus_end";
     private static final String KEY_MINUTES = "focus_minutes";
     private static final String KEY_SNOOZES = "focus_snoozes";

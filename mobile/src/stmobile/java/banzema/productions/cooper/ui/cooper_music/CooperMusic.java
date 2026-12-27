@@ -1429,7 +1429,7 @@ public final class CooperMusic {
     // ----------------------------------------------------------------------------- settings
 
     static SharedPreferences prefs(Context context) {
-        return context.getApplicationContext().getSharedPreferences("orvitune", Context.MODE_PRIVATE);
+        return context.getApplicationContext().getSharedPreferences("cooper_music", Context.MODE_PRIVATE);
     }
 
     /** COOPER_MUSIC(play mode): after a song, Autoplay (the default), Shuffle, Repeat this song or stop. */

@@ -791,7 +791,7 @@ public class VideoStateController extends BasePlayerController {
      * so the phone's lowest volume steps stay quiet. Key shared with the phone's AudioPreferences.
      */
     public static float fullVolume(android.content.Context context) {
-        return context.getSharedPreferences("orvitube_audio", android.content.Context.MODE_PRIVATE)
+        return context.getSharedPreferences("cooper_audio", android.content.Context.MODE_PRIVATE)
                 .getBoolean("volume_boost", false) ? FULL_VOLUME : 1f;
     }
 

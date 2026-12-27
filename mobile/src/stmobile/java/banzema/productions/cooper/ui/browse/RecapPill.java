@@ -41,7 +41,7 @@ import java.util.Calendar;
  * stays hidden for the year. Three quick taps on the name bring it back.
  */
 final class RecapPill implements View.OnTouchListener {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_HIDDEN_YEAR = "you_recap_hidden_year";
     /** MiniCardSwipe's: a sideways throw this fast (and mostly sideways) throws it away. */
     private static final float CLOSE_VELOCITY_DP = 1800f;

@@ -24,7 +24,7 @@ import khaled.banzema.productions.cooper.R;
  * glow turns it off everywhere; the player's seek bar (PlayerTimeBar) draws the same {@link Head}.
  */
 public class GlowProgressBar extends ProgressBar {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_ON = "progress_glow";
     /** The glow's heart, ~70% of the bar's colour, fading out at its radius. */
     private static final int HEART_ALPHA = 0xB3;

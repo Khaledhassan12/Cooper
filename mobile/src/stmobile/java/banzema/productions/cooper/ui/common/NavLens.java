@@ -31,7 +31,7 @@ import androidx.annotation.RequiresApi;
  * ({@link #jiggle}), and with the setting off ({@link #enabled}) it just nudges.
  */
 public final class NavLens extends View {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_MOTION = "tab_switch_motion";
     /** The lens swells in place this long before it glides (a switch's page swap lands then, not mid-glide). */
     private static final long GLIDE_DELAY_MS = 16;

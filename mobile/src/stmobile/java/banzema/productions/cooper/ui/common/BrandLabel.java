@@ -98,7 +98,7 @@ public final class BrandLabel {
             R.string.mobile_settings_brand_font_caps};
 
     private static android.content.SharedPreferences prefs(Context context) {
-        return context.getSharedPreferences("orvitube_ui", Context.MODE_PRIVATE);
+        return context.getSharedPreferences("cooper_ui", Context.MODE_PRIVATE);
     }
 
     public static int font(Context context, String app) {

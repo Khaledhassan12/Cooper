@@ -66,7 +66,7 @@ public class Media3TrackAdapter {
      * instead of adapting to the measured bandwidth. Read on the next video's selection.
      */
     private static volatile boolean sForceQuality = true;
-    private static final String PREFS = "orvitube_player";
+    private static final String PREFS = "cooper_player";
     private static final String KEY_FORCE_QUALITY = "force_quality";
 
     static void loadForceQuality(android.content.Context context) {

@@ -165,7 +165,7 @@ public final class EqualizerSheet {
     }
 
     private static android.content.SharedPreferences prefs(Context context) {
-        return context.getSharedPreferences("orvitube_audio", Context.MODE_PRIVATE);
+        return context.getSharedPreferences("cooper_audio", Context.MODE_PRIVATE);
     }
 
     private static boolean isVertical(Context context) {

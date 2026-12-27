@@ -108,6 +108,6 @@ public final class ProgressColor {
     }
 
     private static SharedPreferences prefs(Context context) {
-        return context.getApplicationContext().getSharedPreferences("orvitube_app", Context.MODE_PRIVATE);
+        return context.getApplicationContext().getSharedPreferences("cooper_app", Context.MODE_PRIVATE);
     }
 }

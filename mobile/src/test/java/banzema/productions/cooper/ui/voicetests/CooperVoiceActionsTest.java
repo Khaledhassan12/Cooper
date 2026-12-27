@@ -127,7 +127,7 @@ public class CooperVoiceActionsTest {
     public void withTheShortsTabTurnedOffThereIsNoPageToOpen() {
         // Settings > Advanced, the pref ShortsFilter.off reads; set directly so the test does not
         // rebuild the app icon's menu.
-        mActivity.getSharedPreferences("orvitube_shorts", android.content.Context.MODE_PRIVATE)
+        mActivity.getSharedPreferences("cooper_shorts", android.content.Context.MODE_PRIVATE)
                 .edit().putBoolean("off", true).commit();
 
         assertFalse(mActions.openPage(VoiceAsk.Page.SHORTS));
@@ -178,7 +178,7 @@ public class CooperVoiceActionsTest {
     @Test
     public void aPageThatIsTurnedOffComesBackAsCannotAndLetsNothingGo() {
         int[] letGo = {0};
-        mActivity.getSharedPreferences("orvitube_shorts", android.content.Context.MODE_PRIVATE)
+        mActivity.getSharedPreferences("cooper_shorts", android.content.Context.MODE_PRIVATE)
                 .edit().putBoolean("off", true).commit();
 
         VoiceDispatch.Answer answer = CooperVoiceActions.answer(mActivity, "open shorts", "en-US", () -> letGo[0]++);

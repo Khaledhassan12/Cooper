@@ -185,14 +185,14 @@ final class ButtonsPreview extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        prefs("orvitube_ui").registerOnSharedPreferenceChangeListener(mListener);
-        prefs("orvitube_app").registerOnSharedPreferenceChangeListener(mListener);
+        prefs("cooper_ui").registerOnSharedPreferenceChangeListener(mListener);
+        prefs("cooper_app").registerOnSharedPreferenceChangeListener(mListener);
     }
 
     @Override
     protected void onDetachedFromWindow() {
-        prefs("orvitube_ui").unregisterOnSharedPreferenceChangeListener(mListener);
-        prefs("orvitube_app").unregisterOnSharedPreferenceChangeListener(mListener);
+        prefs("cooper_ui").unregisterOnSharedPreferenceChangeListener(mListener);
+        prefs("cooper_app").unregisterOnSharedPreferenceChangeListener(mListener);
         removeCallbacks(mHold);
         super.onDetachedFromWindow();
     }

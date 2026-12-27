@@ -232,11 +232,11 @@ public final class MobileSnackbar {
      */
     /** COOPER(issue #426): Settings > General > Pop-up messages; off, no message pill (nor its Toast) anywhere. */
     public static boolean isEnabled(@NonNull Context context) {
-        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("message_pills", true);
+        return context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getBoolean("message_pills", true);
     }
 
     public static void setEnabled(@NonNull Context context, boolean on) {
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("message_pills", on).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putBoolean("message_pills", on).apply();
     }
 
     public static void replaceText(CharSequence from, CharSequence to) {

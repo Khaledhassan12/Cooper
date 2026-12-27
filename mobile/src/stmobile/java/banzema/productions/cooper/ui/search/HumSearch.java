@@ -75,11 +75,11 @@ public final class HumSearch {
 
     /** Settings > General > Hum to search: off hides the music note in Search. */
     public static boolean isEnabled(Context context) {
-        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("hum_search", true);
+        return context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getBoolean("hum_search", true);
     }
 
     public static void setEnabled(Context context, boolean on) {
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("hum_search", on).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putBoolean("hum_search", on).apply();
     }
 
     public static void start(Activity activity, Consumer<String> onQuery) {

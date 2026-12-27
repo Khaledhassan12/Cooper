@@ -42,11 +42,11 @@ public final class ShakeReport implements SensorEventListener, Application.Activ
 
     /** Settings > Advanced > Shake to report a bug: on unless turned off. */
     public static boolean isOn(Context context) {
-        return context.getSharedPreferences("orvitube_shake", Context.MODE_PRIVATE).getBoolean("on", true);
+        return context.getSharedPreferences("cooper_shake", Context.MODE_PRIVATE).getBoolean("on", true);
     }
 
     public static void setOn(Context context, boolean on) {
-        context.getSharedPreferences("orvitube_shake", Context.MODE_PRIVATE).edit().putBoolean("on", on).apply();
+        context.getSharedPreferences("cooper_shake", Context.MODE_PRIVATE).edit().putBoolean("on", on).apply();
     }
 
     public static void install(Application app) {

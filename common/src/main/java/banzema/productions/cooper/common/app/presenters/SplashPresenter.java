@@ -312,7 +312,7 @@ public class SplashPresenter extends BasePresenter<SplashView> {
                 // COOPER(shorts): a /shorts/ link opens the Shorts player, the Shorts feed after it
                 // (ShortsOverlay), unless Settings > Advanced turned Shorts off (the phone's ShortsFilter.off).
                 if (IntentExtractor.isShortsUrl(intent) && !getContext()
-                        .getSharedPreferences("orvitube_shorts", Context.MODE_PRIVATE).getBoolean("off", false)) {
+                        .getSharedPreferences("cooper_shorts", Context.MODE_PRIVATE).getBoolean("off", false)) {
                     Video video = Video.from(videoId);
                     video.isShorts = true;
                     video.markShorts();

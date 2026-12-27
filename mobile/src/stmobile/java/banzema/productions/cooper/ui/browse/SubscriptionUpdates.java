@@ -78,6 +78,6 @@ final class SubscriptionUpdates {
     }
 
     private static SharedPreferences prefs(Context context) {
-        return context.getApplicationContext().getSharedPreferences("orvitube_seen_subscription_channels", Context.MODE_PRIVATE);
+        return context.getApplicationContext().getSharedPreferences("cooper_seen_subscription_channels", Context.MODE_PRIVATE);
     }
 }

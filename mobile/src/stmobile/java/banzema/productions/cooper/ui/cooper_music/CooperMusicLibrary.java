@@ -278,7 +278,7 @@ public final class CooperMusicLibrary {
     // ------------------------------------------------------------------------------ export, import
 
     static void export(Context c, Uri file) throws Exception {
-        JSONObject library = load(c).put("orvitune_library", 1);
+        JSONObject library = load(c).put("cooper_library", 1);
         try (OutputStream out = c.getContentResolver().openOutputStream(file, "wt")) {
             if (out == null) throw new java.io.IOException("no file");
             out.write(library.toString(2).getBytes(StandardCharsets.UTF_8));
@@ -294,7 +294,9 @@ public final class CooperMusicLibrary {
             for (int n; (n = in.read(buffer)) > 0 && bytes.size() < 20 * 1024 * 1024; ) bytes.write(buffer, 0, n);
         }
         JSONObject theirs = new JSONObject(bytes.toString("UTF-8"));
-        if (theirs.optInt("orvitune_library") != 1) throw new JSONException("not a Cooper Music library");
+        if (theirs.optInt("cooper_library", theirs.optInt("orvitune_library", 0)) != 1) {
+            throw new JSONException("not a Cooper Music library"); // orvitune_library: a file from an older build
+        }
         return merge(c, theirs);
     }
 

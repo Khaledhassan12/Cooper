@@ -457,7 +457,7 @@ public final class PlayerPages {
      * its buttons (blurs the moving video under each one) and the faded top and bottom (one more pass
      * over the whole picture: Sharp top and bottom instead). Off puts back what those were before.
      */
-    private static final String SMOOTH_PREFS = "orvitube_shorts_smooth";
+    private static final String SMOOTH_PREFS = "cooper_shorts_smooth";
 
     static boolean smoothShorts(Context context) {
         return context.getSharedPreferences(SMOOTH_PREFS, Context.MODE_PRIVATE).getBoolean("on", false);

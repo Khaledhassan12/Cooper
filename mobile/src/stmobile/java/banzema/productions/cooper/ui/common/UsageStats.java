@@ -29,10 +29,10 @@ import java.util.Objects;
 
 /**
  * COOPER(stats): daily on-screen time, playback time and opens for Cooper and Cooper Music.
- * Kept on this phone only (prefs "orvitube_usage", the last 60 days); each greeting shows its side.
+ * Kept on this phone only (prefs "cooper_usage", the last 60 days); each greeting shows its side.
  */
 public final class UsageStats {
-    private static final String PREFS = "orvitube_usage";
+    private static final String PREFS = "cooper_usage";
     private static final String APP = "a";
     private static final String WATCH = "w";
     private static final String VIDEOS = "v";

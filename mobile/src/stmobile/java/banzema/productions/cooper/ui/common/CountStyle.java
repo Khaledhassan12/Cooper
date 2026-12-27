@@ -16,7 +16,7 @@ import java.util.Set;
  * setting) leaves the request as the phone's locale has it.
  */
 public final class CountStyle {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_INDIAN = "indian_counts";
     /** Countries whose English locale counts in lakh and crore. */
     private static final Set<String> LAKH_COUNTRIES = new HashSet<>(Arrays.asList("IN", "BD", "PK", "NP"));

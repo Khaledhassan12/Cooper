@@ -41,7 +41,7 @@ public final class HomePreview implements HomePreviewPlayer.Callback {
     public static final int WIFI = 1;
     public static final int ALWAYS = 2;
 
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     /** The default wait once the feed stops: next to none, the way previews always started. */
     public static final int SETTLE_MS = 400;
     private static final float MIN_VISIBLE = 0.65f;

@@ -4,7 +4,7 @@ import android.view.View;
 
 /** COOPER(glass): wires a {@link GlassView} to the {@link GlassSource} it frosts. */
 public final class Glass {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_LIQUID = "liquid_glass";
     private static final String KEY_PLAYER_FROST = "player_frost"; // before Player buttons: read once, as its default
     private static final String KEY_PLAYER_BUTTONS = "player_buttons";

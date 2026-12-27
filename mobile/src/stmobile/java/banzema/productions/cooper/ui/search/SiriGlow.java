@@ -24,7 +24,7 @@ import android.view.animation.LinearInterpolator;
  * whole window (the decor, not the inset content) and removed when it is done.
  */
 public final class SiriGlow extends View {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_ON = "search_glow";
     private static final int[] SIRI = {0xFFFF6A88, 0xFFFFB86B, 0xFFB45CFF, 0xFF5E9BFF, 0xFF4FD8FF, 0xFFFF6A88};
     private static final long DURATION_MS = 1400;

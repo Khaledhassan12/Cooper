@@ -4,7 +4,7 @@ import android.content.Context;
 
 /** COOPER(badge icons): whether time pills show the Mix waves and the music note. On by default. */
 public final class BadgeIcons {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_SHOWN = "badge_icons";
 
     private BadgeIcons() {

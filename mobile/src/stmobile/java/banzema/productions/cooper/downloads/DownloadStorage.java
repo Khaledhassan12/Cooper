@@ -24,17 +24,19 @@ import java.io.IOException;
 /**
  * Where finished downloads live, and how they are opened, shared and deleted.
  *
- * <p>Android 10+: the public media collections ({@code Movies/OrviTube}, {@code Music/OrviTube})
+ * <p>Android 10+: the public media collections ({@code Movies/Cooper}, {@code Music/Cooper})
  * through MediaStore - no storage permission, the files show up in the gallery and any file
  * manager, and the app keeps write access to what it created. The muxer writes straight into
  * the collection's file descriptor, so a finished file is never copied.
  *
- * <p>Android 7-9: {@code Android/media/<package>/OrviTube} - the one public location an app can
+ * <p>Android 7-9: {@code Android/media/<package>/Cooper} - the one public location an app can
  * write without a runtime permission there; a media scan makes it visible.
  */
 final class DownloadStorage {
     private static final String TAG = "DownloadStorage";
-    private static final String FOLDER = "OrviTube";
+    /** New downloads land here. Files downloaded by a build from before the rename stay in
+     * "OrviTube"; the app keeps listing and playing them from where they are. */
+    private static final String FOLDER = "Cooper";
 
     /** An output the muxer can write to, plus what is needed to finish or abandon it. */
     static final class Target {

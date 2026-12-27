@@ -7,7 +7,7 @@ import android.content.Context;
  * chips. Both on by default.
  */
 public final class HomeBar {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_CAST = "home_cast_button";
     private static final String KEY_CHIPS = "home_chips";
     private static final String KEY_BELL = "home_bell_button";

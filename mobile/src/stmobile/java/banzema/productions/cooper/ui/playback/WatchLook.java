@@ -10,7 +10,7 @@ import khaled.banzema.productions.cooper.R;
  * which player buttons show (PlayerButton reads them).
  */
 public final class WatchLook {
-    private static final String PREFS = "orvitube_ui";
+    private static final String PREFS = "cooper_ui";
     private static final String KEY_CLASSIC = "watch_classic";
     private static final String KEY_HIDDEN = "player_button_hidden_";
 

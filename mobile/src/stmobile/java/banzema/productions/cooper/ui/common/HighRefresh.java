@@ -16,7 +16,7 @@ import android.view.WindowManager;
  * the root view's requested rate.
  */
 public final class HighRefresh {
-    private static final String PREFS = "orvitube_performance";
+    private static final String PREFS = "cooper_performance";
     private static final String KEY = "high_refresh";
 
     private HighRefresh() {

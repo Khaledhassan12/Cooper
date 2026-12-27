@@ -20,7 +20,7 @@ import androidx.appcompat.widget.AppCompatEditText;
  * text a moment after the last keystroke.
  */
 public class GlowEditText extends AppCompatEditText {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_ON = "typing_glow";
     private static final int[] SIRI = {0xFFFF6A88, 0xFFFFB86B, 0xFFB45CFF, 0xFF5E9BFF, 0xFFFF6A88};
     private static final int HALO = 0xB45CFF;

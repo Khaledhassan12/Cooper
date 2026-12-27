@@ -101,7 +101,7 @@ public final class RgbGlow extends View {
     }
 
     private static android.content.SharedPreferences prefs(Context context) {
-        return context.getApplicationContext().getSharedPreferences("orvitube_app", Context.MODE_PRIVATE);
+        return context.getApplicationContext().getSharedPreferences("cooper_app", Context.MODE_PRIVATE);
     }
 
     public RgbGlow(Context context, @Nullable AttributeSet attrs) {

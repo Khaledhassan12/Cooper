@@ -24,7 +24,7 @@ public final class Loader {
     public static final String GLASS_ORB = "glass_orb";
     public static final String MORPHING_BLOB = "morphing_blob";
     public static final String GLASS_ORBIT = "glass_orbit";
-    private static final String PREFS = "orvitube_loader";
+    private static final String PREFS = "cooper_loader";
     private static final String KEY = "loader";
 
     private Loader() {

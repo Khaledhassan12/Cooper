@@ -4,7 +4,7 @@ import android.content.Context;
 
 /** COOPER(seek pill): double-tap seek shows the count pill (default) or the original ripple. */
 public final class SeekStyle {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_PILL = "seek_pill";
 
     private SeekStyle() {

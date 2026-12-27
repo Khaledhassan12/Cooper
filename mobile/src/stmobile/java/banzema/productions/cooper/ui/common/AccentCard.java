@@ -59,14 +59,14 @@ public final class AccentCard extends Drawable {
 
     public static int style(Context context) {
         if (sStyle < 0) {
-            sStyle = context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getInt(KEY, PLAIN);
+            sStyle = context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getInt(KEY, PLAIN);
         }
         return sStyle;
     }
 
     public static void setStyle(Context context, int style) {
         sStyle = style;
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putInt(KEY, style).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putInt(KEY, style).apply();
     }
 
     public AccentCard(Context context) {

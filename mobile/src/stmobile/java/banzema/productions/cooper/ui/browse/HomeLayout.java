@@ -4,7 +4,7 @@ import android.content.Context;
 
 /** COOPER(home-rows): Settings > General > Home layout - one feed (default) or SmartTube's rows. */
 public final class HomeLayout {
-    private static final String PREFS = "orvitube_ui";
+    private static final String PREFS = "cooper_ui";
     private static final String KEY_ROWS = "home_rows";
     private static final String KEY_VIDEO_LIST = "video_list";
     private static final String KEY_SHORTS_SHELF = "home_shorts_shelf";

@@ -40,7 +40,7 @@ public final class NavStyle {
     public static final int SPACING_MAX = 40;
     private static final int SIZE_DEFAULT = 100;
     private static final int SPACING_DEFAULT = 16;
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_STYLE = "nav_style";
     private static final String KEY_SIZE = "nav_size";
     private static final String KEY_SPACING = "nav_spacing";

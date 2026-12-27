@@ -24,7 +24,7 @@ import khaled.banzema.productions.cooper.R;
  * message asks once; Settings > Battery Saver changes the answer.
  */
 public final class BatterySaver {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_MODE = "battery_saver_effects";
     private static final String KEY_ASKED = "battery_saver_asked";
     private static final String KEY_MANUAL = "battery_saver_manual";

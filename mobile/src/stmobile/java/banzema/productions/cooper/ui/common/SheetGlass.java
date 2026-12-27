@@ -67,14 +67,14 @@ public final class SheetGlass {
 
     public static int style(Context context) {
         if (sStyle == -1) {
-            sStyle = context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getInt("sheet_style", STYLE_GLASS);
+            sStyle = context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getInt("sheet_style", STYLE_GLASS);
         }
         return sStyle;
     }
 
     public static void setStyle(Context context, int style) {
         sStyle = style;
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putInt("sheet_style", style).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putInt("sheet_style", style).apply();
     }
 
     /** A small menu's surface (filters dropdown, comment menus, transcript menu). With the AMOLED

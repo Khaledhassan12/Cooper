@@ -31,11 +31,11 @@ public final class ShortsFilter {
      * Home shelf, search block, Shorts chip or channel Shorts tab, and every list drops them.
      */
     public static boolean off(android.content.Context context) {
-        return context.getSharedPreferences("orvitube_shorts", android.content.Context.MODE_PRIVATE).getBoolean("off", false);
+        return context.getSharedPreferences("cooper_shorts", android.content.Context.MODE_PRIVATE).getBoolean("off", false);
     }
 
     public static void setOff(android.content.Context context, boolean off) {
-        context.getSharedPreferences("orvitube_shorts", android.content.Context.MODE_PRIVATE).edit().putBoolean("off", off).apply();
+        context.getSharedPreferences("cooper_shorts", android.content.Context.MODE_PRIVATE).edit().putBoolean("off", off).apply();
         AppShortcuts.publish(context); // the app icon's menu loses or gets back its Shorts
     }
 

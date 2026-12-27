@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  * Audio offload is disabled player-wide (Media3PlayerInitializer), so the sink always gets PCM.
  */
 public final class HeadphoneEq {
-    private static final String PREFS = "orvitube_audio";
+    private static final String PREFS = "cooper_audio";
     private static final String KEY_NAME = "autoeq_name";
     private static final String KEY_PROFILE = "autoeq_profile";
 

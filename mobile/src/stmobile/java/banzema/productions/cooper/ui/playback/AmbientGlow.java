@@ -51,7 +51,7 @@ public final class AmbientGlow implements Runnable {
     private static long FADE_MS = FADES_MS[2];
     private static final int GLOW_ALPHA = 210; // ~0.8: YouTube's glow reads strong right under the video
 
-    private static final String PREFS = "orvitube_player";
+    private static final String PREFS = "cooper_player";
     private static final String KEY_ON = "ambient_mode";
     private static final String KEY_SHORTS = "ambient_mode_shorts";
 

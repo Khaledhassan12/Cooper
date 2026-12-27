@@ -156,6 +156,9 @@ public class MobileMainApplication extends MainApplication {
         if (isPhoenixProcess()) {
             return;
         }
+        // PREFS RENAME (mobile-only, one-shot): the preference files were named after OrviTube.
+        // Must run before anything reads a preference, super.onCreate() included.
+        banzema.productions.cooper.ui.common.PrefsRename.applyIfNeeded(this);
         banzema.productions.cooper.ui.settings.StoragePage.autoClear(this); // COOPER(issue #474)
         // COOPER_MUSIC(play mode): songs play by Cooper Music's own mode; Cooper's Autoplay is for videos.
         banzema.productions.cooper.common.app.models.playback.QueuePlaybackMode.setOwnMode(video ->

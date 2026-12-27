@@ -10,7 +10,7 @@ public final class AudioPreferences {
     public static final int CUSTOM = -1;
     /** COOPER(issue #377): Cooper's own Bass boost, for phones whose presets have none. */
     public static final int BASS_BOOST = -2;
-    private static final String PREFS = "orvitube_audio";
+    private static final String PREFS = "cooper_audio";
 
     private AudioPreferences() {
     }

@@ -18,11 +18,11 @@ import banzema.productions.cooper.ui.common.MobileSnackbar;
 /**
  * COOPER(download-folder): a folder the user picks through the system picker (internal storage,
  * an SD card, anything the picker offers), one for videos and one for music. Unset means the default:
- * Movies/OrviTube for videos, Music/OrviTube for music.
+ * Movies/Cooper for videos, Music/Cooper for music.
  * Opened from Settings > General and by a long press on Download.
  */
 public final class DownloadFolder {
-    private static final String PREFS = "orvitube_downloads";
+    private static final String PREFS = "cooper_downloads";
     private static final String KEY_TREE = "folder_tree_uri"; // videos (and, before 3.4.3, music too)
     private static final String KEY_TREE_AUDIO = "folder_tree_uri_audio"; // "" = the default; absent = as videos
     public static final String EXTRA_AUDIO = "audio";
@@ -93,14 +93,14 @@ public final class DownloadFolder {
         prefs(context).edit().putString(audio ? KEY_TREE_AUDIO : KEY_TREE, tree != null ? tree.toString() : "").apply();
     }
 
-    /** "Download/OrviTube", or the default ("Movies/OrviTube", "Music/OrviTube"). */
+    /** "Download/Cooper", or the default ("Movies/Cooper", "Music/Cooper"). */
     public static CharSequence label(Context context, boolean audio) {
         Uri tree = get(context, audio);
         if (tree == null) {
             return context.getString(audio ? R.string.mobile_download_folder_default_audio
                     : R.string.mobile_download_folder_default_video);
         }
-        String id = DocumentsContract.getTreeDocumentId(tree); // "primary:Download/OrviTube", "1A2B-3C4D:Videos"
+        String id = DocumentsContract.getTreeDocumentId(tree); // "primary:Download/Cooper", "1A2B-3C4D:Videos"
         int colon = id.indexOf(':');
         String volume = colon >= 0 ? id.substring(0, colon) : "";
         String path = colon >= 0 ? id.substring(colon + 1) : id;

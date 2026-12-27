@@ -684,8 +684,8 @@
     <string name="mobile_download_folder">Download folder</string>
     <string name="mobile_download_folder_video">Video folder</string>
     <string name="mobile_download_folder_audio">Music folder</string>
-    <string name="mobile_download_folder_default_video" translatable="false">Movies/OrviTube</string>
-    <string name="mobile_download_folder_default_audio" translatable="false">Music/OrviTube</string>
+    <string name="mobile_download_folder_default_video" translatable="false">Movies/Cooper</string>
+    <string name="mobile_download_folder_default_audio" translatable="false">Music/Cooper</string>
     <string name="mobile_download_folder_title">Saving to: %1$s</string>
     <string name="mobile_download_folder_internal">Internal storage</string>
     <string name="mobile_download_folder_choose">Choose a folder</string>

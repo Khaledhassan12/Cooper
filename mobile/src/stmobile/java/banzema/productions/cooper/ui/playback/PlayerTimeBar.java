@@ -279,19 +279,19 @@ public class PlayerTimeBar extends View implements TimeBar {
     /** COOPER(issue #200): Settings > Customize can turn the portrait line off; on by default. */
     /** Tapping the bar jumps there, and it vibrates on touch and while dragged. On by default. */
     public static boolean isTapSeekOn(Context context) {
-        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("seek_tap", true);
+        return context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getBoolean("seek_tap", true);
     }
 
     public static void setTapSeekOn(Context context, boolean on) {
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("seek_tap", on).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putBoolean("seek_tap", on).apply();
     }
 
     public static boolean isLineOn(Context context) {
-        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("seek_line", true);
+        return context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getBoolean("seek_line", true);
     }
 
     public static void setLineOn(Context context, boolean on) {
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("seek_line", on).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putBoolean("seek_line", on).apply();
     }
 
     /** Whether the played part stays on screen as a line while the controls are hidden. */

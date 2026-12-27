@@ -165,7 +165,7 @@ public class CarMediaService extends MediaLibraryService {
             }
         });
         mShown = new CarPlayer(mPlayer);
-        mSession = new MediaLibrarySession.Builder(this, mShown, new Callback()).setId("orvitune-car").build();
+        mSession = new MediaLibrarySession.Builder(this, mShown, new Callback()).setId("cooper-car").build();
         updateButtons();
     }
 

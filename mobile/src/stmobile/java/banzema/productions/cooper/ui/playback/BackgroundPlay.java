@@ -15,7 +15,7 @@ import android.provider.Settings;
  * screen goes off. The system dialog asked here is the one switch those managers honour.
  */
 public final class BackgroundPlay {
-    private static final String PREFS = "orvitube_background";
+    private static final String PREFS = "cooper_background";
     private static final String KEY_ASKED = "battery_asked";
 
     /** A player session ended in this process: Home asks once, after the first video. */

@@ -13,7 +13,7 @@ public final class VideoCodec {
     public static final int VP9 = 2;
     public static final int H264 = 3;
 
-    private static final String PREFS = "orvitube_player";
+    private static final String PREFS = "cooper_player";
     private static final String KEY = "video_codec";
     /** Read by the track selection, which has no context; refreshed by every get/set. */
     static volatile int sCodec = AUTO;

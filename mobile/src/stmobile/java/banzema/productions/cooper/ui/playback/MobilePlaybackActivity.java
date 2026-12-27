@@ -276,7 +276,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private boolean mChatSide; // COOPER(live chat, issue #32): the landscape video beside the chat column
     private int mChatMargin; // the room the video gives the chat column (its end margin, once slid)
     @Nullable private android.animation.ValueAnimator mChatSlide;
-    private static final String PLAYER_UI_PREFS = "orvitube_player_ui";
+    private static final String PLAYER_UI_PREFS = "cooper_player_ui";
     private static final String KEY_ACTIONS_SHOWN = "fullscreen_actions";
     private static final String KEY_TIME_REMAINING = "time_remaining";
     private boolean mTimeRemaining; // COOPER(issue #67): the time pill counts down, toggled by a tap
@@ -1604,7 +1604,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 if (on) {
                     hideControls();
                     // COOPER(issue #173): once, tell that a long press hides the buttons.
-                    android.content.SharedPreferences prefs = getSharedPreferences("orvitube_app", MODE_PRIVATE);
+                    android.content.SharedPreferences prefs = getSharedPreferences("cooper_app", MODE_PRIVATE);
                     if (!prefs.getBoolean("shorts_clean_tip", false)) {
                         prefs.edit().putBoolean("shorts_clean_tip", true).apply();
                         mVideoArea.postDelayed(() -> showZoomHint(getString(R.string.mobile_shorts_clean_tip), 3_500), 1_500);
@@ -4344,11 +4344,11 @@ public class MobilePlaybackActivity extends MobileActivity
      */
     /** COOPER(issue #303): fullscreen controls at the screen corners instead of the video edges. */
     public static boolean cornerControls(Context context) {
-        return context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).getBoolean("controls_corners", false);
+        return context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).getBoolean("controls_corners", false);
     }
 
     public static void setCornerControls(Context context, boolean on) {
-        context.getSharedPreferences("orvitube_app", Context.MODE_PRIVATE).edit().putBoolean("controls_corners", on).apply();
+        context.getSharedPreferences("cooper_app", Context.MODE_PRIVATE).edit().putBoolean("controls_corners", on).apply();
     }
 
     static int controlsStrip(int width, int height, float videoAspect, int resizeMode) {
@@ -7982,7 +7982,7 @@ public class MobilePlaybackActivity extends MobileActivity
      */
     private boolean frostsHighFps() {
         return banzema.productions.cooper.ui.common.Glass.isPlayerFrost(this)
-                && !getSharedPreferences("orvitube_player", MODE_PRIVATE).getBoolean(KEY_HIGH_FPS_TEXTURE_SLOW, false);
+                && !getSharedPreferences("cooper_player", MODE_PRIVATE).getBoolean(KEY_HIGH_FPS_TEXTURE_SLOW, false);
     }
 
     /**
@@ -8011,7 +8011,7 @@ public class MobilePlaybackActivity extends MobileActivity
                     || ++mSlowReports < SLOW_REPORTS) {
                 return;
             }
-            getSharedPreferences("orvitube_player", MODE_PRIVATE).edit().putBoolean(KEY_HIGH_FPS_TEXTURE_SLOW, true).apply();
+            getSharedPreferences("cooper_player", MODE_PRIVATE).edit().putBoolean(KEY_HIGH_FPS_TEXTURE_SLOW, true).apply();
             NetPath.log("high-fps texture slow dropped=" + droppedFrames + " in " + elapsedMs + "ms -> surfaceview");
             mHighFpsOnTexture = false;
             mHdrTrack = true;

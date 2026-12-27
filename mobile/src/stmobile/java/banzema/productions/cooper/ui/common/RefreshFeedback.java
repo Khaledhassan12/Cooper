@@ -14,7 +14,7 @@ import khaled.banzema.productions.cooper.R;
  * is off unless switched on in Settings > Customization (issue #120).
  */
 public final class RefreshFeedback {
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_SOUND = "refresh_sound";
     private static SoundPool sPool;
     /** raw resource to its loaded sound id. */

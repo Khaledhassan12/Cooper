@@ -38,7 +38,7 @@ public final class AutoDownload {
     public static final String CHANNEL = "c";
     public static final String PLAYLIST = "p";
     private static final String SEP = "\u001F";
-    private static final String PREFS = "orvitube_downloads"; // DownloadFolder's file
+    private static final String PREFS = "cooper_downloads"; // DownloadFolder's file
     private static final String KEY_QUALITY = "default_quality";
     private static final String KEY_AUTO_QUALITY = "auto_quality";
     private static final String KEY_WIFI = "auto_wifi_only";

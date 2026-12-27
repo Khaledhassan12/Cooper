@@ -47,7 +47,7 @@ public final class NavBloom extends Drawable {
     public static final int MODE_TABS = 1;
     public static final int MODE_ACCENT = 2;
     public static final int MODE_WHITE = 3;
-    private static final String PREFS = "orvitube_app";
+    private static final String PREFS = "cooper_app";
     private static final String KEY_MODE = "nav_bloom";
     private static final long GLIDE_MS = 280;
     public static final long JELLY_GLIDE_MS = 280;

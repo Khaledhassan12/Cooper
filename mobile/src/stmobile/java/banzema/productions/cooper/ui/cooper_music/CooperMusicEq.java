@@ -172,7 +172,7 @@ public final class CooperMusicEq {
     }
 
     private static SharedPreferences prefs(Context context) {
-        return context.getApplicationContext().getSharedPreferences("orvitune", Context.MODE_PRIVATE);
+        return context.getApplicationContext().getSharedPreferences("cooper_music", Context.MODE_PRIVATE);
     }
 
     // ------------------------------------------------------------------------------ settings

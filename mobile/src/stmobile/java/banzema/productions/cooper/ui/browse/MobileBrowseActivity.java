@@ -5200,19 +5200,19 @@ public class MobileBrowseActivity extends MobileActivity
      */
     /** COOPER(you email): Settings > Tabs > "Hide email": the You header shows the name alone. */
     public static boolean isYouEmailHidden(android.content.Context context) {
-        return context.getSharedPreferences("orvitube_app", MODE_PRIVATE).getBoolean("you_hide_email", false);
+        return context.getSharedPreferences("cooper_app", MODE_PRIVATE).getBoolean("you_hide_email", false);
     }
 
     public static void setYouEmailHidden(android.content.Context context, boolean hidden) {
-        context.getSharedPreferences("orvitube_app", MODE_PRIVATE).edit().putBoolean("you_hide_email", hidden).apply();
+        context.getSharedPreferences("cooper_app", MODE_PRIVATE).edit().putBoolean("you_hide_email", hidden).apply();
     }
 
     public static boolean isYouAvatarShown(android.content.Context context) {
-        return context.getSharedPreferences("orvitube_app", MODE_PRIVATE).getBoolean("you_nav_avatar", true);
+        return context.getSharedPreferences("cooper_app", MODE_PRIVATE).getBoolean("you_nav_avatar", true);
     }
 
     public static void setYouAvatarShown(android.content.Context context, boolean shown) {
-        context.getSharedPreferences("orvitube_app", MODE_PRIVATE).edit().putBoolean("you_nav_avatar", shown).apply();
+        context.getSharedPreferences("cooper_app", MODE_PRIVATE).edit().putBoolean("you_nav_avatar", shown).apply();
     }
 
     @Nullable private String mNavAvatarUrl;

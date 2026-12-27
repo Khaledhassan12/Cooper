@@ -51,7 +51,9 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
     private static final String EXTRA_IMPORT = "import";
     private static final int REQUEST_EXPORT = 1;
     private static final int REQUEST_IMPORT = 2;
-    private static final String FORMAT = "orvitube-settings";
+    private static final String FORMAT = "cooper-settings";
+    /** A file exported by a build that still used the old name. */
+    private static final String FORMAT_LEGACY = "orvitube-settings";
     /** A settings file is a few KB; anything far bigger is not one. */
     private static final int MAX_BYTES = 2 * 1024 * 1024;
 
@@ -60,13 +62,13 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
             "video_player_tweaks_data", "search_data", "content_block_data", "sidebar_data",
             "channel_group_data", "blocked_channel_data"};
     /** The phone's own settings (SharedPreferences files). */
-    private static final String[] PREFS = {"orvitube_app", "orvitube_ui", "orvitube_background",
-            "orvitube_performance", "orvitube_player", "orvitube_player_ui", "orvitube_nav_tabs", "orvitube_loader",
-            "orvitube_shorts", "mini_pip", "newtube_theme", "newtube_playback_sources"};
+    private static final String[] PREFS = {"cooper_app", "cooper_ui", "cooper_background",
+            "cooper_performance", "cooper_player", "cooper_player_ui", "cooper_nav_tabs", "cooper_loader",
+            "cooper_shorts", "mini_pip", "newtube_theme", "newtube_playback_sources"};
     /** general_data's settings password and master password (GeneralData.restoreData). */
     private static final int[] PASSWORDS = {33, 41};
     /** Cooper Music's settings and phone playlists (its "local_library" key). */
-    private static final String COOPER_MUSIC = "orvitune";
+    private static final String COOPER_MUSIC = "cooper_music";
     private static final String COOPER_MUSIC_LIBRARY = "local_library";
     /** Cooper Music keys that are this phone's or personal, not settings: they never travel. */
     private static final String[] COOPER_MUSIC_KEEP = {"history", "skips", "resume", "local_hidden_folders"};
@@ -272,9 +274,21 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
         editor.commit(); // on disk before the restart, the merged playlists with it
     }
 
+    /** The name an older build wrote for this settings file: OrviTube's, or OrviTune's for music. */
+    private static String legacyName(String name) {
+        if (COOPER_MUSIC.equals(name)) {
+            return "orvitune";
+        }
+        if (name.startsWith("cooper_")) {
+            return "orvitube_" + name.substring("cooper_".length());
+        }
+        return name;
+    }
+
     /** Writes an imported file's settings; anything not on the allowlists is ignored. */
     private static void apply(Activity activity, JSONObject root) throws JSONException {
-        if (!FORMAT.equals(root.optString("format"))) {
+        String format = root.optString("format");
+        if (!FORMAT.equals(format) && !FORMAT_LEGACY.equals(format)) {
             throw new JSONException("not a Cooper settings file");
         }
         JSONObject cooper_music = root.optJSONObject(COOPER_MUSIC);
@@ -307,6 +321,9 @@ public final class SettingsTransferActivity extends LocalizedPickerActivity {
         if (prefs != null) {
             for (String name : PREFS) {
                 JSONObject values = prefs.optJSONObject(name);
+                if (values == null) {
+                    values = prefs.optJSONObject(legacyName(name)); // a file from an older build
+                }
                 if (values == null) {
                     continue;
                 }

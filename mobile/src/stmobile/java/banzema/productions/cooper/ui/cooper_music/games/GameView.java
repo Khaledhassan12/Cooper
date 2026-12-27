@@ -41,7 +41,7 @@ abstract class GameView extends View implements Choreographer.FrameCallback {
         boardHeight = height;
         surface = MaterialColors.getColor(this, R.attr.colorSurface);
         ink = MaterialColors.getColor(this, R.attr.colorOnSurface);
-        records = context.getSharedPreferences("orvitune", Context.MODE_PRIVATE);
+        records = context.getSharedPreferences("cooper_music", Context.MODE_PRIVATE);
         recordKey = "game_best_" + key;
         record = records.getInt(recordKey, 0);
     }

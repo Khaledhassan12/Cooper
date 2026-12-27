@@ -41,7 +41,7 @@ import java.util.Set;
  */
 public final class SmartOffline {
     private static final String TAG = "SmartOffline";
-    private static final String PREFS = "orvitube_downloads";
+    private static final String PREFS = "cooper_downloads";
     private static final String WORK = "orvitube_smart_offline";
     private static final String FRESH = "fresh";
     /** Batch entries: "s" or "v" (Short or video) then the download's id, in feed order. */
