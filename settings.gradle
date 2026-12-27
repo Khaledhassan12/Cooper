@@ -1,4 +1,4 @@
-rootProject.name = 'Cooper Pro'
+rootProject.name = 'Cooper'
 include ':mobile', ':common', ':filepicker-lib', ':doubletapplayerview-media3', ':slidableactivity'
 include ':macrobenchmark'
 include ':sabr-media3'

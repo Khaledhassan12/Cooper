@@ -1,46 +1,39 @@
-# MeeTube — Claude Code context
+# Cooper — Claude Code context
 
-> **CURRENT REPOSITORY NOTICE (2026-12-22, verified from source/build/git):** This clone is **Cooper**, Gradle namespace `khaled.banzema.productions.cooper`, applicationId literal `Cooper` (single-segment ID build risk documented in `.agent`), flavor `stmobile`, `versionCode 40100` / `versionName 4.1.0`, `origin` = `https://github.com/Khaledhassan12/Cooper.git` at `0b349df`. The MeeTube name/`io.yash.meetube`, `yashoncode/meetube` remote, `tv-legacy` tag and `upstream/master` remote mentioned in the original body below are **historical** and do not exist in this clone. The **"Hard-won rules"** section below remains technically valuable and has been mirrored into `.agent/knowledge/technical-constraints.md` §2A and `.agent/Project Memory.md` MEM-014; those rules take precedence over stale identity/remote references. See `.agent/Project Source.md` and `.agent/Project Instructions.md` as the primary knowledge entry points.
-
-MeeTube is a **phone-only fork of SmartTube** ("SmartTube for phones"): package
-`io.yash.meetube` (Java sources still live under `banzema.productions.cooper.*`), single product flavor `stmobile`,
-touch UI in
+Cooper is an Android phone client for YouTube and YouTube Music, forked from
+MeeTube (which forked SmartTube). Gradle namespace and applicationId
+`khaled.banzema.productions.cooper`, single product flavor `stmobile`, touch UI in
 `mobile/src/stmobile/`, playback on **androidx.media3 1.10.1** (Cronet media
 path). The TV flavors and the vendored ExoPlayer fork were deleted in the
-phone-only port; pre-port history lives at the `tv-legacy` tag and the
-`upstream/master` remote (that's where the original `LiveDashManifestParser`,
-vendored ExoPlayer, and TV UI can still be read with `git show`).
+phone-only port; pre-port history is in the upstream projects, not in this repo.
+
+Everything below describes **this** repo. Names such as MeeTube, MeeTune,
+OrviTube and OrviTune that survive in third-party notices, the LICENSE and old
+CHANGELOG entries are the upstream projects' names and stay there as
+attribution; they are not this app's identity and must not be introduced into
+new code, strings, folders or docs.
 
 Current state, open backlog, and deep context: **`docs/mobile-port/STATUS.md`**
 and **`docs/mobile-port/HANDOFF.md`** (read HANDOFF before touching the player
 or network stack). `docs/mobile-port/{ARCHITECTURE,ROADMAP}.md` predate the
-phone-only slice — treat as historical. Settings (issue #2) have their own phone
-screen in `ui/settings/`: a new setting is a row there (design and per-row audits:
+phone-only slice — treat as historical. Settings have their own phone screen in
+`ui/settings/`: a new setting is a row there (design and per-row audits:
 `docs/settings/`), never a row in the TV `*SettingsPresenter`s, which Settings no longer opens.
 
 ## Repos & commit order
-- Main: `origin` = github.com/yashoncode/meetube, branch `main` (pushed from local `meetube-root`).
-- Submodules, branch `master`, `upstream` = yuliskov/<name>. `MediaServiceCore`:
-  `origin` = yashoncode/MediaServiceCore (our fork, made 2026-10-18), `cooper` =
-  aleixrodriala/MediaServiceCore (NewTube's, pull its fixes from there).
-  `SharedModules`: the same, `origin` = yashoncode/SharedModules (our fork, made
-  2026-11-03), `cooper` = aleixrodriala/SharedModules. HTTPS only. Commit INSIDE the
-  submodule first, push `origin master`, then commit the pointer bump in main.
-- **MeeTube TV** (`io.yash.meetube.tv`) has its own repo since 2026-11-14:
-  github.com/yashoncode/meetube-tv, local `C:\Users\Yashwanth\meetube-tv`, with its own CLAUDE.md.
-  Do TV work there, never from here; nothing in this repo is TV code. The old branch `tv` here stays
-  only because TVs on 1.1.0 or older read its `meetube_tv.json`; never merge it into `main`. The
-  phone's TV install (`TvInstall`) and `release.yml`'s TV download row still read `tv-v` releases
-  of this repo.
+- Main: `origin` = github.com/Khaledhassan12/Cooper, branch `main`. There is no
+  other branch and no upstream remote here: work lands on `main` directly.
+- Submodules, branch `master`: `MediaServiceCore` and `SharedModules` are this
+  repo's own forks under Khaledhassan12. HTTPS only. Commit INSIDE the submodule
+  first, push `origin master`, then commit the pointer bump in main.
 - Upstream (yuliskov) fixes are merged into the **submodule forks only**; the
-  main repo never merges upstream (TV code is gone). Submodules have repo-local
-  `core.autocrlf=false` — keep it; several upstream build files are CRLF.
+  main repo never merges upstream.
 
 ## Build
 ```
 ANDROID_HOME=<sdk> ./gradlew :mobile:assembleStmobileDebug   # verification builds
 ANDROID_HOME=<sdk> ./gradlew :mobile:assembleStmobileRelease # distribution
-# -> mobile/build/outputs/apk/stmobile/<type>/MeeTube_<ver>_<abi>.apk
+# -> mobile/build/outputs/apk/stmobile/<type>/Cooper_<ver>_<abi>.apk
 ```
 On an x86_64 emulator add `-PemulatorAbi` (native Cronet/J2V8; without it every
 CPU-bound timing runs through ARM translation — see HANDOFF §29).
@@ -115,7 +108,7 @@ without auditing `LiveDashManifestParser` + `Helpers.setField` call sites).
 ## Code graph (codebase-memory MCP)
 
 `.mcp.json` registers `codebase-memory-mcp` (binary on PATH; project
-`C-Users-Yashwanth-MeeTube`, includes both submodules; `.cbmignore` drops test fixtures and
+`Cooper`, includes both submodules; `.cbmignore` drops test fixtures and
 native libs). Optional, not a required first step: when the file is already known, read it.
 Use it when the answer spans files you have not located:
 - callers/callees: `trace_path` (`direction` inbound/outbound, `depth` 1-2) — exact, ~150 tokens.

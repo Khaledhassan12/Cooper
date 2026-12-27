@@ -115,8 +115,9 @@ def lead(bullet):
 
 
 def display_brand(text):
-    text = re.sub(r"\bCooper Music", "Cooper Music", text)
-    return re.sub(r"\bCooper(?!\s+TV\b)", "Cooper", text)
+    """Legacy upstream names never reach the release notes users read."""
+    text = re.sub(r"\bOrviTune\b", "Cooper Music", text, flags=re.IGNORECASE)
+    return re.sub(r"\bOrviTube\b", "Cooper", text, flags=re.IGNORECASE)
 
 
 def parse_changelog(path):

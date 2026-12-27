@@ -1,10 +1,13 @@
 # Third-party notices & attributions
 
-MeeTube bundles or depends on third-party software and data. This file collects
+Cooper bundles or depends on third-party software and data. This file collects
 the required attributions and license notices.
 
 MeeTube is Copyright (C) 2026-present yashoncode, licensed under the GNU General
 Public License, version 3 (see [`LICENSE`](LICENSE)).
+
+Cooper is Copyright (C) 2026-present Khaled Hassan (Khaledhassan12), a fork of
+MeeTube, licensed under the same GNU General Public License, version 3.
 
 Additional permission under GNU GPL version 3 section 7: if you modify this
 program, or any covered work, by linking or combining it with j2v8 (or a
@@ -14,15 +17,15 @@ permission to convey the resulting work.
 
 ## Community data services
 
-MeeTube can query the following community services. Their **data** is licensed
-separately from their code, and MeeTube uses it under those terms:
+Cooper can query the following community services. Their **data** is licensed
+separately from their code, and Cooper uses it under those terms:
 
 - **SponsorBlock** — sponsor-segment data © SponsorBlock and its contributors,
   licensed under **CC BY-NC-SA 4.0**
   (https://creativecommons.org/licenses/by-nc-sa/4.0/).
   API: https://sponsor.ajay.app · Project: https://github.com/ajayyy/SponsorBlock
-  MeeTube uses this data unmodified to skip segments; it does not redistribute
-  the database. MeeTube is a non-commercial, free, open-source project.
+  Cooper uses this data unmodified to skip segments; it does not redistribute
+  the database. Cooper is a non-commercial, free, open-source project.
 - **DeArrow** — title/thumbnail branding data © DeArrow and its contributors,
   licensed under **CC BY-NC-SA 4.0**.
   API: https://sponsor.ajay.app/api/branding · Project: https://dearrow.ajay.app
@@ -32,14 +35,14 @@ separately from their code, and MeeTube uses it under those terms:
   Used read-only, per the project's public API.
 - **Yandex voice translation**: the player's translate button asks Yandex's
   video translation service (api.browser.yandex.ru, the one Yandex Browser uses)
-  for a dubbed voice. It has no public API; MeeTube's client
+  for a dubbed voice. It has no public API; Cooper's client
   (`VoiceTranslator.java`) follows the protocol as documented by **vot.js**,
   © 2024 FOSWLY, **MIT** (https://github.com/FOSWLY/vot.js), and the **Voice Over
   Translation** extension, © 2021 sodapng, © 2022-present ilyhalight, **MIT**
   (https://github.com/ilyhalight/voice-over-translation).
 
 > These services are operated by their respective projects and are **not**
-> affiliated with MeeTube. MeeTube's non-commercial status is a condition of
+> affiliated with Cooper. Cooper's non-commercial status is a condition of
 > using the SponsorBlock/DeArrow data (the NC term); do not add advertising,
 > paid tiers, or other commercial monetization without re-evaluating these
 > licenses.
@@ -47,7 +50,7 @@ separately from their code, and MeeTube uses it under those terms:
 ## Bundled / vendored code
 
 - **DoubleTapPlayerView** (`doubletapplayerview-media3/`) — © Vincent Kammerer,
-  **MIT** (https://github.com/vkay94/DoubleTapPlayerView). MeeTube vendors a
+  **MIT** (https://github.com/vkay94/DoubleTapPlayerView). Cooper vendors a
   media3-rebased fork. See [`doubletapplayerview-media3/LICENSE`](doubletapplayerview-media3/LICENSE).
 - **Slidr / SlidableActivity** (`slidableactivity/`) — © r0adkll, **Apache-2.0**.
   See [`slidableactivity/LICENSE.md`](slidableactivity/LICENSE.md).
@@ -57,7 +60,7 @@ separately from their code, and MeeTube uses it under those terms:
 ## Submodules
 
 - **MediaServiceCore** and **SharedModules** — © yuliskov, **MIT** (same license
-  as SmartTube). MeeTube uses its own forks of these repositories.
+  as SmartTube). Cooper uses its own forks of these repositories.
   - SharedModules bundles **j2v8** (© EclipseSource, **Eclipse Public License
     v1.0**) and **Apache Commons IO** (**Apache-2.0**); their notices are
     preserved inside those directories.
@@ -70,10 +73,10 @@ separately from their code, and MeeTube uses it under those terms:
   are ported from it (as vendored by BitChord, github.com/kushagrasinghx/BitChord).
 - **MIT KEMAR HRTF measurements** (compact set): © 1994 MIT Media Laboratory,
   Bill Gardner and Keith Martin; free to use with credit. MeeTune's Spatial sound
-  head model (`MeeTuneHrtf.java`, made by `tools/kemar_hrtf.py`) is derived from it.
+  head model (`CooperMusicHrtf.java`, made by `tools/kemar_hrtf.py`) is derived from it.
 - **BitChord add-on protocol**: MeeTune's music sources speak the protocol of
   BitChord's add-ons (github.com/kushagrasinghx/BitChord). The client
-  (`MeeTuneAddons.java`) is MeeTube's own; no add-on is bundled.
+  (`CooperMusicAddons.java`) is Cooper's own; no add-on is bundled.
 
 ## Upstream
 
