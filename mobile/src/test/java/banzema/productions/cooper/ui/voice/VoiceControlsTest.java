@@ -74,9 +74,26 @@ public class VoiceControlsTest {
         assertEquals(words("اشترك", "اشترك في القناه", "اعمل اشتراك", "سبسكرايب", "اعمل سبسكرايب"),
                 VoiceControls.defaults(ARABIC).words(VoiceCommand.SUBSCRIBE));
         // "استنى" and "استني" are one word once the alef maqsura is made even, so the row is
-        // seven words and not eight: the table itself has no duplicate.
+        // nine words and not ten: the table itself has no duplicate.
         assertEquals(words("وقف", "وقف الفيديو", "وقف الفديو", "وقف شويه", "توقف", "استني",
-                "خلاص وقف"), VoiceControls.defaults(ARABIC).words(VoiceCommand.PAUSE));
+                "خلاص وقف", "ايقاف موقت", "ايقاف"), VoiceControls.defaults(ARABIC).words(VoiceCommand.PAUSE));
+    }
+
+    @Test
+    public void theSheetExampleReadsAsPause() {
+        // The sheet's Arabic examples line tells the user to say this. It has to be a word the
+        // app understands, not one that reads as a search.
+        assertEquals(VoiceAsk.of(VoiceCommand.PAUSE), said("إيقاف مؤقت", ARABIC, true, VoiceControls.defaults(ARABIC)));
+        assertEquals(VoiceAsk.of(VoiceCommand.PAUSE), said("إيقاف", ARABIC, true, VoiceControls.defaults(ARABIC)));
+        // The same through the seam's own entry, and spelled the way a recognizer may return it.
+        assertEquals(VoiceAsk.of(VoiceCommand.PAUSE), VoiceWords.of("ايقاف مؤقت", ARABIC, true,
+                VoiceControls.defaults(ARABIC)));
+        // Nothing playing is still a search: the video's own words need a video.
+        assertEquals(VoiceAsk.search("إيقاف مؤقت"), said("إيقاف مؤقت", ARABIC, false, VoiceControls.defaults(ARABIC)));
+        // And every pause word that was already there still reads as Pause.
+        for (String word : new String[]{"وقف", "وقف الفيديو", "توقف", "استنى", "استني", "خلاص وقف"}) {
+            assertEquals(word, VoiceAsk.of(VoiceCommand.PAUSE), said(word, ARABIC, true, VoiceControls.defaults(ARABIC)));
+        }
     }
 
     @Test
@@ -329,10 +346,10 @@ public class VoiceControlsTest {
         assertTrue(VoiceWords.builtIn(ARABIC).get(VoiceCommand.SUBSCRIBE).contains("اشترك في القناة"));
         assertTrue(VoiceWords.builtIn(ARABIC).get(VoiceCommand.PAUSE).contains("وقف شوية"));
         assertFalse(VoiceWords.builtIn(ARABIC).get(VoiceCommand.SUBSCRIBE).contains("اشترك في القناه"));
-        // Pause declares eight words and matches seven, because two spellings are one word: the
+        // Pause declares ten words and matches nine, because two spellings are one word: the
         // list keeps the first spelling declared for it, and it lines up with the reading.
-        assertEquals(words("وقف", "وقف الفيديو", "وقف الفديو", "وقف شوية", "توقف", "استنى", "خلاص وقف"),
-                VoiceWords.builtIn(ARABIC).get(VoiceCommand.PAUSE));
+        assertEquals(words("وقف", "وقف الفيديو", "وقف الفديو", "وقف شوية", "توقف", "استنى", "خلاص وقف",
+                "إيقاف مؤقت", "إيقاف"), VoiceWords.builtIn(ARABIC).get(VoiceCommand.PAUSE));
         assertFalse(VoiceWords.builtIn(ARABIC).get(VoiceCommand.PAUSE).contains("استني"));
         assertEquals(words("اشترك", "اشترك في القناة", "اعمل اشتراك", "سبسكرايب", "اعمل سبسكرايب"),
                 VoiceWords.builtIn(ARABIC).get(VoiceCommand.SUBSCRIBE));

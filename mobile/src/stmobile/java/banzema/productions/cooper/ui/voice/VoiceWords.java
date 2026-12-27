@@ -566,7 +566,7 @@ public final class VoiceWords {
         private static Map<String, VoiceCommand> controlTable() {
             Map<String, VoiceCommand> table = new LinkedHashMap<>();
             put(table, VoiceCommand.PAUSE, "وقف", "وقف الفيديو", "وقف الفديو", "وقف شوية", "توقف", "استنى",
-                    "استني", "خلاص وقف");
+                    "استني", "خلاص وقف", "إيقاف مؤقت", "إيقاف");
             put(table, VoiceCommand.RESUME, "كمل", "كمل الفيديو", "تكمل", "شغل", "شغل الفيديو", "تشغل",
                     "رجع شغل", "كمل من مكانه");
             put(table, VoiceCommand.NEXT, "اللي بعده", "اللي بعديه", "اللي بعدو", "اللي بعد كده",
