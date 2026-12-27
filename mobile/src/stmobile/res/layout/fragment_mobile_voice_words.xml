@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- COOPER(voice words): the Voice commands page. A page of the Settings tree like any other
+     (its own fragment, pushed on the same stack, frosted in and out by FrostTransition), with
+     the tree's top bar: the words of every command are edited in place, there is no Save. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:transitionGroup="true">
+
+    <banzema.productions.cooper.ui.common.GlassSource
+        android:id="@+id/voice_blur_target"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/mobile_color_background">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/voice_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="@dimen/mobile_settings_list_top"
+            android:paddingBottom="28dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp">
+
+                <!-- The table being edited, and the one the recogniser will actually use. -->
+                <LinearLayout
+                    android:id="@+id/voice_language_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/mobile_voice_language"
+                            android:textColor="@color/mobile_color_on_surface"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/voice_reset_all"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_glass_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingStart="14dp"
+                            android:paddingTop="7dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="7dp"
+                            android:stateListAnimator="@animator/press_3d"
+                            android:text="@string/mobile_voice_reset_all"
+                            android:textColor="@color/mobile_color_on_surface"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/voice_language_english"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_glass_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingStart="18dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="18dp"
+                            android:paddingBottom="8dp"
+                            android:stateListAnimator="@animator/press_3d"
+                            android:text="@string/mobile_voice_english"
+                            android:textColor="@color/mobile_color_on_surface"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/voice_language_arabic"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_glass_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingStart="18dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="18dp"
+                            android:paddingBottom="8dp"
+                            android:stateListAnimator="@animator/press_3d"
+                            android:text="@string/mobile_voice_arabic"
+                            android:textColor="@color/mobile_color_on_surface"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/voice_recogniser"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textColor="@color/mobile_color_on_surface_secondary"
+                        android:textSize="13sp"
+                        tools:text="Your phone recognises speech as English, so the English words are the ones that answer." />
+
+                </LinearLayout>
+
+                <!-- One card per command, in the dispatch piece's order. -->
+                <LinearLayout
+                    android:id="@+id/voice_rows"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <!-- Try it: what the parser reads, with the state the gate depends on. -->
+                <LinearLayout
+                    android:id="@+id/voice_try_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mobile_voice_try"
+                        android:textColor="@color/mobile_color_on_surface"
+                        android:textSize="16sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <EditText
+                            android:id="@+id/voice_try_input"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_glass_pill"
+                            android:hint="@string/mobile_voice_try_hint"
+                            android:imeOptions="actionDone"
+                            android:inputType="text"
+                            android:maxLines="1"
+                            android:paddingStart="16dp"
+                            android:paddingTop="10dp"
+                            android:paddingEnd="16dp"
+                            android:paddingBottom="10dp"
+                            android:textColor="@color/mobile_color_on_surface"
+                            android:textColorHint="@color/mobile_color_on_surface_secondary"
+                            android:textSize="15sp" />
+
+                        <ImageButton
+                            android:id="@+id/voice_try_mic"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_glass_circle"
+                            android:contentDescription="@string/mobile_voice_say"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_mobile_mic"
+                            android:stateListAnimator="@animator/press_3d"
+                            android:tint="@color/mobile_color_on_surface" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/voice_try_state"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_glass_pill"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:paddingStart="14dp"
+                        android:paddingTop="7dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="7dp"
+                        android:stateListAnimator="@animator/press_3d"
+                        android:textColor="@color/mobile_color_on_surface"
+                        android:textSize="13sp"
+                        tools:text="While a video plays" />
+
+                    <TextView
+                        android:id="@+id/voice_try_line"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:textColor="@color/mobile_color_on_surface_secondary"
+                        android:textSize="14sp"
+                        tools:text="Search for &quot;cats&quot;" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+    </banzema.productions.cooper.ui.common.GlassSource>
+
+    <banzema.productions.cooper.ui.common.GlassView
+        android:id="@+id/voice_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/mobile_settings_list_top"
+        app:glassCornerRadius="0dp"
+        app:glassFadeBottom="@dimen/mobile_settings_bar_fade"
+        app:glassLiquid="false"
+        app:glassTint="@color/cooper_glass_tint"
+        app:glassTopBar="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/mobile_settings_bar_height"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/voice_back"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_glass_circle"
+                android:contentDescription="@string/mobile_dialog_back"
+                android:padding="8dp"
+                android:src="@drawable/ic_mobile_back_arrow"
+                android:stateListAnimator="@animator/press_3d" />
+
+            <TextView
+                android:id="@+id/voice_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingStart="@dimen/mobile_settings_title_inset"
+                android:paddingEnd="16dp"
+                android:text="@string/mobile_settings_voice_words"
+                android:textColor="@color/mobile_color_on_surface"
+                android:textSize="@dimen/mobile_settings_title_size"
+                android:fontFamily="?attr/appFontMedium" />
+
+        </LinearLayout>
+
+    </banzema.productions.cooper.ui.common.GlassView>
+
+</FrameLayout>

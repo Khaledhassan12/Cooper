@@ -96,6 +96,11 @@ public class MobileSettingsActivity extends MobileActivity {
     }
 
     private void openPage(@Nullable Fragment from, @NonNull String pageId, boolean animate, @Nullable String highlight) {
+        // COOPER(voice words): a page of the tree with a layout of its own rather than rows.
+        if (SettingsPages.VOICE_WORDS.equals(pageId)) {
+            push(from, VoiceWordsFragment.newInstance(), pageId, animate);
+            return;
+        }
         push(from, SettingsPageFragment.newInstance(pageId, highlight), pageId, animate);
     }
 

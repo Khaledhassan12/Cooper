@@ -31,7 +31,7 @@ jobs:
       - name: Test upstream regressions
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'banzema.productions.cooper.PhoneSubsTest' --tests 'banzema.productions.cooper.downloads.PartialPlayTest' --tests 'banzema.productions.cooper.notify.NotifyHistoryTest' --tests 'banzema.productions.cooper.ui.playback.CoveringScreensTest' --tests 'banzema.productions.cooper.ui.playback.MiniCardSwipeTest' --tests 'banzema.productions.cooper.ui.playback.SlowReportTest' --tests 'banzema.productions.cooper.ui.playback.NotificationArtworkTest' --tests 'banzema.productions.cooper.ui.voice.*'
+          ./gradlew --no-daemon --stacktrace :mobile:testStmobileDebugUnitTest --tests 'banzema.productions.cooper.PhoneSubsTest' --tests 'banzema.productions.cooper.downloads.PartialPlayTest' --tests 'banzema.productions.cooper.notify.NotifyHistoryTest' --tests 'banzema.productions.cooper.ui.playback.CoveringScreensTest' --tests 'banzema.productions.cooper.ui.playback.MiniCardSwipeTest' --tests 'banzema.productions.cooper.ui.playback.SlowReportTest' --tests 'banzema.productions.cooper.ui.playback.NotificationArtworkTest' --tests 'banzema.productions.cooper.ui.voice.*' --tests 'banzema.productions.cooper.search.VoiceSheetTest' --tests 'banzema.productions.cooper.search.VoiceSheetMotionTest' --tests 'banzema.productions.cooper.search.VoiceSheetShotsTest' --tests 'banzema.productions.cooper.ui.search.VoiceOrbMotionTest' --tests 'banzema.productions.cooper.ui.search.IntentEarTest'
           python3 - <<'PY'
           import glob, re
           totals = {"tests": 0, "failures": 0, "errors": 0}

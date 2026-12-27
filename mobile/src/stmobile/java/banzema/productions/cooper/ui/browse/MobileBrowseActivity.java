@@ -2,6 +2,7 @@ package banzema.productions.cooper.ui.browse;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -133,6 +134,25 @@ public class MobileBrowseActivity extends MobileActivity
     private static final int REQUEST_POST_NOTIFICATIONS = 1;
     /** Intent action (download notifications) that lands on the Downloads tab. */
     public static final String ACTION_OPEN_DOWNLOADS = "banzema.productions.cooper.OPEN_DOWNLOADS";
+
+    /** COOPER(voice): intent action that lands on a bottom-nav tab, the way a tap on it does. */
+    public static final String ACTION_OPEN_TAB = "banzema.productions.cooper.OPEN_TAB";
+    /** COOPER(voice): the You screen, which is a nav item of its own rather than a section id. */
+    public static final int SECTION_LIBRARY = -1_000;
+    private static final String EXTRA_TAB_SECTION = "tab_section";
+
+    /**
+     * COOPER(voice): the intent that opens {@code section}'s tab - a {@code MediaGroup.TYPE_*}
+     * section, or {@link #SECTION_LIBRARY} for the You screen - through the same routing a tap on
+     * the nav bar uses (a tab that Settings moved into You still opens, as its You row).
+     */
+    public static Intent tabIntent(Context context, int section) {
+        return new Intent(context, MobileBrowseActivity.class)
+                .setAction(ACTION_OPEN_TAB)
+                .putExtra(EXTRA_TAB_SECTION, section)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+    }
 
     private BrowsePresenter mPresenter;
 
@@ -478,6 +498,7 @@ public class MobileBrowseActivity extends MobileActivity
         // while it is the section on screen; see onDownloadsChanged.
         DownloadRegistry.instance(this).addListener(mDownloadsListener);
         handleOpenDownloads(getIntent());
+        handleOpenTab(getIntent());
 
         // COOPER(update-flow): a known update puts a dot on the You tab and a row at the top of
         // its list; the first launch after an update says so (once the feed has had its moment).
@@ -1631,6 +1652,11 @@ public class MobileBrowseActivity extends MobileActivity
             mNavFold = new NavFold(mNavHider, findViewById(R.id.mobile_nav_glass), mBottomNav, mSearchFab,
                     findViewById(R.id.mobile_tab_fab), () -> SearchPresenter.instance(this).startSearch(null),
                     this::showNav, () -> mNavHeld, this::followNav);
+            // COOPER(voice): the microphone above the Search lens, and above the Search bubble once
+            // the bar folds into it.
+            banzema.productions.cooper.ui.search.VoiceMic.attach(this, findViewById(R.id.mobile_nav_glass),
+                    mBottomNav, mSearchFab, findViewById(R.id.mobile_mini_player),
+                    R.id.mobile_search_button, R.id.mobile_blur_target);
             mContentGrid.addOnScrollListener(mNavHider);
             mTopHider = new banzema.productions.cooper.ui.common.NavHider(findViewById(R.id.mobile_top_glass), true);
         }
@@ -4617,6 +4643,7 @@ public class MobileBrowseActivity extends MobileActivity
             rebuildYouRows();
         }
         openPendingDownloads();
+        openPendingTab();
     };
 
     /**
@@ -4671,6 +4698,37 @@ public class MobileBrowseActivity extends MobileActivity
             mBottomNav.setSelectedItemId(toMenuItemId(section));
         } else {
             openFromYou(section); // a tab moved into You (Settings > Tabs)
+        }
+    }
+
+    /** COOPER(voice): a tab a voice command asked for, kept until the nav bar can show it. */
+    private int mPendingTabSection = MediaGroup.TYPE_UNDEFINED;
+
+    /** COOPER(voice): a spoken page name. Consumed once, so a rotation does not re-open it. */
+    private void handleOpenTab(Intent intent) {
+        if (intent == null || !ACTION_OPEN_TAB.equals(intent.getAction())) {
+            return;
+        }
+        int section = intent.getIntExtra(EXTRA_TAB_SECTION, MediaGroup.TYPE_UNDEFINED);
+        intent.setAction(null); // consume: a rotation must not re-open the tab
+        intent.removeExtra(EXTRA_TAB_SECTION);
+        if (section == MediaGroup.TYPE_UNDEFINED) {
+            return;
+        }
+        mPendingTabSection = section;
+        openPendingTab();
+    }
+
+    private void openPendingTab() {
+        if (mPendingTabSection == MediaGroup.TYPE_UNDEFINED || mBottomNav == null) {
+            return; // a cold start: the nav rebuild comes back for it
+        }
+        int section = mPendingTabSection;
+        mPendingTabSection = MediaGroup.TYPE_UNDEFINED;
+        if (section == SECTION_LIBRARY) {
+            mBottomNav.setSelectedItemId(YOU_ITEM_ID); // the You screen is a nav item, not a section
+        } else {
+            openTabOrFromYou(section); // a tab Settings moved into You still opens, as its You row
         }
     }
 
@@ -5339,6 +5397,7 @@ public class MobileBrowseActivity extends MobileActivity
         super.onNewIntent(intent);
         setIntent(intent);
         handleOpenDownloads(intent);
+        handleOpenTab(intent);
         int tab = intent.getIntExtra(EXTRA_NAV_TAB, 0);
         // Back from Search on the tab already open: not a re-tap, the feed stays where it was
         // (a re-tap glides it to the top).

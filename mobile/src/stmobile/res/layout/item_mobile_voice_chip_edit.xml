@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- COOPER(voice words): a chip being changed in place: the word is typed here, Enter keeps it. -->
+<EditText xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/voice_chip_edit"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_glass_pill"
+    android:imeOptions="actionDone"
+    android:inputType="text"
+    android:maxLines="1"
+    android:minWidth="90dp"
+    android:paddingStart="14dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="8dp"
+    android:selectAllOnFocus="true"
+    android:textColor="@color/mobile_color_on_surface"
+    android:textSize="14sp" />

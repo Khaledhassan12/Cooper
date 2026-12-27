@@ -1,5 +1,6 @@
 package banzema.productions.cooper.ui.common;
 
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
@@ -12,6 +13,7 @@ import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.activity.OnBackPressedCallback;
@@ -83,6 +85,25 @@ public abstract class MobileActivity extends MotherActivity {
         super.onPostCreate(savedInstanceState);
         FocusRing.install(getWindow()); // COOPER(tv): the remote's highlight, on every screen
         BounceOverscroll.install(getWindow()); // COOPER(bounce): lists bounce at their ends
+    }
+
+    /**
+     * COOPER(voice): the voice sheet asks for the microphone itself when the in-app recogniser
+     * needs it, and the phone's own voice input answers with an activity result. Both come back to
+     * the screen that opened the sheet, so they are handed on from here once, for every screen;
+     * with no sheet open (or a result that is not the sheet's) both calls do nothing.
+     */
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
+                                          @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        banzema.productions.cooper.ui.search.VoiceMic.permissionResult(permissions, grantResults);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        banzema.productions.cooper.ui.search.VoiceMic.activityResult(requestCode, resultCode, data);
     }
 
     @Override

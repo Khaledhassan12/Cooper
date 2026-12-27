@@ -1096,6 +1096,11 @@ public class MobileChannelActivity extends MobileActivity
                 mMiniPlayer.followNav(fold, navY);
             }
         });
+        // COOPER(voice): the microphone above the Search lens, and above the Search bubble once
+        // the bar folds into it.
+        banzema.productions.cooper.ui.search.VoiceMic.attach(this, pill, bar, searchFab,
+                findViewById(R.id.mobile_mini_player), R.id.mobile_channel_search_box,
+                R.id.mobile_channel_glass_source);
         mGrid.addOnScrollListener(navHider);
     }
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- COOPER(voice): the microphone of the listening sheet (VoiceSheet): Cooper's accent, as a
+     circle, with the press ripple over it. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#40FFFFFF">
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:angle="270"
+                android:endColor="?attr/cooperAccentDeep"
+                android:startColor="?attr/cooperAccent"
+                android:type="linear" />
+        </shape>
+    </item>
+</ripple>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- COOPER(voice words): one word. Tap the word to change it in place, tap the x to take it off. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_glass_pill"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="6dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/voice_chip_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:textColor="@color/mobile_color_on_surface"
+        android:textSize="14sp" />
+
+    <!-- COOPER(voice words): the button beside a word of his that puts our word back. -->
+    <ImageButton
+        android:id="@+id/voice_chip_reset"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="2dp"
+        android:background="@null"
+        android:padding="5dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_player_replay"
+        android:tint="@color/mobile_color_on_surface_secondary"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/voice_chip_close"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="4dp"
+        android:background="@null"
+        android:padding="5dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_sheet_close"
+        android:tint="@color/mobile_color_on_surface_secondary" />
+
+</LinearLayout>

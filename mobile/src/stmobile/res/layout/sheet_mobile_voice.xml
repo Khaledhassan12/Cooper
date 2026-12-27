@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  COOPER(voice): the listening sheet (VoiceSheet), ported from 1-play's ui/voice/VoicePanel.kt
+  (github.com/xskysharma/1-play, GPL-3.0) and rebuilt on Cooper's glass, accent and type.
+
+  The words box keeps two lines' height whatever arrives, so the card never grows as the person
+  speaks: 23sp bold over a 68dp floor holds two lines at 30sp line height.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_mobile_sheet"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="20dp">
+
+    <TextView
+        android:id="@+id/voice_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/mobile_listen_label_idle"
+        android:textColor="@color/mobile_color_on_surface_secondary"
+        android:textSize="13.5sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/voice_words"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="start"
+        android:gravity="center"
+        android:maxLines="2"
+        android:minHeight="68dp"
+        android:text="@string/mobile_listen_hint"
+        android:textColor="@color/mobile_color_on_surface_secondary"
+        android:textSize="23sp"
+        android:textStyle="bold" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="104dp">
+
+        <banzema.productions.cooper.ui.search.VoiceOrb
+            android:id="@+id/voice_orb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <ImageButton
+            android:id="@+id/voice_mic"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_mobile_voice_mic"
+            android:contentDescription="@string/mobile_listen_speak_again"
+            android:padding="20dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mobile_mic"
+            android:tint="@android:color/white" />
+
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/voice_examples"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:maxLines="2"
+        android:text="@string/mobile_listen_examples"
+        android:textColor="@color/mobile_color_on_surface_secondary"
+        android:textSize="12.5sp" />
+
+</LinearLayout>

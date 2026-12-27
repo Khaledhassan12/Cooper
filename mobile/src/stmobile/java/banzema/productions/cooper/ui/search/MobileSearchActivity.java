@@ -274,6 +274,11 @@ public class MobileSearchActivity extends MobileActivity
             }
         });
         mGrid.addOnScrollListener(navHider);
+        // COOPER(voice): the microphone above the Search lens, and above the Search bubble once
+        // the bar folds into it.
+        banzema.productions.cooper.ui.search.VoiceMic.attach(this, pill, tabs, searchFab,
+                findViewById(R.id.mobile_mini_player), R.id.mobile_search_input,
+                R.id.mobile_search_glass_source);
         showNavPill();
     }
 

@@ -64,6 +64,8 @@ public final class SettingsPages {
     public static final String ADVANCED = "advanced";
     public static final String ABOUT = "about";
     public static final String LEGAL = "legal";
+    /** COOPER(voice words): its own fragment and layout, drawn by VoiceWordsFragment. */
+    public static final String VOICE_WORDS = "voice_words";
 
     /** A built page: its title and rows. */
     public static final class Page {
@@ -144,6 +146,11 @@ public final class SettingsPages {
                 return about(context);
             case LEGAL:
                 return legal(context);
+            case VOICE_WORDS:
+                // Drawn by VoiceWordsFragment, which the activity pushes for this id; this page
+                // exists so the row is in the tree and the settings search can find it.
+                return new Page(context.getString(R.string.mobile_settings_voice_words),
+                        new ArrayList<SettingsRow>());
             case ROOT:
             default:
                 return root(context);

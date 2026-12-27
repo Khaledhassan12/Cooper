@@ -78,6 +78,11 @@ public final class AppPages {
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_voice_search),
                 context.getString(R.string.mobile_settings_voice_search_summary),
                 searchData::isInstantVoiceSearchEnabled, searchData::setInstantVoiceSearchEnabled));
+        // COOPER(voice words): the words behind that switch, one row per command.
+        rows.add(SettingsRow.page(R.drawable.ic_mobile_mic,
+                context.getString(R.string.mobile_settings_voice_words),
+                context.getString(R.string.mobile_settings_voice_words_summary),
+                SettingsPages.VOICE_WORDS));
 
         // COOPER(issue #637): the music note in Search; off, Cooper never opens the mic.
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_hum_search),

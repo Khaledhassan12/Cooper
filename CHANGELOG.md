@@ -7,6 +7,16 @@ Cooper changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.1.1
+
+### What's New
+- **Voice search:** tap the microphone above the search icon and say what you want: "play lo-fi music", "pause", "next", "open downloads", or the same in Arabic. Cooper shows what it heard and does it.
+- **Your own words for the buttons:** Settings → Voice commands gives every control your own phrase, in English or Arabic, with the app's own words shown beside yours. Reset one word or everything, and try a phrase on the spot to see what Cooper makes of it.
+
+### Improvements
+- The microphone is asked for once. If you refuse it, Cooper falls back to your phone's own voice input for that attempt instead of failing.
+- Pause now understands the Arabic wording the app itself suggests, along with the words it already knew.
+
 ## 4.1.0
 
 ### What's New
