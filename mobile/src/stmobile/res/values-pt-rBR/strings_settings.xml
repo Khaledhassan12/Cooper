@@ -85,8 +85,6 @@
     <string name="mobile_settings_storage_cleared">%1$s liberados</string>
     <string name="mobile_settings_advanced_summary">Streaming, rede e correções</string>
     <string name="mobile_settings_about">Sobre</string>
-    <string name="mobile_settings_coffee">Me pague um café</string>
-    <string name="mobile_settings_coffee_summary">Apoie Yashwanth, o desenvolvedor original</string>
 
     <string name="mobile_settings_language">Idioma</string>
     <string name="mobile_settings_country">Localização</string>
@@ -550,20 +548,6 @@
     <string name="mobile_settings_feed_autoplay">Reprodução automática na pesquisa, inscrições e canais</string>
     <string name="mobile_settings_feed_autoplay_wifi_desc">O vídeo no meio da lista toca sem som, não nos dados móveis</string>
     <string name="mobile_settings_feed_autoplay_off_desc">Essas páginas mostram só miniaturas</string>
-    <string name="mobile_settings_coffee_title">Apoie Yashwanth ☕</string>
-    <string name="mobile_settings_coffee_subtitle">As doações vão para Yashwanth, criador do Cooper. De onde você está doando?</string>
-    <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
-    <string name="mobile_settings_coffee_india">Índia</string>
-    <string name="mobile_settings_coffee_india_summary">Pague por UPI · ₹</string>
-    <string name="mobile_settings_coffee_elsewhere_emoji">🌍</string>
-    <string name="mobile_settings_coffee_elsewhere">Outro lugar</string>
-    <string name="mobile_settings_coffee_elsewhere_summary">Buy Me a Coffee · $</string>
-    <string name="mobile_settings_coffee_upi_label">ID UPI</string>
-    <string name="mobile_settings_coffee_copy">Copiar</string>
-    <string name="mobile_settings_coffee_copied">ID UPI copiado</string>
-    <string name="mobile_settings_coffee_qr">Código QR do UPI</string>
-    <string name="mobile_settings_coffee_scan">Ou escaneie com outro celular</string>
-    <string name="mobile_settings_coffee_footer">Totalmente opcional. Uma ⭐ no GitHub ajuda tanto quanto ❤️</string>
 
     <string name="mobile_settings_seek_line">Linha de progresso sob o vídeo</string>
     <string name="mobile_settings_most_replayed">Gráfico de mais reproduzidos</string>

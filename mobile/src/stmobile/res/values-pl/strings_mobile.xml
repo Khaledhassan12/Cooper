@@ -533,7 +533,6 @@
     <string name="mobile_update_notify_channel_desc">Gdy pojawi się nowa wersja Cooper</string>
     <string name="mobile_update_notify_title">Dostępna nowa aktualizacja ✨</string>
     <string name="mobile_update_notify_text">Cooper %1$s już jest. Dotknij, aby zobaczyć nowości</string>
-    <string name="mobile_update_notify_love">Lubisz Cooper? Możesz wesprzeć oryginalnego twórcę, Yashwantha. ☕</string>
     <string name="mobile_theme">Motyw</string>
     <string name="mobile_theme_system">Domyślny systemowy</string>
     <string name="mobile_theme_light">Jasny</string>
@@ -676,7 +675,6 @@
     <string name="mobile_channel_bell_off_done">Koniec powiadomień z kanału %1$s</string>
     <string name="mobile_channel_bell_on_master_off">Powiadomienia o nowych filmach są wyłączone w Ustawieniach</string>
     <string name="mobile_channel_bell_turn_on">Włącz</string>
-    <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> cooper --thank-you<br><font color="#E6EDF3">&#160;&#160;reklamy: 0 | sponsorzy: pominięci</font><br><font color="#8B949E">// zbudowane o 3 w nocy na samej kofeinie<br>// dolewka? zupełnie opcjonalna :)</font>]]></string>
     <string-array name="mobile_greet_quotes">
         <item>„Sekretem sukcesu jest zacząć.”\nMark Twain</item>
         <item>„Dobrze zrobione jest lepsze niż dobrze powiedziane.”\nBenjamin Franklin</item>

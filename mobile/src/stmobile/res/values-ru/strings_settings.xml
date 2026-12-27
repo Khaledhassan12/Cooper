@@ -60,8 +60,6 @@
     <string name="mobile_settings_advanced">Дополнительно</string>
     <string name="mobile_settings_advanced_summary">Потоковое воспроизведение, сеть и исправления</string>
     <string name="mobile_settings_about">О приложении</string>
-    <string name="mobile_settings_coffee">Угостить разработчика кофе</string>
-    <string name="mobile_settings_coffee_summary">Поддержать Яшванта, оригинального разработчика</string>
 
     <!-- General -->
     <string name="mobile_settings_language">Язык</string>
@@ -543,20 +541,6 @@
     <string name="mobile_settings_feed_autoplay">Автовоспроизведение в поиске, подписках и на каналах</string>
     <string name="mobile_settings_feed_autoplay_wifi_desc">Видео в центре списка играет без звука, не по мобильной сети</string>
     <string name="mobile_settings_feed_autoplay_off_desc">На этих страницах только миниатюры</string>
-    <string name="mobile_settings_coffee_title">Поддержать Яшванта ☕</string>
-    <string name="mobile_settings_coffee_subtitle">Пожертвования получает Яшвант, создатель MeeTube. Из какой вы страны?</string>
-    <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
-    <string name="mobile_settings_coffee_india">Индия</string>
-    <string name="mobile_settings_coffee_india_summary">Оплата через UPI · ₹</string>
-    <string name="mobile_settings_coffee_elsewhere_emoji">🌍</string>
-    <string name="mobile_settings_coffee_elsewhere">Другие страны</string>
-    <string name="mobile_settings_coffee_elsewhere_summary">Buy Me a Coffee · $</string>
-    <string name="mobile_settings_coffee_upi_label">Идентификатор UPI</string>
-    <string name="mobile_settings_coffee_copy">Копировать</string>
-    <string name="mobile_settings_coffee_copied">Идентификатор UPI скопирован</string>
-    <string name="mobile_settings_coffee_qr">QR-код UPI</string>
-    <string name="mobile_settings_coffee_scan">Или отсканируйте QR-код другим телефоном</string>
-    <string name="mobile_settings_coffee_footer">Это необязательно. Звезда ⭐ на GitHub поможет не меньше ❤️</string>
     <string name="mobile_settings_seek_line">Полоса прогресса под видео</string>
     <string name="mobile_settings_seek_line_summary">Полоса прогресса по краю видео при скрытых элементах управления (вертикальный режим).</string>
     <string name="mobile_settings_progress_color">Палитра акцентного цвета</string>

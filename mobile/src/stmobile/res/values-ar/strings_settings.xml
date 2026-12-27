@@ -59,8 +59,6 @@
     <string name="mobile_settings_advanced">إعدادات متقدّمة</string>
     <string name="mobile_settings_advanced_summary">البث والشبكة وحلول المشاكل</string>
     <string name="mobile_settings_about">حول</string>
-    <string name="mobile_settings_coffee">ادعمني بفنجان قهوة</string>
-    <string name="mobile_settings_coffee_summary">ادعم المطوّر الأصلي ياشوانث</string>
     <string name="mobile_settings_language">اللغة</string>
     <string name="mobile_settings_country">الموقع الجغرافي</string>
     <string name="mobile_settings_start_screen">شاشة البدء</string>

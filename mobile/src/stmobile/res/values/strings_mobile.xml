@@ -764,7 +764,6 @@
     <string name="mobile_update_notify_channel_desc">When a new Cooper version is out</string>
     <string name="mobile_update_notify_title">New update available ✨</string>
     <string name="mobile_update_notify_text">Cooper %1$s is here. Tap to see what\'s new</string>
-    <string name="mobile_update_notify_love">Enjoying Cooper? You can optionally support Yashwanth, the original developer. ☕</string>
     <!-- COOPER(theme): Settings > User interface > Theme. -->
     <string name="mobile_theme">Theme</string>
     <string name="mobile_theme_system">System default</string>
@@ -780,10 +779,10 @@
     <string name="mobile_about_share_text">Cooper — a YouTube client for phones, built on SmartTube: %1$s</string>
     <string name="mobile_about_repo_url" translatable="false">https://github.com/Khaledhassan12/Cooper</string>
     <!-- COOPER(about): the card at the top of About. -->
-    <string name="mobile_about_dev_name" translatable="false">Yashwanth</string>
-    <string name="mobile_about_dev_handle" translatable="false">github.com/yashoncode</string>
-    <string name="mobile_about_dev_url" translatable="false">https://github.com/yashoncode</string>
-    <string name="mobile_about_made_by">Original app by %1$s</string>
+    <string name="mobile_about_dev_name" translatable="false">Khaled Hassan</string>
+    <string name="mobile_about_dev_handle" translatable="false">github.com/Khaledhassan12</string>
+    <string name="mobile_about_dev_url" translatable="false">https://github.com/Khaledhassan12</string>
+    <string name="mobile_about_made_by">Cooper by %1$s, based on MeeTube</string>
     <string name="mobile_about_star_short">Star</string>
     <string name="mobile_about_share_short">Share</string>
     <string name="mobile_about_log_short">Send log</string>
@@ -804,8 +803,7 @@
     <string name="mobile_report_copy">Copy</string>
     <string name="mobile_report_copied">Report copied</string>
     <string name="mobile_report_no_browser">No browser to open GitHub</string>
-    <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> cooper --thank-you<br><font color="#E6EDF3">&#160;&#160;ads: 0 | sponsors: skipped</font><br><font color="#8B949E">// built at 3am on pure caffeine<br>// refill? totally optional :)</font>]]></string>
-    <string name="mobile_about_coffee_cta" translatable="false">sudo brew coffee</string>
+    <string name="mobile_about_creator">Cooper developer</string>
     <string name="mobile_stats_today">Today</string>
     <string name="mobile_stats_hero_label">in Cooper today</string>
     <string name="mobile_stats_videos">Videos</string>

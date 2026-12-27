@@ -290,10 +290,7 @@ public final class SettingsPages {
         return row;
     }
 
-    /**
-     * COOPER(about): who makes Cooper - the GitHub photo, name and handle (each opens the profile),
-     * the coffee pill, and Star, Share and Send log as glass buttons.
-     */
+    /** COOPER(about): the developer profile, plus Star, Share and Send log buttons. */
     private static android.view.View aboutCard(@NonNull android.view.ViewGroup parent, @NonNull SettingsAdapter.Listener page) {
         Context context = parent.getContext();
         android.view.View card = android.view.LayoutInflater.from(context)
@@ -304,21 +301,11 @@ public final class SettingsPages {
         }
         card.findViewById(R.id.about_avatar).setContentDescription(context.getString(R.string.mobile_about_made_by,
                 context.getString(R.string.mobile_about_dev_name)));
-        card.findViewById(R.id.about_coffee).setVisibility(android.view.View.GONE);
         card.findViewById(R.id.about_star).setOnClickListener(v -> AboutShareRows.star(context));
         card.findViewById(R.id.about_share).setOnClickListener(v -> AboutShareRows.share(context));
         card.findViewById(R.id.about_log).setOnClickListener(v -> banzema.productions.cooper.ui.common.ReportForm.show(context));
-        ((android.widget.TextView) card.findViewById(R.id.about_terminal)).setText(androidx.core.text.HtmlCompat.fromHtml(
-                context.getString(R.string.mobile_about_coffee_note), androidx.core.text.HtmlCompat.FROM_HTML_MODE_LEGACY));
-        // A view animation, not an animator: it only runs while the card is drawn.
-        android.view.animation.AlphaAnimation blink = new android.view.animation.AlphaAnimation(1f, 0f);
-        blink.setDuration(1060);
-        blink.setRepeatCount(android.view.animation.Animation.INFINITE);
-        blink.setInterpolator(t -> t < 0.5f ? 0f : 1f);
-        card.findViewById(R.id.about_cursor).startAnimation(blink);
         TiltParallax.attach((android.view.ViewGroup) card, card.findViewById(R.id.about_avatar), card.findViewById(R.id.about_name),
-                card.findViewById(R.id.about_handle), card.findViewById(R.id.about_terminal_box),
-                card.findViewById(R.id.about_coffee), card.findViewById(R.id.about_buttons));
+                card.findViewById(R.id.about_handle), card.findViewById(R.id.about_buttons));
         return card;
     }
 }

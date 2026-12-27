@@ -177,9 +177,6 @@
     <string name="mobile_settings_legal">Legal notices</string>
     <string name="mobile_settings_legal_notice">Cooper is a modified distribution of Cooper. Original copyright notices and applicable open-source licenses remain in effect.</string>
     <string name="mobile_settings_third_party_notices">Third-party notices</string>
-    <string name="mobile_settings_coffee">Buy me a coffee</string>
-    <string name="mobile_settings_coffee_summary">Support the original developer</string>
-    <string name="mobile_settings_coffee_url" translatable="false"></string>
 
     <!-- General -->
     <string name="mobile_settings_language">Language</string>
@@ -860,22 +857,6 @@
     <string name="mobile_settings_preview_quality_4k_desc">Sharpest, uses the most data and battery</string>
     <string name="mobile_settings_home_preview_continue">Continue from Home preview</string>
     <string name="mobile_settings_home_preview_continue_summary">A video you tap while its preview plays opens where the preview got to</string>
-    <!-- COOPER(coffee): a small thank-you, wherever you are sipping. -->
-    <string name="mobile_settings_coffee_title">Support Yashwanth ☕</string>
-    <string name="mobile_settings_coffee_subtitle">Donations go to Yashwanth, the original Cooper developer. Where are you donating from?</string>
-    <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
-    <string name="mobile_settings_coffee_india">India</string>
-    <string name="mobile_settings_coffee_india_summary">Pay over UPI · ₹</string>
-    <string name="mobile_settings_coffee_elsewhere_emoji">🌍</string>
-    <string name="mobile_settings_coffee_elsewhere">Elsewhere</string>
-    <string name="mobile_settings_coffee_elsewhere_summary">Buy Me a Coffee · $</string>
-    <string name="mobile_settings_coffee_upi_label">UPI ID</string>
-    <string name="mobile_settings_coffee_upi_id" translatable="false"></string>
-    <string name="mobile_settings_coffee_copy">Copy</string>
-    <string name="mobile_settings_coffee_copied">UPI ID copied</string>
-    <string name="mobile_settings_coffee_qr">UPI QR code</string>
-    <string name="mobile_settings_coffee_scan">Or scan from another phone</string>
-    <string name="mobile_settings_coffee_footer">Totally optional. A ⭐ on GitHub helps just as much ❤️</string>
 
     <!-- COOPER(tv install): the phone walks through an ADB install on the TV. -->
     <string name="mobile_settings_controls_corners">Controls at the screen corners</string>

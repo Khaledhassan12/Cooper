@@ -98,8 +98,6 @@
     <string name="mobile_settings_storage_cleared">Zwolniono %1$s</string>
     <string name="mobile_settings_advanced_summary">Strumieniowanie, sieć i poprawki</string>
     <string name="mobile_settings_about">O aplikacji</string>
-    <string name="mobile_settings_coffee">Postaw mi kawę</string>
-    <string name="mobile_settings_coffee_summary">Wesprzyj oryginalnego twórcę, Yashwantha</string>
     <string name="mobile_settings_language">Język</string>
     <string name="mobile_settings_country">Lokalizacja</string>
     <string name="mobile_settings_start_screen">Ekran startowy</string>
@@ -555,18 +553,6 @@
     <string name="mobile_settings_feed_autoplay">Autoodtwarzanie w wyszukiwaniu, subskrypcjach i na kanałach</string>
     <string name="mobile_settings_feed_autoplay_wifi_desc">Film na środku listy odtwarza się bez dźwięku, nie na danych komórkowych</string>
     <string name="mobile_settings_feed_autoplay_off_desc">Te strony pokazują tylko miniatury</string>
-    <string name="mobile_settings_coffee_title">Wesprzyj Yashwantha ☕</string>
-    <string name="mobile_settings_coffee_subtitle">Darowizny trafiają do Yashwantha, twórcy Cooper. Skąd wpłacasz?</string>
-    <string name="mobile_settings_coffee_india">Indie</string>
-    <string name="mobile_settings_coffee_india_summary">Płatność przez UPI · ₹</string>
-    <string name="mobile_settings_coffee_elsewhere">Gdzie indziej</string>
-    <string name="mobile_settings_coffee_elsewhere_summary">Buy Me a Coffee · $</string>
-    <string name="mobile_settings_coffee_upi_label">Identyfikator UPI</string>
-    <string name="mobile_settings_coffee_copy">Kopiuj</string>
-    <string name="mobile_settings_coffee_copied">Skopiowano identyfikator UPI</string>
-    <string name="mobile_settings_coffee_qr">Kod QR UPI</string>
-    <string name="mobile_settings_coffee_scan">Lub zeskanuj innym telefonem</string>
-    <string name="mobile_settings_coffee_footer">Całkowicie opcjonalne. ⭐ na GitHubie pomaga tak samo ❤️</string>
     <string name="mobile_settings_seek_line">Linia postępu pod filmem</string>
     <string name="mobile_settings_most_replayed">Wykres najczęściej odtwarzanych</string>
     <string name="mobile_settings_most_replayed_summary">Podczas przeciągania paska przewijania fala nad nim pokazuje najczęściej oglądane fragmenty</string>
@@ -744,8 +730,6 @@
     <string name="mobile_settings_equalizer_rotate">Ustaw suwaki pasm pionowo lub poziomo</string>
     <string name="mobile_settings_home_preview_continue">Kontynuuj od miejsca podglądu na stronie głównej</string>
     <string name="mobile_settings_home_preview_continue_summary">Gdy dotkniesz filmu w trakcie podglądu, odtwarzanie będzie kontynuowane od tego samego miejsca</string>
-    <string name="mobile_settings_coffee_india_emoji">🇮🇳</string>
-    <string name="mobile_settings_coffee_elsewhere_emoji">🌍</string>
     <string name="mobile_settings_controls_corners">Przyciski w rogach ekranu</string>
     <string name="mobile_settings_controls_corners_summary">W poziomie przyciski odtwarzacza pojawiają się w rogach ekranu, na czarnych pasach poza obrazem</string>
     <string name="mobile_settings_fixed_top">Przypnij górny pasek</string>

@@ -532,7 +532,6 @@
     <string name="mobile_update_notify_channel_desc">Quando uma nova versão do Cooper sair</string>
     <string name="mobile_update_notify_title">Nova atualização disponível ✨</string>
     <string name="mobile_update_notify_text">O Cooper %1$s chegou. Toque para ver as novidades</string>
-    <string name="mobile_update_notify_love">Gosta do Cooper? Se quiser, apoie Yashwanth, o desenvolvedor original. ☕</string>
     <string name="mobile_theme">Tema</string>
     <string name="mobile_theme_system">Padrão do sistema</string>
     <string name="mobile_theme_light">Claro</string>
