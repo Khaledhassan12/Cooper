@@ -534,7 +534,7 @@
     <!-- Cast-device row: the default mode's promise, nothing else. -->
     <string name="mobile_cast_subtitle_no_ads">Quality controls on your phone</string>
     <!-- Lounge-only row (saved screen / DIAL TV): plain statement of what will play. -->
-    <string name="mobile_cast_subtitle_youtube_app">YouTube or Cooper TV on the TV</string>
+    <string name="mobile_cast_subtitle_youtube_app">YouTube or Cooper on the TV</string>
     <!-- Chooser header for a Cast device offering both modes; tapping it goes back to the list. -->
     <string name="mobile_cast_chooser_title">Cast to %1$s</string>
     <!-- Chooser option 1 (default, listed first): Route A. Subtitle carries the one real cost. -->
@@ -546,7 +546,7 @@
     <!-- mdx shim in flight: launching the TV's YouTube app and reading its Lounge screenId. -->
     <string name="mobile_cast_connecting_youtube_app">Connecting to the YouTube app on the TV…</string>
     <!-- Route A load refusals: the session stays up, only this video can't be direct-cast. -->
-    <string name="mobile_cast_direct_live_unsupported">Live streams need YouTube or Cooper TV on the TV</string>
+    <string name="mobile_cast_direct_live_unsupported">Live streams need YouTube or Cooper on the TV</string>
     <string name="mobile_cast_direct_incompatible">This video can\'t be direct-cast (no format the TV can play)</string>
     <string name="mobile_cast_direct_load_failed">Couldn\'t prepare this video for direct cast</string>
     <string name="mobile_cast_direct_no_wifi">Direct cast needs the phone and TV on the same Wi-Fi</string>
@@ -554,20 +554,20 @@
     <string name="mobile_cast_car">Car</string>
     <string name="mobile_cast_car_subtitle">Cooper Music carries on in the car</string>
     <string name="mobile_cast_car_playing">Playing in the car</string>
-    <string name="mobile_cast_link_code_subtitle">Works with YouTube and Cooper TV</string>
+    <string name="mobile_cast_link_code_subtitle">Works with YouTube and Cooper</string>
     <string name="mobile_cast_code_hint">12-digit code</string>
     <string name="mobile_cast_code_title">Link TV</string>
     <string name="mobile_cast_code_app_label">TV app</string>
     <string name="mobile_cast_code_choose_app">Choose the app open on your TV.</string>
-    <string name="mobile_cast_code_open_smarttube">In Cooper TV on your TV, open:</string>
+    <string name="mobile_cast_code_open_smarttube">In Cooper on your TV, open:</string>
     <string name="mobile_cast_code_open_youtube">In YouTube on your TV, open:</string>
     <string name="mobile_cast_code_find">Find the code in either TV app:</string>
     <string name="mobile_cast_code_youtube" translatable="false">YouTube</string>
     <string name="mobile_cast_code_youtube_path">Settings → Link with TV code</string>
-    <string name="mobile_cast_code_smarttube" translatable="false">Cooper TV</string>
+    <string name="mobile_cast_code_smarttube" translatable="false">Cooper</string>
     <string name="mobile_cast_code_smarttube_path">Settings → Remote control</string>
     <string name="mobile_cast_code_helper">Dashes and spaces are okay</string>
-    <string name="mobile_cast_code_smarttube_benefit">Tip: with Cooper TV you get quality and subtitle controls on the TV.</string>
+    <string name="mobile_cast_code_smarttube_benefit">Tip: with Cooper on the TV you get quality and subtitle controls there.</string>
     <string name="mobile_cast_code_positive">Link</string>
     <string name="mobile_cast_code_invalid">The code should have 12 digits</string>
     <string name="mobile_cast_pairing">Linking with the TV…</string>
@@ -583,20 +583,20 @@
     <string name="mobile_cast_channel_desc">Controls for the TV casting session</string>
     <!-- Volume-key routing while a session is connected: lightweight toast indicator. -->
     <string name="mobile_cast_fallback_switching">Trying YouTube on the TV…</string>
-    <string name="mobile_cast_trying_smarttube">Trying Cooper TV on the TV…</string>
+    <string name="mobile_cast_trying_smarttube">Trying Cooper on the TV…</string>
     <string name="mobile_cast_trying_direct">Trying direct cast…</string>
     <string name="mobile_cast_trying_saved">Trying the saved TV app…</string>
     <string name="mobile_cast_checking_ad_free">Checking the TV…</string>
-    <string name="mobile_cast_smarttube_title">Cooper TV</string>
-    <string name="mobile_cast_smarttube_subtitle">Cooper TV · your phone can leave</string>
+    <string name="mobile_cast_smarttube_title">Cooper</string>
+    <string name="mobile_cast_smarttube_subtitle">Cooper · your phone can leave</string>
     <string name="mobile_cast_youtube_title">YouTube</string>
     <string name="mobile_cast_youtube_subtitle">YouTube · fallback</string>
     <string name="mobile_cast_unknown_title">Saved TV app</string>
     <string name="mobile_cast_unknown_subtitle">TV app not identified · choose ⋮ to set it</string>
     <string name="mobile_cast_identify_app">Which TV app is this code from?</string>
-    <string name="mobile_cast_onboarding_title">Cooper TV on your TV?</string>
-    <string name="mobile_cast_onboarding_body">Pair it once and the videos you cast open in Cooper TV.</string>
-    <string name="mobile_cast_pair_smarttube">Pair Cooper TV</string>
+    <string name="mobile_cast_onboarding_title">Cooper on your TV?</string>
+    <string name="mobile_cast_onboarding_body">Pair it once and the videos you cast open in Cooper on your TV.</string>
+    <string name="mobile_cast_pair_smarttube">Pair Cooper</string>
     <string name="mobile_cast_receiver_no_playback">The TV app did not start playback</string>
     <string name="mobile_cast_switching_tv_app">Opening YouTube controls on the TV…</string>
     <string name="mobile_cast_choose_method">Choose casting method</string>
@@ -612,7 +612,7 @@
     <string name="mobile_cast_subtitles_sent">Subtitle selection sent to the TV</string>
     <string name="mobile_cast_subtitles_failed">Couldn\'t change subtitles on this receiver</string>
     <string name="mobile_cast_switch_subtitles_title">Use the TV app for subtitles?</string>
-    <string name="mobile_cast_switch_subtitles_message">The TV app supports subtitles and controls quality with the TV remote. We try paired Cooper TV first, then YouTube.</string>
+    <string name="mobile_cast_switch_subtitles_message">The TV app supports subtitles and controls quality with the TV remote. We try paired Cooper first, then YouTube.</string>
     <string name="mobile_cast_switch_subtitles_positive">Switch</string>
     <string name="mobile_cast_tv_volume_label">TV volume</string>
 
@@ -804,7 +804,6 @@
     <string name="mobile_report_copy">Copy</string>
     <string name="mobile_report_copied">Report copied</string>
     <string name="mobile_report_no_browser">No browser to open GitHub</string>
-    <string name="mobile_about_creator">Original Cooper creator</string>
     <string name="mobile_about_coffee_note"><![CDATA[<font color="#FF5F56">●</font> <font color="#FFBD2E">●</font> <font color="#27C93F">●</font><br><br><font color="#4ADE80">$</font> cooper --thank-you<br><font color="#E6EDF3">&#160;&#160;ads: 0 | sponsors: skipped</font><br><font color="#8B949E">// built at 3am on pure caffeine<br>// refill? totally optional :)</font>]]></string>
     <string name="mobile_about_coffee_cta" translatable="false">sudo brew coffee</string>
     <string name="mobile_stats_today">Today</string>

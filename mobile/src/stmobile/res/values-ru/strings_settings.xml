@@ -200,9 +200,9 @@
     <string name="mobile_app_icon_classic">Чёрное сердце</string>
     <string name="mobile_app_icon_fantasy">Фэнтези</string>
     <string name="mobile_app_icon_glass_heart">Стеклянное сердце</string>
-    <string name="mobile_app_icon_ruby">Оригинальное стекло</string>
-    <string name="mobile_app_icon_play">Оригинальный Play</string>
-    <string name="mobile_app_icon_play_dark">Оригинальный неон</string>
+    <string name="mobile_app_icon_ruby">Стекло</string>
+    <string name="mobile_app_icon_play">Play</string>
+    <string name="mobile_app_icon_play_dark">Неон</string>
     <string name="mobile_app_icon_blaze">Пламенный</string>
     <string name="mobile_settings_loader">Индикатор загрузки</string>
     <string name="mobile_settings_font">Шрифт</string>

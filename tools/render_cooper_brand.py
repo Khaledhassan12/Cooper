@@ -29,10 +29,18 @@ readme = Image.new("RGBA",(256,256),"#F8F9FB")
 readme.alpha_composite(mark(256,.78))
 readme.save(ROOT/".github/assets/cooper/icon.png")
 # Android TV displays this banner for the phone APK; the upstream TV app itself is not modified.
+# The same lockup the app wears everywhere: the ring mark, then the wordmark in the app's own
+# Google Sans Bold, both centred on the 640x360 tile.
 banner = Image.new("RGB",(640,360),"#151B2B")
-banner.paste(mark(170,.92),(45,95),mark(170,.92))
-font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-font = ImageFont.truetype(font_path, 62)
+MARK = 166                                  # ring reads ~130 px, as the old banner's did
+RING = MARK*.92*.85                         # the ring's diameter inside the mark
+GAP = 36                                    # clear space between ring and wordmark
+art = mark(MARK,.92)
+font = ImageFont.truetype(str(RES/"font/google_sans_bold.ttf"), 66)
 draw = ImageDraw.Draw(banner)
-draw.text((227,180),"Cooper",font=font,anchor="lm",fill="#FFFFFF")
+left, top, right, bottom = draw.textbbox((0,0),"Cooper",font=font)
+x = round((banner.width - (RING + GAP + right - left))/2)
+banner.paste(art,(round(x - (MARK - RING)/2), 180 - MARK//2), art)
+cap = draw.textbbox((0,0),"C",font=font)
+draw.text((round(x + RING + GAP - left), round(180 - (cap[1] + cap[3])/2)),"Cooper",font=font,fill="#FFFFFF")
 banner.save(RES/"drawable-xhdpi/cooper_tv_banner.png")

@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Announce a published release in the Cooper Telegram group t.me/orvitubecom.
+"""Announce a published release in a Telegram chat.
 
 Run by hand once the GitHub release is out: the version, the Highlights' titles from its
 CHANGELOG.md entry, download links and a thank you to the community, in one message.
-The bot is the beta one (@OrviTubebetabot), token in the user env var TELEGRAM_BOT_TOKEN.
+
+Nothing is posted unless TELEGRAM_RELEASE_CHAT names the chat and TELEGRAM_BOT_TOKEN holds the
+bot's token. With the chat unset the script posts nothing and exits cleanly, so a release can go
+out with no announcement.
 
     python tools/telegram_release.py v3.7.5 --dry-run   # print it, post nothing
-    python tools/telegram_release.py v3.7.5
-    python tools/telegram_release.py v3.7.5 --reddit    # print the r/OrviTube post to paste
+    python tools/telegram_release.py v3.7.5             # post it, if a chat and token are set
+    python tools/telegram_release.py v3.7.5 --reddit    # print the Reddit post to paste
 """
 import argparse
 import html
@@ -18,7 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-CHAT = os.environ.get("TELEGRAM_RELEASE_CHAT", "@orvitubecom")
+CHAT = os.environ.get("TELEGRAM_RELEASE_CHAT", "").strip()
 LIMIT = 4096  # Telegram's cap for one message
 MAX_TITLES = 8  # a short post; the rest go into "and N more"
 
@@ -63,13 +66,13 @@ def build(tag, name, repo, titles, more):
         "Already have Cooper? It updates from inside the app.",
         "",
         "<b>Thank you, Cooper Community!</b> Your bug reports, ideas and testing shaped this "
-        "release. Keep them coming here, and grab the betas early at t.me/orvitubebeta.",
+        "release. Keep them coming here.",
     ]
     return "\n".join(lines)
 
 
 def reddit(tag, name, repo, notes):
-    """Title and Markdown body to paste into r/OrviTube (Reddit's API is closed to us)."""
+    """Title and Markdown body to paste into a subreddit (Reddit's API is closed to us)."""
     titles, more = summary(notes)
     page = f"https://github.com/{repo}/releases/tag/{tag}"
     apk = f"https://github.com/{repo}/releases/download/{tag}/Cooper_{tag.lstrip('v')}"
@@ -85,14 +88,13 @@ def reddit(tag, name, repo, notes):
         "",
         "Already have Cooper? It updates from inside the app.",
         "",
-        "**Thanks for using Cooper!** Bugs, ideas or questions? Post them here. "
-        "Want new stuff first? Betas are at [t.me/orvitubebeta](https://t.me/orvitubebeta).",
+        "**Thanks for using Cooper!** Bugs, ideas or questions? Post them here.",
     ]
     return f"🚀 Cooper {name} is out", "\n".join(body)
 
 
-def send(token, text):
-    data = urllib.parse.urlencode({"chat_id": CHAT, "text": text, "parse_mode": "HTML",
+def send(token, chat, text):
+    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML",
                                    "link_preview_options": '{"is_disabled":true}'}).encode()
     try:
         urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=30)
@@ -105,7 +107,7 @@ def main():
     ap.add_argument("tag", help="published release tag, e.g. v3.7.5")
     ap.add_argument("--repo", default="Khaledhassan12/Cooper")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--reddit", action="store_true", help="print the r/OrviTube post to paste")
+    ap.add_argument("--reddit", action="store_true", help="print the Reddit post to paste")
     args = ap.parse_args()
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -123,10 +125,13 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")  # emoji on a Windows console
         print(text)
         return
+    if not CHAT:
+        print("TELEGRAM_RELEASE_CHAT is not set; nothing posted.")
+        return
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         sys.exit("TELEGRAM_BOT_TOKEN is not set")
-    send(token, text)
+    send(token, CHAT, text)
     print(f"Posted {args.tag} to {CHAT}")
 
 

@@ -1026,7 +1026,7 @@ public final class CooperMusicAddons {
                 .setMimeType("m4a".equals(type) ? "audio/mp4" : "mp3".equals(type) ? "audio/mpeg" : "audio/" + type)
                 .addRequestHeader("User-Agent", "Cooper Music")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "OrviTune/" + name + '.' + type);
+                .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "Cooper Music/" + name + '.' + type);
         request.allowScanningByMediaScanner(); // Android 9 and older; newer ones list it by themselves
         ((DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(request);
     }

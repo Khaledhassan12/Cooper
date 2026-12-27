@@ -273,9 +273,9 @@
     <string name="mobile_app_icon_classic">Siyah kalp</string>
     <string name="mobile_app_icon_fantasy">Fantezi</string>
     <string name="mobile_app_icon_glass_heart">Cam kalp</string>
-    <string name="mobile_app_icon_ruby">Orijinal cam</string>
-    <string name="mobile_app_icon_play">Orijinal oynat</string>
-    <string name="mobile_app_icon_play_dark">Orijinal neon</string>
+    <string name="mobile_app_icon_ruby">Cam</string>
+    <string name="mobile_app_icon_play">Oynat</string>
+    <string name="mobile_app_icon_play_dark">Neon</string>
     <string name="mobile_app_icon_blaze">Alev</string>
     <string name="mobile_app_icon_red_crt">Kırmızı CRT</string>
     <string name="mobile_app_icon_chrome">Krom oynat</string>

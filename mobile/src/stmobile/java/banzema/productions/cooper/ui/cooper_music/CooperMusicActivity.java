@@ -1645,7 +1645,7 @@ public class CooperMusicActivity extends MobileActivity implements MiniPlayerBri
     /** Settings' Export library: a JSON file where the listener picks. */
     void exportLibrary() {
         mExport.launch(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                .setType("application/json").putExtra(Intent.EXTRA_TITLE, "OrviTune library.json"));
+                .setType("application/json").putExtra(Intent.EXTRA_TITLE, "Cooper Music library.json"));
     }
 
     /** Settings' Import library: a file exported before, merged in. */

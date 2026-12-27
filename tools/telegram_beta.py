@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Build a beta from this checkout and post it to the Telegram beta channel.
+"""Build a beta from this checkout and post it to a Telegram chat.
 
 Betas are numbered after the latest release tag: v3.6.5 -> 3.6.5.1, 3.6.5.2, ... Each posted
 beta gets a local git tag beta-3.6.5.N (never pushed), which is how the next number is found.
 The versionCode stays the release's, so a beta installs over it and the next release updates it.
 
-One-time setup: a bot from @BotFather, added to the channel as an admin that can post, and its
-token in your user environment: setx TELEGRAM_BOT_TOKEN "123456:ABC..."
+Nothing is posted unless TELEGRAM_CHAT names the chat and TELEGRAM_BOT_TOKEN holds the bot's
+token. With the chat unset the build and the tag still happen and nothing is posted.
+
+One-time setup: a bot of your own, added to the chat as an admin that can post, and its token in
+your user environment: setx TELEGRAM_BOT_TOKEN "123456:ABC..."
 
     python tools/telegram_beta.py --notes-file notes.txt   # build, post notes + APKs, tag
     python tools/telegram_beta.py --no-build ...           # post the APKs already built
@@ -17,7 +20,7 @@ import os
 import subprocess
 import sys
 
-CHAT = os.environ.get("TELEGRAM_CHAT", "@orvitubebeta")
+CHAT = os.environ.get("TELEGRAM_CHAT", "").strip()
 APK_DIR = "mobile/build/outputs/renamed_apks/stmobileRelease"
 ABIS = ("arm64-v8a", "armeabi-v7a")  # universal is ~48 MB, right at the Bot API's 50 MB cap
 
@@ -32,10 +35,11 @@ def next_beta():
     return f"{base}.{max(taken, default=0) + 1}"
 
 
-def telegram(token, method, fields, file=None):
+def telegram(token, chat, method, fields, file=None):
     cmd = ["curl", "-sS", f"https://api.telegram.org/bot{token}/{method}"]
     for k, v in fields.items():
         cmd += ["--form-string", f"{k}={v}"]  # --form-string: text starting with @ stays text
+    cmd += ["--form-string", f"chat_id={chat}"]
     if file:
         cmd += ["-F", f"document=@{file}"]
     out = subprocess.run(cmd, capture_output=True, text=True).stdout
@@ -50,8 +54,8 @@ def main():
     ap.add_argument("--notes-file", help="changelog text posted before the APKs")
     args = ap.parse_args()
 
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
-    if not token:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if CHAT and not token:
         sys.exit("TELEGRAM_BOT_TOKEN is not set (see the top of this file)")
 
     os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # git, gradlew and APK_DIR are repo-relative
@@ -67,11 +71,14 @@ def main():
     if missing:
         sys.exit(f"Missing {missing}")
 
-    notes = open(args.notes_file, encoding="utf-8").read().strip() if args.notes_file else ""
-    telegram(token, "sendMessage", {"chat_id": CHAT, "text": f"Cooper {version} beta\n\n{notes}".strip()})
-    for apk in apks:
-        telegram(token, "sendDocument", {"chat_id": CHAT, "caption": os.path.basename(apk)}, apk)
-        print("posted", os.path.basename(apk))
+    if CHAT:
+        notes = open(args.notes_file, encoding="utf-8").read().strip() if args.notes_file else ""
+        telegram(token, CHAT, "sendMessage", {"text": f"Cooper {version} beta\n\n{notes}".strip()})
+        for apk in apks:
+            telegram(token, CHAT, "sendDocument", {"caption": os.path.basename(apk)}, apk)
+            print("posted", os.path.basename(apk))
+    else:
+        print("TELEGRAM_CHAT is not set; nothing posted.")
     git("tag", f"beta-{version}")
 
 
