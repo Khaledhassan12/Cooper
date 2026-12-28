@@ -367,9 +367,16 @@ def registerEmbeddedArtProfile(variant) {
     def profgenPath = override != null ? providers.provider { override.toString() }
             : androidComponents.sdkComponents.sdkDirectory.map { it.file('cmdline-tools/latest/bin/profgen').asFile.absolutePath }
     def task = tasks.register("generate${cap}EmbeddedArtProfile", EmbeddedArtProfileTask) {
-        dependsOn("mergeDex${cap}", "merge${cap}ArtProfile")
-        dexFiles.from(layout.buildDirectory.dir("intermediates/dex/${variant.name}/mergeDex${cap}").map {
-            it.asFileTree.matching { include 'classes*.dex' }
+        // COOPER(perf): with R8 on, AGP does the dexing in minify<Cap>WithR8 and no longer
+        // creates mergeDex<Cap>, so naming that task made this one unresolvable and the whole
+        // release build stopped before compiling. Depend on whichever of the two exists, and
+        // read the dex from the variant's own dex directory rather than a fixed task output.
+        def dexTaskNames = ["mergeDex${cap}", "minify${cap}WithR8"]
+        dependsOn(tasks.matching { it.name in dexTaskNames })
+        dependsOn("merge${cap}ArtProfile")
+        dexFiles.from(providers.provider {
+            def dir = layout.buildDirectory.dir("intermediates/dex/${variant.name}").get().asFile
+            dir.exists() ? fileTree(dir).matching { include '**/classes*.dex' } : files()
         })
         humanReadableProfile.from(layout.buildDirectory.file(
                 "intermediates/merged_art_profile/${variant.name}/merge${cap}ArtProfile/baseline-prof.txt"))
