@@ -36,3 +36,19 @@
 -dontwarn org.slf4j.**
 
 # End Enable minification
+
+# COOPER(perf): R8 shrink keeps. Renaming is off, so these only stop the shrinker from
+# deleting entry points that are reached by name rather than by a direct call.
+# J2V8: the native side and the JS bridge reach Java through JNI signatures.
+-keep class com.eclipsesource.v8.** { *; }
+-keepclasseswithmembernames class * { native <methods>; }
+# WebView JS interfaces (@JavascriptInterface methods are looked up by name from JS).
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
+# Gson: fields are read reflectively; annotations are the contract, names must survive.
+-keepclassmembers,allowobfuscation class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+# Protocol buffers: generated message classes are looked up by name from descriptors.
+-keep class * extends com.google.protobuf.GeneratedMessageLite { *; }

@@ -210,9 +210,14 @@ android {
     
     buildTypes {
         release {
-            // Enable minification
-            // shrinkResources true
-            // minifyEnabled true
+            // COOPER(perf): R8 shrinks and optimizes the shipped APK. Up to here the release
+            // build shipped every class and resource it compiled, reachable or not: R8 removes
+            // what nothing calls (whole classes, unused methods, unused resources), which cuts
+            // the APK and the class-loading/verification work on every cold start.
+            // Renaming stays OFF (-dontobfuscate in proguard-rules.pro), so nothing that is
+            // looked up by name can break; only dead code goes away.
+            minifyEnabled true
+            shrinkResources true
 
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
@@ -245,8 +250,8 @@ android {
         benchmark {
             initWith release
             debuggable false
-            // Retain the production no-minification contract while measuring release code.
-            minifyEnabled false
+            // Measure the code that actually ships: release is minified now (COOPER(perf)).
+            minifyEnabled true
             matchingFallbacks = ['release']
             buildConfigField "boolean", "BENCHMARK", "true"
             // Match the existing debug install identity; never require uninstalling user data.
