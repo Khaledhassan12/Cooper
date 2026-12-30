@@ -12,6 +12,8 @@ name: R8 test APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [cooper/r8-shrink]
 
 permissions:
   contents: read
