@@ -7,6 +7,15 @@ Cooper changes, followed by the original MeeTube release history.<br>
 
 </div>
 
+## 4.1.2
+
+### What's New
+- **A lighter Cooper:** the download is about 30% smaller and the app carries a quarter of the code it used to, so it takes less space, less memory and less of your phone.
+- **Nothing taken away:** every feature you already use is still here and works the same way.
+
+### Improvements
+- **Around 27 MB instead of 38 MB** on most phones, and less to load every time the app starts.
+
 ## 4.1.1
 
 ### What's New
