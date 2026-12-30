@@ -210,9 +210,14 @@ android {
     
     buildTypes {
         release {
-            // Enable minification
-            // shrinkResources true
-            // minifyEnabled true
+            // COOPER(perf): R8 shrinks and optimizes the shipped APK. Up to here the release
+            // build shipped every class and resource it compiled, reachable or not: R8 removes
+            // what nothing calls (whole classes, unused methods, unused resources), which cuts
+            // the APK and the class-loading/verification work on every cold start.
+            // Renaming stays OFF (-dontobfuscate in proguard-rules.pro), so nothing that is
+            // looked up by name can break; only dead code goes away.
+            minifyEnabled true
+            shrinkResources true
 
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
@@ -245,8 +250,8 @@ android {
         benchmark {
             initWith release
             debuggable false
-            // Retain the production no-minification contract while measuring release code.
-            minifyEnabled false
+            // Measure the code that actually ships: release is minified now (COOPER(perf)).
+            minifyEnabled true
             matchingFallbacks = ['release']
             buildConfigField "boolean", "BENCHMARK", "true"
             // Match the existing debug install identity; never require uninstalling user data.
@@ -328,10 +333,10 @@ android {
             // 1.0.0 -> 10000, 1.0.1 -> 10001, 1.1.0 -> 10100, 2.0.0 -> 20000.
             // COOPER: every release has a code name after its number (Settings > About, App info);
             // APK files and the update manifest use the number alone.
-            versionCode 40101
+            versionCode 40102
             // Telegram betas (tools/telegram_beta.py) pass -PbetaVersion=3.6.5.N: same versionCode,
             // so a beta installs over the release and the next release updates it.
-            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "4.1.1"
+            versionName project.findProperty('betaVersion') ? "${project.betaVersion} Beta" : "4.1.2"
         }
     }
 }
@@ -362,9 +367,16 @@ def registerEmbeddedArtProfile(variant) {
     def profgenPath = override != null ? providers.provider { override.toString() }
             : androidComponents.sdkComponents.sdkDirectory.map { it.file('cmdline-tools/latest/bin/profgen').asFile.absolutePath }
     def task = tasks.register("generate${cap}EmbeddedArtProfile", EmbeddedArtProfileTask) {
-        dependsOn("mergeDex${cap}", "merge${cap}ArtProfile")
-        dexFiles.from(layout.buildDirectory.dir("intermediates/dex/${variant.name}/mergeDex${cap}").map {
-            it.asFileTree.matching { include 'classes*.dex' }
+        // COOPER(perf): with R8 on, AGP does the dexing in minify<Cap>WithR8 and no longer
+        // creates mergeDex<Cap>, so naming that task made this one unresolvable and the whole
+        // release build stopped before compiling. Depend on whichever of the two exists, and
+        // read the dex from the variant's own dex directory rather than a fixed task output.
+        def dexTaskNames = ["mergeDex${cap}", "minify${cap}WithR8"]
+        dependsOn(tasks.matching { it.name in dexTaskNames })
+        dependsOn("merge${cap}ArtProfile")
+        dexFiles.from(providers.provider {
+            def dir = layout.buildDirectory.dir("intermediates/dex/${variant.name}").get().asFile
+            dir.exists() ? fileTree(dir).matching { include '**/classes*.dex' } : files()
         })
         humanReadableProfile.from(layout.buildDirectory.file(
                 "intermediates/merged_art_profile/${variant.name}/merge${cap}ArtProfile/baseline-prof.txt"))
